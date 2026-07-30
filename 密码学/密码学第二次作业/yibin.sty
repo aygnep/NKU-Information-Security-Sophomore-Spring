@@ -1,0 +1,68 @@
+%% yibin.sty
+%% Created by Yibin Liu, updated for minted + tcolorbox
+%% All rights reserved. Unauthorized modification is prohibited.
+
+% 基础设置
+\newcommand{\HRule}{\rule{\textwidth}{0.5mm}} 
+
+\usepackage[fontset=fandol]{ctex} % 中文支持
+\usepackage{xcolor} % 颜色支持
+\usepackage{graphicx} % 图片支持
+\usepackage{amsmath, amssymb} % 数学公式支持
+\usepackage[colorlinks=false, linktoc=all, hidelinks]{hyperref} % 超链接支持
+\usepackage{caption} % 图表标题支持
+\usepackage{subcaption} % 子图支持
+\usepackage{float} % 控制图表浮动位置
+\usepackage{booktabs} % 表格支持
+\usepackage{geometry} % 页面布局
+% \usepackage{algorithm} % 算法环境支持
+% \usepackage{algpseudocode} % 算法伪代码支持
+\usepackage{array} % 增强的表格功能
+\usepackage{multirow} % 表格中的多行单元格
+% \usepackage{siunitx} % 单位对齐，特别适合科学表格
+% \usepackage{pgfplots} % 绘制图形
+%\usepackage{tikz} % 绘制复杂图形
+% \usepackage{diagbox} % 表格中的斜线表头
+% \usepackage{adjustbox} % 调整图表大小
+% \usepackage{mathtools} % 增强数学公式支持
+% \usepackage{amsfonts}
+% \usepackage{bm}
+% 方案四：tcolorbox + minted (极致高亮 + 苹果风代码框)
+\usepackage[cache=false]{minted}
+\usepackage[minted, skins, breakable, xparse]{tcolorbox}
+
+% 定义带有 MacOS 风格圆点和纯粹高亮的圆角立体卡片框
+% 酷炫 MacOS 风格代码框（无行号 · 高对比 · 立体强化）
+\newtcblisting{maccode}[2][]{
+  listing engine=minted,
+  minted language=#2,
+  minted style=xcode,
+  minted options={breaklines, fontsize=\small, linenos=false},
+  enhanced,
+  breakable,
+  colback=white,          % 纯白背景，更干净
+  colframe=black!80,      % 深色边框
+  coltitle=white,
+  title=\ifstrempty{#1}{}{\hfill#1\hfill},
+  fonttitle=\bfseries\sffamily,
+  colbacktitle=black!85, % 更深的标题栏，对比更强
+  boxrule=0.7pt,
+  arc=8pt,                % 更大圆角，更现代
+  outer arc=8pt,
+  drop shadow=black!50,   % 更明显的阴影，更立体
+  listing only,
+  left=2mm,
+  top=3mm,
+  bottom=3mm,
+  overlay={
+    % 更鲜艳的 Mac 三色圆点
+    \fill[red]    (frame.north west) ++(4.5mm,-3.4mm) circle (1.6mm);
+    \fill[yellow] (frame.north west) ++(9.0mm,-3.4mm) circle (1.6mm);
+    \fill[green]  (frame.north west) ++(13.5mm,-3.4mm) circle (1.6mm);
+  }
+}
+% 替换掉原来的 myblock 和 lstset 设置，使用更现代的设计
+
+% 删除了引起页眉冗余的 fancyhdr 设定，恢复为文章默认干净排版
+\usetikzlibrary{positioning,3d,decorations.pathreplacing}
+\geometry{left=3cm, right=3cm, top=2.5cm, bottom=2.5cm} % 页面边距设置

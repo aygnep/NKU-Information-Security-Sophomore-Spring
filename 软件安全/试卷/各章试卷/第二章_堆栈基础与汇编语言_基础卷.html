@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第二章_堆栈基础与汇编语言_基础卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第二章_堆栈基础与汇编语言_基础卷</h1>
+</header>
+<h1 id="第二章-堆栈基础与汇编语言---基础卷">第二章 堆栈基础与汇编语言 -
+基础卷</h1>
+<h2 id="一选择题每题2分共20分">一、选择题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>栈是一种（ ）的数据结构。 A. 先进先出 B. 后进先出 C. 随机访问 D.
+顺序访问</p></li>
+<li><p>在x86架构中，ESP寄存器的作用是（ ） A. 基址指针 B. 栈顶指针 C.
+指令指针 D. 数据指针</p></li>
+<li><p>以下哪个指令用于将数据压入栈中？（ ） A. POP B. PUSH C. MOV D.
+ADD</p></li>
+<li><p>在函数调用过程中，保存返回地址的寄存器是（ ） A. EAX B. EBX C.
+EIP D. EBP</p></li>
+<li><p>以下哪个不是x86通用寄存器？（ ） A. EAX B. EBX C. ESP D.
+EFLAGS</p></li>
+<li><p>函数调用时，参数传递的顺序在x86中通常是（ ） A. 从左到右 B.
+从右到左 C. 随机顺序 D. 由编译器决定</p></li>
+<li><p>以下哪个指令用于从栈中弹出数据？（ ） A. PUSH B. POP C. RET D.
+CALL</p></li>
+<li><p>栈帧中不包含以下哪个部分？（ ） A. 局部变量 B. 返回地址 C.
+函数代码 D. 函数参数</p></li>
+<li><p>在x86中，EBP寄存器的作用是（ ） A. 栈顶指针 B. 基址指针 C.
+指令指针 D. 数据指针</p></li>
+<li><p>以下哪个指令用于函数返回？（ ） A. CALL B. RET C. JMP D.
+MOV</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>栈是一种先进先出（FIFO）的数据结构。（ ）</p></li>
+<li><p>在x86架构中，栈是从高地址向低地址增长的。（ ）</p></li>
+<li><p>PUSH指令会将ESP寄存器的值增加。（ ）</p></li>
+<li><p>函数调用时，返回地址会被压入栈中。（ ）</p></li>
+<li><p>EBP寄存器用于指向栈顶。（ ）</p></li>
+<li><p>局部变量存储在栈帧中。（ ）</p></li>
+<li><p>函数参数在栈中的存储顺序与参数列表顺序相同。（ ）</p></li>
+<li><p>CALL指令会将下一条指令的地址压入栈中。（ ）</p></li>
+<li><p>RET指令会从栈中弹出返回地址并跳转到该地址。（ ）</p></li>
+<li><p>栈溢出是指栈空间使用超过其分配的大小。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请简述栈的基本操作（入栈和出栈）及其特点。</p></li>
+<li><p>请解释函数调用过程中栈帧的变化，包括参数传递、返回地址保存、栈帧建立和销毁。</p></li>
+<li><p>请说明x86架构中主要寄存器的作用（EAX、EBX、ECX、EDX、ESI、EDI、ESP、EBP、EIP）。</p></li>
+</ol>
+<h2 id="四分析题每题15分共30分">四、分析题（每题15分，共30分）</h2>
+<ol type="1">
+<li>分析以下C代码对应的汇编指令序列，说明栈帧的变化过程：</li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> add<span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">int</span> b<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> result <span class="op">=</span> a <span class="op">+</span> b<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> result<span class="op">;</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> x <span class="op">=</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> y <span class="op">=</span> <span class="dv">2</span><span class="op">;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> z <span class="op">=</span> add<span class="op">(</span>x<span class="op">,</span> y<span class="op">);</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<ol start="2" type="1">
+<li>画出以下代码执行过程中的栈帧结构图：</li>
+</ol>
+<div class="sourceCode" id="cb2"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">void</span> func<span class="op">(</span><span class="dt">int</span> a<span class="op">,</span> <span class="dt">int</span> b<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> c <span class="op">=</span> <span class="dv">10</span><span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> d <span class="op">=</span> <span class="dv">20</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    func<span class="op">(</span><span class="dv">1</span><span class="op">,</span> <span class="dv">2</span><span class="op">);</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>B 2. B 3. B 4. C 5. D 6. B 7. B 8. C 9. B 10. B</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>× 2. √ 3. × 4. √ 5. × 6. √ 7. × 8. √ 9. √ 10. √</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>栈的基本操作</strong>：
+<ul>
+<li><strong>入栈（PUSH）</strong>：将数据压入栈顶，ESP减小（栈向低地址增长）</li>
+<li><strong>出栈（POP）</strong>：从栈顶弹出数据，ESP增大</li>
+<li><strong>特点</strong>：后进先出（LIFO），只能在栈顶进行操作</li>
+</ul></li>
+<li><strong>函数调用栈帧变化</strong>：
+<ul>
+<li><strong>参数传递</strong>：参数从右到左依次压入栈中</li>
+<li><strong>返回地址保存</strong>：CALL指令将返回地址压入栈中</li>
+<li><strong>栈帧建立</strong>：
+<ul>
+<li>PUSH EBP（保存旧的基址指针）</li>
+<li>MOV EBP, ESP（设置新的基址指针）</li>
+<li>SUB ESP, X（为局部变量分配空间）</li>
+</ul></li>
+<li><strong>栈帧销毁</strong>：
+<ul>
+<li>MOV ESP, EBP（恢复栈指针）</li>
+<li>POP EBP（恢复基址指针）</li>
+<li>RET（返回）</li>
+</ul></li>
+</ul></li>
+<li><strong>x86主要寄存器</strong>：
+<ul>
+<li><strong>EAX</strong>：累加器，用于算术运算和返回值</li>
+<li><strong>EBX</strong>：基址寄存器，用于内存寻址</li>
+<li><strong>ECX</strong>：计数器，用于循环和字符串操作</li>
+<li><strong>EDX</strong>：数据寄存器，用于I/O操作</li>
+<li><strong>ESI</strong>：源变址寄存器，用于字符串操作的源地址</li>
+<li><strong>EDI</strong>：目的变址寄存器，用于字符串操作的目的地址</li>
+<li><strong>ESP</strong>：栈指针寄存器，指向栈顶</li>
+<li><strong>EBP</strong>：基址指针寄存器，指向栈帧底部</li>
+<li><strong>EIP</strong>：指令指针寄存器，指向下一条要执行的指令</li>
+</ul></li>
+</ol>
+<h3 id="四分析题">四、分析题</h3>
+<ol type="1">
+<li><strong>汇编指令序列分析</strong>：</li>
+</ol>
+<pre class="assembly"><code>; main函数
+main:
+    push ebp            ; 保存旧的基址指针
+    mov ebp, esp        ; 设置新的基址指针
+    sub esp, 12         ; 为局部变量分配空间
+    
+    mov dword [ebp-4], 1    ; x = 1
+    mov dword [ebp-8], 2    ; y = 2
+    
+    push dword [ebp-8]      ; 压入参数y
+    push dword [ebp-4]      ; 压入参数x
+    call add                ; 调用add函数
+    add esp, 8              ; 清理参数
+    mov dword [ebp-12], eax ; z = 返回值
+    
+    mov eax, 0              ; 返回值
+    leave                   ; 销毁栈帧
+    ret                     ; 返回
+
+; add函数
+add:
+    push ebp            ; 保存旧的基址指针
+    mov ebp, esp        ; 设置新的基址指针
+    sub esp, 4          ; 为局部变量分配空间
+    
+    mov eax, [ebp+8]    ; 获取参数a
+    add eax, [ebp+12]   ; eax = a + b
+    mov [ebp-4], eax    ; result = a + b
+    
+    mov eax, [ebp-4]    ; 返回值
+    
+    leave               ; 销毁栈帧
+    ret                 ; 返回</code></pre>
+<ol start="2" type="1">
+<li><strong>栈帧结构图</strong>：</li>
+</ol>
+<pre><code>高地址
++------------------+
+|    参数b (2)     |  [EBP + 12]
++------------------+
+|    参数a (1)     |  [EBP + 8]
++------------------+
+|    返回地址       |  [EBP + 4]
++------------------+
+|    旧的EBP       |  [EBP]
++------------------+
+|    局部变量c     |  [EBP - 4]
++------------------+
+|    局部变量d     |  [EBP - 8]
++------------------+
+低地址</code></pre>
+</body>
+</html>

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据库系统期末复习资料入口</title>
+  <style>
+    :root {
+      --paper: #fbf7ef;
+      --panel: #fffdf8;
+      --ink: #29231b;
+      --muted: #766958;
+      --line: #eadfce;
+      --accent: #7b4f20;
+      --accent-soft: #f1dfc4;
+      --ok: #2f6f4e;
+      --warn: #9a5a19;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--paper);
+      line-height: 1.65;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      padding: 34px 0 48px;
+    }
+
+    header {
+      padding: 28px 0 18px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 30px 0 14px;
+      font-size: 22px;
+    }
+
+    h3 {
+      margin: 0 0 6px;
+      font-size: 18px;
+    }
+
+    p { margin: 0 0 12px; }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 650;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    .subtitle {
+      max-width: 760px;
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .status {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 20px 0 6px;
+    }
+
+    .stat {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+      padding: 14px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 22px;
+      line-height: 1.2;
+      color: var(--accent);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .primary {
+      border: 1px solid #dfc79d;
+      background: linear-gradient(180deg, #fff8eb, #fffdf8);
+      border-radius: 8px;
+      padding: 18px;
+      margin: 18px 0 22px;
+    }
+
+    .primary .button-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .button {
+      display: inline-block;
+      border-radius: 6px;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 13px;
+      font-size: 15px;
+    }
+
+    .button.secondary {
+      background: var(--panel);
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .card p { color: var(--muted); }
+
+    .links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 13px;
+      font-weight: 650;
+      margin-bottom: 8px;
+    }
+
+    .tag.ok {
+      background: #dcedd9;
+      color: var(--ok);
+    }
+
+    .tag.warn {
+      background: #f5e2c7;
+      color: var(--warn);
+    }
+
+    ol.timeline {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 42px 1fr auto;
+      gap: 12px;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: var(--panel);
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .num {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .step-title {
+      font-weight: 750;
+      margin-bottom: 2px;
+    }
+
+    .step-desc {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .step-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .small-link {
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 5px 9px;
+      background: #fff;
+      white-space: nowrap;
+      font-size: 14px;
+    }
+
+    .note {
+      border-left: 4px solid var(--accent);
+      padding: 10px 12px;
+      background: #fff8eb;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 13px;
+      padding-top: 28px;
+      margin-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    @media (max-width: 780px) {
+      .status,
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        grid-template-columns: 36px 1fr;
+      }
+
+      .step-actions {
+        grid-column: 2;
+        justify-content: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>数据库系统期末复习资料入口</h1>
+      <p class="subtitle">统一导向当前已生成的复习资料。推荐从 v2.0 优化版开始：每章都是「知识清单 + 章节测试」合并页，并使用中文源笔记图解作为右侧对照栏。</p>
+      <div class="status" aria-label="资料盘点">
+        <div class="stat"><strong>2.0</strong><span>ExamPass 模板</span></div>
+        <div class="stat"><strong>6</strong><span>合并学习页</span></div>
+        <div class="stat"><strong>1</strong><span>模拟期末卷</span></div>
+        <div class="stat"><strong>35</strong><span>笔记图片素材</span></div>
+      </div>
+    </header>
+
+    <section class="primary">
+      <span class="tag ok">推荐入口</span>
+      <h2>ExamPass v2.0 优化版</h2>
+      <p>新版资料按 v2.0 结构重排：Hook -> 一句话结论 -> Why -> What -> How -> Checkpoint，并把知识清单和章节测试合并在同一页面。右侧对照栏使用中文源笔记图解素材，不再把英文 handout 当主视觉来源。</p>
+      <div class="button-row">
+        <a class="button" href="exampass_v2_optimized/00-v2整体认知链路.html">开始 v2.0 学习</a>
+        <a class="button secondary" href="exampass_v2_optimized/99-v2模拟期末测验.html">v2.0 模拟期末</a>
+        <a class="button secondary" href="exampass_v2_optimized/README.md">v2.0 README</a>
+      </div>
+    </section>
+
+    <section class="primary">
+      <span class="tag warn">备用入口</span>
+      <h2>增强版 ExamPass 复习包</h2>
+      <p>这部分按你的最新要求组织：整体认知链路 -> 细化学习节点与章节测验 -> 模拟期末测验，并整合了 <code>2-DBMS-note</code> 的图片素材。</p>
+      <div class="button-row">
+        <a class="button" href="exampass_enhanced/00-整体认知链路.html">开始学习</a>
+        <a class="button secondary" href="exampass_enhanced/99-模拟期末测验.html">直接做模拟期末</a>
+        <a class="button secondary" href="exampass_enhanced/README.md">查看增强版 README</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>按顺序学习</h2>
+      <ol class="timeline">
+        <li class="step">
+          <div class="num">0</div>
+          <div>
+            <div class="step-title">v2.0 整体认知链路</div>
+            <div class="step-desc">合并页：总链路知识清单 + 自测，右侧中文图解对照。</div>
+          </div>
+          <div class="step-actions">
+            <a class="small-link" href="exampass_v2_optimized/00-v2整体认知链路.html">打开</a>
+          </div>
+        </li>
+        <li class="step">
+          <div class="num">1</div>
+          <div>
+            <div class="step-title">v2.0 ER 与关系模型</div>
+            <div class="step-desc">合并页：ER 转关系模式、主键外键、参照完整性 + 章节测验。</div>
+          </div>
+          <div class="step-actions">
+            <a class="small-link" href="exampass_v2_optimized/01-v2ER与关系模型.html">合并页</a>
+          </div>
+        </li>
+        <li class="step">
+          <div class="num">2</div>
+          <div>
+            <div class="step-title">v2.0 SQL 与关系代数</div>
+            <div class="step-desc">合并页：SQL 手算、JOIN、GROUP BY/HAVING、SQL 与关系代数互译。</div>
+          </div>
+          <div class="step-actions">
+            <a class="small-link" href="exampass_v2_optimized/02-v2SQL与关系代数.html">合并页</a>
+          </div>
+        </li>
+        <li class="step">
+          <div class="num">3</div>
+          <div>
+            <div class="step-title">v2.0 范式与分解</div>
+            <div class="step-desc">合并页：闭包、候选键、3NF/BCNF、无损连接、保持依赖、多值依赖。</div>
+          </div>
+          <div class="step-actions">
+            <a class="small-link" href="exampass_v2_optimized/03-v2范式与分解.html">合并页</a>
+          </div>
+        </li>
+        <li class="step">
+          <div class="num">4</div>
+          <div>
+            <div class="step-title">v2.0 查询处理与优化</div>
+            <div class="step-desc">合并页：表达式树、选择/投影下推、物理计划、连接大小估计。</div>
+          </div>
+          <div class="step-actions">
+            <a class="small-link" href="exampass_v2_optimized/04-v2查询处理与优化.html">合并页</a>
+          </div>
+        </li>
+        <li class="step">
+          <div class="num">5</div>
+          <div>
+            <div class="step-title">v2.0 恢复、并发与授权</div>
+            <div class="step-desc">合并页：Undo/Redo、checkpoint、优先图、2PL、多粒度锁、授权图。</div>
+          </div>
+          <div class="step-actions">
+            <a class="small-link" href="exampass_v2_optimized/05-v2恢复并发授权.html">合并页</a>
+          </div>
+        </li>
+        <li class="step">
+          <div class="num">99</div>
+          <div>
+            <div class="step-title">v2.0 模拟期末测验</div>
+            <div class="step-desc">按近年卷面结构组织的 100 分模拟卷，做完后看答案速查。</div>
+          </div>
+          <div class="step-actions">
+            <a class="small-link" href="exampass_v2_optimized/99-v2模拟期末测验.html">模拟卷</a>
+            <a class="small-link" href="exampass_v2_optimized/99-v2模拟期末答案速查.html">答案速查</a>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>资料盘点</h2>
+      <div class="grid">
+        <article class="card">
+          <span class="tag ok">v2.0 新版</span>
+          <h3>合并页复习包</h3>
+          <p>最新优化，按 ExamPass v2.0 合并页形态组织，使用中文源笔记图解对照栏。</p>
+          <div class="links">
+            <a href="exampass_v2_optimized/README.md">README</a>
+            <a href="exampass_v2_optimized/00-v2整体认知链路.html">整体链路</a>
+            <a href="exampass_v2_optimized/01-v2ER与关系模型.html">ER</a>
+            <a href="exampass_v2_optimized/02-v2SQL与关系代数.html">SQL/RA</a>
+            <a href="exampass_v2_optimized/03-v2范式与分解.html">范式</a>
+            <a href="exampass_v2_optimized/04-v2查询处理与优化.html">查询优化</a>
+            <a href="exampass_v2_optimized/05-v2恢复并发授权.html">恢复并发授权</a>
+            <a href="exampass_v2_optimized/99-v2模拟期末测验.html">模拟期末</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag warn">增强版</span>
+          <h3>结构化复习包</h3>
+          <p>最新生成，包含整体链路、6 章学习节点、6 个章节测验、模拟期末和答案速查。</p>
+          <div class="links">
+            <a href="exampass_enhanced/README.md">README</a>
+            <a href="exampass_enhanced/00-整体认知链路.html">整体链路</a>
+            <a href="exampass_enhanced/99-模拟期末测验.html">模拟期末</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag warn">上一版</span>
+          <h3>总复习知识清单</h3>
+          <p>较短的总览版，适合临考快速过重点。</p>
+          <div class="links">
+            <a href="数据库系统期末复习知识清单.html">知识清单 HTML</a>
+            <a href="数据库系统期末自测题.html">自测题 HTML</a>
+            <a href="数据库系统期末题集与解析.html">题集与解析 HTML</a>
+            <a href="数据库系统期末复习资料.md">Markdown</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="note">
+        建议优先使用 v2.0 新版。增强版和上一版保留在这里，是为了回看旧版拆分资料或临考快速扫重点。
+      </div>
+    </section>
+
+    <footer>
+      生成来源：ExamPass Assistant、课件提取结果、近年真题提取结果、2-DBMS-note 图文笔记。入口文件位于 <code>期末复习输出/index.html</code>。
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,328 @@
+\documentclass[UTF8,a4paper,12pt,fontset=fandol]{ctexart}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{left=2.8cm,right=2.8cm,top=2.6cm,bottom=2.6cm}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.45em}
+\emergencystretch=2em
+
+\lstdefinestyle{code}{
+  basicstyle=\ttfamily\small,
+  breaklines=true,
+  columns=fullflexible,
+  frame=single,
+  framerule=0.4pt,
+  rulecolor=\color{black!45},
+  backgroundcolor=\color{black!3},
+  keywordstyle=\color{blue!60!black},
+  commentstyle=\color{green!35!black},
+  showstringspaces=false
+}
+\lstset{style=code}
+
+\title{\heiti 平时作业二}
+\author{彭亚滨\\学号：2413460}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{题目一：\texttt{p1 > p2} 为什么生成的是 \texttt{jbe} 指令}
+
+题目中的 C 程序如下：
+
+\begin{lstlisting}[language=C]
+int get_cont(int *p1, int *p2)
+{
+    if (p1 > p2)
+        return *p2;
+    else
+        return *p1;
+}
+\end{lstlisting}
+
+对应的汇编片段大致为：
+
+\begin{lstlisting}[language={[x86masm]Assembler}]
+movl 8(%ebp), %eax       # eax = p1
+movl 12(%ebp), %edx      # edx = p2
+cmpl %edx, %eax          # 比较 p1 和 p2，即设置 p1 - p2 的标志位
+jbe .L1                  # 如果 p1 <= p2，则跳转到 .L1
+
+movl (%edx), %eax        # p1 > p2 时，返回 *p2
+jmp .L2
+
+.L1:
+movl (%eax), %eax        # p1 <= p2 时，返回 *p1
+
+.L2:
+\end{lstlisting}
+
+这里看起来容易产生疑问：C 代码中写的是 \texttt{p1 > p2}，为什么汇编中却出现了 \texttt{jbe}，也就是 below or equal，小于等于时跳转？关键在于编译器不一定按照源代码的正向条件生成跳转。它常常会把条件反过来，让某一个分支顺序执行，另一个分支通过跳转进入。
+
+原始逻辑是：
+
+\begin{lstlisting}[language=C]
+if (p1 > p2)
+    return *p2;
+else
+    return *p1;
+\end{lstlisting}
+
+它等价于：
+
+\begin{lstlisting}[language=C]
+if (p1 <= p2)
+    goto else_branch;
+
+return *p2;
+
+else_branch:
+return *p1;
+\end{lstlisting}
+
+因此，汇编中的 \texttt{jbe .L1} 并不是在直接表达 \texttt{p1 > p2}，而是在表达 \texttt{p1 > p2} 的反条件：当 \texttt{p1 <= p2} 时跳到 \texttt{else} 分支 \texttt{.L1}，否则继续顺序执行 \texttt{return *p2}。
+
+底层上，\texttt{cmpl \%edx, \%eax} 使用的是 AT\&T 语法，源操作数在前，目的操作数在后。它不会保存减法结果，而是计算：
+
+\begin{lstlisting}
+%eax - %edx
+\end{lstlisting}
+
+也就是：
+
+\begin{lstlisting}
+p1 - p2
+\end{lstlisting}
+
+然后根据结果设置 EFLAGS 中的标志位，例如 \texttt{ZF}、\texttt{CF}、\texttt{SF}、\texttt{OF} 等。后面的条件跳转指令并不重新计算大小关系，而是读取这些标志位来决定是否跳转。
+
+\texttt{jbe} 是无符号比较条件跳转，完整含义是 jump if below or equal。它的跳转条件是：
+
+\begin{lstlisting}
+CF = 1 或 ZF = 1
+\end{lstlisting}
+
+其中，\texttt{ZF = 1} 表示两者相等；\texttt{CF = 1} 表示在无符号减法中发生了借位，也就是左边小于右边。因此：
+
+\begin{lstlisting}[language={[x86masm]Assembler}]
+cmpl %edx, %eax
+jbe .L1
+\end{lstlisting}
+
+可以理解为：
+
+\begin{lstlisting}[language=C]
+if ((unsigned)p1 <= (unsigned)p2)
+    goto .L1;
+\end{lstlisting}
+
+也就是在地址意义下：
+
+\begin{lstlisting}[language=C]
+if (p1 <= p2)
+    return *p1;
+else
+    return *p2;
+\end{lstlisting}
+
+这和原来的 C 程序完全等价。
+
+这里使用 \texttt{jbe} 而不是 \texttt{jle}，原因在于 \texttt{p1}、\texttt{p2} 是指针。指针变量保存的是内存地址，地址本身没有“正数地址”和“负数地址”的数学含义，更适合按照无符号数来比较。例如在 32 位机器上，\texttt{0xffff0000} 只是一个很高的地址，而不应该被理解成一个负数。因此编译器在比较指针地址时会使用无符号比较指令族。
+
+\begin{center}
+\begin{tabular}{>{\ttfamily}c p{4.2cm} p{4.2cm} p{4.2cm}}
+\toprule
+指令 & 含义 & 适用比较方式 & 判断依据 \\
+\midrule
+jbe & below or equal & 无符号小于等于 & \texttt{CF = 1} 或 \texttt{ZF = 1} \\
+jle & less or equal & 有符号小于等于 & \texttt{ZF = 1} 或 \texttt{SF != OF} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+举例来说，如果 \texttt{p1 = 0x1000}，\texttt{p2 = 0x2000}，执行 \texttt{cmpl \%edx, \%eax} 相当于比较 \texttt{0x1000 - 0x2000}。在无符号意义下，\texttt{p1 < p2}，减法发生借位，所以 \texttt{CF = 1}，\texttt{jbe .L1} 成立，程序跳到 \texttt{.L1}，返回 \texttt{*p1}。这正好对应 C 代码中 \texttt{p1 > p2} 为假时走 \texttt{else} 分支。
+
+如果 \texttt{p1 = 0x3000}，\texttt{p2 = 0x2000}，那么 \texttt{p1 > p2}，无符号减法不借位，且两者不相等，所以 \texttt{CF = 0}、\texttt{ZF = 0}，\texttt{jbe .L1} 不成立，程序继续向下执行，返回 \texttt{*p2}。这也和 C 代码中 \texttt{if (p1 > p2)} 成立时的行为一致。
+
+所以，第一题的结论是：这里生成 \texttt{jbe}，是因为编译器把 \texttt{p1 > p2} 转换成了反向条件 \texttt{p1 <= p2} 来跳转到 \texttt{else} 分支；而 \texttt{p1}、\texttt{p2} 是指针，底层比较的是地址，地址通常按无符号数处理，所以使用的是无符号条件跳转 \texttt{jbe}，而不是有符号条件跳转 \texttt{jle}。
+
+另外需要补充一点：严格按照 C 标准，两个不属于同一个数组对象的指针做大小比较可能是未定义行为。但在本题讨论的 x86 汇编和教学场景中，编译器把指针当作地址值进行比较，所以可以按地址的无符号比较来理解。
+
+\section{题目二：\texttt{/lib/ld-linux.so.2} 中 \texttt{.2} 的含义}
+
+\texttt{/lib/ld-linux.so.2} 中的 \texttt{.2} 表示这个动态链接器共享对象的 ABI 主版本号，也可以理解为动态链接器接口的主版本号。它不是“第二个文件”的意思，也不是普通软件版本里的小数点后缀，而是 Linux 共享库命名约定中的 SONAME 版本号。
+
+把这个路径拆开看：
+
+\begin{lstlisting}
+/lib/ld-linux.so.2
+\end{lstlisting}
+
+可以分为：
+
+\begin{lstlisting}
+/lib/      系统库目录
+ld-linux   Linux 动态链接器 / 动态加载器
+.so        shared object，共享对象
+.2         ABI 主版本号
+\end{lstlisting}
+
+因此，\texttt{ld-linux.so.2} 可以理解为 Linux 动态链接器，共享对象，ABI 版本为 2。
+
+要理解 \texttt{.2} 的意义，首先要知道 \texttt{ld-linux.so.2} 是什么。它是 Linux/glibc 体系中的运行时动态链接器，也常被称为 dynamic linker、dynamic loader、runtime linker 或 ELF interpreter。它不是普通意义上由程序主动调用的库，而是动态链接程序启动过程中的关键组件。
+
+当我们写一个普通的 C 程序，例如：
+
+\begin{lstlisting}[language=C]
+#include <stdio.h>
+
+int main() {
+    printf("hello\n");
+    return 0;
+}
+\end{lstlisting}
+
+如果使用动态链接方式编译，最终生成的 ELF 可执行文件并不会把 \texttt{printf}、\texttt{malloc} 等库函数代码全部复制进自身。程序运行时还需要加载 \texttt{libc.so.6} 等共享库，并解析这些外部符号。负责完成这件事的，就是动态链接器。
+
+动态链接程序的启动流程大致如下：
+
+\begin{lstlisting}
+用户执行 ./a.out
+        ↓
+内核读取 ELF 文件头
+        ↓
+内核发现 ELF 中的 PT_INTERP 字段
+        ↓
+PT_INTERP 指定解释器路径，例如 /lib/ld-linux.so.2
+        ↓
+内核先加载 /lib/ld-linux.so.2
+        ↓
+动态链接器加载 libc.so.6 等共享库
+        ↓
+动态链接器完成符号解析、重定位、GOT/PLT 初始化
+        ↓
+动态链接器把控制权交给程序入口
+        ↓
+程序进入 main 函数执行
+\end{lstlisting}
+
+可以使用下面的命令查看一个 ELF 程序记录的动态链接器路径：
+
+\begin{lstlisting}[language=bash]
+readelf -l ./a.out | grep interpreter
+\end{lstlisting}
+
+可能会看到类似输出：
+
+\begin{lstlisting}
+[Requesting program interpreter: /lib/ld-linux.so.2]
+\end{lstlisting}
+
+这说明这个程序运行时要求内核先加载 \texttt{/lib/ld-linux.so.2}。
+
+\texttt{.2} 的本质是 ABI 主版本号。ABI 是 Application Binary Interface，即应用程序二进制接口。它规定的是二进制层面的兼容规则，包括函数调用约定、符号名称、数据结构布局、重定位格式、动态链接接口以及程序启动参数传递方式等。只要 ABI 保持兼容，程序即使在不同时间编译，也仍然可以在同一套 ABI 的运行时环境中执行。
+
+Linux 下常见的共享库名字也采用类似方式：
+
+\begin{lstlisting}
+libc.so.6
+libm.so.6
+libpthread.so.0
+ld-linux.so.2
+\end{lstlisting}
+
+这些末尾数字通常表示对应共享对象的 ABI 主版本。例如，\texttt{libc.so.6} 表示 C 标准库的 ABI 主版本号为 6；\texttt{ld-linux.so.2} 表示 Linux 动态链接器的 ABI 主版本号为 2。它们的数字不需要相同，因为 \texttt{libc.so.6} 和 \texttt{ld-linux.so.2} 是不同的共享对象，分别有自己的 ABI 版本约定。
+
+共享库通常会区分三类名字：
+
+\begin{lstlisting}
+真实文件名     libfoo.so.1.2.3
+SONAME        libfoo.so.1
+链接名         libfoo.so
+\end{lstlisting}
+
+在文件系统中可能通过符号链接组织为：
+
+\begin{lstlisting}
+libfoo.so -> libfoo.so.1
+libfoo.so.1 -> libfoo.so.1.2.3
+\end{lstlisting}
+
+编译链接时，链接器可能通过 \texttt{libfoo.so} 找到库；运行时，程序通常依赖 SONAME，例如 \texttt{libfoo.so.1}。这样做的好处是，如果库的内部实现升级但 ABI 仍然兼容，就可以继续使用同一个 SONAME；如果 ABI 不兼容，则通过改变主版本号来避免旧程序被错误地绑定到不兼容的新库上。
+
+因此，\texttt{ld-linux.so.2} 中的 \texttt{.2} 不是表示“ld-linux 的第二个小版本”，而是表示它提供的是 ABI version 2 的动态链接器接口。glibc 自身可能是 2.17、2.31、2.35 等不同发行版本，但在 32 位 x86 环境中，动态链接器路径仍然可能长期保持为：
+
+\begin{lstlisting}
+/lib/ld-linux.so.2
+\end{lstlisting}
+
+这说明 \texttt{.2} 与 glibc 的软件发行版本号不是同一个概念。
+
+在常见架构中，动态链接器路径也有所不同。例如：
+
+\begin{lstlisting}
+/lib/ld-linux.so.2              32 位 x86 动态链接器
+/lib64/ld-linux-x86-64.so.2     64 位 x86_64 动态链接器
+/lib/ld-linux-armhf.so.3        ARM hard-float 动态链接器
+/lib/ld-linux-aarch64.so.1      AArch64 动态链接器
+\end{lstlisting}
+
+所以在 32 位 x86 ELF 程序中，经常能看到 \texttt{/lib/ld-linux.so.2}。可以用 \texttt{file ./program} 查看程序类型。如果输出中包含：
+
+\begin{lstlisting}
+ELF 32-bit LSB executable, Intel 80386, dynamically linked,
+interpreter /lib/ld-linux.so.2
+\end{lstlisting}
+
+就说明这是一个 32 位 x86 动态链接程序，它的 ELF 解释器是 \path{/lib/ld-linux.so.2}。
+
+\texttt{ld-linux.so.2} 还容易和 \texttt{/usr/bin/ld} 混淆。二者名字都带 \texttt{ld}，但工作阶段不同：
+
+\begin{center}
+\begin{tabular}{p{4cm} p{3cm} p{7cm}}
+\toprule
+名称 & 工作阶段 & 主要作用 \\
+\midrule
+\texttt{/usr/bin/ld} & 编译链接阶段 & 把目标文件和库链接成可执行文件，生成 ELF，写入动态库依赖和 \texttt{PT\_INTERP} \\
+\texttt{/lib/ld-linux.so.2} & 程序运行阶段 & 加载共享库，解析动态符号，执行重定位，初始化 GOT/PLT，最后进入程序 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+如果系统缺少 \texttt{/lib/ld-linux.so.2}，运行某些 32 位程序时可能会出现看似奇怪的错误：
+
+\begin{lstlisting}[language=bash]
+bash: ./program: No such file or directory
+\end{lstlisting}
+
+即使 \texttt{program} 文件本身确实存在，也可能因为内核找不到 ELF 中 \texttt{PT\_INTERP} 指定的动态链接器而无法运行。这时可以用：
+
+\begin{lstlisting}[language=bash]
+readelf -l ./program | grep interpreter
+\end{lstlisting}
+
+检查程序需要的解释器路径。如果它要求 \texttt{/lib/ld-linux.so.2}，而系统没有对应的 32 位运行时支持，就会启动失败。
+
+动态链接器在运行时主要完成以下工作：
+
+\begin{lstlisting}
+1. 读取可执行文件的动态段 .dynamic
+2. 找出 DT_NEEDED 项中记录的共享库依赖
+3. 按照搜索路径找到这些共享库
+4. 将共享库映射到进程地址空间
+5. 处理重定位项
+6. 初始化 GOT 和 PLT
+7. 执行共享库的初始化函数
+8. 设置程序运行环境
+9. 跳转到程序入口
+\end{lstlisting}
+
+所以，第二题的结论是：\texttt{/lib/ld-linux.so.2} 中的 \texttt{.2} 表示动态链接器这个共享对象的 ABI 主版本号。\texttt{ld-linux} 是 Linux 动态链接器，\texttt{.so} 表示 shared object，共享对象，\texttt{.2} 表示 ABI version 2。对于 32 位 x86 动态链接 ELF 程序，内核会根据 ELF 的 \texttt{PT\_INTERP} 字段先加载 \texttt{/lib/ld-linux.so.2}，再由它加载 \texttt{libc.so.6} 等共享库，完成符号解析和重定位，最后才进入程序本身执行。
+
+\end{document}

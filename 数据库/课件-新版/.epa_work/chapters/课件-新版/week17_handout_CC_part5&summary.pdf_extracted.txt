@@ -1,0 +1,805 @@
+# week17_handout_CC_part5&summary.pdf
+共 35 页
+
+
+## 第 1 页
+Week17_Course
+WWeeeekk1177__CCoouurrssee
+Database System
+DDaattaabbaassee SSyysstteemm
+Concurrency Control part5-1
+CCoonnccuurrrreennccyy CCoonnttrrooll ppaarrtt55--11
+Timestamp and Validation
+TTiimmeessttaammpp aanndd VVaalliiddaattiioonn
+《 week17_handout_CC_part5&summary 》 - 1/35⻚ -
+
+## 第 2 页
+Concurrency Control
+CCoonnccuurrrreennccyy CCoonnttrrooll
+SScchheedduullee
+•
+•
+CCoonnflfliicctt SSeerriiaalliizzaabbllee SSchedule
+chedule
+•
+Two phase locking
+Two phase locking
+•
+Warning Protocol
+Warning Protocol
+•
+Timestamp and Validation
+Timestamp and Validation
+《 week17_handout_CC_part5&summary 》 - 2/35⻚ -
+
+## 第 3 页
+防防防⽌⽌⽌出出出现现现不不不可可可串串串⾏⾏⾏化化化的的的主主主要要要技技技术术术
+P Pe es s s s i i m m i i s s t t i i c c s s t t r r a a t t e e g g y y : : L L O O C C K K O O p p t t i i m m i i s s t t i i c c s s t t r r a a t t e e g g y y
+P Pr re e v v e e n n t t o oc c c c u u r rr r e e n n c c e e o o f f c c y y c c l l e e s s i i n n P P ( ( S S ) ) R R u u n n s s y y s s t t e e m m , , r r e e c c o o r r d d i i n n g g P P ( ( S S ) ) ; ;
+check P(S) for cycles,
+check P(S) for cycles,
+T1 T2 …….. Tn
+T1 T2 .. Tn
+T1 T2 …….. Tn
+T1 T2 .. Tn
+Scheduler
+Scheduler
+任任意意交交叉叉顺顺序序
+记记录录PP((SS))
+DB
+可可串串⾏⾏化化顺顺序序 DB
+DB
+DB
+CChheecckk PP((SS))环环
+《 week17_handout_CC_part5&summary 》 - 3/35⻚ -
+
+## 第 4 页
+保保保证证证事事事务务务可可可串串串⾏⾏⾏化化化的的的其其其他他他⽅⽅⽅法法法
+时时间间戳戳
+T1 T2 …….. Tn
+T1 T2 .. Tn
+任任意意交交叉叉顺顺序序
+记记录录PP((SS))
+D DB B 有有效效性性确确认认
+CChheecckk PP((SS))环环
+《 week17_handout_CC_part5&summary 》 - 4/35⻚ -
+
+## 第 5 页
+保保保证证证事事事务务务可可可串串串⾏⾏⾏化化化的的的其其其他他他⽅⽅⽅法法法
+时时间间戳戳
+•
+– 每每个个事事务务分分配配⼀⼀个个““时时间间戳戳””
+– 记记录录最最后后读读和和写写每每个个数数据据库库元元素素的的事事务务时时间间戳戳
+– ⽐⽐较较上上述述值值以以保保证证按按照照事事务务的的时时间间戳戳排排序序的的串串⾏⾏调调度度
+•
+有有效效性性确确认认
+– 当当事事务务将将要要提提交交时时，，检检查查事事务务的的时时间间戳戳和和数数据据库库元元素素
+– 按按照照有有效效性性确确认认时时间间对对事事务务进进⾏⾏排排序序的的串串⾏⾏调调度度
+中中⽌⽌并并重重启启试试图图参参与与⾮⾮可可串串⾏⾏化化⾏⾏为为的的事事务务
+《 week17_handout_CC_part5&summary 》 - 5/35⻚ -
+
+## 第 6 页
+时时时间间间戳戳戳
+调调度度器器赋赋给给每每个个事事务务TT⼀⼀个个唯唯⼀⼀的的数数值值TTSS((TT))
+•
+每每个个数数据据库库元元素素XX上上有有两两个个时时间间戳戳和和⼀⼀个个附附加加位位
+•
+– RRTT((XX)) 读读XX的的事事务务中中最最⾼⾼的的时时间间戳戳
+– WWTT((XX)) 写写XX的的事事务务中中最最⾼⾼的的时时间间戳戳
+– CC((XX)) XX的的提提交交位位，，该该位位为为真真当当且且仅仅当当最最近近写写XX的的事事务务已已经经提提交交
+物物理理上上不不可可实实现现的的⾏⾏为为：：
+UU读读XX
+UU写写XX TT写写 XX
+rrr (((XXX)))请请请求求求 TT读读 XX
+TTT
+如如如果果果 www (((XXX)))请请请求求求
+TTT
+TTTSSS(((TTT)))<<<WWWTTT(((XXX))),,,此此此
+如如如果果果TTTSSS(((TTT)))<<<RRRTTT(((XXX))),,,
+读读读是是是物物物理理理上上上不不不可可可 TTT必必必须须须回回回滚滚滚
+实实实现现现的的的,,,回回回滚滚滚TTT。。。
+TT开开始始 UU开开始始
+TT开开始始 UU开开始始
+事事务务TT试试图图做做过过晚晚的的写写
+事事务务TT试试图图做做过过晚晚的的读读
+《 week17_handout_CC_part5&summary 》 - 6/35⻚ -
+
+### 表格 1
+
+|  |  | (((XXX)))请请请求求求 |
+|---|---|---|
+| rrr
+TTT |  |  |
+|  | TTT |  |
+| 如如如果果果 |  |  |
+| TTTSSS(((TTT)))<<<WWWTTT(((XXX))),,,此此此 |  |  |
+| 读读读是是是物物物理理理上上上不不不可可可 |  |  |
+| 实实实现现现的的的,,,回回回滚滚滚TTT。。。 |  |  |
+
+### 表格 2
+
+|  |  | (((XXX)))请请请求求求 |
+|---|---|---|
+| www | TTT | ((( |
+| 如如如果果果TTTSSS(((TTT)))<<<RRRTTT(((XXX))),,, |  |  |
+| TTT必必必须须须回回回滚滚滚 |  |  |
+
+## 第 7 页
+脏脏脏数数数据据据问问问题题题
+UU写写XX UU写写XX
+TT读读XX TT读读XX TT写写XX
+UU开开始始 TT开开始始 UU终终⽌⽌ TT开开始始 UU开开始始 TT提提交交 UU终终⽌⽌
+CC
+C
+(((XX
+X
+))) 为为为假假假
+rrr (((XXX)))请请请求求求
+TTT
+aa.. 如如如果果果TTTSSS(((TTT)))>>>===WWWTTT(((XXX))),,,此此此读读读是是是物物物理理理上上上可可可实实实现现现的的的
+11.. 如如如果果果CCC(((XXX)))为为为真真真，，，同同同意意意请请请求求求。。。如如如果果果
+TTTSSS(((TTT)))>>>RRRTTT(((XXX)))，，，置置置RRRTTT(((XXX))):::===TTTSSS(((TTT)))
+22.. 如如如果果果CCC(((XXX)))为为为假假假，，，推推推迟迟迟TTT直直直到到到CCC(((XXX)))为为为真真真或或或
+写写写XXX的的的事事事务务务终终终⽌⽌⽌
+《 week17_handout_CC_part5&summary 》 - 7/35⻚ -
+
+### 表格 1
+
+| CC (((XX ))
+C X | ) | 为为为假假假 |
+|---|---|---|
+
+### 表格 2
+
+|  |  | (((XXX)))请请请求求求 |
+|---|---|---|
+| rr | r
+TTT | ((( |
+
+### 表格 3
+
+| aa.. | 如如如果果果TTTSSS(((TTT)))>>>===WWWTTT(((XXX))),,,此此此读读读是是是物物物理理理上上上可可可实实实现现现的的的 |
+|---|---|
+
+### 表格 4
+
+| 11.. | 如如如果果果CCC(((XXX)))为为为真真真，，，同同同意意意请请请求求求。。。如如如果果果 |
+|---|---|
+|  | TTTSSS(((TTT)))>>>RRRTTT(((XXX)))，，，置置置RRRTTT(((XXX))):::===TTTSSS(((TTT))) |
+| 22.. | 如如如果果果CCC(((XXX)))为为为假假假，，，推推推迟迟迟TTT直直直到到到CCC(((XXX)))为为为真真真或或或 |
+|  | 写写写XXX的的的事事事务务务终终终⽌⽌⽌ |
+
+## 第 8 页
+基基基于于于时时时间间间戳戳戳调调调度度度的的的规规规则则则
+rrrTTT(((XXX)))请请请求求求
+aa.. 如如如果果果TTTSSS(((TTT)))>>>===WWWTTT(((XXX))),,,此此此读读读是是是物物物理理理上上上可可可实实实现现现的的的
+11.. 如如如果果果CCC(((XXX)))为为为真真真，，，同同同意意意请请请求求求。。。如如如果果果TTTSSS(((TTT)))>>>RRRTTT(((XXX)))，，，
+置置置RRRTTT(((XXX))):::===TTTSSS(((TTT)))
+1. rr
+TT
+((XX))请请求求 22.. 如如如果果果CCC(((XXX)))为为为假假假，，，推推推迟迟迟TTT直直直到到到CCC(((XXX)))为为为真真真或或或写写写XXX的的的事事事
+a. 如如果果TTSS((TT))>>==WWTT((XX)),,此此读读是是物物理理上上可可实实现现的的
+务务务终终终⽌⽌⽌
+1. 如如果果CC((XX))为为真真，，同同意意请请求求。。如如果果TTSS((TT))>>RRTT((XX))，，置置RRTT((XX))::==TTSS((TT))
+2. 如如果果CC((XX))为为假假，，推推迟迟TT直直到到CC((XX))为为真真或或写写XX的的事事务务终终⽌⽌
+a. 如如果果TTSS((TT))<<WWTT((XX)),,此此读读是是物物理理上上不不可可实实现现的的。。回回滚滚TT。。
+RRR (((XXX)))请请请求求求
+1. ww ((XX))请请求求 TTT
+TT 如如如果果果TTTSSS(((TTT)))<<<WWWTTT(((XXX))),,,此此此
+a. 如如果果TTSS((TT))>>==RRTT((XX))并并且且TTSS((TT))>>==WWTT((XX)),,物物理理上上可可实实现现,,必必须须执执⾏⾏ 读读读是是是物物物理理理上上上不不不可可可实实实现现现
+的的的,,,回回回滚滚滚TTT。。。
+为为XX写写⼊⼊新新值值；；置置WWTT((XX))::==TTSS((TT))并并且且置置CC((XX))::==ffaallssee
+b. 如如果果TTSS((TT))>>==RRTT((XX))但但是是TTSS((TT))<<WWTT((XX)),,物物理理上上可可实实现现…………
+c. 如如果果TTSS((TT))<<RRTT((XX)),, TT必必须须回回滚滚
+1. 提提交交TT请请求求………… CC((XX))::==ttrruuee
+www
+TTT
+(((XXX)))请请请求求求
+如如如果果果TTTSSS(((TTT)))<<<RRRTTT(((XXX))),,,
+2. 终终⽌⽌TT请请求求…………
+TTT必必必须须须回回回滚滚滚
+《 week17_handout_CC_part5&summary 》 - 8/35⻚ -
+
+### 表格 1
+
+| rrrTTT(((XXX)))请请请求求求 |  |  |  |
+|---|---|---|---|
+|  | aa.. | 如如如果果果TTTSSS(((TTT)))>>>===WWWTTT(((XXX))),,,此此此读读读是是是物物物理理理上上上可可可实实实现现现的的的 |  |
+|  |  | 11.. | 如如如果果果CCC(((XXX)))为为为真真真，，，同同同意意意请请请求求求。。。如如如果果果TTTSSS(((TTT)))>>>RRRTTT(((XXX)))，，， |
+|  |  |  | 置置置RRRTTT(((XXX))):::===TTTSSS(((TTT))) |
+|  |  | 22.. | 如如如果果果CCC(((XXX)))为为为假假假，，，推推推迟迟迟TTT直直直到到到CCC(((XXX)))为为为真真真或或或写写写XXX的的的事事事 |
+|  |  |  | 务务务终终终⽌⽌⽌ |
+
+### 表格 2
+
+| RRR
+TTT |  | (((XXX)))请请请求求求 |
+|---|---|---|
+|  | TTT | ( |
+| 如如如果果果TTTSSS(((TTT)))<<<WWWTTT(((XXX))),,,此此此 |  |  |
+|  |  |  |
+| 读读读是是是物物物理理理上上上不不不可可可实实实现现现 |  |  |
+| 的的的,,,回回回滚滚滚TTT。。。 |  |  |
+
+### 表格 3
+
+|  | (((XXX)))请请请求求求
+TTT |
+|---|---|
+| www | (((
+TTT |
+| 如如如果果果TTTSSS(((TTT)))<<<RRRTTT(((XXX))),,, |  |
+| TTT必必必须须须回回回滚滚滚 |  |
+
+## 第 9 页
+时时时间间间戳戳戳示示示例例例
+《 week17_handout_CC_part5&summary 》 - 9/35⻚ -
+
+## 第 10 页
+多多多版版版本本本时时时间间间戳戳戳
+《 week17_handout_CC_part5&summary 》 - 10/35⻚ -
+
+## 第 11 页
+时时时间间间戳戳戳与与与封封封锁锁锁
+封封锁锁在在事事务务等等待待锁锁时时会会频频繁繁地地推推迟迟事事务务
+•
+如如果果并并发发事事务务频频繁繁读读写写公公共共元元素素，，回回滚滚
+•
+会会很很频频繁繁
+《 week17_handout_CC_part5&summary 》 - 11/35⻚ -
+
+## 第 12 页
+Summary - Timestamp
+SSuummmmaarryy -- TTiimmeessttaammpp
+• 时时间间戳戳(Timestamp)
+(Timestamp)
+– 每每个个事事务务分分配配⼀⼀个个““时时间间戳戳””
+– 记记录录最最后后读读和和写写每每个个数数据据库库元元素素的的事事务务时时间间戳戳
+– ⽐⽐较较上上述述值值以以保保证证按按照照事事务务的的时时间间戳戳排排序序的的串串⾏⾏调调度度
+《 week17_handout_CC_part5&summary 》 - 12/35⻚ -
+
+## 第 13 页
+多选题 1分
+互互互动动动交交交流流流⼀⼀⼀———不不不定定定项项项选选选择择择题题题
+以以下下哪哪些些机机制制是是DDBBMMSS采采⽤⽤的的并并发发控控制制策策略略？？
+A 采采⽤⽤两两阶阶段段锁锁的的机机制制，，控控制制并并发发事事务务的的执执⾏⾏
+B 采采⽤⽤串串⾏⾏调调度度顺顺序序，，控控制制并并发发事事务务的的执执⾏⾏
+C
+按按照照事事务务的的时时间间戳戳顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+D 按按照照事事务务有有效效性性确确认认顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+提交
+《 week17_handout_CC_part5&summary 》 - 13/35⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀———不不不定定定项项项选选选择择择题题题
+以以下下哪哪些些机机制制是是DDBBMMSS采采⽤⽤的的并并发发控控制制策策略略？？
+A 采采⽤⽤两两阶阶段段锁锁的的机机制制，，控控制制并并发发事事务务的的执执⾏⾏
+B 采采⽤⽤串串⾏⾏调调度度顺顺序序，，控控制制并并发发事事务务的的执执⾏⾏
+C
+按按照照事事务务的的时时间间戳戳顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+D 按按照照事事务务有有效效性性确确认认顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+提交 |  |
+
+## 第 14 页
+多选题 1分
+互互互动动动交交交流流流⼆⼆⼆
+以以下下哪哪些些策策略略，，可可能能会会造造成成数数据据库库事事务务的的频频繁繁回回滚滚？？
+A 采采⽤⽤两两阶阶段段锁锁的的机机制制，，控控制制并并发发事事务务的的执执⾏⾏
+B 采采⽤⽤串串⾏⾏调调度度顺顺序序，，控控制制并并发发事事务务的的执执⾏⾏
+C
+按按照照事事务务的的时时间间戳戳顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+D 按按照照事事务务有有效效性性确确认认顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+提交
+《 week17_handout_CC_part5&summary 》 - 14/35⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆
+以以下下哪哪些些策策略略，，可可能能会会造造成成数数据据库库事事务务的的频频繁繁回回滚滚？？
+A 采采⽤⽤两两阶阶段段锁锁的的机机制制，，控控制制并并发发事事务务的的执执⾏⾏
+B 采采⽤⽤串串⾏⾏调调度度顺顺序序，，控控制制并并发发事事务务的的执执⾏⾏
+C
+按按照照事事务务的的时时间间戳戳顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+D 按按照照事事务务有有效效性性确确认认顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+提交 |  |
+
+## 第 15 页
+多选题 1分
+互互互动动动交交交流流流三三三
+以以下下哪哪种种机机制制，，会会提提⾼⾼只只读读事事务务的的并并发发度度？？
+A 两两阶阶段段封封锁锁
+B 时时间间戳戳
+C
+多多版版本本时时间间戳戳
+D 任任意意机机制制都都可可以以
+提交
+《 week17_handout_CC_part5&summary 》 - 15/35⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流三三三
+以以下下哪哪种种机机制制，，会会提提⾼⾼只只读读事事务务的的并并发发度度？？
+A 两两阶阶段段封封锁锁
+B 时时间间戳戳
+C
+多多版版本本时时间间戳戳
+D 任任意意机机制制都都可可以以
+提交 |  |
+
+## 第 16 页
+Week17_Course
+WWeeeekk1177__CCoouurrssee
+Database System
+DDaattaabbaassee SSyysstteemm
+Concurrency Control part5-2
+CCoonnccuurrrreennccyy CCoonnttrrooll ppaarrtt55--22
+Timestamp and Validation
+TTiimmeessttaammpp aanndd VVaalliiddaattiioonn
+《 week17_handout_CC_part5&summary 》 - 16/35⻚ -
+
+## 第 17 页
+Validation
+VVaalliiddaattiioonn
+• Lock-based concurrency control is pessimistic: non-
+Lock-based concurrency control is pessimistic: non-
+serializable schedules are prevented in advance
+serializable schedules are prevented in advance
+• Another, optimistic strategy:
+Another, optimistic strategy:
+–
+allow transaction Ti access data without locks, but record elements
+allow transaction Ti access data without locks, but record elements
+read or written by Ti (in read and write sets RS(Ti) and WS(Ti))
+read or written by Ti (in read and write sets RS(Ti) and WS(Ti))
+–
+at the end validate that the actions correspond to some serial schedule
+at the end validate that the actions correspond to some serial schedule
+《 week17_handout_CC_part5&summary 》 - 17/35⻚ -
+
+## 第 18 页
+Validation - Key idea
+VVaalliiddaattiioonn -- KKeeyy iiddeeaa
+Transactions have 33 pphhaasseess: Make validation an
+TTrraannssaaccttiioonnss hhaavvee 33 pphhaasseess:: •• MMaakkee vvaalliiddaattiioonn aann
+(1) RReeaadd atomic operation
+((11)) RReeaadd aattoommiicc ooppeerraattiioonn
+––i.e., validate a single
+––all DB values read ii..ee..,, vvaalliiddaattee aa ssiinnggllee
+aallll DDBB vvaalluueess rreeaadd
+transaction at a time
+ttrraannssaaccttiioonn aatt aa ttiimmee
+––writes to temporary storage
+wwrriitteess ttoo tteemmppoorraarryy ssttoorraaggee
+If T T T is
+•• IIff TT
+1
+1
+1,
+,
+,
+TT
+2
+2
+2,
+,
+,
+TT
+3
+3
+3,
+,
+,
+……… iiss
+––no locking
+nnoo lloocckkiinngg
+validation order, then
+(2) VVaalliiddaattee vvaalliiddaattiioonn oorrddeerr,, tthheenn
+((22)) VVaalliiddaattee
+resulting schedule will
+rreessuullttiinngg sscchheedduullee wwiillll
+––check if schedule so far is serializable
+cchheecckk iiff sscchheedduullee ssoo ffaarr iiss sseerriiaalliizzaabbllee
+be conflict equivalent
+bbee ccoonnfflliicctt eeqquuiivvaalleenntt
+(3) WWrriittee
+((33)) WWrriittee
+to S = T T T
+ttoo SSs == TT1 TT2 TT3...
+ss 11 22 33......
+––if validate ok, write to DB
+iiff vvaalliiddaattee ookk,, wwrriittee ttoo DDBB
+《 week17_handout_CC_part5&summary 》 - 18/35⻚ -
+
+### 表格 1
+
+| Transactions have
+TTrraannssaaccttiioonnss hhaavvee | 33 pphhaasseess:
+33 pphhaasseess: |  |  |
+|---|---|---|---|
+|  |  | :
+: | : |
+|  |  |  |  |
+
+### 表格 2
+
+| (1)
+((11)) | RReeaadd
+RReeaadd |
+|---|---|
+
+### 表格 3
+
+| i.e., validate a single
+ii..ee..,, vvaalliiddaattee aa ssiinnggllee |
+|---|
+| transaction at a time
+ttrraannssaaccttiioonn aatt aa ttiimmee |
+
+### 表格 4
+
+| writes to temporary storage
+wwrriitteess ttoo tteemmppoorraarryy ssttoorraaggee |
+|---|
+| no locking
+nnoo lloocckkiinngg |
+
+### 表格 5
+
+| If T
+IIff TT1
+1 |  |  | T
+TT |  |  | T
+TT | 3 , ………
+3 3, , |  | is
+iiss |
+|---|---|---|---|---|---|---|---|---|---|
+|  | 1
+1 | ,
+1,, |  |  | 2,
+22,, |  | 3,
+33,, |  |  |
+|  |  |  |  |  |  |  |  |  |  |
+
+### 表格 6
+
+| (2)
+((22)) | VVaalliiddaattee
+VVaalliiddaattee |
+|---|---|
+
+### 表格 7
+
+| (3)
+((33)) | WWrriittee
+WWrriittee |
+|---|---|
+
+### 表格 8
+
+| to S
+ttoo SS | s
+ss | = T
+== TT |  | 1
+11 | T
+TT |  | 2
+22 | T
+TT |  | 3...
+33...... |
+|---|---|---|---|---|---|---|---|---|---|---|
+
+## 第 19 页
+To implement validation, system maintains two sets of
+To implement validation, system maintains two sets of
+transactions:
+transactions:
+FIN = transactions that have finished phase 3 (writing,
+• FIN = transactions that have finished phase 3 (writing,
+and are completed)
+and are completed)
+•
+VAL = transactions that have successfully finished
+VAL = transactions that have successfully finished
+phase 2 (validation), but not yet completed
+phase 2 (validation), but not yet completed
+《 week17_handout_CC_part5&summary 》 - 19/35⻚ -
+
+## 第 20 页
+EExxaammppllee ooff wwhhaatt vvaalliiddaattiioonn mmuusstt pprreevveenntt::
+EExxaammppllee ooff wwhhaatt vvaalliiddaattiioonn mmuusstt pprreevveenntt::
+RS(T )={B} RS(T )={A,B}
+RS(T2)={B} RS(T3)={A,B}
+2 3
+WS(T )={B,D} WS(T )={C}
+WS(T2)={B,D} WS(T3)={C}
+2 3
+T T T
+T 22
+T
+T 22 T 33
+T 33
+ssttaarrtt vvaalliiddaatteedd vvaalliiddaattiinngg
+ssttaarrtt
+time
+time
+• T2 may have written B after T3 read B, contradicting the
+T2 may have written B after T3 read B, contradicting the
+assumed serial order (T2, T3)
+assumed serial order (T2, T3)
+--> T3 is rolled back
+> T3 is rolled back
+《 week17_handout_CC_part5&summary 》 - 20/35⻚ -
+
+### 表格 1
+
+| EExxaammppllee ooff wwhhaatt vvaalliiddaattiioonn mmuusstt pprreevveenntt::
+EExxaammppllee ooff wwhhaatt vvaalliiddaattiioonn mmuusstt pprreevveenntt:: |
+|---|
+|  |
+
+## 第 21 页
+allow
+allow
+EExxaammppllee ooff wwhhaatt vvaalliiddaattiioonn mmuusstt pprreevveenntt::
+EExxaammppllee ooff wwhhaatt vvaalliiddaattiioonn mmuusstt pprreevveenntt::
+RS(T )={B} RS(T )={A, B}
+RS(T2)={B} RS(T3)={A, B}
+2 3
+WS(T )={B,D} WS(T )={C}
+WS(T2)={B,D} WS(T3)={C}
+2 3
+T T T
+T 22
+T
+T 22 T 33
+T 33
+ssttaarrtt vvaalliiddaatteedd vvaalliiddaatteedd
+ssttaarrtt
+T T 22 T T 33
+time
+time
+finish
+finish ssttaarrtt
+phase 3
+phase 3
+《 week17_handout_CC_part5&summary 》 - 21/35⻚ -
+
+### 表格 1
+
+| EExxaammppllee ooff wwhhaatt vvaalliiddaattiioonn mmuusstt pprreevveenntt::
+EExxaammppllee ooff wwhhaatt vvaalliiddaattiioonn mmuusstt pprreevveenntt:: |
+|---|
+|  |
+
+## 第 22 页
+AAnnootthheerr tthhiinngg vvaalliiddaattiioonn mmuusstt pprreevveenntt::
+AAnnootthheerr tthhiinngg vvaalliiddaattiioonn mmuusstt pprreevveenntt::
+RS(T )={A} RS(T )={A,B}
+RS(T 22)={A} RS(T 33)={A,B}
+WS(T )={D,E} WS(T )={C,D}
+WS(T 22)={D,E} WS(T 33)={C,D}
+T T 22 T T 33
+vvaalliiddaatteedd vvaalliiddaattiinngg
+ffiinniisshh
+time
+T time
+T 22
+BAD: w (D) w (D)
+BAD: w 33(D) w 22(D)
+《 week17_handout_CC_part5&summary 》 - 22/35⻚ -
+
+### 表格 1
+
+| AAnnootthheerr tthhiinngg vvaalliiddaattiioonn mmuusstt pprreevveenntt::
+AAnnootthheerr tthhiinngg vvaalliiddaattiioonn mmuusstt pprreevveenntt:: |
+|---|
+|  |
+
+## 第 23 页
+allow
+allow
+AAnnootthheerr tthhiinngg vvaalliiddaattiioonn mmuusstt pprreevveenntt::
+AAnnootthheerr tthhiinngg vvaalliiddaattiioonn mmuusstt pprreevveenntt::
+RS(T )={A} RS(T )={A,B}
+RS(T 22)={A} RS(T 33)={A,B}
+WS(T )={D,E} WS(T )={C, D}
+WS(T 22)={D,E} WS(T 33)={C, D}
+T T 22 T T 33
+vvaalliiddaatteedd vvaalliiddaatteedd
+ffiinniisshh ffiinniisshh
+time
+T T time
+T 22 T 22
+《 week17_handout_CC_part5&summary 》 - 23/35⻚ -
+
+### 表格 1
+
+| AAnnootthheerr tthhiinngg vvaalliiddaattiioonn mmuusstt pprreevveenntt::
+AAnnootthheerr tthhiinngg vvaalliiddaattiioonn mmuusstt pprreevveenntt:: |
+|---|
+|  |
+
+## 第 24 页
+UU TTjj
+vvaalliiddaatteedd vvaalliiddaattiinngg ttiimmee
+UU TTjj UU TTjj
+vvaalliiddaatteedd ssttaarrtt ffiinniisshh vvaalliiddaattiinngg
+ttiimmee
+《 week17_handout_CC_part5&summary 》 - 24/35⻚ -
+
+## 第 25 页
+VVaalliiddaattiioonn rruulleess ffoorr TTjj::
+VVaalliiddaattiioonn rruulleess ffoorr TTjj ::
+《 week17_handout_CC_part5&summary 》 - 25/35⻚ -
+
+### 表格 1
+
+| VVaalliiddaattiioonn rruulleess ffoorr TT
+VVaalliiddaattiioonn rruulleess ffoorr TT | jj
+j | j |  |
+|---|---|---|---|
+|  |  |  | ::
+:: |
+|  |  |  |  |
+
+## 第 26 页
+EExxeerrcciissee::
+ssttaarrtt
+EExxeerrcciissee:: Validation of U, T, V and W
+VVaalliiddaattiioonn ooff UU,, TT,, VV aanndd WW vvaalliiddaattee
+ffiinniisshh
+U U: : R RS S ( ( U U ) ) = = { { B B } } W W : : R R S S ( ( W W ) ) = = { { A A , , D D } } VAL={ }
+VAL={ }
+W W S S ( ( U U ) ) = = { { D D } } W W S S ( ( W W ) ) = = { { A A , , C C } } F F I I N N = = { { } }
+Ignore(T)=
+Ignore(T)=
+22.. 33..
+Ignore(U)=
+Ignore(U)=
+11.. 44..
+Ignore(V)=
+Ignore(V)=
+T T : : R R S S ( ( T T ) ) = = { { A A , , B B } } V V : : R R S S ( ( V V ) ) = = { { B B } } I I g g n n o o r r e e ( ( W W) ) = =
+W W S S ( ( T T ) ) = = { { A A , , C C } } W W S S ( ( V V ) ) = = { { D D , , E E} }
+《 week17_handout_CC_part5&summary 》 - 26/35⻚ -
+
+### 表格 1
+
+| EExxeerrcciissee::
+EExxeerrcciissee:: |  |
+|---|---|
+|  | Validation of U, T, V and W
+VVaalliiddaattiioonn ooff UU,, TT,, VV aanndd WW |
+
+## 第 27 页
+Validation is useful in some cases:
+Validation is useful in some cases:
+- If interaction among transactions low
+- If interaction among transactions low
+--
+>
+> rroollllbbaacckkss rraarree
+- If system resources are plentiful
+- If system resources are plentiful
+-- sslliigghhttllyy mmoorree bbooookkkkeeeeppiinngg tthhaann ffoorr lloocckkiinngg
+- If there are real-time constraints
+- If there are real-time constraints
+-- ccaauusseess nnoo ddeellaayyss ffoorr ttrraannssaaccttiioonnss
+《 week17_handout_CC_part5&summary 》 - 27/35⻚ -
+
+## 第 28 页
+SSuummmmaarryy
+SSuummmmaarryy
+Have studied C.C. mechanisms used in practice
+Have studied C.C. mechanisms used in practice
+- 2 PL
+- 2 PL
+- Multiple granularity
+- Multiple granularity
+- Timestamp and Validation
+- Timestamp and Validation
+《 week17_handout_CC_part5&summary 》 - 28/35⻚ -
+
+## 第 29 页
+Week17_Course
+WWeeeekk1177__CCoouurrssee
+Database System
+DDaattaabbaassee SSyysstteemm
+Summary
+SSuummmmaarryy
+《 week17_handout_CC_part5&summary 》 - 29/35⻚ -
+
+## 第 30 页
+概概念念模模型型设设计计与与关关系系模模型型转转换换
+应应该该明明确确了了解解实实体体、、属属性性、、联联系系、、弱弱实实体体集集和和⼦⼦类类的的概概念念。。
+TTrraannssffoorrmm tthhee EE--RR
+ddiiaaggrraamm iinnttoo rreellaattiioonn
+mmooddeell ((iinn 33NNFF))
+WWrriittee SSQQLL ssttaatteemmeennttss
+tthhaatt ccrreeaattee tthhee ttaabblleess
+《 week17_handout_CC_part5&summary 》 - 30/35⻚ -
+
+## 第 31 页
+关关系系代代数数和和SQL语语⾔⾔操操作作
+SQL
+熟熟练练使使⽤⽤关关系系代代数数和和SQL语语⾔⾔操操作作数数据据库库
+• SQL
+《 week17_handout_CC_part5&summary 》 - 31/35⻚ -
+
+## 第 32 页
+关关系系模模式式设设计计Normal Form
+Normal Form
+• 重重点点掌掌握握3NF、、BCNF，，掌掌握握保保持持⽆⽆损损连连接接和和函函数数依依赖赖
+3NF BCNF
+的的模模式式分分解解的的算算法法
+–
+FD and attribute closure
+FD and attribute closure
+–
+keys and superkeys
+keys and superkeys
+–
+normal form(3NF,BCNF,4NF)
+normal form(3NF,BCNF,4NF)
+《 week17_handout_CC_part5&summary 》 - 32/35⻚ -
+
+## 第 33 页
+数数数据据据库库库故故故障障障恢恢恢复复复
+掌掌握握⽇⽇志志的的记记录录⽅⽅式式：：What are the all of the possible values on
+• What are the all of the possible values on
+disk for each of the database elements A, B and C?
+disk for each of the database elements A, B and C?
+•
+掌掌握握⽇⽇志志的的恢恢复复过过程程：：Which, if any, transactions will need to be
+Which, if any, transactions will need to be
+redone and undone in the recovery process?
+redone and undone in the recovery process?
+•
+知知道道⽇⽇志志恢恢复复后后数数据据库库的的正正确确状状态态：：If finished the system
+If finished the system
+recovery, what are the values on disk for each of the database
+recovery, what are the values on disk for each of the database
+elements A, B and C
+elements A, B and C
+《 week17_handout_CC_part5&summary 》 - 33/35⻚ -
+
+## 第 34 页
+并并并发发发控控控制制制
+• 若若⼲⼲事事务务并并发发运运⾏⾏，，能能够够判判断断所所给给的的调调度度是是不不是是可可串串⾏⾏化化调调度度
+（（优优先先图图））
+•
+如如果果已已知知⼏⼏个个事事务务，，如如何何添添加加合合适适的的锁锁，，保保证证是是可可串串⾏⾏化化调调度度
+（（两两段段锁锁协协议议 多多粒粒度度锁锁））
+•
+了了解解死死锁锁是是怎怎样样形形成成的的
+《 week17_handout_CC_part5&summary 》 - 34/35⻚ -
+
+## 第 35 页
+Key Questions We Will Answer
+KKeeyy QQuueessttiioonnss WWee WWiillll AAnnsswweerr
+How can we collect and store large amounts of data?
+• How can we collect and store large amounts of data?
+– By building tools and data structures to efficiently index and serve data
+By building tools and data structures to efficiently index and serve data
+How can we efficiently query data?
+• How can we efficiently query data?
+– By compiling high-level declarative queries into efficient low-level plans
+By compiling high-level declarative queries into efficient low-level plans
+How can we safely update data?
+• How can we safely update data?
+– By managing concurrent access to state as it is read and written
+By managing concurrent access to state as it is read and written
+The world is increasingly ddrriivveenn bbyy ddaattaa………
+TThhee wwoorrlldd iiss iinnccrreeaassiinnggllyy driven by data
+《 week17_handout_CC_part5&summary 》 - 35/35⻚ -
+
+### 表格 1
+
+|  |  |
+|---|---|

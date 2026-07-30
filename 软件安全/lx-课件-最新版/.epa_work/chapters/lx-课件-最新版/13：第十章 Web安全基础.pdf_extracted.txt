@@ -1,0 +1,2067 @@
+# 13：第十章 Web安全基础.pdf
+共 81 页
+
+
+## 第 1 页
+软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期
+
+### 表格 1
+
+|  |
+|---|
+| 软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期 |
+
+## 第 2 页
+网络攻防技术演化
+2
+https://websec.readthedocs.io/zh/latest/basic/atkhistory.html
+
+### 表格 1
+
+|  |
+|---|
+| 网络攻防技术演化
+2
+https://websec.readthedocs.io/zh/latest/basic/atkhistory.html |
+
+## 第 3 页
+网络攻防技术演化
+3
+https://websec.readthedocs.io/zh/latest/basic/atkhistory.html
+
+### 表格 1
+
+|  |
+|---|
+| 网络攻防技术演化
+3
+https://websec.readthedocs.io/zh/latest/basic/atkhistory.html |
+
+## 第 4 页
+第十章 Web安全基础
+q知识点一：WEB基础 q知识点六：HTTP会话管理
+q知识点二：WEB编程环境 q知识点七：HTTP请求
+q知识点三：JavaScript实践 q知识点八：Cookie实战
+q知识点四：PHP语言 q知识点九：十大WEB安全威胁
+q知识点五：PHP连接数据库
+
+### 表格 1
+
+|  |
+|---|
+| 第十章 Web安全基础
+q知识点一：WEB基础 q知识点六：HTTP会话管理
+q知识点二：WEB编程环境 q知识点七：HTTP请求
+q知识点三：JavaScript实践 q知识点八：Cookie实战
+q知识点四：PHP语言 q知识点九：十大WEB安全威胁
+q知识点五：PHP连接数据库 |
+
+## 第 5 页
+知识点一
+WEB基础
+
+### 表格 1
+
+|  |
+|---|
+| 知识点一
+WEB基础 |
+
+## 第 6 页
+（ ） 协议
+1 HTTP
+超文本传输协议（HTTP，HyperText Transfer Protocol)是互联网上应用最为广泛的一种网络协议。
+所有的WWW文件都必须遵守这个标准。设计HTTP最初的目的是为了提供一种发布和接收HTML页面的方法。通
+过HTTP或者HTTPS协议请求的资源由统一资源标示符（Uniform Resource Identifiers）
+（或者，更准确一些，URIs）来标识。
+6
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 协议
+1 HTTP
+超文本传输协议（HTTP，HyperText Transfer Protocol)是互联网上应用最为广泛的一种网络协议。
+所有的WWW文件都必须遵守这个标准。设计HTTP最初的目的是为了提供一种发布和接收HTML页面的方法。通
+过HTTP或者HTTPS协议请求的资源由统一资源标示符（Uniform Resource Identifiers）
+（或者，更准确一些，URIs）来标识。
+6 |
+
+## 第 7 页
+（ ） 协议
+1 HTTP
+关于HTTP协议的详细内容请参考RFC2616。HTTP协议采用了请求/响应模型。客户端向服务器发送一个请求，
+请求头包含请求的方法、URL、协议版本、以及包含请求修饰符、客户信息和内容的类似于MIME的消息结
+构。服务器以一个状态行作为响应，响应的内容包括消息协议的版本，成功或者错误编码加上包含服务器信
+息、实体元信息以及可能的实体内容。
+7
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 协议
+1 HTTP
+关于HTTP协议的详细内容请参考RFC2616。HTTP协议采用了请求/响应模型。客户端向服务器发送一个请求，
+请求头包含请求的方法、URL、协议版本、以及包含请求修饰符、客户信息和内容的类似于MIME的消息结
+构。服务器以一个状态行作为响应，响应的内容包括消息协议的版本，成功或者错误编码加上包含服务器信
+息、实体元信息以及可能的实体内容。
+7 |
+
+## 第 8 页
+（ ）
+2 HTML
+“超文本”就是指页面内可以包含图片、链接，甚至音乐、程序等非文字元素。超文本标记语言Html的结构
+包括“头”部分（英语：Head）、和“主体”部分（英语：Body），其中“头”部提供关于网页的信息，
+“主体”部分提供网页的具体内容。
+一个网站对应多个HTML文件，超文本标记语言文件以.htm（磁盘操作系统DOS限制的外语缩写）为扩展名
+或.html（外语缩写）为扩展名。可以使用任何能够生成TXT类型源文件的文本编辑器来产生超文本标记语言
+文件，只用修改文件后缀即可。
+8
+
+### 表格 1
+
+|  |
+|---|
+| （ ）
+2 HTML
+“超文本”就是指页面内可以包含图片、链接，甚至音乐、程序等非文字元素。超文本标记语言Html的结构
+包括“头”部分（英语：Head）、和“主体”部分（英语：Body），其中“头”部提供关于网页的信息，
+“主体”部分提供网页的具体内容。
+一个网站对应多个HTML文件，超文本标记语言文件以.htm（磁盘操作系统DOS限制的外语缩写）为扩展名
+或.html（外语缩写）为扩展名。可以使用任何能够生成TXT类型源文件的文本编辑器来产生超文本标记语言
+文件，只用修改文件后缀即可。
+8 |
+
+## 第 9 页
+（ ）
+2 HTML
+标准的超文本标记语言文件都具有一个基本的整体结构
+标记一般都是成对出现（部分标 标记符<html>，说明该文件是用
+记除外例如：<br/>），即超文 超文本标记语言（本标签的中文
+本标记语言文件的开头与结尾标 全称）来描述的，它是文件的开
+志和超文本标记语言的头部与实 头;而</html>，则表示该文件的
+体两大部分。有三个双标记符用 结尾，它们是超文本标记语言文
+于页面整体结构的确认。 件的开始标记和结尾标记。
+9
+
+### 表格 1
+
+|  |
+|---|
+| （ ）
+2 HTML
+标准的超文本标记语言文件都具有一个基本的整体结构
+标记一般都是成对出现（部分标 标记符<html>，说明该文件是用
+记除外例如：<br/>），即超文 超文本标记语言（本标签的中文
+本标记语言文件的开头与结尾标 全称）来描述的，它是文件的开
+志和超文本标记语言的头部与实 头;而</html>，则表示该文件的
+体两大部分。有三个双标记符用 结尾，它们是超文本标记语言文
+于页面整体结构的确认。 件的开始标记和结尾标记。
+9 |
+
+## 第 10 页
+（ ）
+2 HTML
+这2个标记符分别表示头部信息的开始和结尾。头部 网页中显示的实际内容均包含在
+中包含的标记是页面的标题、序言、说明等内容，它 这2个正文标记符之间。正文标
+本身不作为内容来显示，但影响网页显示的效果。头 记符又称为实体标记。
+部中最常用的标记符是标题标记符和meta标记符，其
+中标题标记符用于定义网页的标题，它的内容显示在
+网页窗口的标题栏中，网页标题可被浏览器用作书签
+和收藏清单。
+10
+
+### 表格 1
+
+|  |
+|---|
+| （ ）
+2 HTML
+这2个标记符分别表示头部信息的开始和结尾。头部 网页中显示的实际内容均包含在
+中包含的标记是页面的标题、序言、说明等内容，它 这2个正文标记符之间。正文标
+本身不作为内容来显示，但影响网页显示的效果。头 记符又称为实体标记。
+部中最常用的标记符是标题标记符和meta标记符，其
+中标题标记符用于定义网页的标题，它的内容显示在
+网页窗口的标题栏中，网页标题可被浏览器用作书签
+和收藏清单。
+10 |
+
+## 第 11 页
+（ ）
+3 JavaScript
+JavaScript一种直译式脚本语言，它的解释器被称为JavaScript引擎，为浏览器的一部分，广泛用于客户端的脚本语
+言，最早是在HTML（标准通用标记语言下的一个应用）网页上使用，用来给HTML网页增加动态功能。
+JavaScript是一种属于网络的脚本语言，已经被广泛用于Web应用开发，常用来为网页添加各式各样的动态功能,为用
+户提供更流畅美观的浏览效果。通常JavaScript脚本是通过嵌入在HTML中来实现自身的功能的。
+11
+
+### 表格 1
+
+|  |
+|---|
+| （ ）
+3 JavaScript
+JavaScript一种直译式脚本语言，它的解释器被称为JavaScript引擎，为浏览器的一部分，广泛用于客户端的脚本语
+言，最早是在HTML（标准通用标记语言下的一个应用）网页上使用，用来给HTML网页增加动态功能。
+JavaScript是一种属于网络的脚本语言，已经被广泛用于Web应用开发，常用来为网页添加各式各样的动态功能,为用
+户提供更流畅美观的浏览效果。通常JavaScript脚本是通过嵌入在HTML中来实现自身的功能的。
+11 |
+
+## 第 12 页
+（ ）
+3 JavaScript
+Javascript脚本语言同其他语言一样
+有它自身的基本数据类
+日常用途：嵌入动态文
+型,表达式和算术运算符
+本于HTML页面、对浏览
+及程序的基本程序框
+器事件做出响应、读写
+架。Javascript提供了
+HTML元素、在数据被提
+四种基本的数据类型和
+交到服务器之前验证数
+两种特殊数据类型用来
+据、检测访客的浏览器
+处理数据和文字。而变
+信息、控制cookies,包
+量提供存放信息的地方,
+括创建和修改等。
+表达式则可以完成较复
+杂的信息处理。
+12
+
+### 表格 1
+
+|  |
+|---|
+| （ ）
+3 JavaScript
+Javascript脚本语言同其他语言一样
+有它自身的基本数据类
+日常用途：嵌入动态文
+型,表达式和算术运算符
+本于HTML页面、对浏览
+及程序的基本程序框
+器事件做出响应、读写
+架。Javascript提供了
+HTML元素、在数据被提
+四种基本的数据类型和
+交到服务器之前验证数
+两种特殊数据类型用来
+据、检测访客的浏览器
+处理数据和文字。而变
+信息、控制cookies,包
+量提供存放信息的地方,
+括创建和修改等。
+表达式则可以完成较复
+杂的信息处理。
+12 |
+
+## 第 13 页
+（ ）
+3 JavaScript
+示例如下
+<html>
+<head>
+<title>Javascript简单示例</title>
+</head>
+<body>
+<script language="javascript">
+alert("第一个javascript");
+</script>
+</body>
+</html>
+13
+
+### 表格 1
+
+|  |
+|---|
+| （ ）
+3 JavaScript
+示例如下
+<html>
+<head>
+<title>Javascript简单示例</title>
+</head>
+<body>
+<script language="javascript">
+alert("第一个javascript");
+</script>
+</body>
+</html>
+13 |
+
+## 第 14 页
+课堂练习 （单选题 分）
+1 - 1
+Ø 统一资源标示符是指？
+HTTP
+A
+HTML
+B
+URI
+C
+BODY
+D
+14
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+1 - 1
+Ø 统一资源标示符是指？
+HTTP
+A
+HTML
+B
+URI
+C
+BODY
+D
+14 |
+
+## 第 15 页
+知识点二
+Web编程环境
+
+### 表格 1
+
+|  |
+|---|
+| 知识点二
+Web编程环境 |
+
+## 第 16 页
+编程语言
+WEB
+分为WEB静态语言和WEB动态语言，WEB静态语言就是通常所见到的超文本标记语言（标准通用标记语言下的
+一个应用），WEB动态语言主要是ASP、PHP、JAVASCRIPT、JAVA、CGI等计算机脚本语言编写出来的执行灵活
+的互联网网页程序。
+16
+
+### 表格 1
+
+|  |
+|---|
+| 编程语言
+WEB
+分为WEB静态语言和WEB动态语言，WEB静态语言就是通常所见到的超文本标记语言（标准通用标记语言下的
+一个应用），WEB动态语言主要是ASP、PHP、JAVASCRIPT、JAVA、CGI等计算机脚本语言编写出来的执行灵活
+的互联网网页程序。
+16 |
+
+## 第 17 页
+（ ） 服务环境安装
+1 WEB
+p PHPnow是Win32下绿色免费的Apache + PHP + MySQL 环境套件包。简
+易安装、快速搭建支持虚拟主机的 PHP 环境。附带 PnCp.cmd控制面
+板，帮助你快速配置你的套件，使用非常方便。
+p PHPnow 是绿色的，解压后执行 Setup.cmd 初始化，即可得到一个
+PHP + MySQL 环境。然后就可以直接安装 Discuz!, PHPWind, DeDe,
+WordPress 等程序。
+p 解压后执行 Setup.cmd 初始化，即可得到一个 PHP + MySQL 环境。
+p 在windows7及以上版本安装的时候，会遭遇管理员权限、路径包含非
+英文字符的问题，安装所注意的细节如下：
+p （1）解压phpnow后（切近路径不能出现中文，有可能导致以后服务无
+法正常启动），点setup.cmd即可进入安装界面，之后，选择
+init.cmd： 17
+http://servkit.org/
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 服务环境安装
+1 WEB
+p PHPnow是Win32下绿色免费的Apache + PHP + MySQL 环境套件包。简
+易安装、快速搭建支持虚拟主机的 PHP 环境。附带 PnCp.cmd控制面
+板，帮助你快速配置你的套件，使用非常方便。
+p PHPnow 是绿色的，解压后执行 Setup.cmd 初始化，即可得到一个
+PHP + MySQL 环境。然后就可以直接安装 Discuz!, PHPWind, DeDe,
+WordPress 等程序。
+p 解压后执行 Setup.cmd 初始化，即可得到一个 PHP + MySQL 环境。
+p 在windows7及以上版本安装的时候，会遭遇管理员权限、路径包含非
+英文字符的问题，安装所注意的细节如下：
+p （1）解压phpnow后（切近路径不能出现中文，有可能导致以后服务无
+法正常启动），点setup.cmd即可进入安装界面，之后，选择
+init.cmd： 17
+http://servkit.org/ |
+
+## 第 18 页
+（ ） 服务环境安装
+1 WEB
+p 提示apache_cn服务安装失败。这个是因为
+需要管理员权限方可完成服务的安装。
+p （2）解决管理员权限问题的做法是：到
+c:\windows\system32中找到cmd.exe，右
+键，以管理员方式运行；启动后，通过dos
+对话框切入phpnow的安装路径：
+p 然后运行init.cmd
+p 安装完毕，将看到phpnow的默认界面。此
+时，安装完后目录如下：
+18
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 服务环境安装
+1 WEB
+p 提示apache_cn服务安装失败。这个是因为
+需要管理员权限方可完成服务的安装。
+p （2）解决管理员权限问题的做法是：到
+c:\windows\system32中找到cmd.exe，右
+键，以管理员方式运行；启动后，通过dos
+对话框切入phpnow的安装路径：
+p 然后运行init.cmd
+p 安装完毕，将看到phpnow的默认界面。此
+时，安装完后目录如下：
+18 |
+
+## 第 19 页
+安装完后目录如下
+19
+
+### 表格 1
+
+|  |
+|---|
+| 安装完后目录如下
+19 |
+
+## 第 20 页
+点击 ，如下
+PnCp.cmd
+20
+
+### 表格 1
+
+|  |
+|---|
+| 点击 ，如下
+PnCp.cmd
+20 |
+
+## 第 21 页
+选择序号 ，即可启动
+20 PHPnow
+打开网页，访问
+http://127.0.0.1如下：
+21
+
+### 表格 1
+
+|  |
+|---|
+| 选择序号 ，即可启动
+20 PHPnow
+打开网页，访问
+http://127.0.0.1如下：
+21 |
+
+## 第 22 页
+点击
+phpMyAdmin
+将进入数据库管理界面，可以自行创建数据库、表以及录入数据等：
+22
+
+### 表格 1
+
+|  |
+|---|
+| 点击
+phpMyAdmin
+将进入数据库管理界面，可以自行创建数据库、表以及录入数据等：
+22 |
+
+## 第 23 页
+知识点三
+JavaScript实践
+
+### 表格 1
+
+|  |
+|---|
+| 知识点三
+JavaScript实践 |
+
+## 第 24 页
+生成网页
+使用工具Dreamweaver，来编辑产生一个静态网页，该网页命名为js.htm，存储到PHPnow\htdocs下。
+在网页js.htm中，进行如下四个代码的编辑和运行，可以看到Javascript对浏览器中网页内各元素的读写功能。
+24
+
+### 表格 1
+
+|  |
+|---|
+| 生成网页
+使用工具Dreamweaver，来编辑产生一个静态网页，该网页命名为js.htm，存储到PHPnow\htdocs下。
+在网页js.htm中，进行如下四个代码的编辑和运行，可以看到Javascript对浏览器中网页内各元素的读写功能。
+24 |
+
+## 第 25 页
+函数
+document.write ()
+<html>
+<head>
+<title>Javascript简单示例</title>
+<script language="javascript">
+for(i= 1; i <= 100; i++){
+num= Math.floor(Math.random() * 100);//0-99之间的随机数
+document.write(num,"");
+}
+</script>
+</head>
+<body>
+</body>
+</html>
+25
+
+### 表格 1
+
+|  |
+|---|
+| 函数
+document.write ()
+<html>
+<head>
+<title>Javascript简单示例</title>
+<script language="javascript">
+for(i= 1; i <= 100; i++){
+num= Math.floor(Math.random() * 100);//0-99之间的随机数
+document.write(num,"");
+}
+</script>
+</head>
+<body>
+</body>
+</html>
+25 |
+
+## 第 26 页
+单击按钮后调用函数
+<html>
+<head>
+<title>Javascript简单示例</title>
+<script language="javascript">
+function func1() {
+alert("按钮单击后调用的函数1！");
+}
+function func2() {
+alert("按钮单击后调用的函数2！");
+}
+</script>
+</head>
+<body>
+<!--单击后调用两个函数用”,“隔开 -->
+<input type="button" value="单击我" onClick="func1(), func2()" />
+</body>
+</html>
+26
+
+### 表格 1
+
+|  |
+|---|
+| 单击按钮后调用函数
+<html>
+<head>
+<title>Javascript简单示例</title>
+<script language="javascript">
+function func1() {
+alert("按钮单击后调用的函数1！");
+}
+function func2() {
+alert("按钮单击后调用的函数2！");
+}
+</script>
+</head>
+<body>
+<!--单击后调用两个函数用”,“隔开 -->
+<input type="button" value="单击我" onClick="func1(), func2()" />
+</body>
+</html>
+26 |
+
+## 第 27 页
+使用对象：同样使用
+function
+<html>
+<head>
+<title>Javascript简单示例</title>
+</head>
+<body>
+<script language="javascript">
+function Student(name, school, grade){
+this.name= name; //注意这里要用this
+this.school=school;
+this.grade= grade;
+}
+hui= new Student("noting_gonna", "XX学校", "小学二年级");
+//使用with可以省略对象名
+with(hui){
+document.write(name+ ": " + school + "," + grade + "<br />");
+}
+if(window.hui){
+document.write("hui这个对象存在");
+}
+else
+document.write("hui这个对象不存在");
+</script>
+</body>
+</html> 27
+
+### 表格 1
+
+|  |
+|---|
+| 使用对象：同样使用
+function
+<html>
+<head>
+<title>Javascript简单示例</title>
+</head>
+<body>
+<script language="javascript">
+function Student(name, school, grade){
+this.name= name; //注意这里要用this
+this.school=school;
+this.grade= grade;
+}
+hui= new Student("noting_gonna", "XX学校", "小学二年级");
+//使用with可以省略对象名
+with(hui){
+document.write(name+ ": " + school + "," + grade + "<br />");
+}
+if(window.hui){
+document.write("hui这个对象存在");
+}
+else
+document.write("hui这个对象不存在");
+</script>
+</body>
+</html> 27 |
+
+## 第 28 页
+获取 （ ）中的内容
+input text :name.value
+<html>
+<head>
+<title>Javascript简单示例</title>
+</head>
+<body>
+<script language="javascript">
+function getLoginMsg(){
+//以下也达到了省略对象名称的作用
+loginMsg= document.loginForm;
+alert("账号：" +loginMsg.userID.value + "\n" + "密码：" +loginMsg.password.value);
+}
+function setLoginMsg(Object){
+alert(Object.id);
+}
+</script>
+<form name="loginForm">
+账号：<input type="text" name="userID" /><br />
+密码：<input type="text" name="password" /><br />
+<input type="button" value="登录" onclick="getLoginMsg()" />
+记住密码<input type="checkbox" id="这是checkbox的id" onclick="setLoginMsg(this)" />
+</form>
+</body>
+</html>
+28
+
+### 表格 1
+
+|  |
+|---|
+| 获取 （ ）中的内容
+input text :name.value
+<html>
+<head>
+<title>Javascript简单示例</title>
+</head>
+<body>
+<script language="javascript">
+function getLoginMsg(){
+//以下也达到了省略对象名称的作用
+loginMsg= document.loginForm;
+alert("账号：" +loginMsg.userID.value + "\n" + "密码：" +loginMsg.password.value);
+}
+function setLoginMsg(Object){
+alert(Object.id);
+}
+</script>
+<form name="loginForm">
+账号：<input type="text" name="userID" /><br />
+密码：<input type="text" name="password" /><br />
+<input type="button" value="登录" onclick="getLoginMsg()" />
+记住密码<input type="checkbox" id="这是checkbox的id" onclick="setLoginMsg(this)" />
+</form>
+</body>
+</html>
+28 |
+
+## 第 29 页
+知识点四
+PHP语言
+
+### 表格 1
+
+|  |
+|---|
+| 知识点四
+PHP语言 |
+
+## 第 30 页
+（ ） 语言
+1 PHP
+PHP是一种免费的脚本语言，主要用途是处理动态网页，也
+包含了命令行运行接口。
+p 是一种解释性语言。是完全免费的，在
+http://www.php.net下载，遵循GPL。PHP的语法和
+C/C++，Java，Perl，ASP，JSP有相通之处并且加上了自
+己的语法。
+p 由于PHP是一种面向HTML的解析语言，所以，PHP语句被
+包含在PHP标记里面，PHP标记外的语句都被直接输出。
+包括在PHP标记中的语句被解析，在其外的语句原样输出
+并且接受PHP语句的控制。
+30
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 语言
+1 PHP
+PHP是一种免费的脚本语言，主要用途是处理动态网页，也
+包含了命令行运行接口。
+p 是一种解释性语言。是完全免费的，在
+http://www.php.net下载，遵循GPL。PHP的语法和
+C/C++，Java，Perl，ASP，JSP有相通之处并且加上了自
+己的语法。
+p 由于PHP是一种面向HTML的解析语言，所以，PHP语句被
+包含在PHP标记里面，PHP标记外的语句都被直接输出。
+包括在PHP标记中的语句被解析，在其外的语句原样输出
+并且接受PHP语句的控制。
+30 |
+
+## 第 31 页
+四种标记
+标记 解释 示例
+<?php ?> 标准php标记 <?php echo $variable; ?>
+<script language="php"> </script> 长标记 <script language="php"> echo $vaiable; </script>
+<? ?> 短标记 <? echo $variable; ?>
+<% %> 仿ASP <%=$variable;%>
+31
+
+### 表格 1
+
+|  |
+|---|
+| 四种标记
+标记 解释 示例
+<?php ?> 标准php标记 <?php echo $variable; ?>
+<script language="php"> </script> 长标记 <script language="php"> echo $vaiable; </script>
+<? ?> 短标记 <? echo $variable; ?>
+<% %> 仿ASP <%=$variable;%>
+31 |
+
+### 表格 2
+
+| 标记 | 解释 | 示例 |
+|---|---|---|
+| <?php ?> | 标准php标记 | <?php echo $variable; ?> |
+| <script language="php"> </script> | 长标记 | <script language="php"> echo $vaiable; </script> |
+| <? ?> | 短标记 | <? echo $variable; ?> |
+| <% %> | 仿ASP | <%=$variable;%> |
+
+## 第 32 页
+指令
+PHP需要在每个语句后用分号结束指令，在一个PHP代码段中的最后一行可以不用分号结束
+注释：使用注释可以增加语言的可读性,PHP支持 变量解析：变量解析当遇到符号（$）时产生,解
+三种C/C++、perl、unix-shell风格的注释： 析器会尽可能多地取得后面的字符以组成一个合
+p # ——Perl式的单行注释 法的变量名,然后将变量值替换他们,如果$后面没
+p // ——C++式的单行注释 有有效的变量名,则输出"$"。如果想明确的变量
+p /* */ ——C/C++式多行注释 名可以用花括号把变量名括起来。
+32
+
+### 表格 1
+
+|  |
+|---|
+| 指令
+PHP需要在每个语句后用分号结束指令，在一个PHP代码段中的最后一行可以不用分号结束
+注释：使用注释可以增加语言的可读性,PHP支持 变量解析：变量解析当遇到符号（$）时产生,解
+三种C/C++、perl、unix-shell风格的注释： 析器会尽可能多地取得后面的字符以组成一个合
+p # ——Perl式的单行注释 法的变量名,然后将变量值替换他们,如果$后面没
+p // ——C++式的单行注释 有有效的变量名,则输出"$"。如果想明确的变量
+p /* */ ——C/C++式多行注释 名可以用花括号把变量名括起来。
+32 |
+
+## 第 33 页
+<?php
+$username = “liuzheli”;
+$SQLStr = "SELECT * FROM userinfo where username='$username'";
+echo $SQLStr ;
+?>
+在对上述php段进行解析时，第一个$标识的username将被解析为一个变量，因为第一次定
+义，将分配内存空间被赋以初值liuzheli。在第二个标识的变量SQLStr的初值中，因为
+$username已经被解析为变量，所以，最终显示的结果将是：SELECT * FROM userinfo
+where username=' liuzheli '。
+同样也可以解析数组索引或者对象属性。对于数组
+索引，右方括号（]）标志着索引的结束。对象属
+性则和简单变量适用同样的规则。
+33
+
+### 表格 1
+
+|  |
+|---|
+| <?php
+$username = “liuzheli”;
+$SQLStr = "SELECT * FROM userinfo where username='$username'";
+echo $SQLStr ;
+?>
+在对上述php段进行解析时，第一个$标识的username将被解析为一个变量，因为第一次定
+义，将分配内存空间被赋以初值liuzheli。在第二个标识的变量SQLStr的初值中，因为
+$username已经被解析为变量，所以，最终显示的结果将是：SELECT * FROM userinfo
+where username=' liuzheli '。
+同样也可以解析数组索引或者对象属性。对于数组
+索引，右方括号（]）标志着索引的结束。对象属
+性则和简单变量适用同样的规则。
+33 |
+
+## 第 34 页
+课堂练习 （单选题 分）
+2 - 1
+Ø 以下HTML页面运行后，页面中将输出？
+<HTML><HEAD></HEAD><BODY>
+<?php $username = "liuzheli"; $SQLStr = "$username=123"; echo $SQLStr ; ?>456
+</BODY></HTML>
+username=123456
+A
+username123
+B
+liuzheli=123456
+C
+liuzheli=123
+D
+34
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+2 - 1
+Ø 以下HTML页面运行后，页面中将输出？
+<HTML><HEAD></HEAD><BODY>
+<?php $username = "liuzheli"; $SQLStr = "$username=123"; echo $SQLStr ; ?>456
+</BODY></HTML>
+username=123456
+A
+username123
+B
+liuzheli=123456
+C
+liuzheli=123
+D
+34 |
+
+## 第 35 页
+知识点五
+HTTP会话管理
+
+### 表格 1
+
+|  |
+|---|
+| 知识点五
+HTTP会话管理 |
+
+## 第 36 页
+会话管理
+HTTP
+在计算机术语中，会话是指一个 会话较多用于网络上，TCP的三次握手就
+终端用户与交互系统进行通讯的 创建了一个会话，TCP关闭连接就是关闭
+过程，比如从输入账户密码进入 会话。用平述的语言可以解释为：你拔
+操作系统到退出操作系统就是一 打你女友的电话号码，你女友接听，然
+个会话过程。 后一翻“亲爱的”，直到任何一方挂掉
+电话，这个过程就是一个会话。你挑逗
+一只小狗，它跟你互动，也是会话；它
+不理你，那就不形成会话。
+36
+
+### 表格 1
+
+|  |
+|---|
+| 会话管理
+HTTP
+在计算机术语中，会话是指一个 会话较多用于网络上，TCP的三次握手就
+终端用户与交互系统进行通讯的 创建了一个会话，TCP关闭连接就是关闭
+过程，比如从输入账户密码进入 会话。用平述的语言可以解释为：你拔
+操作系统到退出操作系统就是一 打你女友的电话号码，你女友接听，然
+个会话过程。 后一翻“亲爱的”，直到任何一方挂掉
+电话，这个过程就是一个会话。你挑逗
+一只小狗，它跟你互动，也是会话；它
+不理你，那就不形成会话。
+36 |
+
+## 第 37 页
+协议属于无状态的通信协议
+HTTP
+无状态是指，当浏览器发送请求给服务器的时候，服务器响应，但是当同一个浏览器再发送请求给服务器的
+时候，他不知道你就是刚才那个浏览器。简单地说，就是服务器不会去记得你，所以是无状态协议。
+p 本质是，HTTP是短连接的，请求
+响应后，断开了TCP连接，下一
+次连接与上一次无关。
+p 为了识别不同的请求是否来自同
+一客户，需要引用HTTP会话机制
+p 即：多次HTTP连接间维护用户与
+同一用户发出的不同请求之间关
+联的情况称为维护一个会话
+（session）。通过会话管理对
+会话进行创建、信息存储、关闭
+等。
+37
+
+### 表格 1
+
+|  |
+|---|
+| 协议属于无状态的通信协议
+HTTP
+无状态是指，当浏览器发送请求给服务器的时候，服务器响应，但是当同一个浏览器再发送请求给服务器的
+时候，他不知道你就是刚才那个浏览器。简单地说，就是服务器不会去记得你，所以是无状态协议。
+p 本质是，HTTP是短连接的，请求
+响应后，断开了TCP连接，下一
+次连接与上一次无关。
+p 为了识别不同的请求是否来自同
+一客户，需要引用HTTP会话机制
+p 即：多次HTTP连接间维护用户与
+同一用户发出的不同请求之间关
+联的情况称为维护一个会话
+（session）。通过会话管理对
+会话进行创建、信息存储、关闭
+等。
+37 |
+
+## 第 38 页
+会话的实现机制
+HTTP
+Cookie与session是与HTTP会话相关的两个内容,其中Cookie存在在浏览器,session存储在服务器中。
+Cookies是服务器在本地机器上存储的小段文本并随每一个请求发送至同一个服务器。网络服务器用HTTP头
+向客户端发送cookies,在客户终端,浏览器解析这些cookies并将它们保存为一个本地文件,它会自动将同一
+服务器的任何请求缚上这些cookies。
+38
+
+### 表格 1
+
+|  |
+|---|
+| 会话的实现机制
+HTTP
+Cookie与session是与HTTP会话相关的两个内容,其中Cookie存在在浏览器,session存储在服务器中。
+Cookies是服务器在本地机器上存储的小段文本并随每一个请求发送至同一个服务器。网络服务器用HTTP头
+向客户端发送cookies,在客户终端,浏览器解析这些cookies并将它们保存为一个本地文件,它会自动将同一
+服务器的任何请求缚上这些cookies。
+38 |
+
+## 第 39 页
+具体来说， 机制采用的是在客户端保持状态的方案
+cookie
+它是在用户端的会话状态的存贮机制，需要用户打开客户端的
+cookie支持。cookie的作用是为了解决HTTP协议无状态的缺陷
+所作的努力。
+ü 正统的cookie分发是通过扩展HTTP协议来实现的，服务器通
+过在HTTP的响应头中加上一行特殊的指示以提示浏览器按照
+指示生成相应的cookie。然而纯粹的客户端脚本如
+JavaScript也可以生成cookie。而cookie的使用是由浏览器
+按照一定的原则在后台自动发送给服务器的。
+ü 浏览器检查所有存储的cookie，如果某个cookie所声明的作
+用范围大于等于将要请求的资源所在的位置，则把该cookie
+附在请求资源的HTTP请求头上发送给服务器。 39
+
+### 表格 1
+
+|  |
+|---|
+| 具体来说， 机制采用的是在客户端保持状态的方案
+cookie
+它是在用户端的会话状态的存贮机制，需要用户打开客户端的
+cookie支持。cookie的作用是为了解决HTTP协议无状态的缺陷
+所作的努力。
+ü 正统的cookie分发是通过扩展HTTP协议来实现的，服务器通
+过在HTTP的响应头中加上一行特殊的指示以提示浏览器按照
+指示生成相应的cookie。然而纯粹的客户端脚本如
+JavaScript也可以生成cookie。而cookie的使用是由浏览器
+按照一定的原则在后台自动发送给服务器的。
+ü 浏览器检查所有存储的cookie，如果某个cookie所声明的作
+用范围大于等于将要请求的资源所在的位置，则把该cookie
+附在请求资源的HTTP请求头上发送给服务器。 39 |
+
+## 第 40 页
+的内容主要包括
+Cookie
+名字，值，过期时间，路径和域。路径与域一起构成cookie的作用范围。若不设置过期时间，则表示这个
+cookie的生命期为浏览器会话期间，关闭浏览器窗口，cookie就消失。这种生命期为浏览器会话期的cookie
+被称为会话cookie。
+会话cookie一般不存储在硬盘上而是保存在内存里，
+当然这种行为并不是规范规定的。
+ü 若设置了过期时间，浏览器就会把cookie保存到硬
+盘上，关闭后再次打开浏览器，这些cookie仍然有
+效直到超过设定的过期时间。
+ü 存储在硬盘上的cookie可以在不同的浏览器进程间
+共享，比如两个IE窗口。而对于保存在内存里的
+cookie，不同的浏览器有不同的处理方式。
+40
+
+### 表格 1
+
+|  |
+|---|
+| 的内容主要包括
+Cookie
+名字，值，过期时间，路径和域。路径与域一起构成cookie的作用范围。若不设置过期时间，则表示这个
+cookie的生命期为浏览器会话期间，关闭浏览器窗口，cookie就消失。这种生命期为浏览器会话期的cookie
+被称为会话cookie。
+会话cookie一般不存储在硬盘上而是保存在内存里，
+当然这种行为并不是规范规定的。
+ü 若设置了过期时间，浏览器就会把cookie保存到硬
+盘上，关闭后再次打开浏览器，这些cookie仍然有
+效直到超过设定的过期时间。
+ü 存储在硬盘上的cookie可以在不同的浏览器进程间
+共享，比如两个IE窗口。而对于保存在内存里的
+cookie，不同的浏览器有不同的处理方式。
+40 |
+
+## 第 41 页
+机制是一种服务器端的机制
+Session
+服务器使用一种类似于散列表的结构（也可能就是使用散列
+表）来保存信息。
+ü 当程序需要为某个客户端的请求创建一个session时，服务
+器首先检查这个客户端的请求里是否已包含了一个session
+标识（称为session id），如果已包含则说明以前已经为此
+客户端创建过session，服务器就按照session id把这个
+session检索出来使用（检索不到，会新建一个），如果客
+户端请求不包含session id，则为此客户端创建一个
+session并且生成一个与此session相关联的session id。
+ü session id的值应该是一个既不会重复，又不容易被找到规
+律以仿造的字符串，这个session id将被在本次响应中返回
+给客户端保存。
+41
+
+### 表格 1
+
+|  |
+|---|
+| 机制是一种服务器端的机制
+Session
+服务器使用一种类似于散列表的结构（也可能就是使用散列
+表）来保存信息。
+ü 当程序需要为某个客户端的请求创建一个session时，服务
+器首先检查这个客户端的请求里是否已包含了一个session
+标识（称为session id），如果已包含则说明以前已经为此
+客户端创建过session，服务器就按照session id把这个
+session检索出来使用（检索不到，会新建一个），如果客
+户端请求不包含session id，则为此客户端创建一个
+session并且生成一个与此session相关联的session id。
+ü session id的值应该是一个既不会重复，又不容易被找到规
+律以仿造的字符串，这个session id将被在本次响应中返回
+给客户端保存。
+41 |
+
+## 第 42 页
+保存这个 的方式可以采用
+session id cookie
+这样在交互过程中浏览器可以自动的按照规则把这个标识发挥给服务器。一般这个cookie的名字
+都是类似于SEEESIONID。
+p 所以，一种常见的HTTP会话管理就是，服务器端通过session来维护客户端的会话状
+态，而在客户端通过cookie来存储当前会话的session id。
+p URL重写: 但cookie可以被人为的禁止，必须有其他机制以便在cookie被禁止时仍然能
+够把session id传递回服务器。经常被使用的一种技术叫做URL重写，就是把session
+id直接附加在URL路径的后面。
+p 还有一种技术叫做表单隐藏字段。就是服务器会自动修改表单，添加一个隐藏字段，以
+便在表单提交时能够把session id传递回服务器。
+42
+
+### 表格 1
+
+|  |
+|---|
+| 保存这个 的方式可以采用
+session id cookie
+这样在交互过程中浏览器可以自动的按照规则把这个标识发挥给服务器。一般这个cookie的名字
+都是类似于SEEESIONID。
+p 所以，一种常见的HTTP会话管理就是，服务器端通过session来维护客户端的会话状
+态，而在客户端通过cookie来存储当前会话的session id。
+p URL重写: 但cookie可以被人为的禁止，必须有其他机制以便在cookie被禁止时仍然能
+够把session id传递回服务器。经常被使用的一种技术叫做URL重写，就是把session
+id直接附加在URL路径的后面。
+p 还有一种技术叫做表单隐藏字段。就是服务器会自动修改表单，添加一个隐藏字段，以
+便在表单提交时能够把session id传递回服务器。
+42 |
+
+## 第 43 页
+课堂练习 （单选题 分）
+3 - 1
+Ø 有关cookie说法正确的是？
+存储在服务器端
+A
+不存在失效期
+B
+可以被人为禁止
+C
+不同浏览器之间不能共享
+D
+43
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+3 - 1
+Ø 有关cookie说法正确的是？
+存储在服务器端
+A
+不存在失效期
+B
+可以被人为禁止
+C
+不同浏览器之间不能共享
+D
+43 |
+
+## 第 44 页
+知识点六
+HTTP请求
+
+### 表格 1
+
+|  |
+|---|
+| 知识点六
+HTTP请求 |
+
+## 第 45 页
+使用工具
+Dreamweaver
+来编辑产生一个静态网页，该网页命名为login.htm，存储到PHPnow\htdocs下。
+注：htdocs是PHPnow的web应用的根目录。
+所编辑的login.htm代码如下：
+<form id="form1" name="form1" method="post" action="loginok.php">
+<table width="900" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td height="20">姓名</td>
+<td height="20"><label>
+<input name="username" type="text" id="username" />
+</label></td>
+</tr>
+45
+
+### 表格 1
+
+|  |
+|---|
+| 使用工具
+Dreamweaver
+来编辑产生一个静态网页，该网页命名为login.htm，存储到PHPnow\htdocs下。
+注：htdocs是PHPnow的web应用的根目录。
+所编辑的login.htm代码如下：
+<form id="form1" name="form1" method="post" action="loginok.php">
+<table width="900" border="0" cellspacing="0" cellpadding="0">
+<tr>
+<td height="20">姓名</td>
+<td height="20"><label>
+<input name="username" type="text" id="username" />
+</label></td>
+</tr>
+45 |
+
+## 第 46 页
+使用工具
+Dreamweaver
+所编辑的login.htm代码如下：
+<tr>
+<td height="20">口令</td>
+<td height="20"><label>
+<input name="pwd" type="password" id="pwd" />
+</label></td>
+</tr>
+<tr>
+<td height="20">&nbsp;</td>
+<td height="20"><label>
+<input type="submit" name="Submit" value="提交" />
+</label></td>
+</tr>
+</table>
+</form>
+46
+
+### 表格 1
+
+|  |
+|---|
+| 使用工具
+Dreamweaver
+所编辑的login.htm代码如下：
+<tr>
+<td height="20">口令</td>
+<td height="20"><label>
+<input name="pwd" type="password" id="pwd" />
+</label></td>
+</tr>
+<tr>
+<td height="20">&nbsp;</td>
+<td height="20"><label>
+<input type="submit" name="Submit" value="提交" />
+</label></td>
+</tr>
+</table>
+</form>
+46 |
+
+## 第 47 页
+HTML
+Form表单：表单是一个包含表单元素的区域。表单区域里包含
+了两个文本框（<input>）、一个确认按钮(submit) 。确认按
+钮的作用是当用户单击确认按钮时,表单的内容会被传送到另
+一个文件。
+表单属性：
+p 表单的动作属性(action)定义了目的文件的文件名。由动作
+属性定义的这个文件通常会对接收到的输入数据进行相关的
+处理。在上面的表单中定义了接受表单输入的处理文件为
+“loginok.php”。
+p method属性指定了与服务器进行信息交互的方法为POST。
+47
+
+### 表格 1
+
+|  |
+|---|
+| HTML
+Form表单：表单是一个包含表单元素的区域。表单区域里包含
+了两个文本框（<input>）、一个确认按钮(submit) 。确认按
+钮的作用是当用户单击确认按钮时,表单的内容会被传送到另
+一个文件。
+表单属性：
+p 表单的动作属性(action)定义了目的文件的文件名。由动作
+属性定义的这个文件通常会对接收到的输入数据进行相关的
+处理。在上面的表单中定义了接受表单输入的处理文件为
+“loginok.php”。
+p method属性指定了与服务器进行信息交互的方法为POST。
+47 |
+
+## 第 48 页
+HTML
+Http定义了与服务器交互的不同方法，最基本的方法
+有4种：GET、POST、PUT、DELETE
+p URL全称是资源描述符，我们可以这样认为：一个
+URL地址，它用于描述一个网络上的资源，而HTTP中
+的GET、POST、PUT、DELETE就对应着对这个资源的
+查，改，增，删4个操作。
+p GET一般用于获取/查询资源信息，而POST一般用于
+更新资源信息，早期的系统由于不支持DELETE，因
+此PUT和DELETE用的较少。
+48
+
+### 表格 1
+
+|  |
+|---|
+| HTML
+Http定义了与服务器交互的不同方法，最基本的方法
+有4种：GET、POST、PUT、DELETE
+p URL全称是资源描述符，我们可以这样认为：一个
+URL地址，它用于描述一个网络上的资源，而HTTP中
+的GET、POST、PUT、DELETE就对应着对这个资源的
+查，改，增，删4个操作。
+p GET一般用于获取/查询资源信息，而POST一般用于
+更新资源信息，早期的系统由于不支持DELETE，因
+此PUT和DELETE用的较少。
+48 |
+
+## 第 49 页
+处理提交输入的第一个 文件代码如下
+php
+<?php
+$username = $_POST['username'];
+$pwd = $_POST['pwd'];
+$SQLStr = "SELECT * FROM userinfo where username='$username' and pwd='$pwd'";
+echo $SQLStr ;
+?>
+搭建环境，将表单的输入改为GET，php的程序也改为GET，看看变化在哪里？
+49
+
+### 表格 1
+
+|  |
+|---|
+| 处理提交输入的第一个 文件代码如下
+php
+<?php
+$username = $_POST['username'];
+$pwd = $_POST['pwd'];
+$SQLStr = "SELECT * FROM userinfo where username='$username' and pwd='$pwd'";
+echo $SQLStr ;
+?>
+搭建环境，将表单的输入改为GET，php的程序也改为GET，看看变化在哪里？
+49 |
+
+## 第 50 页
+具体的， 和 的区别如下：
+POST GET
+p GET请求的数据会附在URL之后
+（就是把数据放置在HTTP协议头中）,以?分割URL和传输数据,参
+数之间以&相连,如：login.action?name=sean&password=123。
+p POST把提交的数据则放置在是HTTP包的包体中
+POST的安全性要比GET的安全性高：
+1. GET模式下,通过URL就可以作数据修改
+2. GET模式下,用户名和密码将明文出现在URL上，因为登录页面
+有可能被浏览器缓存、其他人查看浏览器的历史纪录,那么别
+人就可以拿到你的账号和密码了
+3. GET模式下,提交数据还可能会造成跨站请求伪造攻击
+50
+
+### 表格 1
+
+|  |
+|---|
+| 具体的， 和 的区别如下：
+POST GET
+p GET请求的数据会附在URL之后
+（就是把数据放置在HTTP协议头中）,以?分割URL和传输数据,参
+数之间以&相连,如：login.action?name=sean&password=123。
+p POST把提交的数据则放置在是HTTP包的包体中
+POST的安全性要比GET的安全性高：
+1. GET模式下,通过URL就可以作数据修改
+2. GET模式下,用户名和密码将明文出现在URL上，因为登录页面
+有可能被浏览器缓存、其他人查看浏览器的历史纪录,那么别
+人就可以拿到你的账号和密码了
+3. GET模式下,提交数据还可能会造成跨站请求伪造攻击
+50 |
+
+## 第 51 页
+课堂练习 （单选题 分）
+4 - 1
+Ø 有关POST和GET两种HTTP请求方式，说法错误的是？
+POST安全性更高
+A
+GET一般用于获取/查询资源信息
+B
+POST一般用于更新资源信息
+C
+GET请求中的参数将被打包到HTTP包体中
+D
+51
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+4 - 1
+Ø 有关POST和GET两种HTTP请求方式，说法错误的是？
+POST安全性更高
+A
+GET一般用于获取/查询资源信息
+B
+POST一般用于更新资源信息
+C
+GET请求中的参数将被打包到HTTP包体中
+D
+51 |
+
+## 第 52 页
+知识点七
+PHP连接数据库
+
+### 表格 1
+
+|  |
+|---|
+| 知识点七
+PHP连接数据库 |
+
+## 第 53 页
+建表
+在myDB库中，设有一个表userinfo，包含两个字段，即username、pwd。
+假设在上述loginok.php中实现对输入的用户名和密码进行认证，代码如下：
+<?php
+$conn=mysql_connect("localhost", "root", "123456"); //连接数据库
+$username = $_POST['username'];
+$pwd = $_POST['pwd'];
+$SQLStr = "SELECT * FROM userinfo where username='$username' and pwd='$pwd'"; echo $SQLStr ;
+$result=mysql_db_query("MyDB", $SQLStr, $conn); //执行数据库SQL语句
+if ($row=mysql_fetch_array($result))//读取数据内容
+echo "<br>OK<br>";
+else
+echo "<br>false<br>";
+mysql_free_result($result); // 释放资源
+mysql_close($conn); // 关闭连接
+如果登陆成功，则显示OK，否则，显示false。
+?>
+53
+
+### 表格 1
+
+|  |
+|---|
+| 建表
+在myDB库中，设有一个表userinfo，包含两个字段，即username、pwd。
+假设在上述loginok.php中实现对输入的用户名和密码进行认证，代码如下：
+<?php
+$conn=mysql_connect("localhost", "root", "123456"); //连接数据库
+$username = $_POST['username'];
+$pwd = $_POST['pwd'];
+$SQLStr = "SELECT * FROM userinfo where username='$username' and pwd='$pwd'"; echo $SQLStr ;
+$result=mysql_db_query("MyDB", $SQLStr, $conn); //执行数据库SQL语句
+if ($row=mysql_fetch_array($result))//读取数据内容
+echo "<br>OK<br>";
+else
+echo "<br>false<br>";
+mysql_free_result($result); // 释放资源
+mysql_close($conn); // 关闭连接
+如果登陆成功，则显示OK，否则，显示false。
+?>
+53 |
+
+## 第 54 页
+数据库应用开发三步骤
+在myDB库中，设有一个表userinfo，包含两个字段，即username、pwd。
+假设在上述loginok.php中实现对输入的用户名和密码进行认证，代码如下：
+54
+
+### 表格 1
+
+|  |
+|---|
+| 数据库应用开发三步骤
+在myDB库中，设有一个表userinfo，包含两个字段，即username、pwd。
+假设在上述loginok.php中实现对输入的用户名和密码进行认证，代码如下：
+54 |
+
+## 第 55 页
+查询数据后显示数据
+数据库的操作主要依赖于SQL语句，查询数据并显示的一个例子如示例
+<?php
+// 定位到第一条记录
+mysql_data_seek($result, 0);
+// 循环取出记录
+while ($row=mysql_fetch_row($result))
+{
+for ($i=0; $i<mysql_num_fields($result); $i++ )
+{
+echo $row[$i];
+echo " | ";
+}
+echo "<br>";
+}
+?>
+55
+
+### 表格 1
+
+|  |
+|---|
+| 查询数据后显示数据
+数据库的操作主要依赖于SQL语句，查询数据并显示的一个例子如示例
+<?php
+// 定位到第一条记录
+mysql_data_seek($result, 0);
+// 循环取出记录
+while ($row=mysql_fetch_row($result))
+{
+for ($i=0; $i<mysql_num_fields($result); $i++ )
+{
+echo $row[$i];
+echo " | ";
+}
+echo "<br>";
+}
+?>
+55 |
+
+## 第 56 页
+<?php
+$conn=mysql_connect("localhost", "root", "123456"); //连接数据库
+$SQLStr = "SELECT * FROM userinfo "; //echo $SQLStr ;
+$result=mysql_db_query("MyDB", $SQLStr, $conn); //执行数据库SQL语句
+// 定位到第一条记录
+mysql_data_seek($result, 0);
+// 循环取出记录
+while ($row=mysql_fetch_row($result))
+{
+for ($i=0; $i<mysql_num_fields($result); $i++ )
+{
+echo $row[$i];
+echo " | ";
+}
+echo "<br>";
+}
+mysql_free_result($result); // 释放资源
+mysql_close($conn); // 关闭连接
+创建show.php来演示验证
+?>
+56
+
+### 表格 1
+
+|  |
+|---|
+| <?php
+$conn=mysql_connect("localhost", "root", "123456"); //连接数据库
+$SQLStr = "SELECT * FROM userinfo "; //echo $SQLStr ;
+$result=mysql_db_query("MyDB", $SQLStr, $conn); //执行数据库SQL语句
+// 定位到第一条记录
+mysql_data_seek($result, 0);
+// 循环取出记录
+while ($row=mysql_fetch_row($result))
+{
+for ($i=0; $i<mysql_num_fields($result); $i++ )
+{
+echo $row[$i];
+echo " | ";
+}
+echo "<br>";
+}
+mysql_free_result($result); // 释放资源
+mysql_close($conn); // 关闭连接
+创建show.php来演示验证
+?>
+56 |
+
+## 第 57 页
+知识点八
+Cookie实战
+
+### 表格 1
+
+|  |
+|---|
+| 知识点八
+Cookie实战 |
+
+## 第 58 页
+Cookie
+58
+
+### 表格 1
+
+|  |
+|---|
+| Cookie
+58 |
+
+## 第 59 页
+函数
+SetCookie
+对 cookie 进行赋值的函数为setcookie，赋值成功返回 true，否则返回 false。
+函数原型如下：
+setcookie(name, value, expire, path, domain, secure)
+name 必需。规定 cookie 的名称。
+value 必需。规定 cookie 的值。
+expire 可选。规定 cookie 的有效期。
+举例，time()+3600*24*30 将设置 cookie 的过期时间为 30 天。
+secure 可选。规定是否通过安全的 HTTPS 连接来传输 cookie。
+domain 可选。规定 cookie 的域名。
+path 可选。规定 cookie 的路径。
+59
+
+### 表格 1
+
+|  |
+|---|
+| 函数
+SetCookie
+对 cookie 进行赋值的函数为setcookie，赋值成功返回 true，否则返回 false。
+函数原型如下：
+setcookie(name, value, expire, path, domain, secure)
+name 必需。规定 cookie 的名称。
+value 必需。规定 cookie 的值。
+expire 可选。规定 cookie 的有效期。
+举例，time()+3600*24*30 将设置 cookie 的过期时间为 30 天。
+secure 可选。规定是否通过安全的 HTTPS 连接来传输 cookie。
+domain 可选。规定 cookie 的域名。
+path 可选。规定 cookie 的路径。
+59 |
+
+## 第 60 页
+如下实例设置
+COOKIE
+<?php
+if ($row=mysql_fetch_array($result))//读取数据内容
+{
+setcookie("uname",$username);//创建一个索引为uname的cookie
+echo "<br>OK<br>";
+} else {
+echo "<br>false<br>";
+}
+?>
+在loginok.php中对应修改
+60
+
+### 表格 1
+
+|  |
+|---|
+| 如下实例设置
+COOKIE
+<?php
+if ($row=mysql_fetch_array($result))//读取数据内容
+{
+setcookie("uname",$username);//创建一个索引为uname的cookie
+echo "<br>OK<br>";
+} else {
+echo "<br>false<br>";
+}
+?>
+在loginok.php中对应修改
+60 |
+
+## 第 61 页
+如下示例获取
+Cookie
+可以通过 $HTTP_COOKIE_VARS[“uname”] 或 $_COOKIE[“ uname ”] 来
+访问索引为name的 cookie 的值。
+<?php
+if ($_COOKIE["uname"]==null)
+echo "should cookie";
+else
+echo "ok";
+?>
+在show.php中对应修改
+61
+
+### 表格 1
+
+|  |
+|---|
+| 如下示例获取
+Cookie
+可以通过 $HTTP_COOKIE_VARS[“uname”] 或 $_COOKIE[“ uname ”] 来
+访问索引为name的 cookie 的值。
+<?php
+if ($_COOKIE["uname"]==null)
+echo "should cookie";
+else
+echo "ok";
+?>
+在show.php中对应修改
+61 |
+
+## 第 62 页
+Cookie
+由于示例所使用的是内存COOKIE，即没有设定COOKIE值的expires参数，也就是没有设置COOKIE的失效时间
+情况下，这个COOKIE在关闭浏览器后将失效，并且不会保存在本地。
+验证：关闭浏览器后，重新打开浏览器直接访问useCookie.php，则发现，提示should cookie。
+通过show.php进行验证
+62
+
+### 表格 1
+
+|  |
+|---|
+| Cookie
+由于示例所使用的是内存COOKIE，即没有设定COOKIE值的expires参数，也就是没有设置COOKIE的失效时间
+情况下，这个COOKIE在关闭浏览器后将失效，并且不会保存在本地。
+验证：关闭浏览器后，重新打开浏览器直接访问useCookie.php，则发现，提示should cookie。
+通过show.php进行验证
+62 |
+
+## 第 63 页
+设置 有效期
+Cookie
+修改示例中的COOKIE类型为设置expires参数：
+即COOKIE的值指定了失效时间，比如
+setcookie("uname",$username, time()+3600*24*30)，
+那么这个COOKIE 会保存在本地，关闭浏览器后再访问网站
+useCookie.php，则发现，提示ok。
+可见：在COOKIE有效时间内所有的请求都会带上这个本地
+保存COOKIE。
+63
+
+### 表格 1
+
+|  |
+|---|
+| 设置 有效期
+Cookie
+修改示例中的COOKIE类型为设置expires参数：
+即COOKIE的值指定了失效时间，比如
+setcookie("uname",$username, time()+3600*24*30)，
+那么这个COOKIE 会保存在本地，关闭浏览器后再访问网站
+useCookie.php，则发现，提示ok。
+可见：在COOKIE有效时间内所有的请求都会带上这个本地
+保存COOKIE。
+63 |
+
+## 第 64 页
+结论
+如果一个页面依赖于某个cookie，而cookie的值或者文件被
+泄露后，即使没有登录，也可能利用该cookie来访问该页
+面，这就是cookie在客户端不安全引发的后果。
+64
+
+### 表格 1
+
+|  |
+|---|
+| 结论
+如果一个页面依赖于某个cookie，而cookie的值或者文件被
+泄露后，即使没有登录，也可能利用该cookie来访问该页
+面，这就是cookie在客户端不安全引发的后果。
+64 |
+
+## 第 65 页
+课堂练习 （单选题 分）
+5 - 1
+Ø 如果一个cookie设置了expires参数，说法错误的是？
+该cookie具有一定的生命周期
+A
+该cookie在失效前不会跟随浏览器关闭而销毁
+B
+该cookie失效前会存储在客户端
+C
+该cookie只能在创建该cookie的电脑里使用
+D
+65
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+5 - 1
+Ø 如果一个cookie设置了expires参数，说法错误的是？
+该cookie具有一定的生命周期
+A
+该cookie在失效前不会跟随浏览器关闭而销毁
+B
+该cookie失效前会存储在客户端
+C
+该cookie只能在创建该cookie的电脑里使用
+D
+65 |
+
+## 第 66 页
+进一步 开发实战
+WEB
+66
+
+### 表格 1
+
+|  |
+|---|
+| 进一步 开发实战
+WEB
+66 |
+
+## 第 67 页
+知识点九
+十大WEB安全威胁
+
+### 表格 1
+
+|  |
+|---|
+| 知识点九
+十大WEB安全威胁 |
+
+## 第 68 页
+应用十大安全威胁排名
+Web
+根据2010年OWASP（开放Web软件安全项目—Open Web Application Security Project）发布的Web应用十大
+安全威胁排名，排在前十位的安全风险依次为：注入、跨站脚本、遭破坏的身份认证和会话管理、不安全的
+直接对象引用、伪造跨站请求、安全配置错误、不安全的加密存储、没有限制的URL访问、传输层保护不足
+和未验证的重定向和转发。
+注入、跨站脚本和跨站请求伪造将在第十一章介绍
+68
+
+### 表格 1
+
+|  |
+|---|
+| 应用十大安全威胁排名
+Web
+根据2010年OWASP（开放Web软件安全项目—Open Web Application Security Project）发布的Web应用十大
+安全威胁排名，排在前十位的安全风险依次为：注入、跨站脚本、遭破坏的身份认证和会话管理、不安全的
+直接对象引用、伪造跨站请求、安全配置错误、不安全的加密存储、没有限制的URL访问、传输层保护不足
+和未验证的重定向和转发。
+注入、跨站脚本和跨站请求伪造将在第十一章介绍
+68 |
+
+## 第 69 页
+遭破坏的身份认证和会话管理：（ ）基本概念
+1
+69
+
+### 表格 1
+
+|  |
+|---|
+| 遭破坏的身份认证和会话管理：（ ）基本概念
+1
+69 |
+
+## 第 70 页
+（ ）密码的安全性
+2
+l 密码（口令）是最常见的一种认证手段，持有正确密码的人被认为是可信的。使用密码进行认证的优点是
+成本低，认证过程实现简单
+l 缺点是密码认证是一种比较弱的安全手段，因而存在被猜解的可能。
+70
+
+### 表格 1
+
+|  |
+|---|
+| （ ）密码的安全性
+2
+l 密码（口令）是最常见的一种认证手段，持有正确密码的人被认为是可信的。使用密码进行认证的优点是
+成本低，认证过程实现简单
+l 缺点是密码认证是一种比较弱的安全手段，因而存在被猜解的可能。
+70 |
+
+## 第 71 页
+（ ）用户的认证必须通过加密信道进行传输
+3
+71
+
+### 表格 1
+
+|  |
+|---|
+| （ ）用户的认证必须通过加密信道进行传输
+3
+71 |
+
+## 第 72 页
+（ ）会话劫持攻击
+4
+72
+
+### 表格 1
+
+|  |
+|---|
+| （ ）会话劫持攻击
+4
+72 |
+
+## 第 73 页
+（ ）会话保持攻击
+5
+73
+
+### 表格 1
+
+|  |
+|---|
+| （ ）会话保持攻击
+5
+73 |
+
+## 第 74 页
+（ ）会话保持攻击
+5
+下面一段代码，能保持Session始终有效。
+<script>
+var url=”http://bbs.example.com/index.php?sid=1”;
+Window.setInterval(“keepsid()”,6000);//按照指定的周期（以毫秒计）来调用函数或计算表达式
+Fuction keepsid()
+{
+Document.getElementById(“a1”).src=url+”&time=”+Math.random();
+}
+IFrame内联框架被用来在当前 HTML 文档中嵌
+</script>
+入另一个文档,其原理就是不停地刷新页面，
+<iframe id=”a1” src=””></iframe> 以保持Session不过期
+74
+
+### 表格 1
+
+|  |
+|---|
+| （ ）会话保持攻击
+5
+下面一段代码，能保持Session始终有效。
+<script>
+var url=”http://bbs.example.com/index.php?sid=1”;
+Window.setInterval(“keepsid()”,6000);//按照指定的周期（以毫秒计）来调用函数或计算表达式
+Fuction keepsid()
+{
+Document.getElementById(“a1”).src=url+”&time=”+Math.random();
+}
+IFrame内联框架被用来在当前 HTML 文档中嵌
+</script>
+入另一个文档,其原理就是不停地刷新页面，
+<iframe id=”a1” src=””></iframe> 以保持Session不过期
+74 |
+
+## 第 75 页
+不安全的直接对象引用：（ ）基本概念
+1
+75
+
+### 表格 1
+
+|  |
+|---|
+| 不安全的直接对象引用：（ ）基本概念
+1
+75 |
+
+## 第 76 页
+（ ）不安全的直接对象引用的原理
+2
+代码中通过一个未被验证的用户账号来获取相关数据，在这样的情况下，攻击者可以通过在
+浏览器中简单修改“acct”参数的值发送到不同的用户账号来获取信息。
+String query=”SELECT * FROM accts WHERE account=?”;
+PreparedStatement pstmt=connection.prepareStatement(query, ...);
+pstmt.setString(1, request.getParameter(“acct”));
+ResultSet results=pstmt.executeQuery();
+76
+
+### 表格 1
+
+|  |
+|---|
+| （ ）不安全的直接对象引用的原理
+2
+代码中通过一个未被验证的用户账号来获取相关数据，在这样的情况下，攻击者可以通过在
+浏览器中简单修改“acct”参数的值发送到不同的用户账号来获取信息。
+String query=”SELECT * FROM accts WHERE account=?”;
+PreparedStatement pstmt=connection.prepareStatement(query, ...);
+pstmt.setString(1, request.getParameter(“acct”));
+ResultSet results=pstmt.executeQuery();
+76 |
+
+## 第 77 页
+（ ）安全配置错误
+3
+（ ）不安全的加密存储
+4
+77
+
+### 表格 1
+
+|  |
+|---|
+| （ ）安全配置错误
+3
+（ ）不安全的加密存储
+4
+77 |
+
+## 第 78 页
+（ ）传输层保护不足
+5
+当传输层没有进行安全保护时，会遇到下面的安全威胁
+78
+
+### 表格 1
+
+|  |
+|---|
+| （ ）传输层保护不足
+5
+当传输层没有进行安全保护时，会遇到下面的安全威胁
+78 |
+
+## 第 79 页
+课堂练习 （单选题 分）
+6 - 1
+Ø 窃取用户SessionID后，使用该SessionID登录进入目标账户的攻击方法是？
+会话保持攻击
+A
+会话劫持攻击
+B
+中间人攻击
+C
+传输层攻击
+D
+79
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+6 - 1
+Ø 窃取用户SessionID后，使用该SessionID登录进入目标账户的攻击方法是？
+会话保持攻击
+A
+会话劫持攻击
+B
+中间人攻击
+C
+传输层攻击
+D
+79 |
+
+## 第 80 页
+作业十： 开发实践（附件题 分）
+WEB - 100
+Ø 题目：复现课本第十章的实验三(10.3.5节)：利用php，编写简单的数据库
+插入、查询和删除操作的示例。基于课本的完整的例子，进一步了解WEB开发
+的细节。
+Ø 提示：请使用“实验报告模板.docx”。
+Ø DDL：一周（下周二中午12:00:00）
+Ø 津南实验楼A区204
+Ø 下周二5.26号实验课将会由助教同学分享作业5-8
+80
+
+### 表格 1
+
+|  |
+|---|
+| 作业十： 开发实践（附件题 分）
+WEB - 100
+Ø 题目：复现课本第十章的实验三(10.3.5节)：利用php，编写简单的数据库
+插入、查询和删除操作的示例。基于课本的完整的例子，进一步了解WEB开发
+的细节。
+Ø 提示：请使用“实验报告模板.docx”。
+Ø DDL：一周（下周二中午12:00:00）
+Ø 津南实验楼A区204
+Ø 下周二5.26号实验课将会由助教同学分享作业5-8
+80 |
+
+## 第 81 页
+软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期
+
+### 表格 1
+
+|  |
+|---|
+| 软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期 |

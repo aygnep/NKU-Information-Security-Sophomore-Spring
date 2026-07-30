@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>密码学期末模拟试题解析</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #5f6b7a;
+      --line: #d8dee8;
+      --paper: #fffdf8;
+      --accent: #145c9e;
+      --accent2: #8a4b12;
+      --soft: #eef6ff;
+      --good: #0c6b3d;
+      --bad: #a12b2b;
+      --tag: #fff2d8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: #f4f6f9;
+      line-height: 1.75;
+    }
+    .page {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 32px 22px 56px;
+      background: var(--paper);
+      min-height: 100vh;
+      box-shadow: 0 0 0 1px rgba(20, 37, 63, 0.08);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: 0;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+    .nav a {
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      border-radius: 5px;
+      padding: 8px 12px;
+      font-weight: 650;
+    }
+    .notice {
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      padding: 12px 14px;
+      margin: 18px 0;
+      color: #173b62;
+    }
+    h2 {
+      margin: 30px 0 12px;
+      padding: 8px 10px;
+      border-left: 6px solid var(--accent);
+      background: #f0f4f8;
+      font-size: 21px;
+    }
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 18px;
+      color: #22354f;
+    }
+    .item {
+      break-inside: avoid;
+      border-bottom: 1px dashed #d8dee8;
+      padding: 12px 0;
+    }
+    .answer {
+      font-weight: 800;
+      color: var(--good);
+    }
+    .wrong { color: var(--bad); font-weight: 700; }
+    .source {
+      display: inline-block;
+      border: 1px solid #e8c27a;
+      background: var(--tag);
+      color: #6f3d06;
+      border-radius: 4px;
+      padding: 0 6px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .beginner {
+      margin: 8px 0;
+      padding: 10px 12px;
+      border: 1px solid #dce9d8;
+      background: #f6fbf3;
+    }
+    .pitfall {
+      margin: 8px 0;
+      padding: 10px 12px;
+      border: 1px solid #ecd3d3;
+      background: #fff7f7;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #edf2f7; }
+    code, .mono {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      background: #f6f8fa;
+      border: 1px solid #e5e8ec;
+      border-radius: 4px;
+      padding: 1px 4px;
+    }
+    .formula {
+      margin: 8px 0;
+      padding: 9px 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      overflow-x: auto;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      white-space: nowrap;
+    }
+    ol { padding-left: 24px; }
+    li { margin: 7px 0; }
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; max-width: none; }
+      .nav { display: none; }
+      h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>密码学期末模拟试题解析</h1>
+      <div class="subtitle">每题给出答案、0 基础解释、常见坑与往年题型提示</div>
+    </header>
+
+    <div class="nav">
+      <a href="./密码学模拟试题.html">返回试题</a>
+    </div>
+
+    <section class="notice">
+      <strong>读解析的方法：</strong>先看绿色答案，再看“0 基础理解”。密码学题常见扣分点不是公式不会，而是把
+      “能加密”“能签名”“能抗碰撞”“语义安全”这些词混在一起。
+    </section>
+
+    <section>
+      <h2>一、判断题解析</h2>
+
+      <div class="item">
+        <h3>1. Z3 上 2×2 可逆矩阵数量</h3>
+        <p><span class="answer">答案：对。</span> <span class="source">往年真题</span></p>
+        <div class="beginner">2×2 矩阵可逆，等价于两列向量线性无关。第一列不能是零向量，有 3<sup>2</sup>-1=8 种；第二列不能落在第一列张成的 1 维直线上，这条直线有 3 个向量，所以有 9-3=6 种。总数 8×6=48。</div>
+        <div class="pitfall">坑：不要只数行列式非零的“感觉”，考试要写出 (q<sup>2</sup>-1)(q<sup>2</sup>-q)。</div>
+      </div>
+
+      <div class="item">
+        <h3>2. 扩展欧几里得复杂度</h3>
+        <p><span class="answer">答案：对。</span> <span class="source">往年真题</span></p>
+        <div class="beginner">复习资料中把 gcd(x,y) 记为 O(k<sup>3</sup>)，这里 k 是整数二进制长度。期末判断题通常考 PPT/复习资料的结论，不要求你从位复杂度重新证明。</div>
+      </div>
+
+      <div class="item">
+        <h3>3. 裸 RSA 是否语义安全</h3>
+        <p><span class="answer">答案：错。</span> <span class="source">往年真题</span></p>
+        <div class="beginner">语义安全要求同一个明文每次加密看起来都不一样，攻击者不能从密文判断明文信息。裸 RSA 是确定性的：同一公钥下同一 m 总得到同一 c=m<sup>e</sup> mod n，因此不语义安全。</div>
+        <div class="pitfall">坑：RSA 难破解不等于裸 RSA 语义安全。实际要用 OAEP 等随机填充。</div>
+      </div>
+
+      <div class="item">
+        <h3>4. 维吉尼亚频率分析</h3>
+        <p><span class="answer">答案：对。</span> <span class="source">往年真题</span></p>
+        <div class="beginner">移位密码只有一个移位量，单字母频率直接保留。维吉尼亚密码有周期密钥，同一个明文字母在不同密钥字母下会变成不同密文字母。破解通常先估计密钥长度，再把密文按位置分组，各组分别当移位密码分析。</div>
+      </div>
+
+      <div class="item">
+        <h3>5. AES 三种密钥长度的分组长度</h3>
+        <p><span class="answer">答案：对。</span> <span class="source">往年真题</span></p>
+        <div class="beginner">AES 的分组长度固定 128 bit。变化的是密钥长度和轮数：AES-128 为 10 轮，AES-192 为 12 轮，AES-256 为 14 轮。</div>
+      </div>
+
+      <div class="item">
+        <h3>6. SM2 / SM3 辨析</h3>
+        <p><span class="answer">答案：对。</span> <span class="source">往年真题</span></p>
+        <div class="beginner">SM2 是椭圆曲线公钥密码，可用于公钥加密、签名、密钥交换等；SM3 是 Hash/杂凑算法，输出摘要；SM4 才是常见国密分组对称加密算法。</div>
+        <div class="pitfall">坑：SM3 不负责“解密”，Hash 没有解密过程。</div>
+      </div>
+
+      <div class="item">
+        <h3>7. SM4 参数</h3>
+        <p><span class="answer">答案：对。</span></p>
+        <div class="beginner">SM4 是分组密码：明文一组 128 bit，密钥 128 bit。加密 32 轮，密钥扩展也生成 32 个轮密钥。</div>
+      </div>
+
+      <div class="item">
+        <h3>8. compress 抗碰撞与迭代 Hash</h3>
+        <p><span class="answer">答案：对。</span> <span class="source">往年真题</span></p>
+        <div class="beginner">Merkle-Damgard 的核心思想是把长消息分块，反复调用压缩函数。若整体 Hash 出现碰撞，通常可反推出某一步压缩函数碰撞，因此 compress 抗碰撞能支撑整体抗碰撞。</div>
+      </div>
+
+      <div class="item">
+        <h3>9. 公钥加密一定更安全</h3>
+        <p><span class="answer">答案：错。</span> <span class="source">往年真题</span></p>
+        <div class="beginner">公钥密码解决密钥分发、签名等问题；对称密码速度快，适合大量数据加密。实际系统常用混合加密：公钥算法交换会话密钥，对称算法加密正文。</div>
+      </div>
+
+      <div class="item">
+        <h3>10. Miller-Rabin 性质</h3>
+        <p><span class="answer">答案：对。</span></p>
+        <div class="beginner">Miller-Rabin 会随机选底数 a 测试。单轮可能误判，但独立重复多轮后错误概率迅速下降，因此适合大素数生成。</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>二、填空与小计算解析</h2>
+
+      <div class="item">
+        <h3>1. 仿射密码密钥空间</h3>
+        <p><span class="answer">答案：312。</span> <span class="source">往年真题</span></p>
+        <div class="formula">a 可选 φ(26)=12 种；b 可选 26 种；总数 12×26=312。</div>
+        <div class="beginner">a 必须与 26 互素，否则 ax+b 不是一一对应，解密时没有唯一逆元。</div>
+      </div>
+
+      <div class="item">
+        <h3>2. Z35 中伪平方数个数</h3>
+        <p><span class="answer">答案：6。</span> <span class="source">往年真题</span></p>
+        <div class="beginner">35=5×7 是两个不同奇素数的乘积。Z<sub>35</sub><sup>*</sup> 有 φ(35)=24 个元素。二次剩余有 φ(n)/4=6 个；Jacobi 符号为 +1 的元素有 φ(n)/2=12 个。因此“Jacobi +1 但不是二次剩余”的伪平方数有 12-6=6 个。</div>
+        <div class="pitfall">坑：Jacobi +1 不代表一定是二次剩余，这正是 Rabin/BBS 一类题常考的点。</div>
+      </div>
+
+      <div class="item">
+        <h3>3. Rabin 解密候选</h3>
+        <p><span class="answer">答案：13、20、57、64。</span> <span class="source">往年真题</span></p>
+        <div class="beginner">Rabin 解密就是求平方根。因为 n=77=7×11，分别在 mod 7 和 mod 11 下求根，再用 CRT 拼起来。直接校验也可：13<sup>2</sup>、20<sup>2</sup>、57<sup>2</sup>、64<sup>2</sup> 对 77 取模都等于 15。</div>
+        <div class="pitfall">坑：Rabin 通常会出现 4 个候选明文，需要额外冗余格式判断哪一个是真明文。</div>
+      </div>
+
+      <div class="item">
+        <h3>4. 置换密码解密</h3>
+        <p><span class="answer">答案：MATH。</span> <span class="source">往年真题</span></p>
+        <div class="beginner">π=(1 3 4 2) 的题目含义是 P1 到 C3，P2 到 C1，P3 到 C4，P4 到 C2。密文 C=AHMT，所以逐项反查：P1=C3=M，P2=C1=A，P3=C4=T，P4=C2=H，得到 MATH。</div>
+        <div class="pitfall">坑：置换密码解密一定要按题面给的映射方向反查，不要凭循环记号的直觉乱套。</div>
+      </div>
+
+      <div class="item">
+        <h3>5. SPN 的 LAT[6][B]</h3>
+        <p><span class="answer">答案：+4。</span></p>
+        <div class="beginner">LAT[α][β] 的做法：把 x=0 到 15 都代入，比较输入掩码 α=6 选中的比特异或，与输出掩码 β=B 选中的比特异或是否相等。相等次数为 12，所以 LAT=12-8=+4。</div>
+        <table>
+          <tr><th>解释</th><td>+4 表示该线性关系成立概率为 12/16=3/4，偏差为 3/4-1/2=1/4。</td></tr>
+        </table>
+      </div>
+
+      <div class="item">
+        <h3>6. AES GF(2^8) 乘法</h3>
+        <p><span class="answer">答案：0xC1。</span></p>
+        <div class="beginner">AES 的乘法不是普通整数乘法，而是在 GF(2<sup>8</sup>) 中乘，再按多项式 x<sup>8</sup>+x<sup>4</sup>+x<sup>3</sup>+x+1 约简。0x57×0x83=0xC1 是经典测试值，用来检查有限域乘法实现。</div>
+      </div>
+
+      <div class="item">
+        <h3>7. SM4 S 盒查表</h3>
+        <p><span class="answer">答案：Sbox(0x75)=0xD3，Sbox(0x00)=0xD6。</span> <span class="source">往年真题</span></p>
+        <div class="beginner">查表时，高 4 位是行，低 4 位是列。0x75 表示第 7 行第 5 列；0x00 表示第 0 行第 0 列。</div>
+      </div>
+
+      <div class="item">
+        <h3>8. 椭圆曲线点数</h3>
+        <p><span class="answer">答案：13。</span> <span class="source">往年真题</span></p>
+        <div class="beginner">逐个 x=0,...,10 代入右边 x<sup>3</sup>+x+6 mod 11，查看它是否是平方剩余。有限点共有 12 个，再加无穷远点 O，总数为 13。</div>
+        <div class="formula">有限点：(2,4),(2,7),(3,5),(3,6),(5,2),(5,9),(7,2),(7,9),(8,3),(8,8),(10,2),(10,9)。</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>三、综合题解析</h2>
+
+      <div class="item">
+        <h3>1. LFSR 周期与流密码</h3>
+        <p><span class="answer">参考答案：</span></p>
+        <table>
+          <thead><tr><th>轮次</th><th>状态</th><th>反馈 s0⊕s3</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>0001</td><td>1</td></tr>
+            <tr><td>1</td><td>0011</td><td>1</td></tr>
+            <tr><td>2</td><td>0111</td><td>1</td></tr>
+            <tr><td>3</td><td>1111</td><td>0</td></tr>
+            <tr><td>4</td><td>1110</td><td>1</td></tr>
+            <tr><td>5</td><td>1101</td><td>0</td></tr>
+            <tr><td>6</td><td>1010</td><td>1</td></tr>
+            <tr><td>7</td><td>0101</td><td>1</td></tr>
+            <tr><td>8</td><td>1011</td><td>0</td></tr>
+            <tr><td>9</td><td>0110</td><td>0</td></tr>
+            <tr><td>10</td><td>1100</td><td>1</td></tr>
+            <tr><td>11</td><td>1001</td><td>0</td></tr>
+            <tr><td>12</td><td>0010</td><td>0</td></tr>
+            <tr><td>13</td><td>0100</td><td>0</td></tr>
+            <tr><td>14</td><td>1000</td><td>1</td></tr>
+            <tr><td>15</td><td>0001</td><td>重复</td></tr>
+          </tbody>
+        </table>
+        <p>周期为 <span class="answer">15</span>。</p>
+        <div class="beginner">n 级寄存器一共有 2<sup>n</sup> 个状态，但全 0 状态反馈后仍是全 0，会陷入死循环。若从非零状态出发，最多只能遍历剩下的 2<sup>n</sup>-1 个非零状态。</div>
+      </div>
+
+      <div class="item">
+        <h3>2. Hash 碰撞与生日攻击</h3>
+        <p><span class="answer">参考答案：</span></p>
+        <ol>
+          <li>抗碰撞：很难找到两个不同输入 x≠x'，使 H(x)=H(x')。</li>
+          <li>M=2<sup>16</sup>，√M=2<sup>8</sup>=256，所以 Q≈1.177×256≈301。大约 300 个随机输入就接近 50% 碰撞概率。</li>
+          <li>错误在于碰撞不是“撞中某个固定摘要”，而是“任意两个人生日相同”。两两配对数量约为 Q(Q-1)/2，因此只需输出空间平方根量级。</li>
+        </ol>
+        <div class="pitfall">坑：原像攻击常是 2<sup>n</sup> 量级；碰撞攻击是 2<sup>n/2</sup> 量级。不要混。</div>
+      </div>
+
+      <div class="item">
+        <h3>3. ECDSA 签名与 k 重用</h3>
+        <p><span class="answer">参考答案：</span></p>
+        <ol>
+          <li>7P=(7,2)，所以 r=7 mod 13=7。k<sup>-1</sup> mod 13 中 7<sup>-1</sup>=2，因为 7×2=14≡1。s=2×(9+7×5)=2×44=88≡10 (mod 13)。签名为 <strong>(7,10)</strong>。</li>
+          <li>若同一个 k 用在两条消息 z1,z2 上，则 s1=k<sup>-1</sup>(z1+rd)，s2=k<sup>-1</sup>(z2+rd)。相减得 s1-s2=k<sup>-1</sup>(z1-z2)，可求 k=(z1-z2)/(s1-s2)。再由 d=(s1k-z1)/r 求出私钥。</li>
+          <li>考试版提醒：ECDSA 的 k 必须不可预测、不可重复、不可泄露；最好用可靠随机数或确定性 ECDSA 规范生成。</li>
+        </ol>
+        <div class="pitfall">坑：ECDSA 安全不只依赖椭圆曲线离散对数难，还依赖每次签名随机数 k 的实现安全。</div>
+      </div>
+
+      <div class="item">
+        <h3>4. SM4 轮函数与差分分布表</h3>
+        <p><span class="answer">参考答案：</span></p>
+        <ol>
+          <li>题目给出 τ(0x01020304)=0x90E9FECC。代入 L(B)=B⊕(B&lt;&lt;&lt;2)⊕(B&lt;&lt;&lt;10)⊕(B&lt;&lt;&lt;18)⊕(B&lt;&lt;&lt;24)，得到 T(A)=<strong>0x43179DE4</strong>。</li>
+          <li>SM4 解密与加密结构相同，只需要把轮密钥顺序反过来：加密用 rk0,...,rk31，解密用 rk31,...,rk0。</li>
+          <li>DDT[Δx][Δy]=# { x in {0,...,255} : Sbox(x) ⊕ Sbox(x⊕Δx)=Δy }。</li>
+        </ol>
+        <div class="beginner">DDT 是差分攻击的基础表。它问的是：输入差分固定为 Δx 时，输出差分等于 Δy 的情况有多少个。越均匀，越难被差分攻击抓住偏差。</div>
+        <div class="pitfall">坑：SM4 的 T 用于加密轮函数；密钥扩展里的 T' 线性变换不同，L'(B)=B⊕(B&lt;&lt;&lt;13)⊕(B&lt;&lt;&lt;23)。</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>快速背诵版</h2>
+      <table>
+        <thead><tr><th>考点</th><th>一句话记忆</th></tr></thead>
+        <tbody>
+          <tr><td>AES</td><td>分组永远 128 bit；密钥 128/192/256 bit；轮数 10/12/14。</td></tr>
+          <tr><td>SM 系列</td><td>SM2 是椭圆曲线公钥；SM3 是 Hash；SM4 是 128-bit 分组对称密码。</td></tr>
+          <tr><td>RSA</td><td>裸 RSA 确定性，不语义安全；实际要随机填充。</td></tr>
+          <tr><td>Rabin</td><td>解密是求模 n 平方根，通常 4 个候选。</td></tr>
+          <tr><td>ECDSA</td><td>k 重复等于送私钥；签名计算一定注意模 q。</td></tr>
+          <tr><td>Hash</td><td>碰撞约 2<sup>n/2</sup>，原像约 2<sup>n</sup>。</td></tr>
+          <tr><td>LFSR</td><td>n 级最大非零周期 2<sup>n</sup>-1，全 0 状态出不来。</td></tr>
+          <tr><td>SPN 线性攻击</td><td>找 S 盒偏差，串线性路径，统计偏离 1/2 最大的密钥候选。</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

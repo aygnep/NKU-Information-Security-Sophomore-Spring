@@ -1,0 +1,11 @@
+class Typecho_Feed {
+    private $item;
+
+    public function __toString() {
+        if (isset($this->item['author']) && isset($this->item['author']->screenName)) {
+            return $this->item['author']->screenName;
+        } else {
+            return '';
+        }
+    }
+}

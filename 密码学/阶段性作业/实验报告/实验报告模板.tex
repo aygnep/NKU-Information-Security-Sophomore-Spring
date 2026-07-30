@@ -1,0 +1,185 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{ctex}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{xcolor} 
+\usepackage{listings,matlab-prettifier} 
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{RGB}{	245 ,245, 245}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},   
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,         
+    breaklines=true,                 
+    captionpos=b,                    
+    keepspaces=true,                 
+    numbers=left,                    
+    numbersep=4pt,                  
+    showspaces=false,                
+    showstringspaces=false,
+    showtabs=false,                  
+    tabsize=2
+}
+
+\lstset{style=mystyle}
+
+\definecolor{darkgreen}{rgb}{0,0.5,0}
+
+\renewcommand{\IEEEkeywordsname}{关键词}  
+\makeatletter
+\renewcommand\normalsize{%
+   \@setfontsize\normalsize{11pt}{14pt}%
+}
+\makeatother
+
+
+
+\begin{document}
+
+\title{实验报告模板}
+
+\author{
+% \textsuperscript{1}
+\IEEEauthorblockN{梁朝阳}
+\IEEEauthorblockA{\textit{密码科学与技术} \\
+    2311561@mail.nankai.edu.cn}
+
+% \thanks{这里是右下角的致谢}%可以没有
+% \thanks{原则上为稿件接收日期：2025年9月24日；修订日期：2025年9月24日。}
+
+}
+
+\markboth{这里左页页眉，2025年9月}{这里是右侧页眉}  % 奇数页只显示左，偶数显示右侧
+
+\maketitle
+
+\begin{abstract}
+    这里是摘要 *重要提示：标题和摘要中不要使用符号、特殊字符、脚注或数学公式。
+\end{abstract}
+
+\begin{IEEEkeywords}
+这里是关键词,~\LaTeX
+\end{IEEEkeywords}
+
+% \IEEEpeerreviewmaketitle
+\maketitle
+
+\section{\textbf{引言/实验目的/实验要求}}
+\IEEEPARstart{}{}这里是引言这里是引言这里是引言这里是引言这里是引言这里是引言这里是引言这里是引言这里是引言这里是引言这里是引言
+
+\hfill \today
+
+\section{\textbf{正文：如实验过程/方法}}
+
+\subsection{子章节示例}
+
+实验过程/方法实验过程/方法实验过程/方法实验过程/方法实验过程/方法实验过程/方法实验过程/方法实验过程/方法实验过程/方法实验过程/方法实验过程/方法实验过程/方法实验过程/方法
+
+\subsubsection{三级子章节示例} 测试
+
+
+\begin{lstlisting}[language=python]  
+    def data_laod(file_name: str) ->  \
+        tuple[NDArray[Shape["*,256"], Float], NDArray[Shape["*,10"], Int]]:
+\end{lstlisting}
+
+\subsection{公式}
+	
+这里是公式
+	\begin{equation}
+		a+b=\gamma \label{eq}
+	\end{equation}
+公式符号需在公式前或公式后立即定义。引用公式请用\verb|\ref{eq}|。
+
+\newpage
+\subsection{算法}
+\begin{algorithm}
+\caption{伪代码示例}
+    \begin{algorithmic}[1]
+        \State $a \gets 0$
+        \State $b \gets 1$
+        \While{$a < 10$}
+            \State $a \gets a + b$
+            \State $b \gets b + 1$
+        \EndWhile
+        \State \textbf{return} $a$
+    \end{algorithmic}
+\end{algorithm}
+
+
+    
+
+
+
+
+\subsection{代码}
+
+
+\section{\textbf{实验环境}}
+
+\section{\textbf{实验结果分析}}
+
+\subsection{图片}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.8\columnwidth]{img/example.pdf}
+    \caption{Example of a figure caption.}
+    \label{fig}
+\end{figure}
+
+\begin{figure*}[htbp]  % 跨两栏
+    \centering
+    \includegraphics[width=0.8\textwidth]{img/example_long.pdf}  % 占满整页宽度
+    \caption{整页宽显示的大图示例}
+    \label{fig:fullwidth}
+\end{figure*}
+
+\section{\textbf{实验结论}}
+实验结论实验结论实验结论实验结论实验结论实验结论实验结论实验结论实验结论实验结论实验结论实验结论实验结论实验结论实验结论实验结论实验结论实验结论实验结论实验结论
+
+\appendices
+\section{}
+这里是附录一内容示例，可用于放置公式推导或实验数据。
+
+
+\begin{table}[htbp]
+    \centering
+    \caption{不同$k$值下自写与Weka LOO精度对比}
+    \begin{tabular}{cccc}
+        \toprule
+        $k$ & 自写 LOO 精度 & Weka LOO 精度 & 差异（绝对值） \\
+        \midrule
+        1 & 91.72 & 91.46 & \textcolor{darkgreen}{+0.26} \\
+        3 & 92.33 & 90.33 & \textcolor{darkgreen}{+2.00} \\
+        5 & 90.34 & 90.27 & \textcolor{red}{-0.07} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{}
+这里是附录二内容示例，可用于补充说明或附加信息。
+
+
+
+% \begin{thebibliography}{1}
+% \bibitem{IEEEhowto:kopka}
+% H.~Kopka 和 P.~W. Daly, \emph{LaTeX 使用指南}, 第3版, Harlow, England: Addison-Wesley, 1999.
+% \end{thebibliography}
+
+% \begin{IEEEbiography}{梁朝阳}
+% 人物介绍
+% \end{IEEEbiography}
+
+\end{document}

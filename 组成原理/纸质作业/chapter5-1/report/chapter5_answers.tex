@@ -1,0 +1,244 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[fontset=fandol]{ctex}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{xcolor}
+\usepackage{float}
+\geometry{left=1.6cm,right=1.6cm,top=1.8cm,bottom=1.8cm}
+\renewcommand{\IEEEkeywordsname}{关键词}
+\makeatletter
+\renewcommand\normalsize{\@setfontsize\normalsize{10.5pt}{13pt}}
+\makeatother
+
+\begin{document}
+
+\title{计算机组成原理第五章纸质作业}
+
+\author{
+\IEEEauthorblockN{姓名：\underline{\hspace{2.5cm}}}
+\IEEEauthorblockA{\textit{计算机组成原理}}
+}
+
+\markboth{计算机组成原理，第五章纸质作业}{计算机组成原理，第五章纸质作业}
+\maketitle
+
+\begin{abstract}
+本文给出第五章 5.9--5.15 题的计算结果与简要结论。
+\end{abstract}
+
+\begin{IEEEkeywords}
+Cache, AMAT, CPI, ECC, B-tree
+\end{IEEEkeywords}
+
+\section{\textbf{答案}}
+
+\subsection{5.9}
+\begin{table}[H]
+\centering
+\caption{5.9.1 与 5.9.2 的 AMAT}
+\begin{tabular}{cccccc}
+\toprule
+$B$ & 8 & 16 & 32 & 64 & 128 \\
+\midrule
+5.9.1 & 6.40 & 9.60 & 12.80 & 19.20 & 25.60 \\
+5.9.2 & 1.28 & 1.20 & 1.12 & 1.32 & 1.52 \\
+\bottomrule
+\end{tabular}
+\end{table}
+5.9.1：最佳块大小为 $8$。\\
+5.9.2：最佳块大小为 $32$。\\
+5.9.3：缺失延迟固定时，选择缺失率最低者，最佳块大小为 $128$。
+
+\subsection{5.10}
+5.10.1：P1 时钟频率约 $1.515\,\mathrm{GHz}$，P2 时钟频率约 $1.111\,\mathrm{GHz}$。\\
+5.10.2：P1 的 AMAT 为 $9.56$ cycles，即 $6.31\,\mathrm{ns}$；P2 的 AMAT 为 $5.68$ cycles，即 $5.11\,\mathrm{ns}$。\\
+5.10.3：P1 的总 CPI 为 $12.64$，平均 $8.34\,\mathrm{ns/inst}$；P2 的总 CPI 为 $7.36$，平均 $6.63\,\mathrm{ns/inst}$。P2 更快。\\
+5.10.4：P1 加 L2 后 AMAT 为 $9.85$ cycles，约 $6.50\,\mathrm{ns}$，比只用 L1 更差。\\
+5.10.5：P1 加 L2 后总 CPI 约为 $13.04$。\\
+5.10.6：若要加 L2 的 P1 比不加 L2 的 P1 更快，L2 局部缺失率需小于 $91.6\%$。\\
+5.10.7：若要加 L2 的 P1 比不加 L2 的 P2 更快，L2 局部缺失率需小于 $69.3\%$。
+
+\subsection{5.11}
+地址序列：
+\[
+03,b4,2b,02,be,58,bf,0e,1f,b5,bf,ba,2e,ce
+\]
+
+5.11.1：三路组相联，块大小 $2$ 字，总容量 $48$ 字。共有 $24$ 个块，$8$ 个 set，每个 set 有 $3$ 路。按 8 位字地址划分：tag 为 4 位，index 为 3 位，offset 为 1 位。每一路数据字段为 2 字。\\
+
+\begin{table*}[t]
+\centering
+\caption{5.11.2 三路组相联，LRU}
+\scriptsize
+\begin{tabular}{ccccccc}
+\toprule
+地址 & 二进制 & tag & index & offset & H/M & 访问后对应 set 内容 \\
+\midrule
+03 & 00000011 & 0 & 1 & 1 & M & set1: 0 \\
+b4 & 10110100 & b & 2 & 0 & M & set2: b \\
+2b & 00101011 & 2 & 5 & 1 & M & set5: 2 \\
+02 & 00000010 & 0 & 1 & 0 & H & set1: 0 \\
+be & 10111110 & b & 7 & 0 & M & set7: b \\
+58 & 01011000 & 5 & 4 & 0 & M & set4: 5 \\
+bf & 10111111 & b & 7 & 1 & H & set7: b \\
+0e & 00001110 & 0 & 7 & 0 & M & set7: b,0 \\
+1f & 00011111 & 1 & 7 & 1 & M & set7: b,0,1 \\
+b5 & 10110101 & b & 2 & 1 & H & set2: b \\
+bf & 10111111 & b & 7 & 1 & H & set7: 0,1,b \\
+ba & 10111010 & b & 5 & 0 & M & set5: 2,b \\
+2e & 00101110 & 2 & 7 & 0 & M & set7: 1,b,2 \\
+ce & 11001110 & c & 7 & 0 & M & set7: b,2,c \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+5.11.3：全相联，块大小 $1$ 字，总容量 $8$ 字。共有 $8$ 行，无 index 与 offset；按 8 位字地址，tag 为 8 位，每行数据字段为 1 字。\\
+
+\begin{table*}[t]
+\centering
+\caption{5.11.4 全相联，块 1 字，LRU}
+\scriptsize
+\begin{tabular}{ccccc}
+\toprule
+地址 & 二进制 & tag & H/M & cache 内容 \\
+\midrule
+03 & 00000011 & 03 & M & 03 \\
+b4 & 10110100 & b4 & M & 03,b4 \\
+2b & 00101011 & 2b & M & 03,b4,2b \\
+02 & 00000010 & 02 & M & 03,b4,2b,02 \\
+be & 10111110 & be & M & 03,b4,2b,02,be \\
+58 & 01011000 & 58 & M & 03,b4,2b,02,be,58 \\
+bf & 10111111 & bf & M & 03,b4,2b,02,be,58,bf \\
+0e & 00001110 & 0e & M & 03,b4,2b,02,be,58,bf,0e \\
+1f & 00011111 & 1f & M & b4,2b,02,be,58,bf,0e,1f \\
+b5 & 10110101 & b5 & M & 2b,02,be,58,bf,0e,1f,b5 \\
+bf & 10111111 & bf & H & 2b,02,be,58,0e,1f,b5,bf \\
+ba & 10111010 & ba & M & 02,be,58,0e,1f,b5,bf,ba \\
+2e & 00101110 & 2e & M & be,58,0e,1f,b5,bf,ba,2e \\
+ce & 11001110 & ce & M & 58,0e,1f,b5,bf,ba,2e,ce \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+5.11.5：全相联，块大小 $2$ 字，总容量 $8$ 字。共有 $4$ 行，无 index；按 8 位字地址，tag 为 7 位，offset 为 1 位，每行数据字段为 2 字。\\
+
+\begin{table*}[t]
+\centering
+\caption{5.11.6 全相联，块 2 字，LRU}
+\scriptsize
+\begin{tabular}{cccccc}
+\toprule
+地址 & 二进制 & tag & offset & H/M & cache 内容 \\
+\midrule
+03 & 00000011 & 01 & 1 & M & [02,03] \\
+b4 & 10110100 & 5a & 0 & M & [02,03],[b4,b5] \\
+2b & 00101011 & 15 & 1 & M & [02,03],[b4,b5],[2a,2b] \\
+02 & 00000010 & 01 & 0 & H & [b4,b5],[2a,2b],[02,03] \\
+be & 10111110 & 5f & 0 & M & [b4,b5],[2a,2b],[02,03],[be,bf] \\
+58 & 01011000 & 2c & 0 & M & [2a,2b],[02,03],[be,bf],[58,59] \\
+bf & 10111111 & 5f & 1 & H & [2a,2b],[02,03],[58,59],[be,bf] \\
+0e & 00001110 & 07 & 0 & M & [02,03],[58,59],[be,bf],[0e,0f] \\
+1f & 00011111 & 0f & 1 & M & [58,59],[be,bf],[0e,0f],[1e,1f] \\
+b5 & 10110101 & 5a & 1 & M & [be,bf],[0e,0f],[1e,1f],[b4,b5] \\
+bf & 10111111 & 5f & 1 & H & [0e,0f],[1e,1f],[b4,b5],[be,bf] \\
+ba & 10111010 & 5d & 0 & M & [1e,1f],[b4,b5],[be,bf],[ba,bb] \\
+2e & 00101110 & 17 & 0 & M & [b4,b5],[be,bf],[ba,bb],[2e,2f] \\
+ce & 11001110 & 67 & 0 & M & [be,bf],[ba,bb],[2e,2f],[ce,cf] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{5.11.7 全相联，块 2 字，MRU}
+\scriptsize
+\begin{tabular}{cccccc}
+\toprule
+地址 & 二进制 & tag & offset & H/M & cache 内容 \\
+\midrule
+03 & 00000011 & 01 & 1 & M & [02,03] \\
+b4 & 10110100 & 5a & 0 & M & [02,03],[b4,b5] \\
+2b & 00101011 & 15 & 1 & M & [02,03],[b4,b5],[2a,2b] \\
+02 & 00000010 & 01 & 0 & H & [b4,b5],[2a,2b],[02,03] \\
+be & 10111110 & 5f & 0 & M & [b4,b5],[2a,2b],[02,03],[be,bf] \\
+58 & 01011000 & 2c & 0 & M & [b4,b5],[2a,2b],[02,03],[58,59] \\
+bf & 10111111 & 5f & 1 & M & [b4,b5],[2a,2b],[02,03],[be,bf] \\
+0e & 00001110 & 07 & 0 & M & [b4,b5],[2a,2b],[02,03],[0e,0f] \\
+1f & 00011111 & 0f & 1 & M & [b4,b5],[2a,2b],[02,03],[1e,1f] \\
+b5 & 10110101 & 5a & 1 & H & [2a,2b],[02,03],[1e,1f],[b4,b5] \\
+bf & 10111111 & 5f & 1 & M & [2a,2b],[02,03],[1e,1f],[be,bf] \\
+ba & 10111010 & 5d & 0 & M & [2a,2b],[02,03],[1e,1f],[ba,bb] \\
+2e & 00101110 & 17 & 0 & M & [2a,2b],[02,03],[1e,1f],[2e,2f] \\
+ce & 11001110 & 67 & 0 & M & [2a,2b],[02,03],[1e,1f],[ce,cf] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table*}[t]
+\centering
+\caption{5.11.8 全相联，块 2 字，最优替换}
+\scriptsize
+\begin{tabular}{cccccc}
+\toprule
+地址 & 二进制 & tag & offset & H/M & cache 内容 \\
+\midrule
+03 & 00000011 & 01 & 1 & M & [02,03] \\
+b4 & 10110100 & 5a & 0 & M & [02,03],[b4,b5] \\
+2b & 00101011 & 15 & 1 & M & [02,03],[b4,b5],[2a,2b] \\
+02 & 00000010 & 01 & 0 & H & [02,03],[b4,b5],[2a,2b] \\
+be & 10111110 & 5f & 0 & M & [02,03],[b4,b5],[2a,2b],[be,bf] \\
+58 & 01011000 & 2c & 0 & M & [58,59],[b4,b5],[2a,2b],[be,bf] \\
+bf & 10111111 & 5f & 1 & H & [58,59],[b4,b5],[2a,2b],[be,bf] \\
+0e & 00001110 & 07 & 0 & M & [0e,0f],[b4,b5],[2a,2b],[be,bf] \\
+1f & 00011111 & 0f & 1 & M & [1e,1f],[b4,b5],[2a,2b],[be,bf] \\
+b5 & 10110101 & 5a & 1 & H & [1e,1f],[b4,b5],[2a,2b],[be,bf] \\
+bf & 10111111 & 5f & 1 & H & [1e,1f],[b4,b5],[2a,2b],[be,bf] \\
+ba & 10111010 & 5d & 0 & M & [ba,bb],[b4,b5],[2a,2b],[be,bf] \\
+2e & 00101110 & 17 & 0 & M & [2e,2f],[b4,b5],[2a,2b],[be,bf] \\
+ce & 11001110 & 67 & 0 & M & [ce,cf],[b4,b5],[2a,2b],[be,bf] \\
+\bottomrule
+\end{tabular}
+\end{table*}
+5.11.8 的总缺失次数为 $10$ 次。
+
+\clearpage
+
+\subsection{5.12}
+5.12.1：主存访问 $100\,\mathrm{ns}=200$ cycles。
+\begin{table}[H]
+\centering
+\caption{5.12.1 CPI}
+\begin{tabular}{ccc}
+\toprule
+结构 & CPI & 主存时间翻倍后 CPI \\
+\midrule
+只有 L1 & 15.50 & 29.50 \\
+直接映射 L2 & 2.83 & 3.32 \\
+八路组相联 L2 & 3.67 & 3.88 \\
+\bottomrule
+\end{tabular}
+\end{table}
+主存时间翻倍后的增量分别为 $14.00$、$0.49$、$0.21$，百分比分别约为 $90.3\%$、$17.3\%$、$5.7\%$。\\
+5.12.2：增加 L3 后 CPI 约为 $2.53$，优于直接映射 L2 的 $2.83$。优点是降低主存访问影响，缺点是占用芯片资源并增加复杂度。\\
+5.12.3：无法达到表中直接映射 L2 的性能；即使片外 L2 全局缺失率为 0，CPI 也至少为 $1.5+0.07\times50=5.0$。
+
+\subsection{5.13}
+5.13.1：MTBF 为 $3$ 年 $+1$ 天，即 $1096$ 天，约 $26304$ 小时。\\
+5.13.2：可用性为 $\frac{1095}{1096}\approx99.9088\%$。\\
+5.13.3：若 MTTR 接近 0，可用性趋近于 $1$；硬件更换可以接近该情况，但数据恢复通常不能忽略。\\
+5.13.4：若 MTTR 很高，可用性会明显下降；但若 MTTF 也远大于 MTTR，仍可能保持较高可用性。
+
+\subsection{5.14}
+5.14.1：128 位数据使用 SEC/DED 至少需要 $9$ 位奇偶校验位。\\
+5.14.2：64 位数据加 8 位校验的开销为 $12.5\%$，纠错覆盖率约 $1/72=1.39\%$，开销/性能约 $8.9$；128 位数据加 9 位校验的开销约 $7.0\%$，纠错覆盖率约 $1/137=0.73\%$，开销/性能约 $9.6$。按该指标，64 位数据加 8 位校验更好。\\
+5.14.3：读出 $0x375$ 时有错，错误位为第 8 位，纠正后为 $0x365$。
+
+\subsection{5.15}
+5.15.1：项大小变为 128 字节时，最佳页大小为 $32\,\mathrm{KB}$。\\
+5.15.2：页为半满时，最佳页大小仍为 $32\,\mathrm{KB}$。\\
+5.15.3：新磁盘参数下，最佳页大小为 $64\,\mathrm{KB}$。典型页大小下的热页重用时间阈值约为：1987 年 $205$ s，1997 年 $267$ s，2007 年 $308$ s。若固定使用 $4\,\mathrm{KB}$ 页，阈值约为：1987 年 $51$ s，1997 年 $533$ s，2007 年 $4935$ s。\\
+5.15.4：若保持相同页大小，主要变化因素为 DRAM 每 MB 成本、磁盘每秒访问成本、磁盘访问率和新型存储介质；按当前趋势，闪存等技术更可能明显改变磁盘访问成本。
+
+\end{document}

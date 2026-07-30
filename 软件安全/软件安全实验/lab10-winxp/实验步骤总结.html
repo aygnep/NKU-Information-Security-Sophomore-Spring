@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>软件安全第十次实验 - 实验步骤总结</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f5f5f5;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid #3498db;
+        }
+
+        h2 {
+            color: #2980b9;
+            margin-top: 30px;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eee;
+        }
+
+        h3 {
+            color: #34495e;
+            margin-top: 25px;
+            margin-bottom: 12px;
+        }
+
+        h4 {
+            color: #555;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+
+        p {
+            margin-bottom: 15px;
+        }
+
+        strong {
+            color: #2c3e50;
+        }
+
+        code {
+            background-color: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: "Consolas", "Monaco", "Courier New", monospace;
+            color: #e74c3c;
+            font-size: 0.9em;
+        }
+
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 15px 0;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: #ecf0f1;
+            padding: 0;
+        }
+
+        ul, ol {
+            margin-left: 30px;
+            margin-bottom: 15px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        blockquote {
+            background-color: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        blockquote p {
+            margin-bottom: 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px solid #eee;
+            margin: 30px 0;
+        }
+
+        .highlight {
+            background-color: #d4edda;
+            padding: 15px;
+            border-left: 4px solid #28a745;
+            border-radius: 0 5px 5px 0;
+            margin: 15px 0;
+        }
+
+        .warning {
+            background-color: #f8d7da;
+            padding: 15px;
+            border-left: 4px solid #dc3545;
+            border-radius: 0 5px 5px 0;
+            margin: 15px 0;
+        }
+
+        .info {
+            background-color: #d1ecf1;
+            padding: 15px;
+            border-left: 4px solid #17a2b8;
+            border-radius: 0 5px 5px 0;
+            margin: 15px 0;
+        }
+
+        a {
+            color: #3498db;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>软件安全第十次实验 - 实验步骤总结</h1>
+
+        <h2>实验名称</h2>
+        <p>WEB 开发实践</p>
+
+        <h2>实验目标</h2>
+        <p>复现教材第十章实验三（10.3.5 节），利用 PHP 编写简单的数据库插入、查询与删除操作示例，实现一个简易新闻管理网站。</p>
+
+        <hr>
+
+        <h2>实验步骤</h2>
+
+        <h3>第一步：环境准备</h3>
+
+        <h4>1.1 安装 PHPnow</h4>
+        <ol>
+            <li>从课程资料中获取 <code>PHPnow-1.5.6.zip</code></li>
+            <li>解压到<strong>不含中文路径</strong>的位置（如 <code>C:\</code>）</li>
+            <li>若双击 <code>setup.exe</code> 无法安装，需通过命令行方式：
+                <ul>
+                    <li>打开 <code>C:\Windows\System32\cmd.exe</code></li>
+                    <li>进入 PHPnow 安装目录</li>
+                    <li>执行 <code>setup.exe</code></li>
+                </ul>
+            </li>
+            <li>安装过程中设置 MySQL root 密码（如 <code>123456</code>）</li>
+            <li>安装成功后访问 <code>http://127.0.0.1</code> 验证</li>
+        </ol>
+
+        <blockquote>
+            <p><strong>重要提示</strong>：PHP 文件必须通过 <code>http://127.0.0.1</code> 或 <code>localhost</code> 访问，直接用浏览器打开 HTML 文件无法连接数据库！</p>
+        </blockquote>
+
+        <h4>1.2 创建网站目录</h4>
+        <p>在 <code>PHPnow</code> 的 <code>htdocs</code> 目录下创建自己的网站文件夹，将所有 PHP 文件放入其中。</p>
+
+        <hr>
+
+        <h3>第二步：建立数据库</h3>
+
+        <h4>2.1 登录 phpMyAdmin</h4>
+        <ul>
+            <li>访问 <code>http://127.0.0.1</code>，点击 phpMyAdmin 链接</li>
+            <li>使用 root 用户和设置的密码登录</li>
+        </ul>
+
+        <h4>2.2 创建数据库</h4>
+        <p>创建数据库 <code>testDB</code></p>
+
+        <h4>2.3 创建数据表</h4>
+
+        <p><strong>表1：news（新闻表）</strong></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>字段名</th>
+                    <th>类型</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>newsid</td>
+                    <td>INT (AUTO_INCREMENT, PRIMARY KEY)</td>
+                    <td>新闻编号</td>
+                </tr>
+                <tr>
+                    <td>topic</td>
+                    <td>VARCHAR</td>
+                    <td>新闻标题</td>
+                </tr>
+                <tr>
+                    <td>content</td>
+                    <td>TEXT</td>
+                    <td>新闻内容</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <p><strong>表2：userinfo（用户表）</strong></p>
+        <table>
+            <thead>
+                <tr>
+                    <th>字段名</th>
+                    <th>类型</th>
+                    <th>说明</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>username</td>
+                    <td>VARCHAR</td>
+                    <td>用户名</td>
+                </tr>
+                <tr>
+                    <td>password</td>
+                    <td>VARCHAR</td>
+                    <td>密码</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h4>2.4 插入测试数据</h4>
+        <p>向 <code>userinfo</code> 表插入测试用户：</p>
+        <pre><code>INSERT INTO userinfo (username, password) VALUES ('admin', '123456');</code></pre>
+
+        <hr>
+
+        <h3>第三步：编写 PHP 文件</h3>
+
+        <h4>文件结构说明</h4>
+        <table>
+            <thead>
+                <tr>
+                    <th>文件名</th>
+                    <th>功能</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>index.php</td>
+                    <td>首页，显示新闻列表 + 登录入口</td>
+                </tr>
+                <tr>
+                    <td>loginok.php</td>
+                    <td>登录验证处理</td>
+                </tr>
+                <tr>
+                    <td>sys.php</td>
+                    <td>后台管理页面，新闻增删改查</td>
+                </tr>
+                <tr>
+                    <td>add.php</td>
+                    <td>处理新闻添加请求</td>
+                </tr>
+                <tr>
+                    <td>del.php</td>
+                    <td>处理新闻删除请求</td>
+                </tr>
+                <tr>
+                    <td>news.php</td>
+                    <td>显示新闻详情</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <hr>
+
+        <h4>3.1 编写 index.php（首页）</h4>
+        <p><strong>功能</strong>：</p>
+        <ul>
+            <li>顶部：登录表单（用户名 + 密码）</li>
+            <li>底部：新闻列表（显示序号和标题，点击标题跳转到 news.php）</li>
+        </ul>
+
+        <p><strong>关键代码逻辑</strong>：</p>
+        <ol>
+            <li>连接数据库</li>
+            <li>查询 news 表获取所有新闻</li>
+            <li>循环输出新闻序号和标题</li>
+            <li>标题使用链接 <code>&lt;a href="news.php?newsid=$row[0]"&gt;</code></li>
+        </ol>
+
+        <hr>
+
+        <h4>3.2 编写 loginok.php（登录验证）</h4>
+        <p><strong>功能</strong>：验证用户输入的账号密码是否正确</p>
+
+        <p><strong>关键代码逻辑</strong>：</p>
+        <ol>
+            <li>获取 POST 表单数据：<code>$_POST['username']</code> 和 <code>$_POST['pwd']</code></li>
+            <li>连接数据库，查询 userinfo 表</li>
+            <li>若匹配成功：弹窗提示 "login succes"，跳转到 sys.php</li>
+            <li>若匹配失败：弹窗提示 "login failed"，返回上一页</li>
+        </ol>
+
+        <hr>
+
+        <h4>3.3 编写 sys.php（后台管理）</h4>
+        <p><strong>功能</strong>：</p>
+        <ul>
+            <li>显示所有新闻列表（序号、标题、删除按钮）</li>
+            <li>提供添加新闻的表单</li>
+        </ul>
+
+        <p><strong>关键代码逻辑</strong>：</p>
+        <ol>
+            <li>连接数据库</li>
+            <li>创建添加新闻的表单（POST 方式提交到 add.php）</li>
+            <li>查询 news 表，循环显示新闻列表</li>
+            <li>每条新闻有删除链接：<code>&lt;a href="del.php?newsid=$row[0]"&gt;</code></li>
+        </ol>
+
+        <hr>
+
+        <h4>3.4 编写 add.php（添加新闻）</h4>
+        <p><strong>功能</strong>：处理新闻添加请求</p>
+
+        <p><strong>关键代码逻辑</strong>：</p>
+        <ol>
+            <li>获取 POST 数据：<code>$_POST['topic']</code> 和 <code>$_POST['content']</code></li>
+            <li>使用 <code>mysql_query()</code> 执行 INSERT 语句</li>
+            <li>成功：弹窗 "insert succes"，跳转回 sys.php</li>
+            <li>失败：弹窗 "insert failed"，返回上一页</li>
+        </ol>
+
+        <hr>
+
+        <h4>3.5 编写 del.php（删除新闻）</h4>
+        <p><strong>功能</strong>：处理新闻删除请求</p>
+
+        <p><strong>关键代码逻辑</strong>：</p>
+        <ol>
+            <li>获取 GET 参数：<code>$_GET['newsid']</code></li>
+            <li>执行 DELETE 语句</li>
+            <li>成功：弹窗 "delete succes"，跳转回 sys.php</li>
+            <li>失败：弹窗 "delete failed"，返回上一页</li>
+        </ol>
+
+        <hr>
+
+        <h4>3.6 编写 news.php（新闻详情）</h4>
+        <p><strong>功能</strong>：显示某条新闻的完整内容</p>
+
+        <p><strong>关键代码逻辑</strong>：</p>
+        <ol>
+            <li>获取 GET 参数：<code>$_GET['newsid']</code></li>
+            <li>查询 news 表获取对应新闻</li>
+            <li>输出标题（$row[1]）和内容（$row[2]）</li>
+        </ol>
+
+        <hr>
+
+        <h3>第四步：测试验证</h3>
+
+        <h4>4.1 测试登录功能</h4>
+        <ol>
+            <li>在 index.php 输入正确的账号密码 → 应跳转到 sys.php</li>
+            <li>输入错误的账号密码 → 应提示登录失败</li>
+        </ol>
+
+        <h4>4.2 测试添加新闻</h4>
+        <ol>
+            <li>在 sys.php 输入新闻标题和内容</li>
+            <li>点击添加 → 应提示成功并刷新列表</li>
+        </ol>
+
+        <h4>4.3 测试删除新闻</h4>
+        <ol>
+            <li>在 sys.php 点击某条新闻的删除按钮</li>
+            <li>应提示删除成功并刷新列表</li>
+        </ol>
+
+        <h4>4.4 测试查看新闻</h4>
+        <ol>
+            <li>在 index.php 点击新闻标题</li>
+            <li>应跳转到 news.php 显示新闻内容</li>
+        </ol>
+
+        <hr>
+
+        <h2>注意事项</h2>
+
+        <ol>
+            <li><strong>路径问题</strong>：PHPnow 安装路径和网站文件路径都不能包含中文</li>
+            <li><strong>访问方式</strong>：必须通过 <code>http://127.0.0.1/文件名.php</code> 访问，不能直接双击 PHP 文件</li>
+            <li><strong>数据库名称</strong>：注意大小写，建议统一使用 <code>testDB</code></li>
+            <li><strong>表单字段名</strong>：确保 login.html 中的字段名（如 <code>pwd</code>）与 loginok.php 中的 <code>$_POST['pwd']</code> 一致</li>
+            <li><strong>SQL 注入风险</strong>：示例代码直接拼接 SQL，存在注入风险，实际开发中应使用预处理语句</li>
+        </ol>
+
+        <hr>
+
+        <h2>心得体会</h2>
+
+        <p>通过本次实验：</p>
+        <ol>
+            <li>掌握了 PHP + MySQL 的基本开发流程</li>
+            <li>理解了前后端交互的方式（POST/GET）</li>
+            <li>了解了数据库的增删改查操作</li>
+            <li>认识到了 WEB 开发中安全性的重要性（SQL 注入、输入验证等）</li>
+        </ol>
+    </div>
+</body>
+</html>

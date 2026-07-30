@@ -1,0 +1,14 @@
+Sources used:
+- 期末复习/ppt/Chapter1.pdf 古典密码学
+- 期末复习/ppt/Chapter2.pdf Shannon 理论
+- 期末复习/ppt/Chapter3.pdf 分组密码与 AES
+- 期末复习/ppt/Chapter4.pdf Hash 与 MAC
+- 期末复习/ppt/Chapter5.pdf RSA 与整数因子分解
+- 期末复习/ppt/Chapter6.pdf 公钥密码与离散对数/ECC
+- 期末复习/ppt/Chapter7.pdf 签名方案/ECDSA
+- 期末复习/ppt/Chapter8.pdf 伪随机数生成
+- 期末复习/exam/2021级密码学考试.pdf
+- 期末复习/exam/2022级密码学考试.pdf
+- 期末复习/exam/密码学复习修订版.pdf
+
+No external web sources were used.

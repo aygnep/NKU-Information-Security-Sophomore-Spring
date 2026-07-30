@@ -1,0 +1,158 @@
+{
+  "questions": [
+    {
+      "type": "choice",
+      "points": 5,
+      "question": "仿射密码 E(x)=ax+b mod m 可解密的关键条件是？",
+      "options": [
+        "a 与 m 互素",
+        "b 必须为 0",
+        "m 必须为素数",
+        "a 必须大于 b"
+      ],
+      "answer": 0,
+      "explanation": "只有 a 在模 m 下有乘法逆元，才能唯一解密。",
+      "pitfall": "不要把 m 为素数当成唯一条件。"
+    },
+    {
+      "type": "choice",
+      "points": 5,
+      "question": "完善保密性强调的是密文出现后：",
+      "options": [
+        "明文后验分布不变",
+        "密钥长度最短",
+        "算法运行最快",
+        "攻击者不能看到密文"
+      ],
+      "answer": 0,
+      "explanation": "完善保密性要求 P(M|C)=P(M)。",
+      "pitfall": "它不是计算安全，而是概率分布意义上的不泄露。"
+    },
+    {
+      "type": "choice",
+      "points": 5,
+      "question": "线性密码分析主要利用的是：",
+      "options": [
+        "线性关系的统计偏差",
+        "模 n 平方根",
+        "Hash 抗碰撞",
+        "签名随机数复用"
+      ],
+      "answer": 0,
+      "explanation": "线性分析寻找明文、密文、中间比特与密钥比特之间的偏差。",
+      "pitfall": "差分分析跟踪的是差分传播。"
+    },
+    {
+      "type": "choice",
+      "points": 5,
+      "question": "Merkle-Damgard 迭代 Hash 的核心思想是：",
+      "options": [
+        "用压缩函数逐块更新链变量",
+        "用公钥直接加密摘要",
+        "每次随机选取新模数",
+        "把签名值当作密钥"
+      ],
+      "answer": 0,
+      "explanation": "迭代结构把任意长消息分块，反复调用压缩函数。",
+      "pitfall": "它不是 MAC，也不是签名。"
+    },
+    {
+      "type": "choice",
+      "points": 5,
+      "question": "RSA 正确性最直接依赖哪类数学关系？",
+      "options": [
+        "模指数与欧拉/CRT 关系",
+        "Shannon 熵最大化",
+        "S 盒线性逼近",
+        "Hash 随机预言机"
+      ],
+      "answer": 0,
+      "explanation": "RSA 解密恢复明文依赖 ed 与 phi(n) 或 lambda(n) 的同余关系。",
+      "pitfall": "安全性依赖分解困难，正确性依赖数论等式。"
+    },
+    {
+      "type": "choice",
+      "points": 5,
+      "question": "ECDSA/DSA 中随机数 k 复用的后果通常是：",
+      "options": [
+        "可能泄露私钥",
+        "提高签名不可伪造性",
+        "让 Hash 更抗碰撞",
+        "只影响运行速度"
+      ],
+      "answer": 0,
+      "explanation": "相同 k 会产生可联立的线性关系，从而求出私钥。",
+      "pitfall": "签名随机数不能重复，也不能可预测。"
+    },
+    {
+      "type": "fill",
+      "points": 5,
+      "question": "Hash 三个常见安全目标包括抗原像、第二原像和______。",
+      "answer": [
+        "抗碰撞",
+        "碰撞抵抗"
+      ],
+      "explanation": "抗碰撞要求难以找到任意两个不同消息有相同摘要。",
+      "pitfall": "第二原像是给定一个消息后找另一个。"
+    },
+    {
+      "type": "fill",
+      "points": 5,
+      "question": "BBS 生成器通常与模 n 的______剩余问题有关。",
+      "answer": [
+        "二次",
+        "平方"
+      ],
+      "explanation": "BBS 的安全性与二次剩余/因子分解困难性相关。",
+      "pitfall": "要和第5章 CRT、模平方根联动复习。"
+    },
+    {
+      "type": "short",
+      "points": 10,
+      "question": "写出置换密码解密的通用思路。",
+      "answer": "求出加密置换的逆置换；按逆置换恢复每个位置；最后按分组拼接明文。",
+      "explanation": "真题回忆出现过逆置换解密，关键是先求逆再重排。",
+      "pitfall": "不要用原置换再置换一次。"
+    },
+    {
+      "type": "short",
+      "points": 10,
+      "question": "说明 Miller-Rabin 素性检测伪代码复习时必须保留的关键步骤。",
+      "answer": "写 n-1=2^s d；随机选 a；计算 x=a^d mod n；检查 x=1 或 -1；循环平方检查是否出现 -1；否则判合数。",
+      "explanation": "伪代码题看重变量分解、循环和判断条件。",
+      "pitfall": "漏掉连续平方检查会丢主要分。"
+    },
+    {
+      "type": "short",
+      "points": 10,
+      "question": "解释为什么固定签名随机数 k 会破坏 DSA/ECDSA 安全性。",
+      "answer": "两个签名若复用 k，会让签名方程共享同一未知随机数；攻击者可由两个方程消去 k 或先求 k，再求私钥。",
+      "explanation": "这是真题回忆中的高风险点。",
+      "pitfall": "只写“随机数重要”不够，要说出线性关系。"
+    },
+    {
+      "type": "short",
+      "points": 10,
+      "question": "给出一次密码学大题的通用审题清单。",
+      "answer": "确定章节/体制；列明集合和参数；检查互素/随机/独立条件；写核心等式或流程；代入计算；回检安全性结论。",
+      "explanation": "这份清单跨古典、RSA、ECC、Hash 和随机数题都可用。",
+      "pitfall": "临场跳步比不会公式更常见。"
+    },
+    {
+      "type": "short",
+      "points": 10,
+      "question": "从线性/差分分析角度说明为什么分组密码需要多轮扩散。",
+      "answer": "单轮结构可能保留明显偏差或高概率差分；多轮扩散让输入差异影响更多比特，使可利用统计规律迅速降低。",
+      "explanation": "答案要同时提到攻击利用的规律和多轮设计的防御目标。",
+      "pitfall": "不要只说“更复杂所以更安全”。"
+    },
+    {
+      "type": "short",
+      "points": 10,
+      "question": "比较完善保密性、语义安全和不可区分性在复习中的定位。",
+      "answer": "完善保密性是信息论安全，要求后验不变；语义安全/不可区分性通常是计算安全语言，限制多项式时间攻击者。",
+      "explanation": "这是概念辨析题的典型写法。",
+      "pitfall": "不能把三者都简单写成“看不懂密文”。"
+    }
+  ]
+}

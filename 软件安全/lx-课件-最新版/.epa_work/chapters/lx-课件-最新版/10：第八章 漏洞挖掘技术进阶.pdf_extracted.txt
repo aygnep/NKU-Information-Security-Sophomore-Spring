@@ -1,0 +1,2230 @@
+# 10：第八章 漏洞挖掘技术进阶.pdf
+共 65 页
+
+
+## 第 1 页
+软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期
+
+### 表格 1
+
+|  |
+|---|
+| 软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期 |
+
+## 第 2 页
+2
+
+## 第 3 页
+3
+https://zhuanlan.zhihu.com/p/350410036
+
+### 表格 1
+
+|  |
+|---|
+| 3
+https://zhuanlan.zhihu.com/p/350410036 |
+
+## 第 4 页
+第八章 漏洞挖掘技术进阶
+q知识点一：程序切片技术
+q知识点二：程序切片方法
+q知识点三：程序插桩技术
+q知识点四：消息Hook技术
+q知识点五：API Hook技术
+
+### 表格 1
+
+|  |
+|---|
+| 第八章 漏洞挖掘技术进阶
+q知识点一：程序切片技术
+q知识点二：程序切片方法
+q知识点三：程序插桩技术
+q知识点四：消息Hook技术
+q知识点五：API Hook技术 |
+
+## 第 5 页
+知识点一
+程序切片技术
+
+### 表格 1
+
+|  |
+|---|
+| 知识点一
+程序切片技术 |
+
+## 第 6 页
+（ ）程序切片定义
+1
+程序切片旨在从程序中提取满足一定约束条件的代码片段（对指定变量施加影响的代码指令，
+或者指定变量所影响的代码片段），是一种重要的程序分解技术。
+程序切片可以从大规模程序中精确定位分析员所
+关心的代码片段，有效缓解程序规模日益增长带
+来的分析效率难以同步提高的问题。比如，在漏
+洞挖掘中，我们可以只关注可执行文件或者源代
+码某一行敏感函数调用相关的代码片段，来分析
+是否存在缓冲区溢出漏洞等。
+6
+
+### 表格 1
+
+|  |
+|---|
+| （ ）程序切片定义
+1
+程序切片旨在从程序中提取满足一定约束条件的代码片段（对指定变量施加影响的代码指令，
+或者指定变量所影响的代码片段），是一种重要的程序分解技术。
+程序切片可以从大规模程序中精确定位分析员所
+关心的代码片段，有效缓解程序规模日益增长带
+来的分析效率难以同步提高的问题。比如，在漏
+洞挖掘中，我们可以只关注可执行文件或者源代
+码某一行敏感函数调用相关的代码片段，来分析
+是否存在缓冲区溢出漏洞等。
+6 |
+
+## 第 7 页
+（ ）程序切片定义
+1
+定义(Mark Weise博士，1979年)：给定一个切片准则 C=(N, V)，其中N表示程序P中的指令，
+V表示变量集，程序P关于C的映射即为程序切片。
+换句话说，一个程序切片是由程序中的一些语句和判定表达式组成的集合。
+根据计算方向的不同，程序切片
+可以分为前向切片和后向切片。
+前向切片的计算方向和程序的运
+行方向是一致的。
+7
+
+### 表格 1
+
+|  |
+|---|
+| （ ）程序切片定义
+1
+定义(Mark Weise博士，1979年)：给定一个切片准则 C=(N, V)，其中N表示程序P中的指令，
+V表示变量集，程序P关于C的映射即为程序切片。
+换句话说，一个程序切片是由程序中的一些语句和判定表达式组成的集合。
+根据计算方向的不同，程序切片
+可以分为前向切片和后向切片。
+前向切片的计算方向和程序的运
+行方向是一致的。
+7 |
+
+## 第 8 页
+1 x:=read(x); x:=read(x); x:=read(x);
+2 y:=read(y); y:=read(y); y:=read(y);
+3 z:=read(z); z:=read(z); z:=read(z);
+4 z:=x+y+z; z:=x+y+z; z:=x+y+z;
+5 if(z==0) if(z==0) if(z==0)
+6 begin begin begin
+7 b:=z+x; b:=z+x; b:=z+x;
+8 end end end
+9 if(z==1) if(z==1) if(z==1)
+10 begin begin begin
+11 a:=z+y; a:=z+y; a:=z+y;
+前向切片包含了指令
+{4, 5, 7, 9, 11, 13}
+12 end end end
+13 output(a); output(a); output(a);
+8
+
+### 表格 1
+
+|  |
+|---|
+| 1 x:=read(x); x:=read(x); x:=read(x);
+2 y:=read(y); y:=read(y); y:=read(y);
+3 z:=read(z); z:=read(z); z:=read(z);
+4 z:=x+y+z; z:=x+y+z; z:=x+y+z;
+5 if(z==0) if(z==0) if(z==0)
+6 begin begin begin
+7 b:=z+x; b:=z+x; b:=z+x;
+8 end end end
+9 if(z==1) if(z==1) if(z==1)
+10 begin begin begin
+11 a:=z+y; a:=z+y; a:=z+y;
+前向切片包含了指令
+{4, 5, 7, 9, 11, 13}
+12 end end end
+13 output(a); output(a); output(a);
+8 |
+
+### 表格 2
+
+| 1 | x:=read(x); | x:=read(x); |  | x:=read(x); |
+|---|---|---|---|---|
+| 2 | y:=read(y); | y:=read(y); |  | y:=read(y); |
+| 3 | z:=read(z); | z:=read(z); |  | z:=read(z); |
+| 4 | z:=x+y+z; | z:=x+y+z; |  | z:=x+y+z; |
+| 5 | if(z==0) | if(z==0) |  | if(z==0) |
+| 6 | begin | begin |  | begin |
+| 7 | b:=z+x; | b:=z+x; |  | b:=z+x; |
+| 8 | end | end |  | end |
+| 9 | if(z==1) | if(z==1) |  | if(z==1) |
+| 10 | begin | begin |  | begin |
+| 11 | a:=z+y; | a:=z+y;
+前向切片包含了指令 |  | a:=z+y; |
+| 12 | end | {4, 5, 7, 9, 11, 13}
+end |  | end |
+| 13 | output(a); | output(a);
+8 |  | output(a); |
+
+## 第 9 页
+（ ）控制流图
+2
+控制流图（Control Flow Graph，简称CFG）也叫控制流程图，是一个过程或程序的抽象表现，
+代表了一个程序执行过程中会遍历到的所有路径。
+控制流图：一个程序的控制流图
+CFG可以表示为一个四元组，形如G
+= (V, E, s, e)，其中V表示变量
+的集合，E表示表示边的集合，s表
+示控制流图的入口，e表示控制流
+图的出口。
+程序中的每一条指令都映射为CFG
+上的一个结点，具有控制依赖关系
+的结点之间用一条边连接。
+9
+
+### 表格 1
+
+|  |
+|---|
+| （ ）控制流图
+2
+控制流图（Control Flow Graph，简称CFG）也叫控制流程图，是一个过程或程序的抽象表现，
+代表了一个程序执行过程中会遍历到的所有路径。
+控制流图：一个程序的控制流图
+CFG可以表示为一个四元组，形如G
+= (V, E, s, e)，其中V表示变量
+的集合，E表示表示边的集合，s表
+示控制流图的入口，e表示控制流
+图的出口。
+程序中的每一条指令都映射为CFG
+上的一个结点，具有控制依赖关系
+的结点之间用一条边连接。
+9 |
+
+## 第 10 页
+程序中的控制依赖关系有
+两种来源：
+p（1）程序上下文；
+p（2）控制指令。
+控制指令对应了分支结构或
+循环结构，结构里面的所有
+指令对结构入口的控制指令
+存在控制依赖关系。如果一
+条指令不在分支结构或循环
+结构里面，则该指令依赖于
+程序的入口。
+10
+
+### 表格 1
+
+|  |
+|---|
+| 程序中的控制依赖关系有
+两种来源：
+p（1）程序上下文；
+p（2）控制指令。
+控制指令对应了分支结构或
+循环结构，结构里面的所有
+指令对结构入口的控制指令
+存在控制依赖关系。如果一
+条指令不在分支结构或循环
+结构里面，则该指令依赖于
+程序的入口。
+10 |
+
+## 第 11 页
+（ ）程序依赖图
+3
+程序依赖图：程序依赖图（Program Dependence Graph，PDG）可以表示为一个五元组，
+形如G = (V, DDE, CDE, s, e)，其中V表示变量的集合，DDE表示数据依赖边的集合，
+CDE表示控制依赖边的集合，每条边连接了图中的两个结点，程序中的每一条指令都映射为
+PDG上的一个结点。s表示程序依赖图的入口结点，e表示程序依赖图的出口结点。
+p 控制依赖：表示两个基本块在程
+序流程上存在的依赖关系。
+p 数据依赖：表示程序中引用某变
+量的基本块（或者语句）对定义
+该变量的基本块的依赖，即是一
+种“定义-引用”依赖关系。
+11
+
+### 表格 1
+
+|  |
+|---|
+| （ ）程序依赖图
+3
+程序依赖图：程序依赖图（Program Dependence Graph，PDG）可以表示为一个五元组，
+形如G = (V, DDE, CDE, s, e)，其中V表示变量的集合，DDE表示数据依赖边的集合，
+CDE表示控制依赖边的集合，每条边连接了图中的两个结点，程序中的每一条指令都映射为
+PDG上的一个结点。s表示程序依赖图的入口结点，e表示程序依赖图的出口结点。
+p 控制依赖：表示两个基本块在程
+序流程上存在的依赖关系。
+p 数据依赖：表示程序中引用某变
+量的基本块（或者语句）对定义
+该变量的基本块的依赖，即是一
+种“定义-引用”依赖关系。
+11 |
+
+## 第 12 页
+控制流图结点之间的边只反映出了程序指令之间的部分控制依赖关系。
+程序依赖图PDG需要将一个函数中所有的数据依赖和控制依赖关系遍历出来。
+12
+
+### 表格 1
+
+|  |
+|---|
+| 控制流图结点之间的边只反映出了程序指令之间的部分控制依赖关系。
+程序依赖图PDG需要将一个函数中所有的数据依赖和控制依赖关系遍历出来。
+12 |
+
+## 第 13 页
+（ ）系统依赖图
+4
+系统依赖图（System Dependence Graph，SDG）：可
+以表示为一个七元组，形如G = (V,DDE, CDE, CE,
+TDE, s, e)，其中V变量的集合，DDE表示数据依赖边
+的集合，CDE表示控制依赖边的集合，CE表示函数调用
+边，TDE表示参数传递造成的传递依赖边的集合，结点
+s表示系统依赖图的入口结点，结点e表示系统依赖图
+的出口结点。
+SDG在PDG的基础上进行了扩充，系统依赖图中加入了
+对函数调用的处理。
+13
+
+### 表格 1
+
+|  |
+|---|
+| （ ）系统依赖图
+4
+系统依赖图（System Dependence Graph，SDG）：可
+以表示为一个七元组，形如G = (V,DDE, CDE, CE,
+TDE, s, e)，其中V变量的集合，DDE表示数据依赖边
+的集合，CDE表示控制依赖边的集合，CE表示函数调用
+边，TDE表示参数传递造成的传递依赖边的集合，结点
+s表示系统依赖图的入口结点，结点e表示系统依赖图
+的出口结点。
+SDG在PDG的基础上进行了扩充，系统依赖图中加入了
+对函数调用的处理。
+13 |
+
+## 第 14 页
+知识点二
+程序切片方法
+
+### 表格 1
+
+|  |
+|---|
+| 知识点二
+程序切片方法 |
+
+## 第 15 页
+（ ）工作原理
+1
+p 在实际的程序调试过程中，通常程序员只关注程序的部分行为。
+切片准则包含两个要素，即切片目标变量（如变量z），以及开始切片的代码位置
+（如z所在的代码位置：第12行）。严格来说，程序P的切片准则是二元组<n,V>，
+其中n是程序中一条语句的编号，V是切片所关注的变量集合，该集合是P中变量的一个子集。
+p 切片语句可以利用数据依赖和控制依赖分析方法来获取。
+15
+
+### 表格 1
+
+|  |
+|---|
+| （ ）工作原理
+1
+p 在实际的程序调试过程中，通常程序员只关注程序的部分行为。
+切片准则包含两个要素，即切片目标变量（如变量z），以及开始切片的代码位置
+（如z所在的代码位置：第12行）。严格来说，程序P的切片准则是二元组<n,V>，
+其中n是程序中一条语句的编号，V是切片所关注的变量集合，该集合是P中变量的一个子集。
+p 切片语句可以利用数据依赖和控制依赖分析方法来获取。
+15 |
+
+## 第 16 页
+1： int main(){
+关于<12，{z}>的后向切片
+2： int x,y,z;
+数据依赖：10和4
+3： int i=0;
+控制依赖：6和7
+4： z=0;
+（6的数据依赖 3）
+5： y=getchar();
+切片：3 4 6 7 9 10
+6： for(;i<100;i++)
+7： if(i%2==1)
+关于<11，{x}>的后向切片
+8： x+=y*i;
+数据依赖：8~
+9： else
+（8的数据依赖 5 3）
+10： z+=1;
+控制依赖：6和7
+11： printf(“%d\n”,x);
+12： printf(“%d\n”,z); （6的数据依赖 3）
+13： } 切片：3 5 6 7 8
+16
+
+### 表格 1
+
+|  |
+|---|
+| 1： int main(){
+关于<12，{z}>的后向切片
+2： int x,y,z;
+数据依赖：10和4
+3： int i=0;
+控制依赖：6和7
+4： z=0;
+（6的数据依赖 3）
+5： y=getchar();
+切片：3 4 6 7 9 10
+6： for(;i<100;i++)
+7： if(i%2==1)
+关于<11，{x}>的后向切片
+8： x+=y*i;
+数据依赖：8~
+9： else
+（8的数据依赖 5 3）
+10： z+=1;
+控制依赖：6和7
+11： printf(“%d\n”,x);
+12： printf(“%d\n”,z); （6的数据依赖 3）
+13： } 切片：3 5 6 7 8
+16 |
+
+### 表格 2
+
+| 1： | int main(){ |
+|---|---|
+| 2： | int x,y,z; |
+| 3： | int i=0; |
+| 4： | z=0; |
+| 5： | y=getchar(); |
+| 6： | for(;i<100;i++) |
+| 7： | if(i%2==1) |
+| 8： | x+=y*i; |
+| 9： | else |
+| 10： | z+=1; |
+| 11： | printf(“%d\n”,x); |
+| 12： | printf(“%d\n”,z); |
+| 13： | } |
+
+## 第 17 页
+程序切片通常包括3个步骤：程序依赖关系提取、切片规则制定和切片生成。
+p 程序依赖关系提取主要是从程序中提取各类消息，包括控制流和数据流信息，形成程序依赖图。
+p 切片规则制定主要是依据具体的程序分析需求设计切片准则。
+p 切片生成则主要是依据前述的切片准则选择相应的程序切片方法，然后对第一步中提取的依赖关系
+进行分析处理，从而生成程序切片。
+17
+
+### 表格 1
+
+|  |
+|---|
+| 程序切片通常包括3个步骤：程序依赖关系提取、切片规则制定和切片生成。
+p 程序依赖关系提取主要是从程序中提取各类消息，包括控制流和数据流信息，形成程序依赖图。
+p 切片规则制定主要是依据具体的程序分析需求设计切片准则。
+p 切片生成则主要是依据前述的切片准则选择相应的程序切片方法，然后对第一步中提取的依赖关系
+进行分析处理，从而生成程序切片。
+17 |
+
+## 第 18 页
+（ ）图可达算法
+2
+p 程序切片技术有多种计算方法，例如：数据流方程算法、图可达性算法、基于波动图的切片算法、基
+于信息流关系的切片算法等。其中，最常用和最主流的算法是数据流方程算法与图可达性算法。
+p 图可达性算法根据程序建模的不同分为许多子类，最常用的包括基于程序依赖图的图可达性算法和基
+于系统依赖图的图可达性算法。
+p 在程序依赖图PDG中，具有直接依赖关系和间接依赖关系的结点都用一条边连结，因此基于PDG的图可
+达性切片算法只需从指定结点遍历每一个具有依赖关系的结点即可，计算过程比较简单直观。
+18
+
+### 表格 1
+
+|  |
+|---|
+| （ ）图可达算法
+2
+p 程序切片技术有多种计算方法，例如：数据流方程算法、图可达性算法、基于波动图的切片算法、基
+于信息流关系的切片算法等。其中，最常用和最主流的算法是数据流方程算法与图可达性算法。
+p 图可达性算法根据程序建模的不同分为许多子类，最常用的包括基于程序依赖图的图可达性算法和基
+于系统依赖图的图可达性算法。
+p 在程序依赖图PDG中，具有直接依赖关系和间接依赖关系的结点都用一条边连结，因此基于PDG的图可
+达性切片算法只需从指定结点遍历每一个具有依赖关系的结点即可，计算过程比较简单直观。
+18 |
+
+## 第 19 页
+（ ）图可达算法
+2
+将基于PDG的图可达性切片过程记为PDGSlice，它的详细步骤如下：
+p 输入：结点Node
+p 输出：结点集VisitedNodes
+p 步骤1：判断Node是否在结点集VisitedNodes，结果为是，则return；结果为否，则进入步骤2；
+p 步骤2：将Node添加到VisitedNodes中；
+p 步骤3：在程序依赖图中遍历Node依赖的结点，得到结点集Pred；
+p 步骤4：对于每一个pred∈Pred，迭代调用PDGSlice(pred)。
+19
+
+### 表格 1
+
+|  |
+|---|
+| （ ）图可达算法
+2
+将基于PDG的图可达性切片过程记为PDGSlice，它的详细步骤如下：
+p 输入：结点Node
+p 输出：结点集VisitedNodes
+p 步骤1：判断Node是否在结点集VisitedNodes，结果为是，则return；结果为否，则进入步骤2；
+p 步骤2：将Node添加到VisitedNodes中；
+p 步骤3：在程序依赖图中遍历Node依赖的结点，得到结点集Pred；
+p 步骤4：对于每一个pred∈Pred，迭代调用PDGSlice(pred)。
+19 |
+
+## 第 20 页
+当前节点 前驱节点 VisitedNodes
+S7 { S0，S1，S4 } Ø
+S4 { S1，S2，S3，S4，S5 } { S7 }
+切片准则
+S5 { S3，S5 } { S4，S7 }
+C=(S7, sum)
+S3 { S0，S2，S5 } { S4，S5，S7 }
+S2 { S0 } { S3，S4，S5，S7 } 后向
+S0 - { S2，S3，S4，S5，S7 }
+S1 { S0 } { S0，S2，S3，S4，S5，S7 }
+{ S0，S1, S2，S3，S4，S5，S7 }
+20
+
+### 表格 1
+
+|  |
+|---|
+| 当前节点 前驱节点 VisitedNodes
+S7 { S0，S1，S4 } Ø
+S4 { S1，S2，S3，S4，S5 } { S7 }
+切片准则
+S5 { S3，S5 } { S4，S7 }
+C=(S7, sum)
+S3 { S0，S2，S5 } { S4，S5，S7 }
+S2 { S0 } { S3，S4，S5，S7 } 后向
+S0 - { S2，S3，S4，S5，S7 }
+S1 { S0 } { S0，S2，S3，S4，S5，S7 }
+{ S0，S1, S2，S3，S4，S5，S7 }
+20 |
+
+### 表格 2
+
+| 当前节点 | 前驱节点 | VisitedNodes |
+|---|---|---|
+| S7 | { S0，S1，S4 } | Ø |
+| S4 | { S1，S2，S3，S4，S5 } | { S7 } |
+| S5 | { S3，S5 } | { S4，S7 } |
+| S3 | { S0，S2，S5 } | { S4，S5，S7 } |
+| S2 | { S0 } | { S3，S4，S5，S7 } |
+| S0 | - | { S2，S3，S4，S5，S7 } |
+| S1 | { S0 } | { S0，S2，S3，S4，S5，S7 } |
+|  |  | { S0，S1, S2，S3，S4，S5，S7 } |
+
+## 第 21 页
+（ ）动态切片
+3
+p 从切片角度，切片分为静态程序切片、动态程序切片和条件切片等。
+p 由于静态切片中包含了到达兴趣点的所有可能路径，而对于程序的某一次特定执行，
+其中的许多路径实际上是不会被执行的。
+p 动态切片需要考虑程序的特定输入，切片准则是一个三元组(N, V, I)，其中 N 是指
+令集合，V 是变量集合，I 是输入集合。
+21
+
+### 表格 1
+
+|  |
+|---|
+| （ ）动态切片
+3
+p 从切片角度，切片分为静态程序切片、动态程序切片和条件切片等。
+p 由于静态切片中包含了到达兴趣点的所有可能路径，而对于程序的某一次特定执行，
+其中的许多路径实际上是不会被执行的。
+p 动态切片需要考虑程序的特定输入，切片准则是一个三元组(N, V, I)，其中 N 是指
+令集合，V 是变量集合，I 是输入集合。
+21 |
+
+## 第 22 页
+1 x:=read(x); x:=read(x);
+2 y:=read(y); y:=read(y);
+3 z:=read(z); z:=read(z);
+4 z:=x+y+z; z:=x+y+z;
+5 if(z==0) if(z==0)
+6 begin begin
+7 b:=z+x; b:=z+x;
+8 end end
+9 if(z==1) if(z==1)
+10 begin begin
+11 a:=z+y; a:=z+y;
+12 end end
+13 output(a); output(a);
+C1=(13, a, x=1, y=1，z=0) C2=(13, a, x=0, y=1, z=0)
+22
+
+### 表格 1
+
+|  |
+|---|
+| 1 x:=read(x); x:=read(x);
+2 y:=read(y); y:=read(y);
+3 z:=read(z); z:=read(z);
+4 z:=x+y+z; z:=x+y+z;
+5 if(z==0) if(z==0)
+6 begin begin
+7 b:=z+x; b:=z+x;
+8 end end
+9 if(z==1) if(z==1)
+10 begin begin
+11 a:=z+y; a:=z+y;
+12 end end
+13 output(a); output(a);
+C1=(13, a, x=1, y=1，z=0) C2=(13, a, x=0, y=1, z=0)
+22 |
+
+### 表格 2
+
+| 1 | x:=read(x); | x:=read(x); |  |
+|---|---|---|---|
+|  |  | x:=read(x); |  |
+| 2 | y:=read(y); | y:=read(y); |  |
+| 3 | z:=read(z); | z:=read(z); |  |
+| 4 | z:=x+y+z; | z:=x+y+z; |  |
+| 5 | if(z==0) |  |  |
+| 6 | begin | begin |  |
+| 7 | b:=z+x; | b:=z+x; |  |
+| 8 | end | end |  |
+| 9 | if(z==1) | if(z==1) |  |
+|  |  | if(z==1) |  |
+| 10 | begin | begin |  |
+| 11 | a:=z+y; | a:=z+y; |  |
+| 12 | end | end |  |
+| 13 | output(a); | output(a); |  |
+|  | output(a); |  |  |
+|  |  |  |  |
+
+## 第 23 页
+（ ）动态切片
+3
+p 动态切片可以看做静态切片的子集
+p 当图可达算法应用到动态切片中，可以通过裁
+剪程序依赖图来实现
+p 条件切片的切片准则也是一个三元组，形为C
+= (N, V, 𝐹V)，其中 N 和 V 的含义同静态准
+则相同，𝐹V是 V 中变量的逻辑约束。
+p 静态切片和动态切片可以看做条件切片的两个
+特例：当𝐹V中的约束条件为空时，得到的切片
+是静态切片；当𝐹V中的约束固定为某一特定条
+件时，得到的切片是动态切片。
+23
+
+### 表格 1
+
+|  |
+|---|
+| （ ）动态切片
+3
+p 动态切片可以看做静态切片的子集
+p 当图可达算法应用到动态切片中，可以通过裁
+剪程序依赖图来实现
+p 条件切片的切片准则也是一个三元组，形为C
+= (N, V, 𝐹V)，其中 N 和 V 的含义同静态准
+则相同，𝐹V是 V 中变量的逻辑约束。
+p 静态切片和动态切片可以看做条件切片的两个
+特例：当𝐹V中的约束条件为空时，得到的切片
+是静态切片；当𝐹V中的约束固定为某一特定条
+件时，得到的切片是动态切片。
+23 |
+
+## 第 24 页
+课堂练习 （单选题 分）
+1 - 1
+Ø 考虑程序特定输入的切片方法是？
+静态切片
+A
+动态切片
+B
+前向切片
+C
+后向切片
+D
+24
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+1 - 1
+Ø 考虑程序特定输入的切片方法是？
+静态切片
+A
+动态切片
+B
+前向切片
+C
+后向切片
+D
+24 |
+
+## 第 25 页
+知识点三
+程序插桩技术
+
+### 表格 1
+
+|  |
+|---|
+| 知识点三
+程序插桩技术 |
+
+## 第 26 页
+（ ）插桩概念
+1
+程序插桩，是借助往被测程序中插
+入操作，来实现测试目的的方法。
+简单的说，插桩就是在代码中插入
+一段我们自定义的代码，它的目的
+在于通过我们插入程序中的自定义
+的代码，得到期望得到的信息，比
+如程序的控制流和数据流信息，以
+此来实现测试或者其他目的。
+p 最简单的插桩是在程序中插入输
+出语句，以监测变量的取值或者
+状态是否符合预期。这种插桩手
+段在服务类应用程序、基于日志
+的程序调错等。
+p 断言是一种特殊的插桩，是在程
+序的特定部位插入语句来检查变
+量的特性。
+26
+
+### 表格 1
+
+|  |
+|---|
+| （ ）插桩概念
+1
+程序插桩，是借助往被测程序中插
+入操作，来实现测试目的的方法。
+简单的说，插桩就是在代码中插入
+一段我们自定义的代码，它的目的
+在于通过我们插入程序中的自定义
+的代码，得到期望得到的信息，比
+如程序的控制流和数据流信息，以
+此来实现测试或者其他目的。
+p 最简单的插桩是在程序中插入输
+出语句，以监测变量的取值或者
+状态是否符合预期。这种插桩手
+段在服务类应用程序、基于日志
+的程序调错等。
+p 断言是一种特殊的插桩，是在程
+序的特定部位插入语句来检查变
+量的特性。
+26 |
+
+## 第 27 页
+（ ）插桩分类
+2
+p 源代码插桩是指在被测程序运行之
+前，通过自动化工具或者程序员手动
+在需要收集信息的地方插入探针，之
+后重新编译运行被测程序。
+p 静态二进制插桩和源代码插桩类似，
+都是在程序运行之前插入探针，与源
+代码插桩不同是静态二进制插桩直接
+对程序编译之后的二进制机器码进行
+插桩。编写难度更大、可移植性更
+差。
+p 动态二进制插桩在程序运行时，直接
+接管被测程序并且截获其二进制指令
+并插入探针。插桩程序难度更大，程
+序运行开销也越大。
+27
+
+### 表格 1
+
+|  |
+|---|
+| （ ）插桩分类
+2
+p 源代码插桩是指在被测程序运行之
+前，通过自动化工具或者程序员手动
+在需要收集信息的地方插入探针，之
+后重新编译运行被测程序。
+p 静态二进制插桩和源代码插桩类似，
+都是在程序运行之前插入探针，与源
+代码插桩不同是静态二进制插桩直接
+对程序编译之后的二进制机器码进行
+插桩。编写难度更大、可移植性更
+差。
+p 动态二进制插桩在程序运行时，直接
+接管被测程序并且截获其二进制指令
+并插入探针。插桩程序难度更大，程
+序运行开销也越大。
+27 |
+
+## 第 28 页
+（ ） 插桩示例
+3 Pin
+p动态二进制插桩技术被广泛的用在各
+个领域。为了解决动态二进制插桩程
+序编写难度大、抽象层次低的缺点，
+提高代码的重用性，人们开发了许多
+动态二进制插桩框架。
+pPin是Intel公司开发的动态二进制插
+桩框架，支持IA-32和x86-64指令集
+架构，支持windows和linux。
+pPin可以监控程序的每一步执行，提
+供了丰富的API，可以在二进制程序
+程序运行过程中插入各种函数，比如
+说我们要统计一个程序执行了多少条
+指令，每条指令的地址等信息。
+28
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 插桩示例
+3 Pin
+p动态二进制插桩技术被广泛的用在各
+个领域。为了解决动态二进制插桩程
+序编写难度大、抽象层次低的缺点，
+提高代码的重用性，人们开发了许多
+动态二进制插桩框架。
+pPin是Intel公司开发的动态二进制插
+桩框架，支持IA-32和x86-64指令集
+架构，支持windows和linux。
+pPin可以监控程序的每一步执行，提
+供了丰富的API，可以在二进制程序
+程序运行过程中插入各种函数，比如
+说我们要统计一个程序执行了多少条
+指令，每条指令的地址等信息。
+28 |
+
+## 第 29 页
+安装及使用
+Pin
+解压下载的Windows版本的Pin压缩包，整体文件夹结构如下所示。
+p 文件夹ia32和intel64包含了英特尔不同体系架构下的相关库和可执行文件，文件夹doc包含
+了Pin相关的用户手册、API文档等，而文件夹source\tools里包含了大量的PinTool。
+p Pintool。Pin通过已经定义的tools或者自己开发的tool来完成对目标程序的插桩。通常，
+PinTool以动态链接库方式使用，即Linux下是.so文件，而Windows下是.dll文件。
+29
+
+### 表格 1
+
+|  |
+|---|
+| 安装及使用
+Pin
+解压下载的Windows版本的Pin压缩包，整体文件夹结构如下所示。
+p 文件夹ia32和intel64包含了英特尔不同体系架构下的相关库和可执行文件，文件夹doc包含
+了Pin相关的用户手册、API文档等，而文件夹source\tools里包含了大量的PinTool。
+p Pintool。Pin通过已经定义的tools或者自己开发的tool来完成对目标程序的插桩。通常，
+PinTool以动态链接库方式使用，即Linux下是.so文件，而Windows下是.dll文件。
+29 |
+
+## 第 30 页
+用法
+Pin
+举例，在Linux下使用如下命令来进行动态插桩，并得到输出信息文件：
+$ ./pin -t ./source/tools/…/obj-intel64/xxxx.so -- TargetApp args
+这里的xxxx.so指代所要使用的Pintool，如inscount0.so，“--”之后要输入需
+要运行的目标程序（TargetApp）和其相关参数（args）。默认输出结果将保存到
+xxxx.out，也可以使用在Pintool中实现函数KnobOutputFile后通过toolargs：-
+o filepath指定。
+30
+
+### 表格 1
+
+|  |
+|---|
+| 用法
+Pin
+举例，在Linux下使用如下命令来进行动态插桩，并得到输出信息文件：
+$ ./pin -t ./source/tools/…/obj-intel64/xxxx.so -- TargetApp args
+这里的xxxx.so指代所要使用的Pintool，如inscount0.so，“--”之后要输入需
+要运行的目标程序（TargetApp）和其相关参数（args）。默认输出结果将保存到
+xxxx.out，也可以使用在Pintool中实现函数KnobOutputFile后通过toolargs：-
+o filepath指定。
+30 |
+
+## 第 31 页
+使用
+Pintool
+在Pin的安装文件里，在source\tools里已经定义了大量PinTool，可以编译后直接使用，
+也可以自己开发自己的定制的PinTool来完成特定的插桩任务。
+（1）Linux下编译现有Pintool
+p Linux PinTool编译在Linux下，可以使用通过以
+下命令可以对所有Pintool进行编译：
+$ cd source/tools/ManualExamples
+$ make all TARGET=intel64
+p 也可以指定某个具体的Pintool工具，如
+inscount0：
+$ cd source/tools/ManualExamples
+$ make inscount0.test TARGET=intel64
+31
+
+### 表格 1
+
+|  |
+|---|
+| 使用
+Pintool
+在Pin的安装文件里，在source\tools里已经定义了大量PinTool，可以编译后直接使用，
+也可以自己开发自己的定制的PinTool来完成特定的插桩任务。
+（1）Linux下编译现有Pintool
+p Linux PinTool编译在Linux下，可以使用通过以
+下命令可以对所有Pintool进行编译：
+$ cd source/tools/ManualExamples
+$ make all TARGET=intel64
+p 也可以指定某个具体的Pintool工具，如
+inscount0：
+$ cd source/tools/ManualExamples
+$ make inscount0.test TARGET=intel64
+31 |
+
+## 第 32 页
+使用
+Pintool
+在pin\source\tools\ManualExamples里，已经定了好了很多PinTool，
+这些常用的Pintool功能介绍如下表所示：
+Pintool 功能说明
+inscount 统计执行的指令数量
+itrace 记录执行指令的eip
+malloctrace 记录malloc和free的调用情况
+pinatracce 记录读取内存的位置和值
+proccount 统计Procedure的信息，包括名称、镜像、地址、指令数
+w_mallocttace 记录PtlAllocateHeap的调用情况
+32
+
+### 表格 1
+
+|  |
+|---|
+| 使用
+Pintool
+在pin\source\tools\ManualExamples里，已经定了好了很多PinTool，
+这些常用的Pintool功能介绍如下表所示：
+Pintool 功能说明
+inscount 统计执行的指令数量
+itrace 记录执行指令的eip
+malloctrace 记录malloc和free的调用情况
+pinatracce 记录读取内存的位置和值
+proccount 统计Procedure的信息，包括名称、镜像、地址、指令数
+w_mallocttace 记录PtlAllocateHeap的调用情况
+32 |
+
+### 表格 2
+
+| Pintool | 功能说明 |
+|---|---|
+| inscount | 统计执行的指令数量 |
+| itrace | 记录执行指令的eip |
+| malloctrace | 记录malloc和free的调用情况 |
+| pinatracce | 记录读取内存的位置和值 |
+| proccount | 统计Procedure的信息，包括名称、镜像、地址、指令数 |
+| w_mallocttace | 记录PtlAllocateHeap的调用情况 |
+
+## 第 33 页
+使用
+Pintool
+（2）Inscount插桩示例
+首先，进入source/tools/ManualExamples，对inscount0.cpp进行编译来产生其对应的动态链接库，
+所使用的命令为：make inscount0.test TARGET=intel64。
+33
+
+### 表格 1
+
+|  |
+|---|
+| 使用
+Pintool
+（2）Inscount插桩示例
+首先，进入source/tools/ManualExamples，对inscount0.cpp进行编译来产生其对应的动态链接库，
+所使用的命令为：make inscount0.test TARGET=intel64。
+33 |
+
+## 第 34 页
+使用
+Pintool
+编写一个简单的控制台命令程序FirstC.c，并进行测试。
+#include <stdio.h>
+void main() {
+printf("hello world!");
+}
+在Linux下编译c文件的命令为: gcc –o First FirstC.c。
+然后，对First可执行程序进行程序插桩的Pin命令为：
+./pin -t ./source/tools/ManualExamples/obj-intel64/inscount0.so -- ../testCPP/First
+在pin-3.18路径下增加了一个输出文件inscount.out，文件内容如下：“Count 192994”，即对指令数进行了插桩
+34
+
+### 表格 1
+
+|  |
+|---|
+| 使用
+Pintool
+编写一个简单的控制台命令程序FirstC.c，并进行测试。
+#include <stdio.h>
+void main() {
+printf("hello world!");
+}
+在Linux下编译c文件的命令为: gcc –o First FirstC.c。
+然后，对First可执行程序进行程序插桩的Pin命令为：
+./pin -t ./source/tools/ManualExamples/obj-intel64/inscount0.so -- ../testCPP/First
+在pin-3.18路径下增加了一个输出文件inscount.out，文件内容如下：“Count 192994”，即对指令数进行了插桩
+34 |
+
+## 第 35 页
+基本用法
+Pintool
+（1）插桩框架：打开inscout0.cpp
+ofstream OutFile;
+static UINT64 icount = 0; // 静态变量，保存运行的指令数的计数
+VOID docount() { icount++; } //这个函数在每条指令执行以前被调用
+VOID Instruction(INS ins, VOID *v) { //Pin工具每次遇到一个新指令都会调用该函数
+//在每个指令之前插入一个函数docount的调用，没有任何参数
+INS_InsertCall(ins, IPOINT_BEFORE, (AFUNPTR) docount, IARG_END);
+}
+//指定输出文件为inscount.out
+KNOB <string> KnobOutputFile(KNOB_MODE_WRITEONCE, "pintool", "o", "inscount.out", "specify output file name");
+//当应用退出的时候调用本函数
+VOID Fini(INT32 code, VOID *v) {
+OutFile.setf(ios::showbase);
+OutFile << "Count " << icount << endl;
+OutFile.close();
+35
+}
+
+### 表格 1
+
+|  |
+|---|
+| 基本用法
+Pintool
+（1）插桩框架：打开inscout0.cpp
+ofstream OutFile;
+static UINT64 icount = 0; // 静态变量，保存运行的指令数的计数
+VOID docount() { icount++; } //这个函数在每条指令执行以前被调用
+VOID Instruction(INS ins, VOID *v) { //Pin工具每次遇到一个新指令都会调用该函数
+//在每个指令之前插入一个函数docount的调用，没有任何参数
+INS_InsertCall(ins, IPOINT_BEFORE, (AFUNPTR) docount, IARG_END);
+}
+//指定输出文件为inscount.out
+KNOB <string> KnobOutputFile(KNOB_MODE_WRITEONCE, "pintool", "o", "inscount.out", "specify output file name");
+//当应用退出的时候调用本函数
+VOID Fini(INT32 code, VOID *v) {
+OutFile.setf(ios::showbase);
+OutFile << "Count " << icount << endl;
+OutFile.close();
+35
+} |
+
+## 第 36 页
+基本用法
+Pintool
+（1）插桩框架：打开inscout0.cpp
+调用函数PIN_Init完成初始化
+int main(int argc, char *argv[]) {
+//初始化pin
+通过使用INS_AddInstrumentFunction注册一个
+if (PIN_Init(argc, argv)) return Usage(); 插桩函数，在原始程序的每条指令被执行前，
+都会进入Instruction这个函数中
+OutFile.open(KnobOutputFile.Value().c_str());
+//注册了一个名为Instruction的回调函数，该函数将在每条指令执行前调用
+INS_AddInstrumentFunction(Instruction, 0);
+//当应用退出的时候，注册函数Fini来进行处理
+注册退出回调函数，退出时调用该函数
+PIN_AddFiniFunction(Fini, 0);
+//启动程序
+PIN_StartProgram();
+使用函数PIN_StartProgram启动程序
+return 0;
+}
+36
+
+### 表格 1
+
+|  |
+|---|
+| 基本用法
+Pintool
+（1）插桩框架：打开inscout0.cpp
+调用函数PIN_Init完成初始化
+int main(int argc, char *argv[]) {
+//初始化pin
+通过使用INS_AddInstrumentFunction注册一个
+if (PIN_Init(argc, argv)) return Usage(); 插桩函数，在原始程序的每条指令被执行前，
+都会进入Instruction这个函数中
+OutFile.open(KnobOutputFile.Value().c_str());
+//注册了一个名为Instruction的回调函数，该函数将在每条指令执行前调用
+INS_AddInstrumentFunction(Instruction, 0);
+//当应用退出的时候，注册函数Fini来进行处理
+注册退出回调函数，退出时调用该函数
+PIN_AddFiniFunction(Fini, 0);
+//启动程序
+PIN_StartProgram();
+使用函数PIN_StartProgram启动程序
+return 0;
+}
+36 |
+
+### 表格 2
+
+| 调用函数PIN_Init完成初始化 |
+|---|
+| 通过使用INS_AddInstrumentFunction注册一个
+插桩函数，在原始程序的每条指令被执行前，
+都会进入Instruction这个函数中 |
+
+## 第 37 页
+基本用法
+Pintool
+（2）插桩模式：
+插桩粒度 API 执行时机
+指令级插桩（instruction） INS_AddInstrumentFunction 执行一条新指令
+轨迹级插桩（trace） TRACE_AddInstrumentFunction 执行一个新trace
+镜像级插桩（image） IMG_AddInstrumentFunction 加载新镜像时
+函数级插桩（routine） RTN_AddInstrumentFunction 执行一个新函数时
+在各种粒度的插装函数调用时，可以在代码中添加自己的处理函数，
+程序被加载后，在被插装的代码运行时，自己添加的函数会被调用。
+37
+
+### 表格 1
+
+|  |
+|---|
+| 基本用法
+Pintool
+（2）插桩模式：
+插桩粒度 API 执行时机
+指令级插桩（instruction） INS_AddInstrumentFunction 执行一条新指令
+轨迹级插桩（trace） TRACE_AddInstrumentFunction 执行一个新trace
+镜像级插桩（image） IMG_AddInstrumentFunction 加载新镜像时
+函数级插桩（routine） RTN_AddInstrumentFunction 执行一个新函数时
+在各种粒度的插装函数调用时，可以在代码中添加自己的处理函数，
+程序被加载后，在被插装的代码运行时，自己添加的函数会被调用。
+37 |
+
+### 表格 2
+
+| 插桩粒度 | API | 执行时机 |
+|---|---|---|
+| 指令级插桩（instruction） | INS_AddInstrumentFunction | 执行一条新指令 |
+| 轨迹级插桩（trace） | TRACE_AddInstrumentFunction | 执行一个新trace |
+| 镜像级插桩（image） | IMG_AddInstrumentFunction | 加载新镜像时 |
+| 函数级插桩（routine） | RTN_AddInstrumentFunction | 执行一个新函数时 |
+
+## 第 38 页
+基本用法
+Pintool
+（3）指令级插桩 docount的作用即是将一个全局变量加1
+指令级插桩的对象就是所有指令。很明显，inscount0.cpp这个Pintool是指令级插桩，通
+过调用INS_AddInstrumentFunction注册了一个回调函数Instruction。
+VOID Instruction(INS ins, VOID *v) {
+//在每个指令之前插入一个函数docount的调用，没有任何参数
+INS_InsertCall(ins, IPOINT_BEFORE, (AFUNPTR) docount, IARG_END);
+}
+VOID LEVEL_PINCLIENT::INS_InsertCall( INS ins, IPOINT action, AFUNPTR funptr, ...)
+// 插入相对于指令ins的funptr调用
+参数值： ins 被插桩的指令
+action 指定插桩位置，比如之前(IPOINT_BEFORE)、之后(IPOINT_AFTER)等
+funptr 插入一个funptr的调用
+... funptr的参数列表,以IARG_END结尾，查看IARG_TYPE了解细节
+38
+
+### 表格 1
+
+|  |
+|---|
+| 基本用法
+Pintool
+（3）指令级插桩 docount的作用即是将一个全局变量加1
+指令级插桩的对象就是所有指令。很明显，inscount0.cpp这个Pintool是指令级插桩，通
+过调用INS_AddInstrumentFunction注册了一个回调函数Instruction。
+VOID Instruction(INS ins, VOID *v) {
+//在每个指令之前插入一个函数docount的调用，没有任何参数
+INS_InsertCall(ins, IPOINT_BEFORE, (AFUNPTR) docount, IARG_END);
+}
+VOID LEVEL_PINCLIENT::INS_InsertCall( INS ins, IPOINT action, AFUNPTR funptr, ...)
+// 插入相对于指令ins的funptr调用
+参数值： ins 被插桩的指令
+action 指定插桩位置，比如之前(IPOINT_BEFORE)、之后(IPOINT_AFTER)等
+funptr 插入一个funptr的调用
+... funptr的参数列表,以IARG_END结尾，查看IARG_TYPE了解细节
+38 |
+
+## 第 39 页
+基本用法
+Pintool
+（3）指令级插桩
+将回调函数Instruction修改如下：
+在现在的函数中，设定了复杂的指
+VOID Instruction(INS ins, VOID *v) 令插桩条件，只有当下述条件满足
+{
+的时候才会计数：命令是mov指令、
+if (INS_Opcode(ins) == XED_ICLASS_MOV &&
+是一条内存读指令、指令的第一个
+INS_IsMemoryRead(ins) &&
+INS_OperandIsReg(ins, 0) &&
+操作数是寄存器、指令的第二个操
+INS_OperandIsMemory(ins, 1))
+作数是内存。实际上，通过组合这
+{
+icount++; 些API就可以非常精确地筛选出想要
+}
+插桩的指令了。
+}
+39
+
+### 表格 1
+
+|  |
+|---|
+| 基本用法
+Pintool
+（3）指令级插桩
+将回调函数Instruction修改如下：
+在现在的函数中，设定了复杂的指
+VOID Instruction(INS ins, VOID *v) 令插桩条件，只有当下述条件满足
+{
+的时候才会计数：命令是mov指令、
+if (INS_Opcode(ins) == XED_ICLASS_MOV &&
+是一条内存读指令、指令的第一个
+INS_IsMemoryRead(ins) &&
+INS_OperandIsReg(ins, 0) &&
+操作数是寄存器、指令的第二个操
+INS_OperandIsMemory(ins, 1))
+作数是内存。实际上，通过组合这
+{
+icount++; 些API就可以非常精确地筛选出想要
+}
+插桩的指令了。
+}
+39 |
+
+## 第 40 页
+知识点四
+消息Hook
+
+### 表格 1
+
+|  |
+|---|
+| 知识点四
+消息Hook |
+
+## 第 41 页
+（ ） 概念
+1 Hook
+Hook（钩子），是一种过滤（或叫挂钩）消息的技术。Hook的目的是过滤一些关键函数调用，在函数执行
+前，先执行自己的挂钩函数，达到监控函数调用，改变函数功能的目的。
+ü Hook技术已经被广泛应用于安全的多个领域，比
+如杀毒软件的主动防御功能，涉及到对一些敏感
+API的监控，就需要对这些API进行Hook；
+ü 窃取密码的木马病毒，为了接收键盘的输入，需
+要Hook键盘消息；
+ü 甚至是Windows系统及一些应用程序，在打补丁
+时也需要用到Hook技术。当然，Hook技术也可以
+用在软件分析和漏洞挖掘等领域。
+41
+https://www.cnblogs.com/guohai-stronger/p/11921916.html
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 概念
+1 Hook
+Hook（钩子），是一种过滤（或叫挂钩）消息的技术。Hook的目的是过滤一些关键函数调用，在函数执行
+前，先执行自己的挂钩函数，达到监控函数调用，改变函数功能的目的。
+ü Hook技术已经被广泛应用于安全的多个领域，比
+如杀毒软件的主动防御功能，涉及到对一些敏感
+API的监控，就需要对这些API进行Hook；
+ü 窃取密码的木马病毒，为了接收键盘的输入，需
+要Hook键盘消息；
+ü 甚至是Windows系统及一些应用程序，在打补丁
+时也需要用到Hook技术。当然，Hook技术也可以
+用在软件分析和漏洞挖掘等领域。
+41
+https://www.cnblogs.com/guohai-stronger/p/11921916.html |
+
+## 第 42 页
+（ ） 概念
+1 Hook
+Hook技术按照实现原理来分的话可以分为两种：
+p API HOOK：拦截Windows API；
+p 消息HOOK：拦截Windows消息。
+Hook方法很多，主要包括调试法和注入法
+42
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 概念
+1 Hook
+Hook技术按照实现原理来分的话可以分为两种：
+p API HOOK：拦截Windows API；
+p 消息HOOK：拦截Windows消息。
+Hook方法很多，主要包括调试法和注入法
+42 |
+
+## 第 43 页
+（ ）消息
+2 Hook
+Windows系统建立在事件驱动机制上，整个系统通过消息传递实现的。在Windows系统里，消息Hook就是一个
+Windows消息的拦截机制，可以拦截单个进程的消息（线程钩子），也可以拦截所有进程的消息（系统钩
+子），也可以对拦截的消息进行自定义的处理：
+ü 如果对于同一事件（如鼠标消
+息）既安装了线程钩子又安装
+了系统钩子，那么系统会自动
+先调用线程钩子，然后调用系
+统钩子。
+ü 对同一事件消息可安装多个钩
+子处理过程，这些钩子处理过
+程形成了钩子链。后加入的有
+优先控制权。
+43
+
+### 表格 1
+
+|  |
+|---|
+| （ ）消息
+2 Hook
+Windows系统建立在事件驱动机制上，整个系统通过消息传递实现的。在Windows系统里，消息Hook就是一个
+Windows消息的拦截机制，可以拦截单个进程的消息（线程钩子），也可以拦截所有进程的消息（系统钩
+子），也可以对拦截的消息进行自定义的处理：
+ü 如果对于同一事件（如鼠标消
+息）既安装了线程钩子又安装
+了系统钩子，那么系统会自动
+先调用线程钩子，然后调用系
+统钩子。
+ü 对同一事件消息可安装多个钩
+子处理过程，这些钩子处理过
+程形成了钩子链。后加入的有
+优先控制权。
+43 |
+
+## 第 44 页
+（ ）消息
+2 Hook
+Windows提供了一个官方函数SetWindowsHookEx用于设置消息Hook，
+编程时只要调用该API就能简单地实现Hook，其定义如下：
+HHOOK SetWindowsHookEx(
+int_idHook, //hook类型
+HOOKPROC lpfn, //hook函数
+HINSTANCE hMod, //hook函数所属DLL的Handle
+DWORD dwThreadId //设定要Hook的线程ID，0表示“全局钩
+子”(Global Hook)监视所有进程
+);
+44
+
+### 表格 1
+
+|  |
+|---|
+| （ ）消息
+2 Hook
+Windows提供了一个官方函数SetWindowsHookEx用于设置消息Hook，
+编程时只要调用该API就能简单地实现Hook，其定义如下：
+HHOOK SetWindowsHookEx(
+int_idHook, //hook类型
+HOOKPROC lpfn, //hook函数
+HINSTANCE hMod, //hook函数所属DLL的Handle
+DWORD dwThreadId //设定要Hook的线程ID，0表示“全局钩
+子”(Global Hook)监视所有进程
+);
+44 |
+
+## 第 45 页
+（ ）基于消息 的 注入
+3 Hook DLL
+DLL注入技术是向一个正在运行的进程插入自有DLL的过程。DLL注入的目的是将代码放进另一个进程的地址
+空间中，现在被广泛应用在软件分析、软件破解、恶意代码等领域，注入方法也很多，比如利用注册表注
+入、CreateRemoteThread远程线程调用注入等。
+在Windows中，利用SetWindowsHookEx函数创建钩子（Hooks）可以实现DLL注入。设计实验如下：
+p 编制键盘消息的Hook函数—KeyHook.dll中的KeyboardProc函数
+p 通过SetWindowsHookEx创建键盘消息钩子实现DLL注入（执行DLL内部代码）
+45
+
+### 表格 1
+
+|  |
+|---|
+| （ ）基于消息 的 注入
+3 Hook DLL
+DLL注入技术是向一个正在运行的进程插入自有DLL的过程。DLL注入的目的是将代码放进另一个进程的地址
+空间中，现在被广泛应用在软件分析、软件破解、恶意代码等领域，注入方法也很多，比如利用注册表注
+入、CreateRemoteThread远程线程调用注入等。
+在Windows中，利用SetWindowsHookEx函数创建钩子（Hooks）可以实现DLL注入。设计实验如下：
+p 编制键盘消息的Hook函数—KeyHook.dll中的KeyboardProc函数
+p 通过SetWindowsHookEx创建键盘消息钩子实现DLL注入（执行DLL内部代码）
+45 |
+
+## 第 46 页
+第一步：编写DLL文件
+新建一个VC 6的动态链接库工程，命名为KeyHook，添加一个代码文件KeyHook.cpp：
+#include “stdio.h”
+#include “windows.h”
+#define DEF_PROCESS_NAME “notepad.exe”
+HINSTANCE g_hInstance = NULL;
+HHOOK g_hHook = NULL; 相当于初始化程序
+HWND g_hWnd = NULL;
+BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD dwReason, LPVOID lpvReserved) {
+switch( dwReason ) {
+case DLL_PROCESS_ATTACH:
+g_hInstance = hinstDLL;
+break;
+case DLL_PROCESS_DETACH:
+break;
+}
+return TRUE;
+} 46
+
+### 表格 1
+
+|  |
+|---|
+| 第一步：编写DLL文件
+新建一个VC 6的动态链接库工程，命名为KeyHook，添加一个代码文件KeyHook.cpp：
+#include “stdio.h”
+#include “windows.h”
+#define DEF_PROCESS_NAME “notepad.exe”
+HINSTANCE g_hInstance = NULL;
+HHOOK g_hHook = NULL; 相当于初始化程序
+HWND g_hWnd = NULL;
+BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD dwReason, LPVOID lpvReserved) {
+switch( dwReason ) {
+case DLL_PROCESS_ATTACH:
+g_hInstance = hinstDLL;
+break;
+case DLL_PROCESS_DETACH:
+break;
+}
+return TRUE;
+} 46 |
+
+## 第 47 页
+//Hook函数（键盘消息处理函数）
+LRESULT CALLBACK KeyboardProc(int nCode, WPARAM wParam, LPARAM lParam) {
+char szPath[MAX_PATH] = {0,};
+char *p = NULL;
+if( nCode >= 0 ){
+// lParam 第31位bit: 0 => key press, 1 => key release 对记事本消息拦截，其他不做动作
+if( !(lParam & 0x80000000) ) { //当按键被释放时 Return 1处可以编码做任意动作
+GetModuleFileNameA(NULL, szPath, MAX_PATH);
+p = strrchr(szPath, ‘\\’);
+//比较当前进程名称，若为notepad.exe，则消息不会继续传递
+if( !_stricmp(p + 1, DEF_PROCESS_NAME) )
+return 1; //丢弃该Keyboard消息
+}
+}
+//若不为notepad.exe，调用CallNextHookEx()函数将消息传递给下一个“钩子”或应用程序
+return CallNextHookEx(g_hHook, nCode, wParam, lParam);
+}
+47
+
+### 表格 1
+
+|  |
+|---|
+| //Hook函数（键盘消息处理函数）
+LRESULT CALLBACK KeyboardProc(int nCode, WPARAM wParam, LPARAM lParam) {
+char szPath[MAX_PATH] = {0,};
+char *p = NULL;
+if( nCode >= 0 ){
+// lParam 第31位bit: 0 => key press, 1 => key release 对记事本消息拦截，其他不做动作
+if( !(lParam & 0x80000000) ) { //当按键被释放时 Return 1处可以编码做任意动作
+GetModuleFileNameA(NULL, szPath, MAX_PATH);
+p = strrchr(szPath, ‘\\’);
+//比较当前进程名称，若为notepad.exe，则消息不会继续传递
+if( !_stricmp(p + 1, DEF_PROCESS_NAME) )
+return 1; //丢弃该Keyboard消息
+}
+}
+//若不为notepad.exe，调用CallNextHookEx()函数将消息传递给下一个“钩子”或应用程序
+return CallNextHookEx(g_hHook, nCode, wParam, lParam);
+}
+47 |
+
+### 表格 2
+
+| // | lParam |  | 第 | 31 | 位 | bit: 0 => key press, 1 => key release |
+|---|---|---|---|---|---|---|
+
+### 表格 3
+
+| // | 比较当前进程名称，若为 | notepad.exe | ，则消息不会继续传递 |
+|---|---|---|---|
+
+### 表格 4
+
+| // | 若不为 | notepad.exe | ，调用 | CallNextHookEx | () | 函数将消息传递给下一个 | “ | 钩子 | ” | 或应用程序 |
+|---|---|---|---|---|---|---|---|---|---|---|
+
+## 第 48 页
+#ifdef __cplusplus
+extern "C" {
+#endif
+__declspec(dllexport) void HookStart() {
+g_hHook = SetWindowsHookEx(WH_KEYBOARD, KeyboardProc, g_hInstance, 0);
+}
+__declspec(dllexport) void HookStop() {
+if (g_hHook) {
+UnhookWindowsHookEx(g_hHook); 定义两个导出函数
+g_hHook = NULL;
+}
+}
+#ifdef __cplusplus
+}
+#endif
+48
+
+### 表格 1
+
+|  |
+|---|
+| #ifdef __cplusplus
+extern "C" {
+#endif
+__declspec(dllexport) void HookStart() {
+g_hHook = SetWindowsHookEx(WH_KEYBOARD, KeyboardProc, g_hInstance, 0);
+}
+__declspec(dllexport) void HookStop() {
+if (g_hHook) {
+UnhookWindowsHookEx(g_hHook); 定义两个导出函数
+g_hHook = NULL;
+}
+}
+#ifdef __cplusplus
+}
+#endif
+48 |
+
+### 表格 2
+
+| __ | declspec | ( | dllexport | ) | void | HookStart | () { |
+|---|---|---|---|---|---|---|---|
+
+### 表格 3
+
+| SetWindowsHookEx | (W | H_KEYBOARD, | KeyboardProc | , | g_hInstance | , | 0 | ); |
+|---|---|---|---|---|---|---|---|---|
+
+### 表格 4
+
+| __ | declspec | ( | dllexport | ) | void | HookStop | () | { |
+|---|---|---|---|---|---|---|---|---|
+
+## 第 49 页
+第二步：编写DLL注入功能的可执行文件
+新建一个VC6的控制台程序，添加源文件HookMain.cpp如下：
+#include "stdio.h"
+#include "conio.h"
+#include "windows.h"
+#define DEF_DLL_NAME "KeyHook.dll"
+#define DEF_HOOKSTART "HookStart"
+#define DEF_HOOKSTOP "HookStop"
+typedef void (*PFN_HOOKSTART)();
+typedef void (*PFN_HOOKSTOP)();
+void main() {
+HMODULE hDll = NULL;
+PFN_HOOKSTART HookStart = NULL;
+PFN_HOOKSTOP HookStop = NULL;
+char ch = 0;
+49
+
+### 表格 1
+
+|  |
+|---|
+| 第二步：编写DLL注入功能的可执行文件
+新建一个VC6的控制台程序，添加源文件HookMain.cpp如下：
+#include "stdio.h"
+#include "conio.h"
+#include "windows.h"
+#define DEF_DLL_NAME "KeyHook.dll"
+#define DEF_HOOKSTART "HookStart"
+#define DEF_HOOKSTOP "HookStop"
+typedef void (*PFN_HOOKSTART)();
+typedef void (*PFN_HOOKSTOP)();
+void main() {
+HMODULE hDll = NULL;
+PFN_HOOKSTART HookStart = NULL;
+PFN_HOOKSTOP HookStop = NULL;
+char ch = 0;
+49 |
+
+### 表格 2
+
+| typedef void | (* | PFN_HOOKSTART |  | )(); |
+|---|---|---|---|---|
+| typedef void | (* | PFN_HOOKSTOP | )(); |  |
+
+### 表格 3
+
+| PFN_HOOKSTART |  | HookStart |  |  |  | = NULL; |
+|---|---|---|---|---|---|---|
+| PFN_HOOKSTOP | HookStop |  |  | = NULL; |  |  |
+
+## 第 50 页
+hDll = LoadLibraryA(DEF_DLL_NAME); // 加载KeyHook.dll
+if( hDll == NULL ){
+printf("LoadLibrary(%s) failed!!! [%d]", DEF_DLL_NAME, GetLastError());
+return;
+}
+// 获取导出函数地址
+HookStart = (PFN_HOOKSTART)GetProcAddress(hDll, DEF_HOOKSTART);
+HookStop = (PFN_HOOKSTOP)GetProcAddress(hDll, DEF_HOOKSTOP);
+HookStart(); // 开始Hook
+// 等待直到用户输入'q’
+printf("press 'q' to quit!\n");
+while( _getch() != 'q' ) ;
+HookStop(); // 结束Hook
+FreeLibrary(hDll); // 卸载KeyHook.dll
+} 50
+
+### 表格 1
+
+|  |
+|---|
+| hDll = LoadLibraryA(DEF_DLL_NAME); // 加载KeyHook.dll
+if( hDll == NULL ){
+printf("LoadLibrary(%s) failed!!! [%d]", DEF_DLL_NAME, GetLastError());
+return;
+}
+// 获取导出函数地址
+HookStart = (PFN_HOOKSTART)GetProcAddress(hDll, DEF_HOOKSTART);
+HookStop = (PFN_HOOKSTOP)GetProcAddress(hDll, DEF_HOOKSTOP);
+HookStart(); // 开始Hook
+// 等待直到用户输入'q’
+printf("press 'q' to quit!\n");
+while( _getch() != 'q' ) ;
+HookStop(); // 结束Hook
+FreeLibrary(hDll); // 卸载KeyHook.dll
+} 50 |
+
+### 表格 2
+
+| // | 获取导出函数地址 |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|
+| HookStart |  | = (PFN_HOOKSTART) |  | GetProcAddress |  |  | ( | hDll |  | , DEF_HOOKSTART); |
+| HookStop |  | = (PFN_HOOKSTOP) | GetProcAddress |  | ( | hDll |  |  | , DEF_HOOKSTOP); |  |
+
+### 表格 3
+
+| HookStart | (); | // | 开始 | Hook |
+|---|---|---|---|---|
+
+### 表格 4
+
+| while | ( _ | getch | () != | 'q' | ) ; |
+|---|---|---|---|---|---|
+
+## 第 51 页
+第三步：实验验证
+将HookMain.exe和KeyHook.dll放在相同目录下，运行HookMain.exe安装键盘消息Hook后，将实现
+notepad.exe进程的键盘消息拦截，使之无法显示在记事本中。直到输入“q”才可停止键盘Hook。
+51
+
+### 表格 1
+
+|  |
+|---|
+| 第三步：实验验证
+将HookMain.exe和KeyHook.dll放在相同目录下，运行HookMain.exe安装键盘消息Hook后，将实现
+notepad.exe进程的键盘消息拦截，使之无法显示在记事本中。直到输入“q”才可停止键盘Hook。
+51 |
+
+## 第 52 页
+课堂练习 （单选题 分）
+2 - 1
+Ø 有关消息Hook，说法不正确的是？
+消息Hook是一个Windows消息的拦截机制
+A
+消息Hook只能用于消息拦截，不能用作DLL注入等其它用途
+B
+对一个消息可以存在多个钩子形成的消息钩子链
+C
+函数SetWindowsHookEx可以设置消息Hook
+D
+52
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+2 - 1
+Ø 有关消息Hook，说法不正确的是？
+消息Hook是一个Windows消息的拦截机制
+A
+消息Hook只能用于消息拦截，不能用作DLL注入等其它用途
+B
+对一个消息可以存在多个钩子形成的消息钩子链
+C
+函数SetWindowsHookEx可以设置消息Hook
+D
+52 |
+
+## 第 53 页
+知识点五
+API Hook
+
+### 表格 1
+
+|  |
+|---|
+| 知识点五
+API Hook |
+
+## 第 54 页
+（ ） 概念
+1 API Hook
+API HOOK技术是对API函数进行Hook（挂钩）的技术。API HOOK的基本方法就是通过hook“接触”到需要修
+改的API函数入口点，改变它的地址指向新的自定义的函数。
+API Hook方法多种：IAT Hook、代码Hook、EAT Hook
+（EAT: export address table，导出地址表）
+54
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 概念
+1 API Hook
+API HOOK技术是对API函数进行Hook（挂钩）的技术。API HOOK的基本方法就是通过hook“接触”到需要修
+改的API函数入口点，改变它的地址指向新的自定义的函数。
+API Hook方法多种：IAT Hook、代码Hook、EAT Hook
+（EAT: export address table，导出地址表）
+54 |
+
+## 第 55 页
+（ ） 概念
+1 API Hook
+IAT Hook：将输入函数地址表IAT内部的API地址更改
+为Hook函数地址。它的优点是实现起来较简单，缺点
+是无法钩取不在IAT而在程序中使用的API（如：动态
+加载并使用DLL时）。
+代码Hook：系统库（*.dll）映射到进程内存时，从中
+查找API的实际地址，并直接修改代码。
+该方法应用范围广泛，具体实现中常通过以下方式：
+Ø 使用JMP指令修改起始代码；
+Ø 覆写函数局部；
+Ø 仅修改必需部分的局部。
+55
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 概念
+1 API Hook
+IAT Hook：将输入函数地址表IAT内部的API地址更改
+为Hook函数地址。它的优点是实现起来较简单，缺点
+是无法钩取不在IAT而在程序中使用的API（如：动态
+加载并使用DLL时）。
+代码Hook：系统库（*.dll）映射到进程内存时，从中
+查找API的实际地址，并直接修改代码。
+该方法应用范围广泛，具体实现中常通过以下方式：
+Ø 使用JMP指令修改起始代码；
+Ø 覆写函数局部；
+Ø 仅修改必需部分的局部。
+55 |
+
+## 第 56 页
+修改起始代码示例
+在动态链接库被动态加载到进程的地址空间中后，将要使用的API函数的所在位置的前几个字节修改为一条
+跳转指令，跳转到代理函数去执行，在需要调用原API函数时，再将源代码复制过去或者跳转回去。
+例如：设自定义函数My_Send的地址为0x0157143F，为了使对Send函数调用转到这里执行，可以嵌入如下汇
+编代码：
+mov eax，0157143F； //将自定义函数地址放入寄存器eax，对应机器码B83F145701
+jmp eax； //跳转到eax处对应机器码：FFE0
+CPU仅能识别机器码，所以要将汇编代码对应的最原始的机器码写入到目标API所在内存。上面两行汇编代码
+对应的机器码为：B83F145701FFE0，一共7个字节。其中第2-5个字节的取值会随自定义函数的地址不同而不
+同。
+56
+
+### 表格 1
+
+|  |
+|---|
+| 修改起始代码示例
+在动态链接库被动态加载到进程的地址空间中后，将要使用的API函数的所在位置的前几个字节修改为一条
+跳转指令，跳转到代理函数去执行，在需要调用原API函数时，再将源代码复制过去或者跳转回去。
+例如：设自定义函数My_Send的地址为0x0157143F，为了使对Send函数调用转到这里执行，可以嵌入如下汇
+编代码：
+mov eax，0157143F； //将自定义函数地址放入寄存器eax，对应机器码B83F145701
+jmp eax； //跳转到eax处对应机器码：FFE0
+CPU仅能识别机器码，所以要将汇编代码对应的最原始的机器码写入到目标API所在内存。上面两行汇编代码
+对应的机器码为：B83F145701FFE0，一共7个字节。其中第2-5个字节的取值会随自定义函数的地址不同而不
+同。
+56 |
+
+## 第 57 页
+（ ） 示例
+2 IAT Hook
+实验三：利用API Hook技术对敏感函数lstrcpy函数进行Hook，获取函数的输入参数，进行记录分析。
+步骤：
+p [1] 编写自定义函数：实现检测等需
+要的功能；
+p [2] Hook实现：根据PE文件结构寻找
+IAT，并将IAT中的目标函数的地址更
+换为自定义的函数地址；
+p [3] Dll注入：将包含IAT Hook代码及
+自定义的Hook函数的Dll注入到目标文
+件中。
+57
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 示例
+2 IAT Hook
+实验三：利用API Hook技术对敏感函数lstrcpy函数进行Hook，获取函数的输入参数，进行记录分析。
+步骤：
+p [1] 编写自定义函数：实现检测等需
+要的功能；
+p [2] Hook实现：根据PE文件结构寻找
+IAT，并将IAT中的目标函数的地址更
+换为自定义的函数地址；
+p [3] Dll注入：将包含IAT Hook代码及
+自定义的Hook函数的Dll注入到目标文
+件中。
+57 |
+
+## 第 58 页
+IAT HOOK函数
+编写一个动态链接库文件，其中编写自己的Hook函数及其逻辑。
+BOOL hook_iat(LPCSTR szDllName, PROC pfnOrg, PROC pfnNew) {
+// szDllName指目标API所在系统Dll名称，即“kernel32.dll”
+// pfnOrg指原始API地址，即lstrcpyW()的地址
+// pfnNew指用于替换lstrcpyW()的自定义函数的地址，即MylstrcpyW()的地址
+// hMod, pAddr = 可执行文件的ImageBase
+// = VA of MZ signature (IMAGE_DOS_HEADER)
+hMod = GetModuleHandle(NULL);
+pAddr = (PBYTE) hMod;
+// pAddr = VA of PE signature (IMAGE_NT_HEADERS)
+pAddr += *((DWORD * ) & pAddr[0x3C]);
+// dwRVA = RVA of IMAGE_IMPORT_DESCRIPTOR Table
+dwRVA = *((DWORD * ) & pAddr[0x80]);
+// pImportDesc = VA of IMAGE_IMPORT_DESCRIPTOR Table
+pImportDesc = (PIMAGE_IMPORT_DESCRIPTOR)((DWORD) hMod + dwRVA);
+58
+
+### 表格 1
+
+|  |
+|---|
+| IAT HOOK函数
+编写一个动态链接库文件，其中编写自己的Hook函数及其逻辑。
+BOOL hook_iat(LPCSTR szDllName, PROC pfnOrg, PROC pfnNew) {
+// szDllName指目标API所在系统Dll名称，即“kernel32.dll”
+// pfnOrg指原始API地址，即lstrcpyW()的地址
+// pfnNew指用于替换lstrcpyW()的自定义函数的地址，即MylstrcpyW()的地址
+// hMod, pAddr = 可执行文件的ImageBase
+// = VA of MZ signature (IMAGE_DOS_HEADER)
+hMod = GetModuleHandle(NULL);
+pAddr = (PBYTE) hMod;
+// pAddr = VA of PE signature (IMAGE_NT_HEADERS)
+pAddr += *((DWORD * ) & pAddr[0x3C]);
+// dwRVA = RVA of IMAGE_IMPORT_DESCRIPTOR Table
+dwRVA = *((DWORD * ) & pAddr[0x80]);
+// pImportDesc = VA of IMAGE_IMPORT_DESCRIPTOR Table
+pImportDesc = (PIMAGE_IMPORT_DESCRIPTOR)((DWORD) hMod + dwRVA);
+58 |
+
+### 表格 2
+
+| // | szDllName |  |  | 指目标 |  | API |  | 所在系统 |  |  |  | Dll | 名称，即 |  |  | “kernel32.dll” |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| // | pfnOrg | 指原始 |  |  | API | 地址，即 |  |  | lstrcpyW |  |  |  |  | () | 的地址 |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| // | pfnNew |  | 指用于替换 |  |  |  | lstrcpyW |  |  | () |  |  |  |  |  |  |
+
+### 表格 3
+
+| MylstrcpyW | () | 的地址 |
+|---|---|---|
+
+### 表格 4
+
+| dwRVA |  | = *((DWORD * ) & | pAddr | [ | 0x80 | ]); |
+|---|---|---|---|---|---|---|
+
+### 表格 5
+
+| // | pImportDesc |  |  |  | = VA of IMAGE_IMPORT_DESCRIPTOR Table |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|
+| pImportDesc |  |  | = (PIMAGE_IMPORT_DESCRIPTOR)((DWORD)
+58 |  |  | hMod |  | + | dwRVA | ); |
+
+## 第 59 页
+for( ; pImportDesc->Name; pImportDesc++ ) {
+szLibName = (LPCSTR)((DWORD)hMod + pImportDesc->Name);
+if( !_stricmp(szLibName, szDllName) ) {
+// pThunk = IMAGE_IMPORT_DESCRIPTOR.FirstThunk
+pThunk = (PIMAGE_THUNK_DATA)((DWORD)hMod + pImportDesc->FirstThunk);
+// pThunk->u1.Function = VA of API
+更改内存可读写属性，更改IAT值
+for( ; pThunk->u1.Function; pThunk++ ) {
+if( pThunk->u1.Function == (DWORD*)pfnOrg ) {
+// 更改内存属性为E/R/W
+VirtualProtect((LPVOID)&pThunk->u1.Function, 4, PAGE_EXECUTE_READWRITE, &dwOldProtect);
+// 修改IAT值（钩取）
+pThunk->u1.Function = (DWORD*)pfnNew;
+// 恢复内存属性
+VirtualProtect((LPVOID)&pThunk->u1.Function, 4, dwOldProtect, &dwOldProtect);
+return TRUE;
+} } } }
+59
+
+### 表格 1
+
+|  |
+|---|
+| for( ; pImportDesc->Name; pImportDesc++ ) {
+szLibName = (LPCSTR)((DWORD)hMod + pImportDesc->Name);
+if( !_stricmp(szLibName, szDllName) ) {
+// pThunk = IMAGE_IMPORT_DESCRIPTOR.FirstThunk
+pThunk = (PIMAGE_THUNK_DATA)((DWORD)hMod + pImportDesc->FirstThunk);
+// pThunk->u1.Function = VA of API
+更改内存可读写属性，更改IAT值
+for( ; pThunk->u1.Function; pThunk++ ) {
+if( pThunk->u1.Function == (DWORD*)pfnOrg ) {
+// 更改内存属性为E/R/W
+VirtualProtect((LPVOID)&pThunk->u1.Function, 4, PAGE_EXECUTE_READWRITE, &dwOldProtect);
+// 修改IAT值（钩取）
+pThunk->u1.Function = (DWORD*)pfnNew;
+// 恢复内存属性
+VirtualProtect((LPVOID)&pThunk->u1.Function, 4, dwOldProtect, &dwOldProtect);
+return TRUE;
+} } } }
+59 |
+
+### 表格 2
+
+| if | ( | pThunk | - | >u1.Function == (DWORD*) | pfnOrg |  | ) { |
+|---|---|---|---|---|---|---|---|
+
+### 表格 3
+
+| // | 更改内存属性为 |  | E/R/W |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|
+| VirtualProtect |  | ((LPVOID)& |  | pThunk | - | >u1.Function, | 4 | , PAGE_EXECUTE_READWRITE, & | dwOldProtect | ); |
+
+### 表格 4
+
+| // | 修改 | IAT |  | 值（钩取） |  |  |
+|---|---|---|---|---|---|---|
+| pThunk |  | - | >u1.Function = (DWORD*) |  | pfnNew | ; |
+
+### 表格 5
+
+| // | 恢复内存属性 |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| VirtualProtect |  | ((LPVOID)& | pThunk | - | >u1.Function, | 4 | , | dwOldProtect | , & | dwOldProtect | ); |
+
+## 第 60 页
+BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved) {
+switch( fdwReason ) {
+case DLL_PROCESS_ATTACH :
+// 保存原始API地址
+g_pOrgFunc = GetProcAddress(GetModuleHandle((LPCTSTR)"kernel32.dll"), "lstrcpyW");
+// # hook
+// 用hookiat!MySetWindowText()钩取user32!SetWindowTextW()
+hook_iat("kernel32.dll", g_pOrgFunc, (PROC)MylstrcpyW);
+break;
+case DLL_PROCESS_DETACH :
+// # unhook
+// 将..exe的IAT恢复原值
+hook_iat("kernel32.dll", (PROC)MylstrcpyW, g_pOrgFunc);
+break;
+}
+return TRUE;
+}
+60
+
+### 表格 1
+
+|  |
+|---|
+| BOOL WINAPI DllMain(HINSTANCE hinstDLL, DWORD fdwReason, LPVOID lpvReserved) {
+switch( fdwReason ) {
+case DLL_PROCESS_ATTACH :
+// 保存原始API地址
+g_pOrgFunc = GetProcAddress(GetModuleHandle((LPCTSTR)"kernel32.dll"), "lstrcpyW");
+// # hook
+// 用hookiat!MySetWindowText()钩取user32!SetWindowTextW()
+hook_iat("kernel32.dll", g_pOrgFunc, (PROC)MylstrcpyW);
+break;
+case DLL_PROCESS_DETACH :
+// # unhook
+// 将..exe的IAT恢复原值
+hook_iat("kernel32.dll", (PROC)MylstrcpyW, g_pOrgFunc);
+break;
+}
+return TRUE;
+}
+60 |
+
+### 表格 2
+
+| // | 保存原始 | API |  |  | 地址 |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| g_pOrgFunc |  |  | = | GetProcAddress |  | ( | GetModuleHandle | ((LPCTSTR) | "kernel32.dll" | ), | " | lstrcpyW | " | ); |
+
+### 表格 3
+
+| // # hook |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| // | 用 |  | hookiat!MySetWindowText |  |  |  |  | () | 钩取 |  | user32!SetWindowTextW() |  |  |
+| hook_iat |  |  |  | ( | "kernel32.dll" | , | g_pOrgFunc |  |  | , (PROC) |  | MylstrcpyW | ); |
+| break |  | ; |  |  |  |  |  |  |  |  |  |  |  |
+
+### 表格 4
+
+| // # unhook |  |  |  |  |  |  |  |  |  |  |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |
+| // | 将 |  | ..exe |  |  |  |  |  |  |  |  |
+| hook_iat |  |  |  | ( | "kernel32.dll" |  | , (PROC) | MylstrcpyW | , | g_pOrgFunc | ); |
+| break |  | ; |  |  |  |  |  |  |  |  |  |
+
+### 表格 5
+
+| IAT | 恢复原值 |
+|---|---|
+
+## 第 61 页
+注入DLL文件
+新建Windows控制台程序实现DLL文件注入。USAGE : InjectDll.exe <i|e> <PID> <dll_path>。
+调用InjectDll完成注入。
+BOOL InjectDll(DWORD dwPID, LPCTSTR szDllName)
+// dwPID - 待注入目标进程的PID值
+// szDllName – 待注入Dll的path
+{
+HANDLE hProcess, hThread;
+LPVOID pRemoteBuf;
+DWORD dwBufSize = (DWORD)(_tcslen(szDllName) + 1) * sizeof(TCHAR);
+LPTHREAD_START_ROUTINE pThreadProc;
+// #1.使用dwPID获取目标进程(notepad.exe)句柄
+if (!(hProcess = OpenProcess(PROCESS_ALL_ACCESS, FALSE, dwPID))) {
+DWORD dwErr = GetLastError();
+return FALSE;
+}
+61
+
+### 表格 1
+
+|  |
+|---|
+| 注入DLL文件
+新建Windows控制台程序实现DLL文件注入。USAGE : InjectDll.exe <i|e> <PID> <dll_path>。
+调用InjectDll完成注入。
+BOOL InjectDll(DWORD dwPID, LPCTSTR szDllName)
+// dwPID - 待注入目标进程的PID值
+// szDllName – 待注入Dll的path
+{
+HANDLE hProcess, hThread;
+LPVOID pRemoteBuf;
+DWORD dwBufSize = (DWORD)(_tcslen(szDllName) + 1) * sizeof(TCHAR);
+LPTHREAD_START_ROUTINE pThreadProc;
+// #1.使用dwPID获取目标进程(notepad.exe)句柄
+if (!(hProcess = OpenProcess(PROCESS_ALL_ACCESS, FALSE, dwPID))) {
+DWORD dwErr = GetLastError();
+return FALSE;
+}
+61 |
+
+### 表格 2
+
+| BOOL |  | InjectDll |  |  |  |  |  |  | (DWORD |  |  |  | dwPID |  |  | , LPCTSTR |  | szDllName | ) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| // | dwPID |  |  | - |  | 待注入目标进程的 |  |  |  |  |  |  |  |  |  | PID | 值 |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+| // | szDllName |  |  |  |  |  |  | – |  |  | 待注入 | Dll |  | 的 | path |  |  |  |  |
+
+### 表格 3
+
+| // #1. | 使用 | dwPID | 获取目标进程 | ( | notepad.exe | ) | 句柄 |
+|---|---|---|---|---|---|---|---|
+
+## 第 62 页
+if(hProcess!=NULL)
+// #2.在目标进程(notepad.exe)中分配szDllName大小的内存
+pRemoteBuf = VirtualAllocEx(hProcess, NULL, dwBufSize, MEM_COMMIT, PAGE_READWRITE);
+if(pRemoteBuf!=NULL)
+// #3.将szDll路径写入分配的内存
+WriteProcessMemory(hProcess, pRemoteBuf, (LPVOID)szDllName, dwBufSize, NULL);
+// #4.获取LoadLibraryA() API的地址
+pThreadProc =
+(LPTHREAD_START_ROUTINE)GetProcAddress(GetModuleHandle(LPCTSTR("kernel32.dll")), "LoadLibraryA");
+if(pThreadProc!=NULL)
+// #5.在exe进程中运行线程
+hThread = CreateRemoteThread(hProcess, //hProcess
+NULL, //lpThreadAttributes
+函数CreateRemoteThread可以在目
+0, //dwStackSize 标文件进程中创建远程线程。
+pThreadProc, //lpStartAddress
+通过Loadlibrary DLL实现注入
+pRemoteBuf, //lpParameter
+0, //dwCreationFlags
+NULL); //lpThreadId
+62
+
+### 表格 1
+
+|  |
+|---|
+| if(hProcess!=NULL)
+// #2.在目标进程(notepad.exe)中分配szDllName大小的内存
+pRemoteBuf = VirtualAllocEx(hProcess, NULL, dwBufSize, MEM_COMMIT, PAGE_READWRITE);
+if(pRemoteBuf!=NULL)
+// #3.将szDll路径写入分配的内存
+WriteProcessMemory(hProcess, pRemoteBuf, (LPVOID)szDllName, dwBufSize, NULL);
+// #4.获取LoadLibraryA() API的地址
+pThreadProc =
+(LPTHREAD_START_ROUTINE)GetProcAddress(GetModuleHandle(LPCTSTR("kernel32.dll")), "LoadLibraryA");
+if(pThreadProc!=NULL)
+// #5.在exe进程中运行线程
+hThread = CreateRemoteThread(hProcess, //hProcess
+NULL, //lpThreadAttributes
+函数CreateRemoteThread可以在目
+0, //dwStackSize 标文件进程中创建远程线程。
+pThreadProc, //lpStartAddress
+通过Loadlibrary DLL实现注入
+pRemoteBuf, //lpParameter
+0, //dwCreationFlags
+NULL); //lpThreadId
+62 |
+
+### 表格 2
+
+| // #2. | 在目标进程 | ( | notepad.exe | ) | 中分配 | szDllName | 大小的内存 |
+|---|---|---|---|---|---|---|---|
+
+### 表格 3
+
+| VirtualAllocEx | ( | hProcess |
+|---|---|---|
+
+### 表格 4
+
+| // #3. | 将 | szDll | 路径写入分配的内存 |
+|---|---|---|---|
+
+### 表格 5
+
+| // #4. | 获取 | LoadLibraryA | () API | 的地址 |
+|---|---|---|---|---|
+
+### 表格 6
+
+| (LPTHREAD_START_ROUTINE) |  |  |  |  |  |  |  |  |  |  |  | GetProcAddress |  |  | ( | GetModuleHandle | (LPCTSTR( | "kernel32.dll" | )), | " | LoadLibraryA | " | ); |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  | if | ( | pThreadProc |  |  |  |  |  | !=NULL) |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  | // #5. | 在 | exe |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+|  |  |  |  |  | hThread |  |  |  | = | CreateRemoteThread |  |  | ( | hProcess |  |  |  |  |  |  |  |  |  |
+
+## 第 63 页
+课堂练习 （单选题 分）
+3 - 1
+Ø 可以在目标文件进程中创建远程线程的是？
+WriteProcessMemory
+A
+CreateRemoteThread
+B
+SetWindowsHookEx
+C
+VirtualAllocEx
+D
+63
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+3 - 1
+Ø 可以在目标文件进程中创建远程线程的是？
+WriteProcessMemory
+A
+CreateRemoteThread
+B
+SetWindowsHookEx
+C
+VirtualAllocEx
+D
+63 |
+
+## 第 64 页
+作业八：程序插桩及 实验（附件题 分）
+Hook - 100
+Ø 题目：复现实验一，基于Windows MyPinTool或在Kali中复现malloctrace这
+个PinTool，理解Pin插桩工具的核心步骤和相关API，关注malloc和free函
+数的输入输出信息。
+Ø 提示：请使用“实验报告模板.docx”。
+Ø DDL：一周（下周六中午12:00:00）
+Ø 津南实验楼A区204
+64
+
+### 表格 1
+
+|  |
+|---|
+| 作业八：程序插桩及 实验（附件题 分）
+Hook - 100
+Ø 题目：复现实验一，基于Windows MyPinTool或在Kali中复现malloctrace这
+个PinTool，理解Pin插桩工具的核心步骤和相关API，关注malloc和free函
+数的输入输出信息。
+Ø 提示：请使用“实验报告模板.docx”。
+Ø DDL：一周（下周六中午12:00:00）
+Ø 津南实验楼A区204
+64 |
+
+## 第 65 页
+软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期
+
+### 表格 1
+
+|  |
+|---|
+| 软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期 |

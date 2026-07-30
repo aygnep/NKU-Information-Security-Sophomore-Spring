@@ -1,0 +1,13 @@
+// Fibonacci calculation code (00H onwards)
+// $1 = Fib(i-2), $2 = Fib(i-1), $3 = counter, $4 = 1
+assign inst_rom[ 0] = 32'h24010000; // 00H: addiu $1 ,$0,#0   | $1 = 0 (Fib(0))
+assign inst_rom[ 1] = 32'h24020001; // 04H: addiu $2 ,$0,#1   | $2 = 1 (Fib(1))
+assign inst_rom[ 2] = 32'h24030009; // 08H: addiu $3 ,$0,#9   | $3 = 9 (counter)
+assign inst_rom[ 3] = 32'h24040001; // 0CH: addiu $4 ,$0,#1   | $4 = 1 (for decrement)
+assign inst_rom[ 4] = 32'h00222821; // 10H: addu  $5 ,$1,$2   | $5 = Fib(i-2)+Fib(i-1)
+assign inst_rom[ 5] = 32'h00020821; // 14H: addu  $1 ,$0,$2   | $1 = Fib(i-1)
+assign inst_rom[ 6] = 32'h00051021; // 18H: addu  $2 ,$0,$5   | $2 = Fib(i)
+assign inst_rom[ 7] = 32'h00641822; // 1CH: sub   $3 ,$3,$4   | $3 = $3 - 1
+assign inst_rom[ 8] = 32'h1C60FFFB; // 20H: bgtz  $3 ,#-5     | if $3>0 goto 10H
+assign inst_rom[ 9] = 32'hAC020020; // 24H: sw    $2 ,#32($0) | Mem[0x20] = 55
+assign inst_rom[10] = 32'h08000000; // 28H: j     00H         | jump to start

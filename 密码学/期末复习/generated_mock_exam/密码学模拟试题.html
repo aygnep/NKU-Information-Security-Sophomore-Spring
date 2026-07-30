@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>密码学期末模拟试题</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #5f6b7a;
+      --line: #d8dee8;
+      --paper: #fffdf8;
+      --accent: #145c9e;
+      --accent2: #8a4b12;
+      --soft: #eef6ff;
+      --tag: #fff2d8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: #f4f6f9;
+      line-height: 1.75;
+    }
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 22px 56px;
+      background: var(--paper);
+      min-height: 100vh;
+      box-shadow: 0 0 0 1px rgba(20, 37, 63, 0.08);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: 0;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+    .meta div {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      background: #fff;
+    }
+    .notice {
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      padding: 12px 14px;
+      margin: 18px 0;
+      color: #173b62;
+    }
+    .source {
+      display: inline-block;
+      border: 1px solid #e8c27a;
+      background: var(--tag);
+      color: #6f3d06;
+      border-radius: 4px;
+      padding: 0 6px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .method {
+      display: inline-block;
+      border: 1px solid #bdd4ec;
+      background: #f4f9ff;
+      color: var(--accent);
+      border-radius: 4px;
+      padding: 0 6px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    h2 {
+      margin: 30px 0 12px;
+      padding: 8px 10px;
+      border-left: 6px solid var(--accent);
+      background: #f0f4f8;
+      font-size: 21px;
+    }
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 18px;
+      color: #22354f;
+    }
+    ol { padding-left: 26px; }
+    li { margin: 10px 0; }
+    .q {
+      break-inside: avoid;
+      padding: 10px 0;
+      border-bottom: 1px dashed #d8dee8;
+    }
+    .score {
+      font-weight: 700;
+      color: var(--accent2);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      background: #fff;
+    }
+    th, td {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th { background: #edf2f7; }
+    code, .mono {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      background: #f6f8fa;
+      border: 1px solid #e5e8ec;
+      border-radius: 4px;
+      padding: 1px 4px;
+    }
+    .formula {
+      margin: 8px 0;
+      padding: 9px 12px;
+      background: #fff;
+      border: 1px solid var(--line);
+      overflow-x: auto;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      white-space: nowrap;
+    }
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+    .nav a {
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      border-radius: 5px;
+      padding: 8px 12px;
+      font-weight: 650;
+    }
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; max-width: none; }
+      .nav { display: none; }
+      h2 { break-after: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>密码学期末模拟试题</h1>
+      <div class="subtitle">依据 lab 实验内容、期末复习 exam 目录往年题型，并补充 SM4 / SM2 / SM3 相关考点</div>
+      <div class="meta">
+        <div>满分：100 分</div>
+        <div>建议用时：120 分钟</div>
+        <div>适用：0 基础期末冲刺</div>
+        <div>答案：见解析 HTML</div>
+      </div>
+    </header>
+
+    <div class="nav">
+      <a href="./密码学模拟试题解析.html">打开试题解析</a>
+    </div>
+
+    <section class="notice">
+      <strong>做题说明：</strong>题目中会直接给出必要符号，不默认你背过复杂体制。标有
+      <span class="source">往年真题</span> 的题目表示该知识点或题型在往年回忆题中出现过。
+      同一核心知识点会用判断、填空、计算、伪代码、安全性分析等多种方式考查。
+    </section>
+
+    <section>
+      <h2>一、判断题：每题 2 分，共 20 分</h2>
+      <p>判断正误，只写“对”或“错”。</p>
+      <ol>
+        <li class="q">
+          在有限域 Z<sub>3</sub> 上，所有 2×2 可逆矩阵的数量为 48。
+          <span class="source">往年真题：2023-2024 / 2024-2025 判断</span>
+          <span class="method">考法：公式判断</span>
+        </li>
+        <li class="q">
+          若整数 x、y 的二进制长度不超过 k，则扩展欧几里得算法求 gcd(x,y) 的时间复杂度可按 O(k<sup>3</sup>) 记忆。
+          <span class="source">往年真题：2023-2024 / 2024-2025 判断</span>
+          <span class="method">考法：结论判断</span>
+        </li>
+        <li class="q">
+          教材中的裸 RSA 加密 m ↦ m<sup>e</sup> mod n 本身就是语义安全的。
+          <span class="source">往年真题：2024-2025 判断</span>
+          <span class="method">考法：安全概念</span>
+        </li>
+        <li class="q">
+          维吉尼亚密码把同一个明文字母在不同位置映射成不同密文字母，因此不能像移位密码那样直接只看单字母频率就一次破解。
+          <span class="source">往年真题：2024-2025 判断</span>
+          <span class="method">考法：古典密码分析</span>
+        </li>
+        <li class="q">
+          AES-128、AES-192、AES-256 的密钥长度不同，但明文分组长度都为 128 bit。
+          <span class="source">往年真题：2024-2025 判断</span>
+          <span class="method">考法：参数记忆</span>
+        </li>
+        <li class="q">
+          SM2 是基于椭圆曲线的公钥密码算法；SM3 是密码杂凑算法，不是用来直接加密明文的对称加密算法。
+          <span class="source">往年真题：2024-2025 判断</span>
+          <span class="method">考法：SM 系列辨析</span>
+        </li>
+        <li class="q">
+          SM4 的分组长度和密钥长度都是 128 bit，加密与密钥扩展都采用 32 轮非线性迭代结构。
+          <span class="method">考法：SM4 参数</span>
+        </li>
+        <li class="q">
+          如果压缩函数 compress 抗碰撞，则用 Merkle-Damgard 迭代方式构造的定长到任意长 Hash 也可继承抗碰撞性。
+          <span class="source">往年真题：2023-2024 判断</span>
+          <span class="method">考法：Hash 定理</span>
+        </li>
+        <li class="q">
+          公钥加密一定比对称加密更安全，因此实际系统应尽量完全不用对称加密。
+          <span class="source">往年真题：2024-2025 判断</span>
+          <span class="method">考法：安全性比较</span>
+        </li>
+        <li class="q">
+          Miller-Rabin 素性测试是概率算法；测试轮数增加时，误判合数为素数的概率会指数级下降。
+          <span class="method">考法：算法性质</span>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>二、填空与小计算：每题 5 分，共 40 分</h2>
+      <ol>
+        <li class="q">
+          仿射密码 over Z<sub>26</sub> 的加密为 c = ax + b (mod 26)，要求 gcd(a,26)=1。请写出密钥空间大小。
+          <span class="source">往年真题：2023-2024 填空</span>
+          <span class="method">考法：古典密码密钥空间</span>
+        </li>
+        <li class="q">
+          设 n=35。Z<sub>35</sub><sup>*</sup> 中 Jacobi 符号为 +1 但不是二次剩余的元素称为伪平方数。请写出伪平方数个数。
+          <span class="source">往年真题：2024-2025 填空</span>
+          <span class="method">考法：二次剩余计数</span>
+        </li>
+        <li class="q">
+          Rabin 体制中 n=77，密文 c=15，解密等价于求 x<sup>2</sup> ≡ 15 (mod 77)。请写出 4 个明文候选。
+          <span class="source">往年真题：2024-2025 填空</span>
+          <span class="method">考法：CRT 小计算</span>
+        </li>
+        <li class="q">
+          置换密码使用置换 π=(1 3 4 2)，含义是明文第 1、2、3、4 位分别放到密文第 3、1、4、2 位。若密文分组为 C=AHMT，请写出解密后的明文分组。
+          <span class="source">往年真题：2023-2024 大题</span>
+          <span class="method">考法：求逆置换</span>
+        </li>
+        <li class="q">
+          SPN 实验所用 S 盒为：
+          <div class="formula">S=[E,4,D,1,2,F,B,8,3,A,6,C,5,9,0,7]</div>
+          线性逼近表项 LAT[6][B] 的含义是“满足 parity(x & 6)=parity(S(x) & B) 的 x 个数减去 8”。请计算 LAT[6][B]。
+          <span class="method">考法：SPN 线性分析手算</span>
+        </li>
+        <li class="q">
+          AES 有限域乘法采用不可约多项式 x<sup>8</sup>+x<sup>4</sup>+x<sup>3</sup>+x+1。已知常见测试值 0x57 × 0x83，请写出乘积。
+          <span class="method">考法：AES GF(2^8) 计算</span>
+        </li>
+        <li class="q">
+          查 SM4 S 盒表：Sbox(0x75)=____，Sbox(0x00)=____。
+          <span class="source">往年真题：2024-2025 SM4 计算</span>
+          <span class="method">考法：SM4 查表</span>
+        </li>
+        <li class="q">
+          椭圆曲线 E: y<sup>2</sup>=x<sup>3</sup>+x+6 (mod 11)。请列出曲线点总数 #E(F<sub>11</sub>)，包含无穷远点 O。
+          <span class="source">往年真题：2024-2025 ECDSA 计算前置</span>
+          <span class="method">考法：椭圆曲线枚举</span>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>三、综合题：每题 10 分，共 40 分</h2>
+
+      <h3>1. LFSR 周期与流密码 <span class="score">10 分</span> <span class="source">往年真题：2023-2024 / 2024-2025 大题</span></h3>
+      <p>一个 4 级 LFSR 的状态为 (s<sub>0</sub>,s<sub>1</sub>,s<sub>2</sub>,s<sub>3</sub>)，每轮输出最左端 s<sub>0</sub>，然后整体左移，新进入的反馈位为 s<sub>0</sub> ⊕ s<sub>3</sub>。初始状态为 0001。</p>
+      <ol>
+        <li>写出前 16 个状态，直到第一次重复为止。</li>
+        <li>写出该 LFSR 的周期。</li>
+        <li>说明为什么 n 级 LFSR 的最大非零周期是 2<sup>n</sup>-1，而不是 2<sup>n</sup>。</li>
+      </ol>
+
+      <h3>2. Hash 碰撞与生日攻击 <span class="score">10 分</span> <span class="source">往年真题：2024-2025 Hash 作业原题方向</span></h3>
+      <p>设 H 的输出长度为 16 bit，即一共有 M=2<sup>16</sup> 种可能摘要。把 H 看成随机函数。</p>
+      <ol>
+        <li>解释“抗碰撞”是什么意思，不要求形式化定义。</li>
+        <li>用生日攻击估计：大约需要多少个随机输入，碰撞概率会接近 50%？可用公式 Q≈1.177√M。</li>
+        <li>若某人说“16 bit Hash 有 65536 个输出，所以要试 65536 次才有一半概率碰撞”，指出错误。</li>
+      </ol>
+
+      <h3>3. ECDSA 签名计算与 k 重用风险 <span class="score">10 分</span> <span class="source">往年真题：2023-2024 / 2024-2025 ECDSA</span></h3>
+      <p>在 E: y<sup>2</sup>=x<sup>3</sup>+x+6 (mod 11) 上取基点 P=(2,7)，其阶 q=13。ECDSA 使用私钥 d=5，消息摘要 z=9，随机数 k=7。签名公式：</p>
+      <div class="formula">R=kP, r=x_R mod q, s=k^{-1}(z+rd) mod q</div>
+      <ol>
+        <li>已知 7P=(7,2)，请计算签名 (r,s)。</li>
+        <li>若两条不同消息使用同一个 k，说明为什么私钥会泄露。</li>
+        <li>给出一句考试版安全提醒：实现 ECDSA 时 k 应满足什么要求？</li>
+      </ol>
+
+      <h3>4. SM4 轮函数与差分分布表 <span class="score">10 分</span> <span class="source">往年真题：2024-2025 SM4 计算；Lab2 作业</span></h3>
+      <p>SM4 轮函数为 X<sub>i+4</sub>=X<sub>i</sub> ⊕ T(X<sub>i+1</sub> ⊕ X<sub>i+2</sub> ⊕ X<sub>i+3</sub> ⊕ rk<sub>i</sub>)，T=L∘τ。τ 是 4 个并行 S 盒，L(B)=B⊕(B&lt;&lt;&lt;2)⊕(B&lt;&lt;&lt;10)⊕(B&lt;&lt;&lt;18)⊕(B&lt;&lt;&lt;24)。</p>
+      <ol>
+        <li>若 A=0x01020304，已知 τ(A)=0x90E9FECC，计算 T(A) 的结果。</li>
+        <li>说明 SM4 解密为什么可以复用加密结构。</li>
+        <li>写出 SM4 S 盒差分分布表 DDT[Δx][Δy] 的统计定义。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>附：本卷覆盖的考点矩阵</h2>
+      <table>
+        <thead>
+          <tr><th>知识点</th><th>题型覆盖</th><th>来源线索</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>古典密码：仿射、置换、维吉尼亚</td><td>判断、填空、小计算</td><td>Lab0；2023-2024 / 2024-2025 回忆题</td></tr>
+          <tr><td>SPN 与线性攻击</td><td>LAT 手算、攻击原理</td><td>Lab1 / Lab2</td></tr>
+          <tr><td>AES</td><td>参数判断、GF 计算</td><td>Lab3；往年 AES 差分方向</td></tr>
+          <tr><td>Hash</td><td>概念判断、碰撞概率</td><td>Lab4；2024-2025 Hash 大题</td></tr>
+          <tr><td>RSA / Rabin / BBS / 素性测试</td><td>安全判断、CRT、小计算、算法性质</td><td>Lab5 / Lab6；往年填空与综合题</td></tr>
+          <tr><td>椭圆曲线 / ECDSA</td><td>枚举、签名计算、安全分析</td><td>Lab7；连续多年重点</td></tr>
+          <tr><td>SM2 / SM3 / SM4</td><td>辨析、参数、查表、轮函数、DDT</td><td>exam 回忆题；Lab2 SM4 材料</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

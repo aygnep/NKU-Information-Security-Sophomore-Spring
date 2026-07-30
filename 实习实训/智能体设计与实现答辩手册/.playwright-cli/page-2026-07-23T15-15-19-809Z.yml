@@ -1,0 +1,728 @@
+- main [ref=e2]:
+  - generic [ref=e5]:
+    - link "回到顶部" [ref=e6] [cursor=pointer]:
+      - /url: "#top"
+      - generic [ref=e7]: 答
+      - generic [ref=e8]:
+        - generic [ref=e9]: 智能体答辩手册
+        - generic [ref=e10]: 纯小白 · 跟着 PPT 讲
+    - navigation "页面导航" [ref=e11]:
+      - link "逐页讲稿" [ref=e12] [cursor=pointer]:
+        - /url: "#slides"
+      - link "现场演示" [ref=e13] [cursor=pointer]:
+        - /url: "#demo"
+      - link "老师提问" [ref=e14] [cursor=pointer]:
+        - /url: "#questions"
+      - link "验收对照" [ref=e15] [cursor=pointer]:
+        - /url: "#checklist"
+    - generic [ref=e16]:
+      - generic [ref=e17]: 答辩计时
+      - generic [ref=e18]: 00:00
+      - button "暂停" [active] [ref=e603] [cursor=pointer]
+      - button "归零" [ref=e20] [cursor=pointer]
+  - generic [ref=e21]:
+    - generic [ref=e22]:
+      - paragraph [ref=e23]: 8–10 分钟课程答辩 · 本地 HTML 讲义
+      - heading "不懂 DeepAgents， 也能把这个项目讲明白" [level=1] [ref=e24]: 不懂 DeepAgents，也能把这个项目讲明白
+      - paragraph [ref=e25]: 按 PPT 页序准备了可直接照着说的讲稿、指屏提示、转场句和防踩坑提醒。 先记住一句话：这是一个会分工、会用工具、会记住学习者的学习路径规划系统。
+      - generic [ref=e26]:
+        - link "先背 30 秒介绍" [ref=e27] [cursor=pointer]:
+          - /url: "#quick-start"
+        - link "从第 1 页开始练" [ref=e28] [cursor=pointer]:
+          - /url: "#slides"
+        - button "打印 / 存 PDF" [ref=e29] [cursor=pointer]
+    - complementary "项目速记" [ref=e30]:
+      - paragraph [ref=e31]: 上台前只记这 6 个数
+      - generic [ref=e32]:
+        - generic [ref=e33]:
+          - strong [ref=e34]: "2"
+          - generic [ref=e35]: 个子智能体
+        - generic [ref=e36]:
+          - strong [ref=e37]: "4"
+          - generic [ref=e38]: 个自定义工具
+        - generic [ref=e39]:
+          - strong [ref=e40]: "2"
+          - generic [ref=e41]: 层 SQLite 状态
+        - generic [ref=e42]:
+          - strong [ref=e43]: "10"
+          - generic [ref=e44]: 页答辩 PPT
+        - generic [ref=e45]:
+          - strong [ref=e46]: "11"
+          - generic [ref=e47]: 项测试通过
+        - generic [ref=e48]:
+          - strong [ref=e49]: "8765"
+          - generic [ref=e50]: 现场演示端口
+      - paragraph [ref=e51]: 核心链路：读记忆 → 画像诊断 → 算预算 → 路径规划 → 校验 → 写记忆
+  - generic [ref=e52]:
+    - generic [ref=e53]:
+      - paragraph [ref=e54]: 开场救急
+      - heading "如果只给 30 秒，就说这一段" [level=2] [ref=e55]
+    - blockquote [ref=e56]: “ “我的项目是一个基于 DeepAgents 的学习路径探索智能体。主智能体负责协调， 两个子智能体分别负责学习者画像和三阶段路径规划，四个工具负责读取记忆、计算预算、 校验路径和写回记忆。系统用 learner_id 实现跨会话记忆，用 conversation_id 管理单次会话状态，并通过网页轨迹和 11 项自动化测试证明这些能力真实发生。”
+    - generic [ref=e57]:
+      - generic [ref=e58]:
+        - generic [ref=e59]: "01"
+        - text: 主智能体 = 班长
+        - paragraph [ref=e60]: 不包办所有工作，负责判断顺序、委派任务和整合结果。
+      - generic [ref=e61]:
+        - generic [ref=e62]: "02"
+        - text: 子智能体 = 两位专员
+        - paragraph [ref=e63]: 一位看学习者情况，一位排学习路径，各自只能使用需要的工具。
+      - generic [ref=e64]:
+        - generic [ref=e65]: "03"
+        - text: 工具 = 计算器 + 质检员
+        - paragraph [ref=e66]: 时间预算和规则校验不让模型猜，交给确定性代码处理。
+      - generic [ref=e67]:
+        - generic [ref=e68]: "04"
+        - text: 记忆 = 会员档案
+        - paragraph [ref=e69]: 换了新会话，只要 learner_id 不变，仍能认出同一个学习者。
+    - generic [ref=e70]: 必须诚实区分：默认 mock 是无网络演示模式；真实模型、create_deep_agent 和 task 委派发生在 deepagents 模式。mock 用于稳定复现同一工程流程，不能冒充真实模型调用。
+  - generic [ref=e71]:
+    - generic [ref=e72]:
+      - generic [ref=e73]:
+        - paragraph [ref=e74]: PPT 陪讲
+        - heading "10 页逐页讲稿" [level=2] [ref=e75]
+        - paragraph [ref=e76]: 每页控制在 35–65 秒。先说结论，再指证据，最后用转场句进入下一页。
+      - generic [ref=e77]: 当前阅读 01 / 10
+    - generic [ref=e78]:
+      - complementary "PPT 页码导航" [ref=e79]:
+        - paragraph [ref=e80]: 快速跳页
+        - link "01 封面" [ref=e81] [cursor=pointer]:
+          - /url: "#slide-1"
+          - generic [ref=e82]: "01"
+          - text: 封面
+        - link "02 初版缺口" [ref=e83] [cursor=pointer]:
+          - /url: "#slide-2"
+          - generic [ref=e84]: "02"
+          - text: 初版缺口
+        - link "03 架构" [ref=e85] [cursor=pointer]:
+          - /url: "#slide-3"
+          - generic [ref=e86]: "03"
+          - text: 架构
+        - link "04 组装代码" [ref=e87] [cursor=pointer]:
+          - /url: "#slide-4"
+          - generic [ref=e88]: "04"
+          - text: 组装代码
+        - link "05 工具链轨迹" [ref=e89] [cursor=pointer]:
+          - /url: "#slide-5"
+          - generic [ref=e90]: "05"
+          - text: 工具链轨迹
+        - link "06 两层记忆" [ref=e91] [cursor=pointer]:
+          - /url: "#slide-6"
+          - generic [ref=e92]: "06"
+          - text: 两层记忆
+        - link "07 用例一" [ref=e93] [cursor=pointer]:
+          - /url: "#slide-7"
+          - generic [ref=e94]: "07"
+          - text: 用例一
+        - link "08 用例二" [ref=e95] [cursor=pointer]:
+          - /url: "#slide-8"
+          - generic [ref=e96]: "08"
+          - text: 用例二
+        - link "09 测试" [ref=e97] [cursor=pointer]:
+          - /url: "#slide-9"
+          - generic [ref=e98]: "09"
+          - text: 测试
+        - link "10 总结" [ref=e99] [cursor=pointer]:
+          - /url: "#slide-10"
+          - generic [ref=e100]: "10"
+          - text: 总结
+      - generic [ref=e101]:
+        - article [ref=e102]:
+          - generic [ref=e103]:
+            - generic [ref=e104]:
+              - generic [ref=e105]: SLIDE 01
+              - generic [ref=e106]: 35–45 秒
+            - img "PPT 第 1 页预览：封面：先说清项目做了什么" [ref=e107]
+            - paragraph [ref=e108]:
+              - generic [ref=e109]: 本页只讲一个结论
+              - text: 这是一个把学习目标变成可执行路径，并能记住学习者历史的 DeepAgents 系统。
+          - generic [ref=e110]:
+            - heading "封面：先说清项目做了什么" [level=3] [ref=e111]
+            - generic [ref=e112]:
+              - generic [ref=e113]: 小白理解
+              - paragraph [ref=e114]: 把系统想成一个“学习规划小组”：主智能体负责分工，两位子智能体分别看学情、排路径，工具负责算时间和检查，SQLite 负责记住过去。
+            - group [ref=e115]:
+              - generic "推荐讲稿（可直接照读）" [ref=e116] [cursor=pointer]
+              - paragraph [ref=e117]: 各位老师好，我的项目是“学习路径探索智能体”。用户只需要填写学习目标、当前基础、每周时间和学习偏好，系统就会生成一条受时间预算约束的三阶段路径。这次整改的重点不是增加几个 Agent 名字，而是让工具链、子智能体委派和跨会话记忆真实落到代码、页面轨迹和测试里。接下来我会按“为什么改、怎么设计、如何证明”三个部分介绍。
+            - generic [ref=e118]:
+              - generic [ref=e119]:
+                - text: 演示时指哪里
+                - paragraph [ref=e120]: 依次指向页面底部的“工具链、子智能体、跨会话记忆”三个标签。
+              - generic [ref=e121]:
+                - text: 转场句
+                - paragraph [ref=e122]: 先看初版为什么还不能算真正的 DeepAgents 多智能体系统。
+            - generic [ref=e123]:
+              - generic [ref=e124]: 容易说错
+              - generic [ref=e125]: 不要说“它会替用户自动学会知识”；它做的是诊断、规划、校验和记忆。
+        - article [ref=e126]:
+          - generic [ref=e127]:
+            - generic [ref=e128]:
+              - generic [ref=e129]: SLIDE 02
+              - generic [ref=e130]: 45–55 秒
+            - img "PPT 第 2 页预览：初版缺口：解释为什么要整改" [ref=e131]
+            - paragraph [ref=e132]:
+              - generic [ref=e133]: 本页只讲一个结论
+              - text: 多写几个 Python 类，不等于真正的子智能体。
+          - generic [ref=e134]:
+            - heading "初版缺口：解释为什么要整改" [level=3] [ref=e135]
+            - generic [ref=e136]:
+              - generic [ref=e137]: 小白理解
+              - paragraph [ref=e138]: 普通类像把工作拆成了几个函数；真正子智能体还要有独立任务、独立提示词、限制工具权限，并由框架的 task 工具委派。
+            - group [ref=e139]:
+              - generic "推荐讲稿（可直接照读）" [ref=e140] [cursor=pointer]
+              - paragraph [ref=e141]: 初版虽然有多个 Python 类，但仍然是普通代码按固定顺序调用，没有 DeepAgents 的 task 委派，也没有独立上下文和最小工具权限。所以这次整改把画像分析和路径规划注册成两个声明式子智能体，并把读记忆、算预算、校验和写记忆组成四工具闭环。验收重点从“有没有 Agent 这个名字”变成“委派、工具和状态是否真的发生并能被验证”。
+            - generic [ref=e142]:
+              - generic [ref=e143]:
+                - text: 演示时指哪里
+                - paragraph [ref=e144]: 先指左侧初版缺口，再指右侧整改目标；最后强调底部“能力真实发生”。
+              - generic [ref=e145]:
+                - text: 转场句
+                - paragraph [ref=e146]: 有了验收标准，下一页看这些角色在整体架构里怎样协作。
+            - generic [ref=e147]:
+              - generic [ref=e148]: 容易说错
+              - generic [ref=e149]: 不要否定初版所有价值；准确说法是“初版能运行，但框架层编排证据不足”。
+        - article [ref=e150]:
+          - generic [ref=e151]:
+            - generic [ref=e152]:
+              - generic [ref=e153]: SLIDE 03
+              - generic [ref=e154]: 50–60 秒
+            - img "PPT 第 3 页预览：架构：用“班长带小组”讲清协作" [ref=e155]
+            - paragraph [ref=e156]:
+              - generic [ref=e157]: 本页只讲一个结论
+              - text: 主智能体只协调，专业工作交给子智能体，确定性规则交给工具。
+          - generic [ref=e158]:
+            - heading "架构：用“班长带小组”讲清协作" [level=3] [ref=e159]
+            - generic [ref=e160]:
+              - generic [ref=e161]: 小白理解
+              - paragraph [ref=e162]: Coordinator 像班长；Profile Analyst 像学情老师；Path Planner 像课程设计老师；工具像计算器、质检员和记事本。
+            - group [ref=e163]:
+              - generic "推荐讲稿（可直接照读）" [ref=e164] [cursor=pointer]
+              - paragraph [ref=e165]: 系统从浏览器表单接收输入，经 FastAPI 进入 Coordinator。Coordinator 先读长期记忆，再通过 task 委派 profile-analyst 形成画像，然后委派 path-planner 生成三阶段路径。时间计算和路径校验交给确定性工具，最后把本次会话写回 SQLite。底层同时有 SqliteSaver 保存同一会话检查点，也有 SqliteStore 按学习者保存跨会话记忆。这样大模型负责需要语义判断的部分，工具负责必须稳定可重复的部分。
+            - generic [ref=e166]:
+              - generic [ref=e167]:
+                - text: 演示时指哪里
+                - paragraph [ref=e168]: 沿箭头从左到右讲一遍，再指向最底部两种 SQLite 状态。
+              - generic [ref=e169]:
+                - text: 转场句
+                - paragraph [ref=e170]: 这不是概念图，下一页直接看真实的组装入口。
+            - generic [ref=e171]:
+              - generic [ref=e172]: 容易说错
+              - generic [ref=e173]: 不要说两个子智能体并行执行；当前流程是按顺序委派，异步并行属于后续扩展。
+        - article [ref=e174]:
+          - generic [ref=e175]:
+            - generic [ref=e176]:
+              - generic [ref=e177]: SLIDE 04
+              - generic [ref=e178]: 50–60 秒
+            - img "PPT 第 4 页预览：组装代码：证明是真实 create_deep_agent" [ref=e179]
+            - paragraph [ref=e180]:
+              - generic [ref=e181]: 本页只讲一个结论
+              - text: 模型、工具、子智能体、结构化输出和两层状态在同一个入口组装。
+          - generic [ref=e182]:
+            - heading "组装代码：证明是真实 create_deep_agent" [level=3] [ref=e183]
+            - generic [ref=e184]:
+              - generic [ref=e185]: 小白理解
+              - paragraph [ref=e186]: 这一页不用逐行读代码，只要证明五件事：有 create_deep_agent、有两个 subagents、有四个 tools、有输出格式、有 store/checkpointer。
+            - group [ref=e187]:
+              - generic "推荐讲稿（可直接照读）" [ref=e188] [cursor=pointer]
+              - paragraph [ref=e189]: 这里是项目的真实组装入口 create_deep_agent。它一次接收模型、四个工具、两个子智能体、最终结构化输出、会话检查点和长期存储。profile-analyst 只能读取记忆和计算预算；path-planner 只能计算预算和校验路径。每个角色还有独立 system prompt 和 response format。Coordinator 只负责高层顺序与汇总，最后统一返回 AgentPlanOutput，所以职责、权限和输出边界都能从配置中直接审查。
+            - generic [ref=e190]:
+              - generic [ref=e191]:
+                - text: 演示时指哪里
+                - paragraph [ref=e192]: 依次圈出 create_deep_agent、subagents、tools、response_format、checkpointer/store。
+              - generic [ref=e193]:
+                - text: 转场句
+                - paragraph [ref=e194]: 静态配置只能证明“装上了”，下一页用轨迹证明“运行过”。
+            - generic [ref=e195]:
+              - generic [ref=e196]: 容易说错
+              - generic [ref=e197]: mock 模式不会执行真实模型；真实 create_deep_agent 入口位于 deepagents 模式，答辩时要主动区分。
+        - article [ref=e198]:
+          - generic [ref=e199]:
+            - generic [ref=e200]:
+              - generic [ref=e201]: SLIDE 05
+              - generic [ref=e202]: 55–65 秒
+            - img "PPT 第 5 页预览：工具链轨迹：证明每一步真实发生" [ref=e203]
+            - paragraph [ref=e204]:
+              - generic [ref=e205]: 本页只讲一个结论
+              - text: 页面展示委派对象、工具名、输入输出摘要和耗时，形成可审计证据。
+          - generic [ref=e206]:
+            - heading "工具链轨迹：证明每一步真实发生" [level=3] [ref=e207]
+            - generic [ref=e208]:
+              - generic [ref=e209]: 小白理解
+              - paragraph [ref=e210]: 把这页理解成快递物流：不仅看到最后包裹，还能看到每一站经过谁、输入什么、输出什么。
+            - group [ref=e211]:
+              - generic "推荐讲稿（可直接照读）" [ref=e212] [cursor=pointer]
+              - paragraph [ref=e213]: 为了避免只展示最终答案，系统把一次规划拆成可审计事件：先读取记忆，形成公开决策摘要，再委派画像分析、计算预算、委派路径规划、校验路径，最后写回记忆。页面保留事件顺序、执行者、工具名、输入摘要、输出摘要和耗时。这里的“思考”不是模型隐藏思维链，而是面向审核者的决策依据，所以既清楚又不会泄露不应展示的私有推理。
+            - generic [ref=e214]:
+              - generic [ref=e215]:
+                - text: 演示时指哪里
+                - paragraph [ref=e216]: 在右侧截图中指 tool 名称、输入/输出和 actor；强调“validate_learning_path 校验通过”。
+              - generic [ref=e217]:
+                - text: 转场句
+                - paragraph [ref=e218]: 轨迹中读写了两种状态，下一页把两个 ID 的区别讲清楚。
+            - generic [ref=e219]:
+              - generic [ref=e220]: 容易说错
+              - generic [ref=e221]: 不要说页面显示了模型完整思维链；应说“公开决策摘要与执行轨迹”。
+        - article [ref=e222]:
+          - generic [ref=e223]:
+            - generic [ref=e224]:
+              - generic [ref=e225]: SLIDE 06
+              - generic [ref=e226]: 55–65 秒
+            - img "PPT 第 6 页预览：两层记忆：区分 learner 与 conversation" [ref=e227]
+            - paragraph [ref=e228]:
+              - generic [ref=e229]: 本页只讲一个结论
+              - text: conversation_id 管一次会话，learner_id 管同一个人跨会话的连续记忆。
+          - generic [ref=e230]:
+            - heading "两层记忆：区分 learner 与 conversation" [level=3] [ref=e231]
+            - generic [ref=e232]:
+              - generic [ref=e233]: 小白理解
+              - paragraph [ref=e234]: conversation_id 像一次订单号；learner_id 像会员号。订单号用于恢复这一次，会员号用于下次还认得这个人。
+            - group [ref=e235]:
+              - generic "推荐讲稿（可直接照读）" [ref=e236] [cursor=pointer]
+              - paragraph [ref=e237]: 这里有两个容易混淆的标识。conversation_id 标识一次会话，传给 LangGraph thread_id，并作为 SqliteSaver 的短期检查点和幂等键；learner_id 标识同一学习者，决定 SqliteStore 中的长期命名空间。新会话只要 learner_id 不变，就能读到旧目标和偏好。写入前还会检查 conversation_id 是否已经存在，因此同一请求即使重试也只记一次，避免记忆计数被重复增加。
+            - generic [ref=e238]:
+              - generic [ref=e239]:
+                - text: 演示时指哪里
+                - paragraph [ref=e240]: 左手指 conversation_id 通道，右手指 learner_id 通道，最后指向幂等写入说明。
+              - generic [ref=e241]:
+                - text: 转场句
+                - paragraph [ref=e242]: 下面用两个连续会话验证这套记忆不是概念。
+            - generic [ref=e243]:
+              - generic [ref=e244]: 容易说错
+              - generic [ref=e245]: 不要说 SQLite 会保存全部对话原文；长期记忆只保存目标、偏好、基础和少量会话摘要字段。
+        - article [ref=e246]:
+          - generic [ref=e247]:
+            - generic [ref=e248]:
+              - generic [ref=e249]: SLIDE 07
+              - generic [ref=e250]: 45–55 秒
+            - img "PPT 第 7 页预览：用例一：Python 首次会话" [ref=e251]
+            - paragraph [ref=e252]:
+              - generic [ref=e253]: 本页只讲一个结论
+              - text: 6 小时/周 × 8 周 = 48 小时，并被分成三个可检查阶段。
+          - generic [ref=e254]:
+            - heading "用例一：Python 首次会话" [level=3] [ref=e255]
+            - generic [ref=e256]:
+              - generic [ref=e257]: 小白理解
+              - paragraph [ref=e258]: 第一次像给新学生建档：先算 48 小时，再安排基础、进阶、小项目，最后保存第一条记忆。
+            - group [ref=e259]:
+              - generic "推荐讲稿（可直接照读）" [ref=e260] [cursor=pointer]
+              - paragraph [ref=e261]: 第一个典型用例是零基础学习者在八周内入门 Python，每周六小时，偏好项目实践。预算工具得到四十八小时总预算，系统生成“语法与调试基础、数据处理与模块化、可演示的 Python 小项目”三个阶段。每个阶段都有小时、任务和检查点，三阶段总时长不超过预算。校验通过后，本次目标和偏好写入第一条长期记忆。
+            - generic [ref=e262]:
+              - generic [ref=e263]:
+                - text: 演示时指哪里
+                - paragraph [ref=e264]: 先指输入条件，再按三阶段从上到下指，最后指 48h 与记忆计数 1。
+              - generic [ref=e265]:
+                - text: 转场句
+                - paragraph [ref=e266]: 接着换一个新会话和新目标，看系统是否还认得同一个学习者。
+            - generic [ref=e267]:
+              - generic [ref=e268]: 容易说错
+              - generic [ref=e269]: 不要把 48 小时说成模型猜的；它由 calculate_time_budget 确定性计算。
+        - article [ref=e270]:
+          - generic [ref=e271]:
+            - generic [ref=e272]:
+              - generic [ref=e273]: SLIDE 08
+              - generic [ref=e274]: 55–65 秒
+            - img "PPT 第 8 页预览：用例二：新会话命中历史" [ref=e275]
+            - paragraph [ref=e276]:
+              - generic [ref=e277]: 本页只讲一个结论
+              - text: 新 conversation、同 learner，系统把旧学习方法迁移到机器学习路径。
+          - generic [ref=e278]:
+            - heading "用例二：新会话命中历史" [level=3] [ref=e279]
+            - generic [ref=e280]:
+              - generic [ref=e281]: 小白理解
+              - paragraph [ref=e282]: 换了新聊天窗口，但会员号没变，所以系统知道这个人之前学过 Python、偏好项目实践。
+            - group [ref=e283]:
+              - generic "推荐讲稿（可直接照读）" [ref=e284] [cursor=pointer]
+              - paragraph [ref=e285]: 第二个用例把目标换成机器学习入门，也换了新的 conversation_id，但 learner_id 仍是 demo-student。系统先命中上次 Python 目标和项目实践偏好，再结合本次“有 Python 基础、每周四小时”的条件生成新路径。它不会直接复制旧计划，而是在数据与评估阶段加入复用上次学习方法的衔接任务。完成后记忆计数从一变为二，这就证明了跨会话连续性。
+            - generic [ref=e286]:
+              - generic [ref=e287]:
+                - text: 演示时指哪里
+                - paragraph [ref=e288]: 指左侧“命中 1 次历史记录”，再指右侧衔接任务，最后指记忆计数 2。
+              - generic [ref=e289]:
+                - text: 转场句
+                - paragraph [ref=e290]: 演示能说明现象，下一页用自动化测试说明它可以重复。
+            - generic [ref=e291]:
+              - generic [ref=e292]: 容易说错
+              - generic [ref=e293]: 不要说系统理解了用户全部长期习惯；目前只复用有限的目标、偏好和基础字段。
+        - article [ref=e294]:
+          - generic [ref=e295]:
+            - generic [ref=e296]:
+              - generic [ref=e297]: SLIDE 09
+              - generic [ref=e298]: 45–55 秒
+            - img "PPT 第 9 页预览：测试：用 11 项约束支撑演示" [ref=e299]
+            - paragraph [ref=e300]:
+              - generic [ref=e301]: 本页只讲一个结论
+              - text: 测试覆盖编排、结构、API、跨会话记忆和幂等性。
+          - generic [ref=e302]:
+            - heading "测试：用 11 项约束支撑演示" [level=3] [ref=e303]
+            - generic [ref=e304]:
+              - generic [ref=e305]: 小白理解
+              - paragraph [ref=e306]: 演示是“看起来能用”，测试是“以后重复运行也要满足同样规则”。
+            - group [ref=e307]:
+              - generic "推荐讲稿（可直接照读）" [ref=e308] [cursor=pointer]
+              - paragraph [ref=e309]: 项目当前有十一项自动化测试，覆盖两个子智能体和工具事件是否可见、两个领域是否生成不同的具体任务、路径是否恰好三阶段、总小时是否不超预算、非法输入是否返回 422、不同会话是否命中长期记忆，以及同一会话重复写入是否幂等。当前结果是十一项全部通过。唯一警告来自 FastAPI TestClient 的第三方弃用提示，不影响本项目功能。
+            - generic [ref=e310]:
+              - generic [ref=e311]:
+                - text: 演示时指哪里
+                - paragraph [ref=e312]: 先指 11 passed 大数字，再按右侧测试类别向下扫一遍。
+              - generic [ref=e313]:
+                - text: 转场句
+                - paragraph [ref=e314]: 最后把本项目满足手册要求的三条核心能力收束起来。
+            - generic [ref=e315]:
+              - generic [ref=e316]: 容易说错
+              - generic [ref=e317]: 不要说测试覆盖了所有真实模型质量；现有测试主要约束工程结构和稳定行为。
+        - article [ref=e318]:
+          - generic [ref=e319]:
+            - generic [ref=e320]:
+              - generic [ref=e321]: SLIDE 10
+              - generic [ref=e322]: 35–45 秒
+            - img "PPT 第 10 页预览：总结：三条能力形成闭环" [ref=e323]
+            - paragraph [ref=e324]:
+              - generic [ref=e325]: 本页只讲一个结论
+              - text: 工具链保证确定性，子智能体隔离职责，跨会话记忆提供连续服务。
+          - generic [ref=e326]:
+            - heading "总结：三条能力形成闭环" [level=3] [ref=e327]
+            - generic [ref=e328]:
+              - generic [ref=e329]: 小白理解
+              - paragraph [ref=e330]: 最后不要继续堆技术名词，只重复一个结论：真正的多智能体要能验证职责、工具和状态边界。
+            - group [ref=e331]:
+              - generic "推荐讲稿（可直接照读）" [ref=e332] [cursor=pointer]
+              - paragraph [ref=e333]: 总结来说，这个项目已经把手册要求落到一个可运行、可追踪、可续接的系统里。工具链负责确定性计算和校验，子智能体负责独立的专业上下文与最小工具权限，跨会话记忆让一次性问答变成连续服务。它还提供 Web 页面、API、两个典型用例和十一项测试。后续可以补充课程资料检索、学习打卡、记忆压缩、异步子智能体和完整 LangSmith 评估。我的介绍完毕，谢谢各位老师。
+            - generic [ref=e334]:
+              - generic [ref=e335]:
+                - text: 演示时指哪里
+                - paragraph [ref=e336]: 依次指三条支柱，结尾停在中央结论句。
+              - generic [ref=e337]:
+                - text: 转场句
+                - paragraph [ref=e338]: 停顿，面向老师，进入提问环节。
+            - generic [ref=e339]:
+              - generic [ref=e340]: 容易说错
+              - generic [ref=e341]: 不要把“后续扩展”说成已经实现，尤其是异步子智能体和完整 LangSmith 评估。
+  - generic [ref=e342]:
+    - generic [ref=e343]:
+      - paragraph [ref=e344]: 现场演示 · 约 2 分钟
+      - heading "严格按这个顺序操作" [level=2] [ref=e345]
+      - paragraph [ref=e346]: 演示重点不是慢慢阅读结果，而是让老师看到工具链、两个子智能体和跨会话记忆。
+    - generic [ref=e347]:
+      - text: 演示前 5 分钟：双击桌面的“启动学习路径智能体.command”，确认浏览器打开
+      - code [ref=e348]: http://127.0.0.1:8765
+      - text: 。不要临场安装依赖，不要删除 data 目录。
+    - generic [ref=e349]:
+      - article [ref=e350]:
+        - generic [ref=e351]: "01"
+        - generic [ref=e352]:
+          - heading "跑第一次 Python 会话" [level=3] [ref=e353]
+          - paragraph [ref=e354]:
+            - text: 点击“用例 1 · Python”。确认 learner ID 是
+            - code [ref=e355]: demo-student
+            - text: ， conversation ID 是一个新值，然后点击“生成路径并查看轨迹”。
+          - generic [ref=e356]: 现场说：“第一次还没有历史，系统先算出 48 小时预算，再生成并校验三个阶段。”
+      - article [ref=e357]:
+        - generic [ref=e358]: "02"
+        - generic [ref=e359]:
+          - heading "先指轨迹，再指结果" [level=3] [ref=e360]
+          - paragraph [ref=e361]:
+            - text: 在结果区找到
+            - code [ref=e362]: task(profile-analyst)
+            - text: 、
+            - code [ref=e363]: calculate_time_budget
+            - text: 、
+            - code [ref=e364]: task(path-planner)
+            - text: 、
+            - code [ref=e365]: validate_learning_path
+            - text: 和
+            - code [ref=e366]: remember_learning_session
+            - text: 。
+          - generic [ref=e367]: 现场说：“这里能看到执行者、工具名和输入输出摘要，所以不是只展示最后答案。”
+      - article [ref=e368]:
+        - generic [ref=e369]: "03"
+        - generic [ref=e370]:
+          - heading "换新会话，不换学习者" [level=3] [ref=e371]
+          - paragraph [ref=e372]:
+            - text: 点击“用例 2 · 机器学习”。按钮会自动产生新的 conversation ID， 但 learner ID 保持
+            - code [ref=e373]: demo-student
+            - text: ，再生成一次。
+          - generic [ref=e374]: 现场说：“换 conversation 表示新会话，不换 learner 表示还是同一个人。”
+      - article [ref=e375]:
+        - generic [ref=e376]: "04"
+        - generic [ref=e377]:
+          - heading "用两个证据收尾" [level=3] [ref=e378]
+          - paragraph [ref=e379]: 指出“命中历史记忆”和机器学习第一阶段里的“复用上次 Python 学习方法”， 再指出记忆计数从 1 变成 2。
+          - generic [ref=e380]: 现场说：“它没有复制旧路径，而是把旧学习方法迁移进了新目标。”
+    - group [ref=e381]:
+      - generic "如果现场服务或网络出问题，怎么救场？" [ref=e382] [cursor=pointer]
+  - generic [ref=e383]:
+    - generic [ref=e384]:
+      - paragraph [ref=e385]: 老师高频追问
+      - heading "先答一句，再按证据展开" [level=2] [ref=e386]
+      - paragraph [ref=e387]: 搜索关键词，例如“mock”“记忆”“LangSmith”“工具”。点击问题展开完整回答。
+    - generic [ref=e388]:
+      - generic [ref=e389]:
+        - generic [ref=e390]: 搜索问题
+        - searchbox "搜索问题" [ref=e391]
+      - generic "问题分类" [ref=e392]:
+        - button "全部" [ref=e393] [cursor=pointer]
+        - button "项目定位" [ref=e394] [cursor=pointer]
+        - button "手册要求" [ref=e395] [cursor=pointer]
+        - button "子智能体" [ref=e396] [cursor=pointer]
+        - button "工具链" [ref=e397] [cursor=pointer]
+        - button "记忆" [ref=e398] [cursor=pointer]
+        - button "运行模式" [ref=e399] [cursor=pointer]
+        - button "可观测性" [ref=e400] [cursor=pointer]
+        - button "测试" [ref=e401] [cursor=pointer]
+        - button "边界与改进" [ref=e402] [cursor=pointer]
+    - generic [ref=e403]:
+      - group [ref=e404]:
+        - generic "01 项目定位 这个项目解决的实际问题是什么？ +" [ref=e405] [cursor=pointer]:
+          - generic [ref=e406]: "01"
+          - generic [ref=e407]:
+            - generic [ref=e408]: 项目定位
+            - text: 这个项目解决的实际问题是什么？
+          - text: +
+      - group [ref=e409]:
+        - generic "02 手册要求 它满足“至少两种 DeepAgents 编排原语”吗？ +" [ref=e410] [cursor=pointer]:
+          - generic [ref=e411]: "02"
+          - generic [ref=e412]:
+            - generic [ref=e413]: 手册要求
+            - text: 它满足“至少两种 DeepAgents 编排原语”吗？
+          - text: +
+      - group [ref=e414]:
+        - generic "03 子智能体 为什么普通 Python 类不算真正的子智能体？ +" [ref=e415] [cursor=pointer]:
+          - generic [ref=e416]: "03"
+          - generic [ref=e417]:
+            - generic [ref=e418]: 子智能体
+            - text: 为什么普通 Python 类不算真正的子智能体？
+          - text: +
+      - group [ref=e419]:
+        - generic "04 子智能体 为什么需要两个子智能体，不能让一个模型一次生成吗？ +" [ref=e420] [cursor=pointer]:
+          - generic [ref=e421]: "04"
+          - generic [ref=e422]:
+            - generic [ref=e423]: 子智能体
+            - text: 为什么需要两个子智能体，不能让一个模型一次生成吗？
+          - text: +
+      - group [ref=e424]:
+        - generic "05 子智能体 子智能体是并行执行的吗？ +" [ref=e425] [cursor=pointer]:
+          - generic [ref=e426]: "05"
+          - generic [ref=e427]:
+            - generic [ref=e428]: 子智能体
+            - text: 子智能体是并行执行的吗？
+          - text: +
+      - group [ref=e429]:
+        - generic "06 工具链 四个工具分别做什么，为什么它们不是普通函数调用？ +" [ref=e430] [cursor=pointer]:
+          - generic [ref=e431]: "06"
+          - generic [ref=e432]:
+            - generic [ref=e433]: 工具链
+            - text: 四个工具分别做什么，为什么它们不是普通函数调用？
+          - text: +
+      - group [ref=e434]:
+        - generic "07 工具链 如何证明工具真的被调用，而不是页面写死的？ +" [ref=e435] [cursor=pointer]:
+          - generic [ref=e436]: "07"
+          - generic [ref=e437]:
+            - generic [ref=e438]: 工具链
+            - text: 如何证明工具真的被调用，而不是页面写死的？
+          - text: +
+      - group [ref=e439]:
+        - generic "08 工具链 如果模型生成的路径不合法怎么办？ +" [ref=e440] [cursor=pointer]:
+          - generic [ref=e441]: "08"
+          - generic [ref=e442]:
+            - generic [ref=e443]: 工具链
+            - text: 如果模型生成的路径不合法怎么办？
+          - text: +
+      - group [ref=e444]:
+        - generic "09 记忆 learner_id 和 conversation_id 有什么区别？ +" [ref=e445] [cursor=pointer]:
+          - generic [ref=e446]: "09"
+          - generic [ref=e447]:
+            - generic [ref=e448]: 记忆
+            - text: learner_id 和 conversation_id 有什么区别？
+          - text: +
+      - group [ref=e449]:
+        - generic "10 记忆 跨会话记忆是怎么持久化的？重启还在吗？ +" [ref=e450] [cursor=pointer]:
+          - generic [ref=e451]: "10"
+          - generic [ref=e452]:
+            - generic [ref=e453]: 记忆
+            - text: 跨会话记忆是怎么持久化的？重启还在吗？
+          - text: +
+      - group [ref=e454]:
+        - generic "11 记忆 为什么同一会话重复提交不会把记忆写两次？ +" [ref=e455] [cursor=pointer]:
+          - generic [ref=e456]: "11"
+          - generic [ref=e457]:
+            - generic [ref=e458]: 记忆
+            - text: 为什么同一会话重复提交不会把记忆写两次？
+          - text: +
+      - group [ref=e459]:
+        - generic "12 记忆 长期记忆会不会无限增长或泄露隐私？ +" [ref=e460] [cursor=pointer]:
+          - generic [ref=e461]: "12"
+          - generic [ref=e462]:
+            - generic [ref=e463]: 记忆
+            - text: 长期记忆会不会无限增长或泄露隐私？
+          - text: +
+      - group [ref=e464]:
+        - generic "13 运行模式 mock 模式算不算真实 DeepAgents？ +" [ref=e465] [cursor=pointer]:
+          - generic [ref=e466]: "13"
+          - generic [ref=e467]:
+            - generic [ref=e468]: 运行模式
+            - text: mock 模式算不算真实 DeepAgents？
+          - text: +
+      - group [ref=e469]:
+        - generic "14 运行模式 为什么要保留 mock 模式？ +" [ref=e470] [cursor=pointer]:
+          - generic [ref=e471]: "14"
+          - generic [ref=e472]:
+            - generic [ref=e473]: 运行模式
+            - text: 为什么要保留 mock 模式？
+          - text: +
+      - group [ref=e474]:
+        - generic "15 可观测性 为什么不直接展示模型完整思维链？ +" [ref=e475] [cursor=pointer]:
+          - generic [ref=e476]: "15"
+          - generic [ref=e477]:
+            - generic [ref=e478]: 可观测性
+            - text: 为什么不直接展示模型完整思维链？
+          - text: +
+      - group [ref=e479]:
+        - generic "16 测试 11 个测试具体证明了什么，没证明什么？ +" [ref=e480] [cursor=pointer]:
+          - generic [ref=e481]: "16"
+          - generic [ref=e482]:
+            - generic [ref=e483]: 测试
+            - text: 11 个测试具体证明了什么，没证明什么？
+          - text: +
+      - group [ref=e484]:
+        - generic "17 手册要求 为什么没有把 Skill 或文件后端也加进来？ +" [ref=e485] [cursor=pointer]:
+          - generic [ref=e486]: "17"
+          - generic [ref=e487]:
+            - generic [ref=e488]: 手册要求
+            - text: 为什么没有把 Skill 或文件后端也加进来？
+          - text: +
+      - group [ref=e489]:
+        - generic "18 手册要求 LangSmith 是必需的吗？目前完成到什么程度？ +" [ref=e490] [cursor=pointer]:
+          - generic [ref=e491]: "18"
+          - generic [ref=e492]:
+            - generic [ref=e493]: 手册要求
+            - text: LangSmith 是必需的吗？目前完成到什么程度？
+          - text: +
+      - group [ref=e494]:
+        - generic "19 边界与改进 这个项目目前最大的不足是什么？ +" [ref=e495] [cursor=pointer]:
+          - generic [ref=e496]: "19"
+          - generic [ref=e497]:
+            - generic [ref=e498]: 边界与改进
+            - text: 这个项目目前最大的不足是什么？
+          - text: +
+  - generic [ref=e499]:
+    - generic [ref=e500]:
+      - paragraph [ref=e501]: 术语翻译
+      - heading "老师说到这些词，不要慌" [level=2] [ref=e502]
+    - generic [ref=e503]:
+      - generic [ref=e504]:
+        - text: DeepAgents
+        - paragraph [ref=e505]: 用来组装主智能体、子智能体、工具与状态的框架。
+      - generic [ref=e506]:
+        - text: Coordinator
+        - paragraph [ref=e507]: 协调智能体，负责分工、顺序控制和结果汇总。
+      - generic [ref=e508]:
+        - text: Subagent
+        - paragraph [ref=e509]: 被主智能体委派的专门角色，有独立提示词、上下文和工具权限。
+      - generic [ref=e510]:
+        - text: Tool
+        - paragraph [ref=e511]: 智能体可调用的确定性能力，例如计算、校验和数据库读写。
+      - generic [ref=e512]:
+        - text: task
+        - paragraph [ref=e513]: DeepAgents 用来把任务委派给指定子智能体的工具。
+      - generic [ref=e514]:
+        - text: Pydantic
+        - paragraph [ref=e515]: 把输入输出限制成固定字段和类型，像一张必须按格式填写的表。
+      - generic [ref=e516]:
+        - text: FastAPI
+        - paragraph [ref=e517]: 连接浏览器与 Python 智能体的 Web/API 服务。
+      - generic [ref=e518]:
+        - text: SQLite
+        - paragraph [ref=e519]: 保存在本机文件中的轻量数据库。
+      - generic [ref=e520]:
+        - text: SqliteSaver
+        - paragraph [ref=e521]: 按 conversation_id 保存同一次会话的检查点。
+      - generic [ref=e522]:
+        - text: SqliteStore
+        - paragraph [ref=e523]: 按 learner_id 保存跨会话长期记忆。
+      - generic [ref=e524]:
+        - text: 幂等
+        - paragraph [ref=e525]: 同一个操作重复执行，结果不会被重复累计。
+      - generic [ref=e526]:
+        - text: Mock
+        - paragraph [ref=e527]: 不调用外部模型的离线演示替身，用于稳定复现流程。
+  - generic [ref=e528]:
+    - generic [ref=e529]:
+      - paragraph [ref=e530]: 结合实训手册核对
+      - heading "满足项、加分项与风险点" [level=2] [ref=e531]
+      - paragraph [ref=e532]: 这张表适合老师问“你具体符合了哪些要求”时直接回答。
+    - table "实训手册符合情况" [ref=e533]:
+      - row [ref=e534]:
+        - columnheader "手册要求" [ref=e535]
+        - columnheader "结论" [ref=e536]
+        - columnheader "项目证据" [ref=e537]
+      - row [ref=e538]:
+        - cell "至少两种编排原语" [ref=e539]
+        - cell "已满足" [ref=e540]
+        - cell "工具链 + 两个 task 子智能体" [ref=e541]
+      - row [ref=e542]:
+        - cell "实际复杂需求" [ref=e543]
+        - cell "已满足" [ref=e544]
+        - cell "多步规划 + 跨会话记忆" [ref=e545]
+      - row [ref=e546]:
+        - cell "技术集成" [ref=e547]
+        - cell "已满足" [ref=e548]
+        - cell "FastAPI Web + SQLite" [ref=e549]
+      - row [ref=e550]:
+        - cell "完整输入/处理/输出" [ref=e551]
+        - cell "已满足" [ref=e552]
+        - cell "表单 → 编排 → 三阶段路径" [ref=e553]
+      - row [ref=e554]:
+        - cell "至少两个典型用例" [ref=e555]
+        - cell "已满足" [ref=e556]
+        - cell "Python 首次会话 + ML 新会话" [ref=e557]
+      - row [ref=e558]:
+        - cell "项目报告与 README" [ref=e559]
+        - cell "已满足" [ref=e560]
+        - cell "需求、设计、代码、测试、心得齐全" [ref=e561]
+      - row [ref=e562]:
+        - cell "敏感信息管理" [ref=e563]
+        - cell "已满足" [ref=e564]
+        - cell ".env 管理，代码无硬编码密钥" [ref=e565]
+      - row [ref=e566]:
+        - cell "Web 界面或 API" [ref=e567]
+        - cell "加分项已完成" [ref=e568]
+        - cell "网页、POST 路径 API、GET 记忆 API" [ref=e569]
+      - row [ref=e570]:
+        - cell "LangSmith 详细追踪" [ref=e571]
+        - cell "可补强" [ref=e572]
+        - cell "已预留配置；最终提交建议补真实截图" [ref=e573]
+      - row [ref=e574]:
+        - cell "异步/并行子智能体" [ref=e575]
+        - cell "未实现" [ref=e576]
+        - cell "属于可选加分项，不影响核心验收" [ref=e577]
+    - generic [ref=e578]:
+      - generic [ref=e579]:
+        - text: 答辩风险提示
+        - heading "LangSmith 的手册表述前后略有张力" [level=3] [ref=e580]
+      - paragraph [ref=e581]: “可选加分项”把 LangSmith 列为可选，但“交付形式”又写了截图需含 LangSmith 响应时间。最稳妥的回答是：核心功能不依赖 LangSmith，项目已预留配置且本地记录事件耗时； 如果老师按交付项严格要求，将在配置 API 后补真实 trace 截图。不要把本地耗时说成 LangSmith 截图。
+  - generic [ref=e582]:
+    - generic [ref=e583]:
+      - paragraph [ref=e584]: 上台前最后 60 秒
+      - heading "只检查这 8 件事" [level=2] [ref=e585]
+    - list [ref=e586]:
+      - listitem [ref=e587]: 桌面启动脚本能打开 8765 端口。
+      - listitem [ref=e588]: PPT 最终版能正常放映，讲者备注可见。
+      - listitem [ref=e589]: 能完整说出 30 秒项目介绍。
+      - listitem [ref=e590]: 记住 2 个子智能体和 4 个工具的名字。
+      - listitem [ref=e591]: 能用“会员号/订单号”解释两个 ID。
+      - listitem [ref=e592]: 主动说明 mock 与 deepagents 的边界。
+      - listitem [ref=e593]: 不要说已实现异步并行或完整 LangSmith 评估。
+      - listitem [ref=e594]: 演示后先停顿，再说“老师请提问”。
+  - generic [ref=e595]:
+    - generic [ref=e596]:
+      - text: 智能体设计与实现 · 答辩手册
+      - paragraph [ref=e597]: 内容已按项目源码、测试、PPT 讲稿与《智能体设计与实现》手册交叉核对。
+    - generic [ref=e598]:
+      - link "项目 README" [ref=e599] [cursor=pointer]:
+        - /url: /references/project-readme.md
+      - link "实验报告" [ref=e600] [cursor=pointer]:
+        - /url: /references/实验说明.md
+      - link "实训手册摘录" [ref=e601] [cursor=pointer]:
+        - /url: /references/智能体设计与实现手册.md
+      - link "PPT 原讲稿" [ref=e602] [cursor=pointer]:
+        - /url: /references/PPT逐页讲稿.md

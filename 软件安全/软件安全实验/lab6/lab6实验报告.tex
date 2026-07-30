@@ -1,0 +1,414 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\begin{document}
+
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\newcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+ 
+
+% 封面
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{images/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{密码与网络空间安全学院}}}\\[0.5cm]
+    \textsc{\Large \textbf{《软件安全》实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries API函数自搜索}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 李想}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+
+\textbf{API函数自搜索}
+
+
+\section{实验要求}
+
+复现第五章实验七，基于示例5-11，完成API函数自搜索的实验，将生成的exe程序，复制到Windows 10操作系统里验证是否成功。
+
+
+\section{实验过程}
+
+本次实验需要编写通用的shellcode代码，使其能够在不同的系统中都能运行，让shellcode代码具有动态API函数地址自搜索的能力。我们通过复现书本上的例子，输出弹窗"westwest"，来介绍如何一步一步实现API函数自搜索的具体步骤。
+
+\subsection{编写逻辑}
+
+编写shellcode通用代码之前，需要理清其中的逻辑：
+
+1. \texttt{MessageBoxA} 位于 \texttt{user32.dll} 中，用于弹出消息框。
+2. \texttt{ExitProcess} 位于 \texttt{kernel32.dll} 中，用于正常退出程序。所有的 Win32 程序都会自动加载 \texttt{ntdll.dll} 以及 \texttt{kernel32.dll} 这两个最基础的动态链接库。
+3. \texttt{LoadLibraryA} 位于 \texttt{kernel32.dll} 中，并不是所有的程序都会装载 \texttt{user32.dll}，所以在调用 \texttt{MessageBoxA} 之前，应该先使用 \texttt{LoadLibrary}("user32.dll")装载 \texttt{user32.dll}。
+
+因此，总体步骤分为以下四个：
+
+- \textbf{第一步}：定位 \texttt{kernel32.dll}。
+- \textbf{第二步}：定位 \texttt{kernel32.dll} 的导出表。
+- \textbf{第三步}：搜索定位 \texttt{LoadLibrary} 等目标函数。
+- \textbf{第四步}：基于找到的函数地址，完成 \texttt{Shellcode} 的编写。
+
+\subsection{定位kernel32.dll}
+
+代码如下所示：
+
+\begin{maccode}[代码]{nasm}
+//======压入"user32.dll"
+mov        bx,0x3233
+push       ebx                 //0x3233
+push       0x72657375          //"user"
+push       esp
+xor        edx,edx             //edx=0
+//======找kernel32.dll的基地址
+mov        ebx,fs:[edx+0x30]   //[TEB+0x30]-->PEB
+mov        ecx,[ebx+0xC]       //[PEB+0xC]--->PEB_LDR_DATA
+mov        ecx,[ecx+0x1C]      //[PEB_LDR_DATA+0x1C]--->InInitializationOrderModuleList
+mov        ecx,[ecx]            //进入链表第一个就是ntdll.dll
+mov        ebp,[ecx+0x8]       //ebp= kernel32.dll的基地址 
+\end{maccode}
+
+首先，将\texttt{user32.dll}的地址压入栈，将\texttt{edx}的值赋值为0，然后再去寻找\texttt{kernel32.dll}的基地址。定位过程如下：
+
+通过\texttt{fs}段寄存器定位到当前的线程环境块\texttt{TEB}（Thread Environment Block），\texttt{TEB}偏移\texttt{0x30}处存放的是进程环境块\texttt{PEB}（Process Environment Block）的指针，将其保存在\texttt{ebx}寄存器中。\texttt{PEB}偏移\texttt{0x0C}处存放了\texttt{PEB\_LDR\_DATA}结构体指针；\texttt{PEB\_LDR\_DATA}结构体偏移\texttt{0x1C}处存放了模块初始化链表头指针（\texttt{InInitializationOrderModuleList}），进入这个链表，第一个结点是\texttt{ntdll.dll}，再通过偏移0x8获取下一个结点，即\texttt{kernel32.dll}的基地址。
+
+
+\subsection{三、定位kernel32.dll的导出表}
+
+\texttt{kernel32.dll}是一个PE文件，可以通过其PE结构特征定位它的导出表，进而定位导出的函数列表信息，遍历搜索出需要的API函数。代码如下所示：
+
+\begin{maccode}[代码]{nasm}
+find_functions:
+        pushad                      //保护寄存器
+        mov        eax,[ebp+0x3C]       //dll的PE头
+        mov        ecx,[ebp+eax+0x78]   //导出表的指针
+        add        ecx,ebp              //ecx=导出表的基地址
+        mov        ebx,[ecx+0x20]       //导出函数名列表指针
+        add        ebx,ebp              //ebx=导出函数名列表指针的基地址
+        xor        edi,edi
+\end{maccode}
+
+首先，将\texttt{ebp}寄存器的地址偏移\texttt{0x3C}位，所指向的地方就是PE头指针（即\texttt{e\_lfanew}字段）；PE头偏移\texttt{0x78}处存放着导出表的指针，将导出表的指针地址加上\texttt{ebp}寄存器，就获得了导出表的基地址。将导出表的基地址偏移\texttt{0x20}，指向导出函数名列表指针（\texttt{AddressOfNames}），再加上\texttt{ebp}基地址，获得函数名列表的基地址。后续通过一一比对，利用\texttt{hash}值来找到需要的函数。
+
+\begin{figure}[htbp]
+    \centering % 图片居中（比 center 环境更稳定）
+    \includegraphics[width=0.8\textwidth]{images/导出表.png}
+    \caption{导出表结构示意图} % 标准图片注释（自动生成 图1、图2...）
+    \label{fig:export-table}    % 交叉引用标签（可选，方便文中引用图片）
+\end{figure}
+
+
+\subsection{计算函数名的Hash值}
+
+通过函数名直接对比不太方便,为了找到所需的具体函数，我们简化为通过\texttt{hash}值来搜索。Hash值的计算代码如下所示：
+
+\begin{maccode}[代码]{c++}
+#include <stdio.h>
+#include <windows.h>
+DWORD GetHash(char *fun_name)
+{
+    DWORD digest=0;
+    while(*fun_name)
+    {
+        digest=((digest<<25)|(digest>>7)); //循环右移7位
+        digest+= *fun_name ;               //累加
+        fun_name++;
+    }
+    return digest;
+}
+main()
+{
+    DWORD hash;
+    hash= GetHash("MessageBoxA");
+    printf("%#x\n",hash);
+}
+\end{maccode}
+
+对应的汇编实现：
+
+\begin{maccode}[代码]{nasm}
+hash_loop:
+        movsx      eax,byte ptr[esi]
+        cmp        al,ah                  //字符串结尾就跳出当前函数
+        jz         compare_hash
+        ror        edx,7
+        add        edx,eax
+        inc        esi
+        jmp        hash_loop
+\end{maccode}
+
+通过上述代码计算出三个目标函数的hash值：
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lll}
+    \toprule
+    函数名 & 所在DLL & Hash值 \\
+    \midrule
+    `LoadLibraryA` & kernel32.dll & 0x0C917432 \\
+    `ExitProcess` & kernel32.dll & 0x4FD18963 \\
+    `MessageBoxA` & user32.dll & 0x1E380A6A \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\subsection{搜索定位LoadLibrary等目标函数}
+
+在程序开头，将三个函数的hash值入栈：
+
+\begin{maccode}[代码]{nasm}
+CLD                          //清空标志位DF
+push   0x1E380A6A            //压入MessageBoxA的hash-->user32.dll
+push   0x4FD18963            //压入ExitProcess的hash-->kernel32.dll
+push   0x0C917432            //压入LoadLibraryA的hash-->kernel32.dll
+mov esi,esp                  //esi=esp,指向堆栈中存放LoadLibraryA的hash的地址
+lea  edi,[esi-0xc]           //空出8字节用于兼容性
+\end{maccode}
+
+然后通过\texttt{find\_lib\_functions}、\texttt{find\_functions}、\texttt{next\_function\_loop}三个函数来进行循环，找到所需的函数地址：
+
+\begin{maccode}[代码]{nasm}
+find_lib_functions:
+        lodsd                     //即mov eax,[esi], esi+=4, 第一次取LoadLibraryA的hash
+        cmp        eax,0x1E380A6A //与MessageBoxA的hash比较
+        jne        find_functions //如果没有找到MessageBoxA函数，继续找
+        xchg       eax,ebp
+        call       [edi-0x8]      //LoadLibraryA("user32")
+        xchg       eax,ebp        //ebp=user32.dll的基地址,eax=MessageBoxA的hash
+
+        //======导出函数名列表指针
+find_functions:
+        pushad                    //保护寄存器
+        mov        eax,[ebp+0x3C]    //dll的PE头
+        mov        ecx,[ebp+eax+0x78]//导出表的指针
+        add        ecx,ebp           //ecx=导出表的基地址
+        mov        ebx,[ecx+0x20]    //导出函数名列表指针
+        add        ebx,ebp           //ebx=导出函数名列表指针的基地址
+        xor        edi,edi
+
+        //======找下一个函数名
+next_function_loop:
+        inc        edi
+        mov        esi,[ebx+edi*4]   //从列表数组中读取
+        add        esi,ebp           //esi = 函数名称所在地址
+        cdq                         //edx = 0
+\end{maccode}
+
+第一个函数\texttt{find\_lib\_functions}调用\texttt{find\_functions}完成寻找函数的功能；当发现当前hash是\texttt{MessageBoxA}时，先调用\texttt{LoadLibraryA}加载\texttt{user32.dll}，然后继续在\texttt{user32.dll}中搜索。第三个函数\texttt{next\_function\_loop}的作用是如果不符合hash值的要求，就继续往后遍历寻找。
+
+hash循环和hash比较的代码：
+
+\begin{maccode}[代码]{nasm}
+hash_loop:
+        movsx      eax,byte ptr[esi]
+        cmp        al,ah               //字符串结尾就跳出当前函数
+        jz         compare_hash
+        ror        edx,7
+        add        edx,eax
+        inc        esi
+        jmp        hash_loop
+
+        //======比较找到的当前函数的hash是否是自己想找的
+compare_hash:
+        cmp        edx,[esp+0x1C]      //pushad后,栈+1c为LoadLibraryA的hash
+        jnz        next_function_loop
+        mov        ebx,[ecx+0x24]      //ebx = 顺序表的相对偏移量
+        add        ebx,ebp             //顺序表的基地址
+        mov        di,[ebx+2*edi]      //匹配函数的序号
+        mov        ebx,[ecx+0x1C]      //地址表的相对偏移量
+        add        ebx,ebp             //地址表的基地址
+        add        ebp,[ebx+4*edi]     //函数的基地址
+        xchg       eax,ebp             //eax<==>ebp 交换
+        pop        edi
+        stosd                      //把找到的函数保存到edi的位置
+        push       edi
+        popad
+        cmp        eax,0x1e380a6a      //找到最后一个函数MessageBox后，跳出循环
+        jne        find_lib_functions
+\end{maccode}
+
+\texttt{hash\_loop}函数完成对函数hash值的计算循环；\texttt{compare\_hash}完成hash值的比较匹配。找到匹配的函数后，通过导出表的序号表和地址表定位到函数的实际地址，并保存到\texttt{edi}指向的位置。通过以上函数，成功找到了\texttt{LoadLibraryA}、\texttt{ExitProcess}、\texttt{MessageBoxA}三个函数的地址，保存在\texttt{edi}寄存器中，后续可以通过\texttt{edi}寄存器来进行访问。
+
+\subsection{完成Shellcode的编写及winxp系统下的验证}
+
+根据找到的函数地址，编写shellcode代码，输出弹窗"westwest"：
+
+\begin{maccode}[代码]{nasm}
+function_call:
+        xor        ebx,ebx
+        push       ebx
+        push       0x74736577
+        push       0x74736577          //push "westwest"
+        mov        eax,esp
+        push       ebx
+        push       eax
+        push       eax
+        push       ebx
+        call       [edi-0x04]          //MessageBoxA(NULL,"westwest","westwest",NULL)
+        push       ebx
+        call       [edi-0x08]          //ExitProcess(0);
+        nop
+        nop
+        nop
+        nop
+\end{maccode}
+
+将上述所有代码综合，然后在VC6.0中编译运行：
+
+\begin{maccode}[代码]{nasm}
+#include <stdio.h>
+#include <windows.h>
+
+int main()
+{
+    __asm
+    {
+        CLD                         //清空标志位DF
+        push 0x1E380A6A             //压入MessageBoxA的hash-->user32.dll
+        push 0x4FD18963             //压入ExitProcess的hash-->kernel32.dll
+        push 0x0C917432             //压入LoadLibraryA的hash-->kernel32.dll
+        mov esi,esp                 //esi=esp,指向堆栈中存放LoadLibraryA的hash的地址
+        lea edi,[esi-0xc]           //空出8字节应该是为了兼容性
+        //======开辟一些栈空间
+        xor ebx,ebx
+        mov bh,0x04
+        sub esp,ebx                 //esp-=0x400
+        //======压入"user32.dll"
+        mov bx,0x3233
+        push ebx                    //0x3233
+        push 0x72657375             //"user"
+        push esp
+        xor edx,edx                 //edx=0
+        //======找kernel32.dll的基地址
+        mov ebx,fs:[edx+0x30]       //[TEB+0x30]-->PEB
+        mov ecx,[ebx+0xC]           //[PEB+0xC]--->PEB_LDR_DATA
+        mov ecx,[ecx+0x1C]          //[PEB_LDR_DATA+0x1C]--->InInitializationOrderModuleList
+        mov ecx,[ecx]               //进入链表第一个就是ntdll.dll
+        mov ebp,[ecx+0x8]           //ebp= kernel32.dll的基地址
+
+        //======是否找到了自己所需全部的函数
+find_lib_functions:
+        lodsd                      //即move eax,[esi], esi+=4, 第一次取LoadLibraryA的hash
+        cmp eax,0x1E380A6A         //与MessageBoxA的hash比较
+        jne find_functions         //如果没有找到MessageBoxA函数，继续找
+        xchg eax,ebp               //------------------------------------> |
+        call [edi-0x8]             //LoadLibraryA("user32")                    |
+        xchg eax,ebp               //ebp=userl32.dll的基地址,eax=MessageBoxA的hash  <-- |
+
+        //======导出函数名列表指针
+find_functions:
+        pushad                    //保护寄存器
+        mov eax,[ebp+0x3C]        //dll的PE头
+        mov ecx,[ebp+eax+0x78]    //导出表的指针
+        add ecx,ebp               //ecx=导出表的基地址
+        mov ebx,[ecx+0x20]        //导出函数名列表指针
+        add ebx,ebp               //ebx=导出函数名列表指针的基地址
+        xor edi,edi
+
+        //======找下一个函数名
+next_function_loop:
+        inc edi
+        mov esi,[ebx+edi*4]       //从列表数组中读取
+        add esi,ebp               //esi = 函数名称所在地址
+        cdq                       //edx = 0
+
+        //======函数名的hash运算
+hash_loop:
+        movsx eax,byte ptr[esi]
+        cmp al,ah                 //字符串结尾就跳出当前函数
+        jz compare_hash
+        ror edx,7
+        add edx,eax
+        inc esi
+        jmp hash_loop
+        //======比较找到的当前函数的hash是否是自己想找的
+compare_hash:
+        cmp edx,[esp+0x1C]        //lods pushad后,栈+1c为LoadLibraryA的hash
+        jnz next_function_loop
+        mov ebx,[ecx+0x24]        //ebx = 顺序表的相对偏移量
+        add ebx,ebp               //顺序表的基地址
+        mov di,[ebx+2*edi]        //匹配函数的序号
+        mov ebx,[ecx+0x1C]        //地址表的相对偏移量
+        add ebx,ebp               //地址表的基地址
+        add ebp,[ebx+4*edi]       //函数的基地址
+        xchg eax,ebp              //eax<==>ebp 交换
+
+        pop edi
+        stosd                     //把找到的函数保存到edi的位置
+        push edi
+
+        popad
+        cmp eax,0x1e380a6a        //找到最后一个函数MessageBox后，跳出循环
+        jne find_lib_functions
+
+        //======让他做些自己想做的事
+function_call:
+        xor ebx,ebx
+        push ebx
+        push 0x74736577
+        push 0x74736577           //push "westwest"
+        mov eax,esp
+        push ebx
+        push eax
+        push eax
+        push ebx
+        call [edi-0x04]           //MessageBoxA(NULL,"westwest","westwest",NULL)
+        push ebx
+        call [edi-0x08]           //ExitProcess(0);
+        nop
+        nop
+        nop
+        nop
+    }
+    return 0;
+}
+\end{maccode}
+
+成功弹出"westwest"消息框：
+
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/westwest.png}
+\end{center}
+
+\subsection{在Windows 10系统运行，验证API自搜索的通用性}
+
+为了验证API函数的可移植性，将生成的\texttt{exe}文件移植到Windows 10/11系统下查看是否能够运行：
+
+在Windows 10/11系统下，\texttt{exe}文件仍然可以正常运行，成功弹出"westwest"消息框：
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/win10.png}
+\end{center}
+
+这说明编写的shellcode代码是通用的，通过动态搜索API函数地址的方式，在不同的操作系统上都能实现API函数的自搜索和正确调用。该技术通过相对地址和PE结构遍历的方式，绕过了不同系统版本间DLL基地址不同的问题，实现了shellcode的跨平台兼容性。
+
+\section{心得体会：}
+
+1. \textbf{API函数自搜索技术的掌握}：通过本次实验，掌握了API函数的自搜索技术，学会了在不使用导入表的情况下，根据\texttt{TEB}、\texttt{PEB}等结构逐步通过偏移定位到导出表，然后利用哈希值对比找到所需的API函数。
+
+2. \textbf{汇编语言能力的提升}：本次实验采用了内联汇编，在C语言代码中嵌入了许多\texttt{asm}汇编代码。在实验过程中，对寄存器的使用有了更深入的了解，能够自己调试汇编语言代码，完成特定的任务。
+
+3. \textbf{PE文件结构的理解}：加深了对PE文件格式的理解，包括PE头、导出表、函数名列表、序号表、地址表等结构，以及如何通过这些结构来定位和获取API函数的实际地址。
+
+4. \textbf{Shellcode通用性的认识}：理解了为什么shellcode需要具备动态搜索API的能力——不同系统版本中DLL的加载地址不同，硬编码地址会导致shellcode无法在其他系统上运行。通过hash值搜索的方式，实现了跨平台的兼容。
+
+\end{document}

@@ -1,0 +1,766 @@
+\documentclass[12pt, a4paper]{article}
+
+% 引用 yibin.sty（位于同目录下）
+\usepackage{yibin}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}%标题横线
+
+%-------------------------字体设置--------------
+\newcommand{\yihao}{\fontsize{26pt}{36pt}\selectfont}
+\newcommand{\erhao}{\fontsize{22pt}{28pt}\selectfont}
+\newcommand{\xiaoer}{\fontsize{18pt}{18pt}\selectfont}
+\newcommand{\sanhao}{\fontsize{16pt}{24pt}\selectfont}
+\newcommand{\xiaosan}{\fontsize{15pt}{22pt}\selectfont}
+\newcommand{\sihao}{\fontsize{14pt}{21pt}\selectfont}
+\newcommand{\banxiaosi}{\fontsize{13pt}{19.5pt}\selectfont}
+\newcommand{\xiaosi}{\fontsize{12pt}{18pt}\selectfont}
+\newcommand{\dawuhao}{\fontsize{11pt}{11pt}\selectfont}
+\newcommand{\wuhao}{\fontsize{10.5pt}{15.75pt}\selectfont}
+
+% 编译命令：xelatex --shell-escape lab4.tex（minted 需要 shell-escape）
+
+% TODO：后续可继续补充其它操作码的上箱验证照片，例如 add/sub/slt/sltu/shift 等边界用例。
+
+\title{\textbf{实验四：ALU 模块实现实验报告}}
+
+\author{
+  \begin{tabular}{ll}
+    姓名：& 彭亚滨 \\
+    学号：& 2413460 \\
+    班级：& 信息安全 \\
+  \end{tabular} \\[10pt]
+}
+\date{\today}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{figures/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{密码与网络空间安全学院}}}\\[0.5cm]
+    \textsc{\Large \textbf{组成原理实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries ALU 模块实现及改进}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 董前琨}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+%=============================================================
+\section{实验目的}
+%=============================================================
+
+\begin{enumerate}
+    \item 熟悉 MIPS 计算机中算术逻辑单元（ALU）的基本原理和设计方法。
+    \item 掌握 MIPS 算术运算指令的格式和功能，理解操作码与 ALU 控制信号的映射关系。
+    \item 学习使用 Verilog HDL 进行组合逻辑电路设计，掌握二进制编码与 one-hot 编码的差异及位压缩方法。
+    \item 在原有 ALU 模块基础上新增至少三种不同类型的运算，加深对 ALU 数据通路和控制逻辑的理解。
+    \item 为后续 CPU 整体设计打下基础，建立从模块到系统的全局观。
+\end{enumerate}
+
+%=============================================================
+\section{实验内容}
+%=============================================================
+
+本次实验基于实验指导手册中的实验四 ALU 模块，在原始 ALU 代码基础上完成控制信号压缩、顶层显示模块适配、功能扩展与验证。实验内容主要包括以下三个方面：
+
+\begin{enumerate}
+    \item 将原始 ALU 操作码由 12 位控制信号压缩为 4 位二进制编码。4 位操作码最多可以表示 16 种状态，本实验实际使用 15 种运算，保留 \texttt{4'b1111} 作为默认输出 0 的保留编码。
+    \item 修改 \texttt{alu\_display.v} 顶层显示模块，使 ALU 操作码不再通过 LCD 触摸屏输入，而是由实验箱上的四个拨码开关 \texttt{sw[3:0]} 直接控制。LCD 触摸屏只负责输入两个 32 位操作数并显示当前操作码和运算结果。
+    \item 在已有 12 种 ALU 运算的基础上补充 3 种运算：\texttt{lbu}、\texttt{nand} 和 \texttt{seq}，并通过 \texttt{alu\_tb.v} 仿真与实验箱上箱验证检查改进后功能的正确性。
+\end{enumerate}
+
+报告重点说明本人修改的代码部分，包括 4 位操作码映射、\texttt{case} 结果选择逻辑、\texttt{sub/slt/sltu} 共用减法路径、拨码开关控制逻辑以及 testbench 验证逻辑。
+
+%=============================================================
+\section{实验原理}
+%=============================================================
+
+\subsection{ALU 的作用}
+
+算术逻辑单元（Arithmetic Logic Unit，ALU）是 CPU 的核心运算部件，负责执行所有算术运算（加、减等）和逻辑运算（与、或、非、异或等），同时支持移位、比较等数据处理操作。ALU 的输入通常包括两个操作数（$A$、$B$）和一个控制信号（$alu\_control$），输出为运算结果（$alu\_result$）。在 MIPS 架构中，ALU 接收来自寄存器堆或立即数扩展的源操作数，根据指令译码产生的控制信号选择具体运算类型，运算结果写回寄存器堆或送至数据存储器。
+
+\subsection{原始 ALU 模块结构}
+
+本实验中 ALU 模块的输入输出接口如下：
+
+\begin{maccode}[alu.v --- 模块接口]{verilog}
+module alu(
+    input  [3:0]  alu_control,  // ALU控制信号（4位二进制编码）
+    input  [31:0] alu_src1,     // ALU操作数1（移位运算中为移位量）
+    input  [31:0] alu_src2,     // ALU操作数2（移位运算中为被移位数）
+    output [31:0] alu_result    // ALU结果
+);
+\end{maccode}
+
+改进后的 ALU 采用 4 位二进制编码的控制信号，通过 \texttt{case} 语句选择对应运算。相比原始 15 位 one-hot 编码，4 位二进制编码大幅减少了控制信号位宽，从 15 位压缩至 4 位，同时支持多达 16 种运算（含 1 种保留）。
+
+\subsection{ALU 运算实现}
+
+表~\ref{tab:orig_ops} 列出了改进后 ALU 支持的 15 种运算及其功能说明（另有 1 种保留编码，输出恒为 0）。
+
+\begin{table}[H]
+\centering
+\caption{ALU 运算表（4 位二进制编码）}
+\label{tab:orig_ops}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{cccc}
+\toprule
+\textbf{操作码 [3:0]} & \textbf{运算名称} & \textbf{类型} & \textbf{功能说明} \\
+\midrule
+\texttt{4'b0000} & \texttt{alu\_add}  & 算术运算 & 加法：src1 + src2 \\
+\texttt{4'b0001} & \texttt{alu\_sub}  & 算术运算 & 减法：src1 - src2 \\
+\texttt{4'b0010} & \texttt{alu\_slt}  & 比较运算 & 有符号比较，src1 < src2 则置 1 \\
+\texttt{4'b0011} & \texttt{alu\_sltu} & 比较运算 & 无符号比较，src1 < src2 则置 1 \\
+\texttt{4'b0100} & \texttt{alu\_and}  & 位运算   & 按位与：src1 \& src2 \\
+\texttt{4'b0101} & \texttt{alu\_nor}  & 位运算   & 按位或非：\textasciitilde(src1 | src2) \\
+\texttt{4'b0110} & \texttt{alu\_or}   & 位运算   & 按位或：src1 | src2 \\
+\texttt{4'b0111} & \texttt{alu\_xor}  & 位运算   & 按位异或：src1 \^{} src2 \\
+\texttt{4'b1000} & \texttt{alu\_sll}  & 移位运算 & 逻辑左移：src2 << src1[4:0] \\
+\texttt{4'b1001} & \texttt{alu\_srl}  & 移位运算 & 逻辑右移：src2 >> src1[4:0] \\
+\texttt{4'b1010} & \texttt{alu\_sra}  & 移位运算 & 算术右移：高位补符号位 \\
+\texttt{4'b1011} & \texttt{alu\_lui}  & 数据加载 & 高位加载：\{src2[15:0], 16'd0\} \\
+\texttt{4'b1100} & \texttt{alu\_lbu}$^*$ & 数据加载 & 字节无符号加载：\{24'd0, src2[7:0]\} \\
+\texttt{4'b1101} & \texttt{alu\_nand}$^*$ & 位运算   & 按位与非：\textasciitilde(src1 \& src2) \\
+\texttt{4'b1110} & \texttt{alu\_seq}$^*$ & 比较运算 & 等于比较：src1 == src2 则置 1 \\
+\texttt{4'b1111} & \texttt{保留}     & 保留     & 输出 32'd0 \\
+\bottomrule
+\multicolumn{4}{l}{\small $^*$ 表示本次新增的运算}
+\end{tabular}%
+}
+\end{table}
+
+\noindent 其中，加法和减法共用同一个加法器模块（\texttt{adder}），减法通过将操作数取反并置进位为 1 实现，即 src1 - src2 = src1 + \textasciitilde src2 + 1。移位运算以 \texttt{alu\_src1} 的低 5 位作为移位量，对 \texttt{alu\_src2} 进行移位。
+
+\subsection{本次新增的 3 种运算}
+
+本次实验在原有 12 种运算的基础上新增 3 种不同类型的运算，分别覆盖比较运算、位运算和数据加载运算：
+
+\begin{enumerate}
+    \item \textbf{seq（Set Equal）--- 比较运算}
+
+    \texttt{seq} 运算对两个 32 位操作数进行相等比较，若 src1 = src2 则结果为 \texttt{32'd1}，否则为 \texttt{32'd0}。该运算对应 MIPS 指令集中分支判断（如 \texttt{beq}）的数据通路基础。操作码为 \texttt{4'b1110}。
+
+    \item \textbf{nand（Bitwise NAND）--- 位运算}
+
+    \texttt{nand} 运算对两个操作数执行按位与后再取反，即 \textasciitilde (src1 \& src2)。与非门（NAND）是数字逻辑中的通用门，任何布尔函数均可由与非门单独实现，具有重要的理论意义。操作码为 \texttt{4'b1101}。
+
+    \item \textbf{lbu（Load Byte Unsigned）--- 数据加载运算}
+
+    \texttt{lbu} 运算提取 \texttt{alu\_src2} 的低 8 位并零扩展至 32 位，即 \{24'd0, src2[7:0]\}。对应 MIPS 指令 \texttt{lbu}，用于从内存中加载无符号字节数据。操作码为 \texttt{4'b1100}。
+\end{enumerate}
+
+%=============================================================
+\section{ALU 改进设计}
+%=============================================================
+
+\subsection{操作码位压缩与开关控制}
+
+本实验的主要改进是将 ALU 控制信号从 15 位 one-hot 编码压缩为 4 位二进制编码，操作码不再通过 LCD 触摸屏输入，改为通过实验箱上的 4 个拨码开关直接控制。4 位操作码最多支持 16 种运算，当前已使用 15 种（另 1 种保留）。完整操作码映射如表~\ref{tab:opcode} 所示。
+
+\begin{table}[H]
+\centering
+\caption{4 位操作码映射表}
+\label{tab:opcode}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ccccc}
+\toprule
+\textbf{操作码 [3:0]} & \textbf{运算} & \textbf{类型} & \textbf{拨码开关位} & \textbf{开关位置 (SW3 SW2 SW1 SW0)} \\
+\midrule
+\texttt{0000} & \texttt{alu\_add}  & 算术运算 & \texttt{sw[3:0]} & 上 上 上 上 \\
+\texttt{0001} & \texttt{alu\_sub}  & 算术运算 & \texttt{sw[3:0]} & 上 上 上 下 \\
+\texttt{0010} & \texttt{alu\_slt}  & 比较运算 & \texttt{sw[3:0]} & 上 上 下 上 \\
+\texttt{0011} & \texttt{alu\_sltu} & 比较运算 & \texttt{sw[3:0]} & 上 上 下 下 \\
+\texttt{0100} & \texttt{alu\_and}  & 位运算   & \texttt{sw[3:0]} & 上 下 上 上 \\
+\texttt{0101} & \texttt{alu\_nor}  & 位运算   & \texttt{sw[3:0]} & 上 下 上 下 \\
+\texttt{0110} & \texttt{alu\_or}   & 位运算   & \texttt{sw[3:0]} & 上 下 下 上 \\
+\texttt{0111} & \texttt{alu\_xor}  & 位运算   & \texttt{sw[3:0]} & 上 下 下 下 \\
+\texttt{1000} & \texttt{alu\_sll}  & 移位运算 & \texttt{sw[3:0]} & 下 上 上 上 \\
+\texttt{1001} & \texttt{alu\_srl}  & 移位运算 & \texttt{sw[3:0]} & 下 上 上 下 \\
+\texttt{1010} & \texttt{alu\_sra}  & 移位运算 & \texttt{sw[3:0]} & 下 上 下 上 \\
+\texttt{1011} & \texttt{alu\_lui}  & 数据加载 & \texttt{sw[3:0]} & 下 上 下 下 \\
+\texttt{1100} & \texttt{alu\_lbu}$^*$  & 数据加载 & \texttt{sw[3:0]} & 下 下 上 上 \\
+\texttt{1101} & \texttt{alu\_nand}$^*$ & 位运算   & \texttt{sw[3:0]} & 下 下 上 下 \\
+\texttt{1110} & \texttt{alu\_seq}$^*$  & 比较运算 & \texttt{sw[3:0]} & 下 下 下 上 \\
+\texttt{1111} & \texttt{保留}     & 保留     & \texttt{sw[3:0]} & 下 下 下 下 \\
+\bottomrule
+\multicolumn{5}{l}{\small $^*$ 表示本次新增的运算。拨码开关方向约定：拨下为 1，拨上为 0。}
+\end{tabular}%
+}
+\end{table}
+
+\subsection{新增运算设计思路}
+
+\subsubsection{seq --- 等于比较}
+
+等于比较利用 Verilog 内建的 \texttt{==} 操作符实现，属于纯组合逻辑。当两个操作数完全相等时输出 \texttt{32'd1}，否则输出 \texttt{32'd0}。在 \texttt{case} 语句中通过 \texttt{4'b1110} 分支实现：
+
+\begin{maccode}[alu.v --- seq 实现]{verilog}
+4'b1110: result = (alu_src1 == alu_src2) ? 32'd1 : 32'd0;
+\end{maccode}
+
+该分支只依赖两个源操作数，不需要额外的时序逻辑或寄存器。输出使用 32 位结果格式，高 31 位恒为 0，最低位表示比较真假。
+
+\subsubsection{nand --- 按位与非}
+
+与非运算先执行按位与（\texttt{\&}），再对结果按位取反（\texttt{\textasciitilde}），同样为纯组合逻辑：
+
+\begin{maccode}[alu.v --- nand 实现]{verilog}
+4'b1101: result = ~(alu_src1 & alu_src2);
+\end{maccode}
+
+该写法直接对应按位与非逻辑，综合后可映射为 LUT 组合逻辑。由于两个源操作数均为 32 位，结果保持 32 位宽度，不需要额外扩展。
+
+\subsubsection{lbu --- 字节无符号加载}
+
+字节无符号加载运算取 \texttt{alu\_src2} 的低 8 位，高 24 位补零。该运算忽略 \texttt{alu\_src1}：
+
+\begin{maccode}[alu.v --- lbu 实现]{verilog}
+4'b1100: result = {24'd0, alu_src2[7:0]};
+\end{maccode}
+
+拼接表达式左侧的 \texttt{24'd0} 完成零扩展，右侧的 \texttt{alu\_src2[7:0]} 提取最低字节。该运算与 \texttt{alu\_src1} 无关，因此测试时可将 \texttt{alu\_src1} 设为任意值。
+
+\subsection{加法器复用与比较运算修正}
+
+加法、减法、\texttt{slt} 和 \texttt{sltu} 均复用同一个 32 位加法器。其中加法直接计算 \texttt{src1 + src2}，而减法和两类比较均需要先计算 \texttt{src1 - src2}。对于 \texttt{slt}，同号数比较依赖减法结果符号位；对于 \texttt{sltu}，无符号小于关系依赖减法是否产生借位，即 \texttt{\textasciitilde adder\_cout}。
+
+因此，若只在 \texttt{sub} 操作码下让加法器执行减法，则 \texttt{slt/sltu} 会错误地使用加法结果进行判断。本次修改中增加 \texttt{adder\_sub} 信号，使 \texttt{sub/slt/sltu} 三个操作码均驱动加法器执行 \texttt{src1 + \textasciitilde src2 + 1}，保证比较逻辑得到正确的减法结果。
+
+\begin{maccode}[alu.v --- sub/slt/sltu 共用减法路径]{verilog}
+assign adder_operand1 = alu_src1;
+assign adder_sub      = (alu_control == 4'b0001)
+                      | (alu_control == 4'b0010)
+                      | (alu_control == 4'b0011);
+assign adder_operand2 = adder_sub ? ~alu_src2 : alu_src2;
+assign adder_cin      = adder_sub;
+
+assign slt_result[31:1] = 31'd0;
+assign slt_result[0]    = (alu_src1[31] & ~alu_src2[31])
+                        | (~(alu_src1[31] ^ alu_src2[31]) & adder_result[31]);
+
+assign sltu_result = {31'd0, ~adder_cout};
+\end{maccode}
+
+\subsection{数据通路结构}
+
+图~\ref{fig:alu_structure} 展示了 ALU 数据通路的概念结构。所有运算根据输入操作数并行产生候选结果，最终由 4 位二进制控制信号选通。当前实现使用 \texttt{case} 语句统一选择结果，\texttt{4'b1111} 作为保留编码输出 \texttt{32'd0}。
+
+\begin{figure}[H]
+\centering
+% 关键：缩放整个图，自动适应页面宽度
+\resizebox{0.98\linewidth}{!}{%
+\begin{tikzpicture}[
+    scale=0.8,        % 缩小一点，防止溢出
+    every node/.style={scale=0.85}, % 文字同步缩放
+    x=1cm,y=1cm,
+    arr/.style={->, >=Stealth, thick},
+    op/.style={
+        draw, rectangle,
+        minimum width=3.0cm,
+        minimum height=0.75cm,
+        align=center,
+        font=\small,
+        fill=gray!12
+    },
+    newop/.style={
+        draw, rectangle,
+        minimum width=3.1cm,
+        minimum height=0.75cm,
+        align=center,
+        font=\small,
+        fill=yellow!30
+    },
+    port/.style={font=\footnotesize\ttfamily}
+]
+
+%-----------------------
+% 输入端口
+%-----------------------
+\node[port, anchor=east] (src1) at (-5.2,  1.2) {alu\_src1[31:0]};
+\node[port, anchor=east] (src2) at (-5.2, -0.3) {alu\_src2[31:0]};
+\node[port, anchor=east, align=center] (ctrl) at (-5.2, -2.6) {alu\_control\\ {[3:0]}};
+
+%-----------------------
+% 原有运算模块
+%-----------------------
+\node[op, anchor=west] (addsub) at (-0.2,  1.7) {add/sub};
+\node[op, anchor=west] (cmp)    at (-0.2,  0.4) {slt/sltu};
+\node[op, anchor=west] (logic)  at (-0.2, -0.9) {and/or/nor/xor};
+\node[op, anchor=west] (shift)  at (-0.2, -2.2) {sll/srl/sra};
+\node[op, anchor=west] (luiop)  at (-0.2, -3.5) {lui};
+
+%-----------------------
+% 新增运算模块
+%-----------------------
+\node[newop, anchor=west] (seqop)  at (3.4,  0.4) {seq（等于比较）};
+\node[newop, anchor=west] (nandop) at (3.4, -0.9) {nand（按位与非）};
+\node[newop, anchor=west] (lbuop)  at (3.4, -3.5) {lbu（字节加载）};
+
+%-----------------------
+% 结果选择 MUX（手动画梯形，避免遮挡）
+%-----------------------
+\coordinate (muxLT) at (7.4,  2.4);
+\coordinate (muxRT) at (10.1, 1.6);
+\coordinate (muxRB) at (10.1,-3.9);
+\coordinate (muxLB) at (7.4, -4.7);
+
+\draw[draw=black, fill=blue!8, thick]
+    (muxLT) -- (muxRT) -- (muxRB) -- (muxLB) -- cycle;
+
+\node[align=center, font=\Large] at (8.75,-1.15) {结果选择\\MUX};
+
+% 输出端口
+\node[port, anchor=west] (result) at (10.55,-1.15) {alu\_result[31:0]};
+
+%-----------------------
+% 输入到运算模块
+%-----------------------
+\draw[arr] (src1.east) -- ++(0.5,0) |- (addsub.west);
+\draw[arr] (src1.east) -- ++(0.8,0) |- (cmp.west);
+\draw[arr] (src1.east) -- ++(1.1,0) |- (logic.west);
+
+\draw[arr] (src2.east) -- ++(0.5,0) |- (cmp.west);
+\draw[arr] (src2.east) -- ++(0.8,0) |- (logic.west);
+\draw[arr] (src2.east) -- ++(1.1,0) |- (shift.west);
+\draw[arr] (src2.east) -- ++(1.4,0) |- (luiop.west);
+
+% 控制信号到 MUX
+\draw[arr, dashed] (ctrl.east) -- ++(1.2,0) |- (8.0,-4.7);
+
+%-----------------------
+% 原有运算结果到 MUX
+%-----------------------
+\draw[arr] (addsub.east) -- (7.4,  1.7);
+\draw[arr] (cmp.east)    -- (7.4,  0.8);
+\draw[arr] (logic.east)  -- (7.4, -0.2);
+\draw[arr] (shift.east)  -- (7.4, -1.8);
+\draw[arr] (luiop.east)  -- (7.4, -3.0);
+
+%-----------------------
+% 新增运算的输入与输出
+%-----------------------
+\draw[arr] (cmp.east)   -- (seqop.west);
+\draw[arr] (logic.east) -- (nandop.west);
+\draw[arr] (luiop.east) -- (lbuop.west);
+
+\draw[arr] (seqop.east)  -- (7.4,  0.2);
+\draw[arr] (nandop.east) -- (7.4, -1.0);
+\draw[arr] (lbuop.east)  -- (7.4, -3.8);
+
+%-----------------------
+% MUX 输出
+%-----------------------
+\draw[arr] (10.1,-1.15) -- (result.west);
+
+% 标注
+\node[font=\scriptsize\bfseries, text=red!70!black] at (4.9,1.1) {本次新增};
+
+\end{tikzpicture}
+}
+\caption{ALU 改进后数据通路结构图（黄色为新增运算）}
+\label{fig:alu_structure}
+\end{figure}
+
+\noindent 参考实验指导手册图 5.3 的 ALU 原理图，上图展示了 ALU 数据通路的概念结构，其中黄色为本次新增的 \texttt{seq}、\texttt{nand}、\texttt{lbu} 三条运算通路。在当前 4 位二进制编码实现中，结果选择由 \texttt{case} 语句统一完成，所有有效操作码一一对应到一种运算。
+\subsection{结果选择逻辑}
+
+改进后的结果选择采用 \texttt{always @(*)} 中的 \texttt{case} 语句实现。相比原始链式条件运算符，\texttt{case} 语句结构更清晰、综合结果更紧凑，同时避免了优先级编码的语义限制。无匹配操作码时默认输出 \texttt{32'd0}：
+
+\begin{maccode}[alu.v --- 结果选择逻辑]{verilog}
+always @(*) begin
+    case (alu_control)
+        4'b0000: result = add_sub_result;    // ADD
+        4'b0001: result = add_sub_result;    // SUB
+        4'b0010: result = slt_result;        // SLT
+        4'b0011: result = sltu_result;       // SLTU
+        4'b0100: result = alu_src1 & alu_src2;
+        4'b0101: result = ~(alu_src1 | alu_src2);
+        4'b0110: result = alu_src1 | alu_src2;
+        4'b0111: result = alu_src1 ^ alu_src2;
+        4'b1000: result = alu_src2 << alu_src1[4:0];
+        4'b1001: result = alu_src2 >> alu_src1[4:0];
+        4'b1010: result = $signed(alu_src2) >>> alu_src1[4:0];
+        4'b1011: result = {alu_src2[15:0], 16'd0};
+        4'b1100: result = {24'd0, alu_src2[7:0]};          // lbu
+        4'b1101: result = ~(alu_src1 & alu_src2);          // nand
+        4'b1110: result = (alu_src1 == alu_src2) ? 32'd1 : 32'd0; // seq
+        default: result = 32'd0;                           // 保留
+    endcase
+end
+\end{maccode}
+
+\subsection{顶层模块与开关控制}
+
+改进后的顶层模块 \texttt{alu\_display.v} 增加了 4 位拨码开关输入端口 \texttt{sw[3:0]}，直接控制 ALU 操作码。操作码不再通过 LCD 触摸屏输入，改为如下方式连接：
+
+\begin{maccode}[alu\_display.v --- 开关控制操作码]{verilog}
+input  [3:0] sw,        // 拨码开关 sw[3:0] 直接控制 alu_control
+wire  [3:0] alu_control;
+assign alu_control = sw; // 操作码直接由拨码开关控制
+\end{maccode}
+
+LCD 触摸屏仅用于输入两个 32 位操作数（通过 \texttt{input\_sel} 选择），以及显示 4 个条目。显示条目从原来的 7 条精简为 4 条：
+
+\begin{table}[H]
+\centering
+\caption{LCD 触摸屏显示条目（改进后）}
+\label{tab:lcd_display}
+\begin{tabular}{ccc}
+\toprule
+\textbf{条目编号} & \textbf{显示名称} & \textbf{显示内容} \\
+\midrule
+1 & SRC\_1 & \texttt{alu\_src1}（操作数 1） \\
+2 & SRC\_2 & \texttt{alu\_src2}（操作数 2） \\
+3 & CONTR & \texttt{alu\_control}（4 位操作码，高位补 0 显示） \\
+4 & RESUL & ALU 当前操作码对应的运算结果 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent 由于操作码由开关直接控制，LCD 屏幕上的 \texttt{RESUL} 即为当前开关设置的运算结果，无需为每种运算单独设置显示条目。\texttt{input\_sel} 的功能也相应简化：\texttt{00} 保留（无操作），\texttt{10} 输入 \texttt{alu\_src1}，\texttt{11} 输入 \texttt{alu\_src2}。
+
+%=============================================================
+\section{实验步骤}
+%=============================================================
+
+实验过程围绕代码修改和验证展开，具体流程如下：
+
+\begin{enumerate}
+    \item 阅读原始 \texttt{alu.v}、\texttt{adder.v} 与 \texttt{alu\_display.v}，确认 ALU 输入输出接口、原有运算类型、加法器复用方式以及 LCD 输入输出逻辑。
+    \item 在 \texttt{alu.v} 中将 \texttt{alu\_control} 改为 4 位二进制编码，使用 \texttt{case} 语句完成 15 种运算选择，并增加 \texttt{lbu}、\texttt{nand}、\texttt{seq} 三个分支。
+    \item 修正 \texttt{sub/slt/sltu} 的加法器控制条件，使三者都先计算 \texttt{src1 - src2}，保证有符号和无符号比较结果正确。
+    \item 在 \texttt{alu\_display.v} 中新增 \texttt{sw[3:0]} 端口，将四个拨码开关直接连接到 ALU 操作码；LCD 仍用于输入 \texttt{alu\_src1}、\texttt{alu\_src2} 并显示当前操作码和结果。
+    \item 编写 \texttt{alu\_tb.v}，覆盖全部有效操作码、保留操作码以及 \texttt{slt/sltu} 边界用例。仿真通过后，再在 Vivado 中综合、实现并生成 bitstream。
+    \item 上箱验证时，仅需通过 LCD 分别输入两个操作数，并拨动 SW0--SW3 设置操作码；观察 LCD 中 \texttt{CONTR} 与 \texttt{RESUL} 是否符合期望。
+\end{enumerate}
+
+%=============================================================
+\section{实验结果与分析}
+%=============================================================
+
+\subsection{仿真测试设计}
+
+为了在上箱前先检查 ALU 组合逻辑，本次补充编写了 \texttt{alu\_tb.v}。该 testbench 直接例化 \texttt{alu} 模块，不依赖 LCD 触摸屏模块，因此可以集中验证核心运算逻辑。测试任务 \texttt{check} 依次设置操作码和两个源操作数，等待组合逻辑稳定后比较 \texttt{alu\_result} 与期望值；若不一致，则打印错误信息并通过 \texttt{\$fatal} 停止仿真。
+
+\begin{maccode}[alu\_tb.v --- check 任务]{verilog}
+task check;
+    input [3:0]  op;
+    input [31:0] src1;
+    input [31:0] src2;
+    input [31:0] expected;
+    begin
+        alu_control = op;
+        alu_src1    = src1;
+        alu_src2    = src2;
+        #1;
+        if (alu_result !== expected) begin
+            $display("FAIL op=%b src1=%h src2=%h result=%h expected=%h",
+                     op, src1, src2, alu_result, expected);
+            $fatal;
+        end
+        else begin
+            $display("PASS op=%b src1=%h src2=%h result=%h",
+                     op, src1, src2, alu_result);
+        end
+    end
+endtask
+\end{maccode}
+
+测试用例覆盖全部 15 种有效运算以及 \texttt{4'b1111} 保留操作码。其中 \texttt{slt} 选取 \texttt{-1 < 1}、\texttt{0x7fffffff > 0x80000000}、\texttt{0x80000000 < 0x7fffffff} 等边界情况；\texttt{sltu} 选取 \texttt{1 < 0xffffffff} 和相等比较，用于验证无符号借位判断是否正确。这些用例能够暴露比较运算是否错误地复用了加法路径。
+
+\subsection{仿真波形}
+
+图~\ref{fig:simulation1} 和图~\ref{fig:simulation2} 为改进后 ALU 核心模块的仿真波形。波形中依次改变控制信号和两个源操作数，观察 \texttt{alu\_result} 是否与 testbench 中的期望值一致。第一组波形覆盖加法、减法以及比较类指令，第二组波形覆盖逻辑运算、移位运算和新增的 \texttt{lbu/nand/seq}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/simulation1.png}
+\caption{ALU 仿真波形（一）：加减法与比较运算}
+\label{fig:simulation1}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figures/simulation2.png}
+\caption{ALU 仿真波形（二）：逻辑、移位与新增运算}
+\label{fig:simulation2}
+\end{figure}
+
+\subsection{测试用例表格}
+
+表~\ref{tab:test_cases} 列出了 \texttt{alu\_tb.v} 中的主要测试用例，包含基本运算、新增运算和边界比较场景。
+
+\begin{table}[H]
+\centering
+\caption{ALU 仿真测试用例}
+\label{tab:test_cases}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+\textbf{运算} & \textbf{alu\_src1} & \textbf{alu\_src2} & \textbf{alu\_control} & \textbf{期望输出} & \textbf{说明} \\
+\midrule
+add  & \texttt{0x1234\_5678} & \texttt{0x1111\_1111} & \texttt{4'b0000} & \texttt{0x2345\_6789} & 加法基本用例 \\
+sub  & \texttt{0x0000\_0001} & \texttt{0x0000\_0002} & \texttt{4'b0001} & \texttt{0xFFFF\_FFFF} & 减法回绕 \\
+slt  & \texttt{0xFFFF\_FFFF} & \texttt{0x0000\_0001} & \texttt{4'b0010} & \texttt{0x0000\_0001} & 有符号：-1 < 1 \\
+slt  & \texttt{0x8000\_0000} & \texttt{0x7FFF\_FFFF} & \texttt{4'b0010} & \texttt{0x0000\_0001} & 有符号溢出边界 \\
+sltu & \texttt{0x0000\_0001} & \texttt{0xFFFF\_FFFF} & \texttt{4'b0011} & \texttt{0x0000\_0001} & 无符号借位判断 \\
+sll  & \texttt{0x0000\_001F} & \texttt{0x0000\_0001} & \texttt{4'b1000} & \texttt{0x8000\_0000} & 最大移位量 \\
+sra  & \texttt{0x0000\_001F} & \texttt{0x8000\_0000} & \texttt{4'b1010} & \texttt{0xFFFF\_FFFF} & 算术右移符号扩展 \\
+lbu  & \texttt{0xFFFF\_FFFF} & \texttt{0x1234\_5678} & \texttt{4'b1100} & \texttt{0x0000\_0078} & 取低 8 位零扩展 \\
+nand & \texttt{0xFFFF\_0000} & \texttt{0x00FF\_00FF} & \texttt{4'b1101} & \texttt{0xFF00\_FFFF} & 按位与非 \\
+seq  & \texttt{0x0000\_1234} & \texttt{0x0000\_1234} & \texttt{4'b1110} & \texttt{0x0000\_0001} & 相等比较（相等） \\
+seq  & \texttt{0x0000\_1234} & \texttt{0x0000\_5678} & \texttt{4'b1110} & \texttt{0x0000\_0000} & 相等比较（不相等） \\
+保留 & \texttt{0xFFFF\_FFFF} & \texttt{0xFFFF\_FFFF} & \texttt{4'b1111} & \texttt{0x0000\_0000} & 默认分支 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{结果分析}
+
+\subsubsection{lbu 运算验证}
+
+输入 \texttt{alu\_src2 = 0x1234\_5678}，设置拨码开关 SW0--SW3 为 \texttt{1100}（SW2、SW3 拨下），上箱验证时 LCD 应显示 \texttt{CONTR = 0x0000\_000C}，\texttt{RESUL = 0x0000\_0078}。其计算过程为取低 8 位 \texttt{0x78}，高 24 位补零，因此期望结果为 \texttt{0x0000\_0078}。
+
+\subsubsection{nand 运算验证}
+
+输入 \texttt{alu\_src1 = 0xFFFF\_0000}，\texttt{alu\_src2 = 0x00FF\_00FF}，设置拨码开关 SW0--SW3 为 \texttt{1101}。先计算按位与：\texttt{0xFFFF\_0000 \& 0x00FF\_00FF = 0x00FF\_0000}，再取反得 \texttt{0xFF00\_FFFF}。上箱验证时 LCD 应显示 \texttt{CONTR = 0x0000\_000D}，\texttt{RESUL = 0xFF00\_FFFF}。
+
+\subsubsection{seq 运算验证}
+
+\begin{itemize}
+    \item 输入 \texttt{alu\_src1 = alu\_src2 = 0x0000\_1234}，设置拨码开关 SW0--SW3 为 \texttt{1110}。上箱验证时 LCD 应显示操作码为 \texttt{0x0000\_000E}，结果为 \texttt{0x0000\_0001}。两数相等，输出 1。
+    \item 输入 \texttt{alu\_src1 = 0x0000\_1234}，\texttt{alu\_src2 = 0x0000\_5678}，设置拨码开关 SW0--SW3 为 \texttt{1110}。上箱验证时 LCD 应显示 \texttt{CONTR = 0x0000\_000E}，\texttt{RESUL = 0x0000\_0000}。两数不等，输出 0。
+\end{itemize}
+
+\subsection{上箱验证照片}
+
+目前 \texttt{figures} 文件夹中已有九张上箱验证照片，文件名中的 \texttt{control} 值即对应 4 位操作码的十六进制表示。新增的五张图片覆盖了 \texttt{add}、\texttt{sub}、\texttt{slt}、\texttt{sll} 和 \texttt{sra}，原有四张图片覆盖 \texttt{lbu}、\texttt{nand} 与 \texttt{seq}。这些照片共同说明拨码开关能够直接控制 ALU 运算类型，并通过 LCD 显示当前操作码和运算结果。
+
+\begin{figure}[H]
+\centering
+\includegraphics[origin=c,angle=90,height=0.78\textwidth]{figures/control=0.jpg}
+\caption{\texttt{add} 运算上箱验证（control = 0）}
+\label{fig:add_verify}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[origin=c,angle=90,height=0.78\textwidth]{figures/control=1.jpg}
+\caption{\texttt{sub} 运算上箱验证（control = 1）}
+\label{fig:sub_verify}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/control=2.jpg}
+\caption{\texttt{slt} 运算上箱验证（control = 2）}
+\label{fig:slt_verify}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[origin=c,angle=90,height=0.78\textwidth]{figures/control=8.jpg}
+\caption{\texttt{sll} 运算上箱验证（control = 8）}
+\label{fig:sll_verify}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[origin=c,angle=90,height=0.78\textwidth]{figures/control=A.jpg}
+\caption{\texttt{sra} 运算上箱验证（control = A）}
+\label{fig:sra_verify}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.78\textwidth]{figures/control=C.jpg}
+\caption{\texttt{lbu} 运算上箱验证（control = C）}
+\label{fig:lbu_verify}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[origin=c,angle=90,height=0.78\textwidth]{figures/control=D.jpg}
+\caption{\texttt{nand} 运算上箱验证（control = D）}
+\label{fig:nand_verify}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[origin=c,angle=90,height=0.78\textwidth]{figures/control=E-1.jpg}
+\caption{\texttt{seq} 运算上箱验证：相等情况（control = E）}
+\label{fig:seq_equal_verify}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[origin=c,angle=90,height=0.78\textwidth]{figures/control=E-2.jpg}
+\caption{\texttt{seq} 运算上箱验证：不相等情况（control = E）}
+\label{fig:seq_notequal_verify}
+\end{figure}
+
+% TODO: 后续可继续补充以下上箱验证图：
+% 1. sltu 的边界比较验证，尤其是 1 < 0xffffffff 的无符号比较；
+% 2. srl 的逻辑右移验证；
+% 3. lui 的高位加载验证；
+% 4. 4'b1111 保留操作码输出 0 的验证。
+%\begin{figure}[H]
+%\centering
+%    \fbox{\parbox{0.72\textwidth}{\centering\vspace{1.8cm}
+%    \textbf{[待补充：其它操作码上箱验证图]}\\[0.5em]
+%    \small 建议补充 sltu、srl、lui 和保留操作码的上箱照片；\\
+%    每张照片应标明操作码、输入操作数和 LCD 上的运算结果。
+%    \vspace{1.8cm}}}
+%\caption{后续上箱验证照片占位}
+%\label{fig:future_verify}
+%\end{figure}
+
+%=============================================================
+\section{问题与反思}
+%=============================================================
+
+\subsection{one-hot 编码与二进制编码的对比}
+
+原始 ALU 采用 15 位 one-hot 编码，每次仅允许一位为 1，通过链式 \texttt{?:} 条件表达式按优先级选择结果。优点是结果选择逻辑直观、选择延迟固定；缺点是控制信号位宽大，引脚占用多，且若错误地同时置多位为 1 则优先级链将选中优先运算，这在调试时容易造成误解。
+
+改进后采用 4 位二进制编码，通过 \texttt{case} 语句选择结果。优点是控制信号位宽从 15 位压缩至 4 位，节省了 FPGA 引脚资源；二进制编码天然互斥，不存在"同时多位置 1"的非法输入问题。改由拨码开关直接控制后，操作更加直观。
+
+\subsection{case 语句与链式条件表达式的对比}
+
+原始设计的链式 \texttt{?:} 本质是通过优先级对 one-hot 信号做选择和仲裁。改进后直接使用 \texttt{case} 语句按二进制编码选取结果，代码可读性更好，且综合工具可以灵活优化为 MUX 树或 ROM 查找表。对于 16 种操作的完整编码，\texttt{case} 语句比链式 \texttt{?:} 更具可维护性。
+
+\subsection{比较运算与减法路径的关系}
+
+本次调试中发现，\texttt{slt} 和 \texttt{sltu} 虽然不是减法指令，但它们的判断依据来自 \texttt{src1 - src2} 的结果。\texttt{slt} 需要结合操作数符号位和减法结果符号位判断有符号大小关系；\texttt{sltu} 则通过减法的借位情况判断无符号大小关系。如果只在 \texttt{sub} 操作码下让加法器执行减法，比较运算会误用 \texttt{src1 + src2} 的进位和符号信息，从而在 \texttt{1 < 0xffffffff} 这类无符号比较中产生错误结果。
+
+因此，共用硬件模块时不仅要关注模块连接是否复用，还要确认复用时的控制条件是否覆盖所有依赖该结果的运算。这一点比单独写出表达式更容易被忽略，也是本次实验中最有价值的调试经验。
+
+\subsection{组合逻辑与时序设计的思考}
+
+ALU 为纯组合逻辑模块，输入变化后输出立即响应。本次实验中，拨动开关改变操作码时，LCD 上显示的 RESUL 立即更新，体现了组合逻辑的实时性。这种设计在单周期 CPU 中是合适的，但在流水线 CPU 中需要配合流水线寄存器使用，以确保数据在正确的时钟周期被捕获。本次实验加深了对组合逻辑数据通路的理解，为后续 CPU 设计打下基础。
+
+\subsection{对 ALU 功能的进一步认识}
+
+通过本次 ALU 改进实验，认识到 ALU 的核心在于：
+
+\begin{enumerate}
+    \item \textbf{操作码编码}：选择合适的编码方式（one-hot 或二进制）直接影响控制信号位宽和译码复杂度。
+    \item \textbf{并行计算}：所有运算同时执行，结果并行产生。
+    \item \textbf{结果选择}：通过 \texttt{case} 或 MUX，依据控制信号选出一个运算结果作为输出。
+\end{enumerate}
+
+这种"并行计算 + 选择输出"的架构是处理器运算单元的经典设计范式，理解这一结构对后续学习 CPU 整体架构至关重要。
+
+%=============================================================
+\section{附录}
+%=============================================================
+
+\subsection{文件清单}
+
+本次采用的 Verilog 工程文件位于 \texttt{4\_alu/} 目录下；报告源文件位于本报告目录下：
+
+\begin{table}[H]
+\centering
+\caption{工程文件清单}
+%\label{tab:files}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lll}
+\toprule
+\textbf{文件名} & \textbf{类型} & \textbf{说明} \\
+\midrule
+\texttt{4\_alu/alu.v}          & Verilog 源文件 & ALU 核心模块（4 位操作码，15 种运算） \\
+\texttt{4\_alu/adder.v}        & Verilog 源文件 & 32 位加法器子模块 \\
+\texttt{4\_alu/alu\_display.v} & Verilog 源文件 & FPGA 顶层显示/驱动模块，操作码由 \texttt{sw[3:0]} 控制 \\
+\texttt{4\_alu/alu.xdc}        & 约束文件       & Vivado 引脚约束 \\
+\texttt{4\_alu/alu\_tb.v}      & Verilog 仿真文件 & ALU 核心模块 testbench \\
+\texttt{Lab4\_ALU\_Improved/report/lab4.tex} & LaTeX 源文件 & 实验报告正文 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{4位二进制编码 ALU 核心代码}
+
+以下为 \texttt{alu.v} 中 4 位二进制编码 \texttt{case} 语句实现的完整代码：
+
+\begin{maccode}[alu.v --- 加法器复用条件]{verilog}
+assign adder_operand1 = alu_src1;
+assign adder_sub      = (alu_control == 4'b0001)
+                      | (alu_control == 4'b0010)
+                      | (alu_control == 4'b0011);
+assign adder_operand2 = adder_sub ? ~alu_src2 : alu_src2;
+assign adder_cin      = adder_sub;
+
+adder adder_module(
+    .operand1(adder_operand1),
+    .operand2(adder_operand2),
+    .cin     (adder_cin     ),
+    .result  (adder_result  ),
+    .cout    (adder_cout    )
+);
+\end{maccode}
+
+\begin{maccode}[alu.v --- 操作码映射与结果选择（4位二进制编码）]{verilog}
+always @(*) begin
+    case (alu_control)
+        4'b0000: result = add_sub_result;
+        4'b0001: result = add_sub_result;
+        4'b0010: result = slt_result;
+        4'b0011: result = sltu_result;
+        4'b0100: result = alu_src1 & alu_src2;
+        4'b0101: result = ~(alu_src1 | alu_src2);
+        4'b0110: result = alu_src1 | alu_src2;
+        4'b0111: result = alu_src1 ^ alu_src2;
+        4'b1000: result = alu_src2 << alu_src1[4:0];
+        4'b1001: result = alu_src2 >> alu_src1[4:0];
+        4'b1010: result = $signed(alu_src2) >>> alu_src1[4:0];
+        4'b1011: result = {alu_src2[15:0], 16'd0};
+        4'b1100: result = {24'd0, alu_src2[7:0]};
+        4'b1101: result = ~(alu_src1 & alu_src2);
+        4'b1110: result = (alu_src1 == alu_src2) ? 32'd1 : 32'd0;
+        default: result = 32'd0;
+    endcase
+end
+\end{maccode}
+
+\begin{maccode}[alu.v --- ALU 模块接口]{verilog}
+module alu(
+    input  [3:0]  alu_control,  // 4位二进制操作码
+    input  [31:0] alu_src1,     // 操作数1
+    input  [31:0] alu_src2,     // 操作数2
+    output [31:0] alu_result    // 运算结果
+);
+\end{maccode}
+
+\begin{maccode}[alu\_display.v --- 拨码开关直接控制操作码]{verilog}
+// 拨码开关 sw[3:0] 直接连接 alu_control
+input  [3:0] sw;               // 4位拨码开关
+wire   [3:0] alu_control;
+assign alu_control = sw;       // 操作码由拨码开关控制
+\end{maccode}
+
+\begin{maccode}[alu\_tb.v --- 关键边界测试用例]{verilog}
+check(4'b0010, 32'hffff_ffff, 32'h0000_0001, 32'h0000_0001); // slt: -1 < 1
+check(4'b0010, 32'h7fff_ffff, 32'h8000_0000, 32'h0000_0000); // slt: +max > -min
+check(4'b0010, 32'h8000_0000, 32'h7fff_ffff, 32'h0000_0001); // slt overflow edge
+
+check(4'b0011, 32'hffff_ffff, 32'h0000_0001, 32'h0000_0000); // sltu
+check(4'b0011, 32'h0000_0001, 32'hffff_ffff, 32'h0000_0001); // sltu
+check(4'b0011, 32'h0000_0000, 32'h0000_0000, 32'h0000_0000); // sltu equal
+\end{maccode}
+
+\end{document}

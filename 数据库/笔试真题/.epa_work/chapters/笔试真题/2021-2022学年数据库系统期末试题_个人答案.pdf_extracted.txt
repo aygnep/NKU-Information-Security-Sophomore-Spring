@@ -1,0 +1,497 @@
+# 2021-2022学年数据库系统期末试题_个人答案.pdf
+共 8 页
+
+
+## 第 1 页
+2021—2022 学年第二学期
+数据库系统课程期末考试试卷（A 卷）
+专业： 学号： 姓名： 成绩:
+得分
+QUESTION 1 [16 points]: Data Models
+1) Transform the following E-R diagram into relation model (in 3NF)
+训练时间 场地名称 规模 位置
+球队名称
+球队 训练 场地
+代表地区
+裁判编号
+成立时间
+属于
+比赛 裁判 姓名
+球员编号
+年龄
+组别 比分
+姓名
+球员 Isa
+比赛时间
+身高
+体重 国际级 国家级
+国籍 级别
+a) Based relation model you designed fill the following table. [8]
+表名 表中含有属性 主键 外键 参照表名及属性
+球队务物 代表地区成⽴时间
+球队 。 球队名特 云 ⽆
+球员 球员编号姓名身⾼体重所在体队 球员编号所在 试队 球队球队各称
+场地 场 地各称规模
+、
+位显 场 施名物
+⽆
+⽆
+裁判 判 越稳步姓名平龄 裁制清号 ⽆ ⼀
+尤
+国际级
+载制演号周籍 载即演产裁 制号判藏 载判编影
+裁判
+国家级
+级别茂制号 制游裁 制号专 剧知号
+裁判
+时间球⺠各孙场地称⼈场地你队场地讨队顺部
+训练
+学 名称 物地场地客称
+比赛 对队名称组别⽐新问、⽼分、 场地称 个
+汘 三个
+出以了
+第1页，共8页
+
+### 表格 1
+
+| 得分 |
+|---|
+|  |
+
+### 表格 2
+
+| 表名 | 表中含有属性 | 主键 | 外键 | 参照表名及属性 |
+|---|---|---|---|---|
+| 球队 | 球队务物 代表地区成⽴时间
+。 | 球队名 | 特 云 | ⽆ |
+| 球员 | 球员编号姓名身⾼体重所在体队 | 球员编号所 | 在 试队 | 球队球队各称 |
+| 场地 | 场地各称规模 位显
+、 | 场 施名物 | ⽆ | ⽆ |
+| 裁判 | 判 越稳步姓名平龄 | 裁制清号 | ⽆ | ⼀
+尤 |
+| 国际级
+裁判 | 载制演号周籍 | 载即演产 | 裁 制号判 | 藏 载判编影 |
+| 国家级
+裁判 | 级别茂制号 | 制游 | 裁 制号 | 专 剧知号 |
+| 训练 | 时间球⺠各孙场地称 | ⼈场地你
+学 | 队场地
+名称 | 讨队顺部
+物地场地客称 |
+| 比赛 | 对队名称组别⽐新问、⽼分、 场地 | 称
+汘 | 个 | 三个 |
+
+## 第 2 页
+b) Write SQL statements that create the tables including the foreign key and
+primary key indications according to E-R diagram. [4]
+⚫ 给出球队和球员两个表的SQL描述语句（属性类型可自行定义）：
+球队 REATE TABUE 球队 (
+:
+球队名特 varcharc30) primeny ley ,
+代表地区
+varharc30)
+「
+varchri
+成⽴时间 3o )
+)
+;
+球员 :级EA 后TBL三球员 C
+球跟's he pimey kay ,
+身⼰ double
+,
+体的 double
+,
+好
+所
+名
+在队
+varh
+v
+a
+a
+r
+r
+c
+d
+3
+a
+o
+r
+)
+(
+,
+z) ofrenθs 试队(讨买学特 )
+,
+2) For the relational tables you generated in question 1), Describe which insert and
+delete operations in this database must be checked to ensure that referential
+integrity is not violated for that foreign key. Please state specifically which
+operations on which relations can cause problems. [4]
+(参照写法：On insert(SC) -> exists(Student) and exist(Course);
+On delete(Student) -> delete(SC) or not allowed)
+On insert(球员) -> exis⽐ (球队)
+;
+ddete Mf or aoe adlowed
+On delete(场地) ->
+allowed
+delee ⽐赛 or odot ;
+On insert(训练) -> exists (球P队) andexistsc场地)
+;
+allowed
+On delete(比赛) ->
+;
+第2页，共8页
+
+## 第 3 页
+得分
+QUESTION 2 [12 points]: Join query semantics
+There are 4 questions about two relations given below. Please write each result of the
+following queries.
+R: A B C S: A D
+2 3 4 2 2
+3 4 5 2 4
+4 6 7 3 7
+2 34 22
+34241 4 3
+~
+34537
+1) SELECT R.A, COUNT(R.B4) C 6 O 2 UN φ T 3 [3]
+FROM R, S
+vs 4 22 以4 24
+→
+WHERE R.A=2 AND S.A = R.A
+GROUP BY R.A
+A COUNT
+2 2
+2) SELECT R.A, SUM(R.C) SUM [3]
+FROM R, S
+WHERE R.A=2
+GROUP BY R.A
+仔 sul
+16
+2
+3) SELECT R.A, AVG(S.D) AVERAGE [3]
+FROM R, S
+WHERE R.A=S.A A AUERAGE
+GROUP BY R.A
+2 3
+HAVING COUNT(S.D)<3
+年 号
+4) σ (R S) [3]
+S.D>=4
+A B C D
+R的S =
+2 3 4 2
+⑰ 2 3 4 4
+A B C D
+46 7
+2 3 4 φ 了
+3 4 57 第3页，共8页
+
+### 表格 1
+
+| 得分 |
+|---|
+|  |
+
+### 表格 2
+
+| A | B | C |
+|---|---|---|
+| 2 | 3 | 4 |
+| 3 | 4 | 5 |
+| 4 | 6 | 7 |
+
+### 表格 3
+
+| A | D |
+|---|---|
+| 2 | 2 |
+| 2 | 4 |
+| 3 | 7 |
+| 4 | 3 |
+
+## 第 4 页
+得分
+QUESTION 3 [15 points]: Normal Form
+Consider a relation R = (A, B, C, D, E) with FD’s BC→D, CD→E, DE→A and AE→B
+1) What is the attribute closure of DE? [1]
+(PE) += { D, E
+,
+A
+,
+B }
+⼀
+DE +⽇ +B
+A
+,
+E 1→B
+2) Of the following FDs, circle the ones that are implied by the functional dependencies given
+above: [2] CAEC)+= {
+A cE, 0}
+, B
+√ √
+i. BC→E ii. BE⼗→C iii. DE→B iv. B+D→E
+3) List all keys for R. [2] bey = BC , 0D , ACE {CcE, t} = { c ,E ]
+CBC) += { B , C ,D , E , A } )t = { A , c } c ,[ += { C ,) , E , A , B }
+,
+4) Which of the given functional dependencies are Boyce-Codd Normal Form (BCNF)
+—
+violations? [2]
+BC →D V D 距咋的 E报
+5) Does CE→A violate Third Normal Form? Justify your answer. [2]
+E 破⼭键 为主原性 → 是范式。 不断
+,。
+6) We decompose R into R (A, D, E) and R (B, C, D, E). What are the keys of R ? What are the
+1 2 1
+keys of R ? [2]
+2
+↑≡ 1→ l 以 : 咽
+Rr ( 13 , C , D. E1 , Key" BC 和 UD .
+7) What are the FD’s that hold in R ? [2]
+2
+BC -)1 ) ,CD → E 1DEB
+8) Is R in BCNF? If yes, briefly explain why. Otherwise, decompose further until all
+2
+⼀
+decomposed relations are in BCNF, and then show your final results. [2]
+PE 不满⾜⾊逊、 拆 [ )+= { D , E B }
+,
+(cid:15482) 报为 DEB
+得分 DEC
+QUESTION 4 [12 points]: Relational Algebra and SQL Queries
+Consider a database schema with the following relations: （有下划线的属性为主键）
+公司的⼯作
+职员（职员号，σ姓名，专业技能）
+公司（公司名，城市，0负责人） --负责人是外键，参照职员表中的职员号
+工作（σ职员号，公司名，城市，∞年薪）
+-- 职员号是外键，参照职员表中的职员号；
+--（公司名，城市）是外键，参照公司表中的主键（公司名，城市）；
+第4页，共8页
+
+### 表格 1
+
+| 得分 |
+|---|
+|  |
+
+### 表格 2
+
+| 得分 |
+|---|
+|  |
+
+## 第 5 页
+1）请用关系代数表达式实现：查找年薪超过20万的σ负责人的职员号、姓名和年薪。[3]
+键
+的嫩平瓶 0 ( ( 公司⼯作 ))
+1 …
+2) 请用SQL语言实现：找到在北京←工作过的所有职员信息，列出职员号，姓名，年薪（如
+果在北京的多家公司工作过，请列出平均年薪）。[3]
+员号名平都AoGc平 as 转
+SELECT
+,
+FRoM 年职员 nabwal bh ⼯作
+UHERE城市
+:北“京
+GRoUPBY 姓路 ;
+3) 请用SQL语言实现：查找年薪超过20万的负责人的职员号、姓名和年薪。[3]
+职员号姓名年在
+SECECT
+eendfh20 F-crmel
+j∞员
+FpoM2 司
+⽐排E 年机上 20∞ ;
+4) 请用SQL语言实现：查找哪个城市的公司，其所属职员的平均年薪超过15万元，请列出
+公司名、城市和平均年薪。[3]
+平均平前
+司名 城市 G年到了 as
+SLECT 、 ,
+Fhom 全链起速
+GROUP BY a市
+Hayi
+φGC 年在」 2108000 ;
+QUESTION 5 [16 points]: Concurrency Control
+得分
+1) For each of the following schedules, answer the questions below:
+A
+:
+1RI P
+2
+W34 以
+:
+1pk3 iR c a
+Sa= R1(A) R2(A) R3(B)W4(A) W4(C)R2(B) W3(A) R1(B)W3(C) W4(D)
+⼀
+Sb= R1(B) W4(D) W2(A) R4(A) W3(C) R3(B) W3(A) R2(B) W2(C) R1(A)
+RIC
+a) What is the precedence gr w ap 2 h 1 fo R r the 4 sched W u I le Sa and R Sb R ? → [4] U3 → —
+T
+后→
+Sa π 1→
+T
+4→ 「3
+←
+Sb : T2 →T 4- →T3→T π 1
+b) Is the schedule conflict serializable? If so, show all equivalent serial transaction orders.
+If not, describe why not. [4]
+Sa：
+后 +[1 →T4→T3 [( → Tr -→T φ→ T}
+Sb:
+看识后 1T4 +T ] → 左
+第5页，共8页
+
+## 第 6 页
+A X B x C S
+.
+2) Consider the following two transactions:
+T1 = R1(A) W1(A) R1(B) W1(B) R1(C) R1(B);
+总
+⼀
+T2 = R2(B) R2(C) W2(C)W2(A) R2(C) R2(B);
+a) 请添加合适的读锁（ls( )）、写锁（lx( )）和解锁（ul( )）命令使事务T1和T2在并发
+运行时可以满足冲突可串行化调度。（为提高并发度，只涉及读的元素要加读锁）[4]
+T1: ( x (A) ( xq (3) ( s (c) … UlCA ) U (( (1)B dl , Cc )
+1 ,
+「
+O: ( xql/) (
+sz
+h(B) Lxz ( C … uly (A) u 12 uB) ukcc ,
+b) 请说明这两个事务会引起死锁吗？如果会引起死锁，请给出死锁的示例；如果不会引
+起死锁，请说明为什么？[4]
+死锁 ⽤顺初销⽅式
+→
+~
+—
+得分
+QUESTION 6 [14 points]: Transaction Management
+Assume that a database using Undo/Redo logging and nonquiescent checkpointing crashes
+with the log records on disk given below. Record <T,X,v,w> means that transaction T changed
+the value of database element X; its former value was v, and its new value is w.
+<START，T1>
+< T1, A, 3, 13>
+<START，T2> A 3 → 1 B
+< T2, B, 8, 14>
+<COMMIT T2>
+B δ - +14
+<START T3>
+∞
+<START CKPT (T1,T3)>
+<T1, C, 29, 15> c
+<T1, A, 13, 17>
+<START T4>
+<T3, B, 14, 34> 7
+A
+<CO⼀MMIT T3>
+24
+<xEND CKPT>
+π 以 <T1θ, B, 34, 24>
+,
+<T4, C, 15, 47>
+<T4, A, 17, 21>
+<COMMIT T1> A , B , c 所有可能性
+1) What are the all of the possible values on disk for each of the database elements A, B and
+⼀ ⼀
+C? [3]
+For element A: 1 3 , . 7 , 21 For element B: ( φ , 3 4 , ψ For element C: 9 , 15 , 47
+2) Which, if any, transactions will need to be redone and undone in the recovery
+process?[4]
+π
+Transactions to Redo: Transaction to Undo:
+烈⼭
+3) If finished the system recovery, what are the values on disk for each of the database
+elements A, B and C? [3]
+4峻
+For element A: For element B: For element C: 15
+第6页，共8页
+
+### 表格 1
+
+| 得分 |
+|---|
+|  |
+
+## 第 7 页
+4) How would your answers to parts (a) and (b) change if <END CKPT> were not present
+in the log?[4]
+For element A: 乡 以 M , M For element B：8 1 0 4 , 3 4 , v o For element C: 9 , 547
+Transactions to Redo: ⼭ 左 厉
+, .
+得分
+QUESTION 7 [15 points]:简答题
+1） 请将ER图转为关系模式，给出每个关系模式的主键和外键。[3]
+学校ID 学院ID
+学校 设置 学院
+名称
+学院名称
+地址
+主 外
+罐学校业各称地址烈学投烈部名⽇ 纯 ⽆
+学授⼯⼝
+2） 已知关系模式R(A,B,C,D,E)上存在函数依赖F={A→C,B→C,C→D,DE→C,CE→A}，请问
+分解R1(A,D,E),R2(A,B,E),R3(C,D,E)是不是无损连接？为什么？[3]
+AsC
+A ⼝
+cEaaa
+nma
+3 4 95
+”amm
+“ → 强⼀
+a a
+以
+9所1的
+93 a 4 a
+,-
+3） 如果数据库元素的层次关系如右图所示，某事务要写
+xS
+±
+f 元素，按照数据库的封锁协议，该事务应该对
+2.1
+哪些元素加什么类型锁？（提示：S/X/IS/IX）
+如果另一个事务要读t 元素，是否可以成功？[3] Ix
+2
+S
+IX S F
+IXISS ×
+×
+S τ T T F x IS U 。
+IX T 9 F F
+不能功
+T
+分 卡卡
+第7页，共8页
+
+### 表格 1
+
+| 得分 |
+|---|
+|  |
+
+### 表格 2
+
+|  | 学院 |  |
+|---|---|---|
+
+## 第 8 页
+4） 考虑数据库关系R表，现有4个用户分别为A、B、C和D，A用户拥有R表的所有权限，
+其他用户不拥有A表的任何权限，如果4个用户按照如下顺序进行授权，请问授权后4个
+用户对R表各有哪些权限？ [3]
+A: GRANT UPDATE ON R TO B
+A: GRANT UPDATE(a) ON R TO C WITH GRANT OPTION
+C: GRANT UPDATE(a) ON R TO B WITH GRANT OPTION
+B: GRANT UPDATE(a) ON R TO D
+A: REVOKE UPDATE(a) ON R FROM C CASCADE
+腿
+A具有的权限： B具有的权限： 可授权 查看
+、
+C具有的权限： ⽆ D具有的权限： 可查看
+ARO
+aX
+→
+→
+延→⑫
+5） 请将下列SQL语句转为关系代数表达式，并说明是否可以←进一步优化？优化的基本策
+略是什么？[3] ←
+SELECT B, D
+FROM R, S
+WHERE R.C=S.C AND R.A = "c" AND S.E = 2
+珧 把投路和筛选的前⾯
+第8页，共8页

@@ -1,0 +1,73 @@
+{
+  "schema": "ppt-master.page-context-usage.v2",
+  "page": "P06",
+  "output_mode": "compact",
+  "route": {
+    "mode": "flat"
+  },
+  "encoding": "o200k_base",
+  "token_status": "unavailable",
+  "image_selection": "explicit",
+  "inputs": [
+    {
+      "scope": "project",
+      "path": "spec_lock.md",
+      "exists": true,
+      "sha256": "9635a0ccb80b3a05347f6201e2ef93a84a5b4eb28993f7e1f8b588f23b217814"
+    },
+    {
+      "scope": "project",
+      "path": "design_spec.md",
+      "exists": true,
+      "sha256": "8b9663e234192da61b4dad15ca22c714978ad6339c0b1c0b8d30c43982b3e68c"
+    }
+  ],
+  "references": [
+    {
+      "kind": "design-spec",
+      "scope": "project",
+      "path": "design_spec.md",
+      "sha256": "8b9663e234192da61b4dad15ca22c714978ad6339c0b1c0b8d30c43982b3e68c",
+      "load_policy": "once-per-execution-context"
+    }
+  ],
+  "documents": [
+    {
+      "kind": "page-context",
+      "scope": "page",
+      "path": "stdout:page-context",
+      "sha256": "f62b4216da56c4119487352b12e3959154e51d64a417d0347b781f3abbb03516",
+      "utf8_bytes": 2577,
+      "characters": 2085,
+      "tokens": null
+    },
+    {
+      "kind": "lock-projection",
+      "scope": "component",
+      "path": "stdout:global",
+      "sha256": "6cc93c291c47b3588dd7d71be49fc51343a696def41e5ee76e9ccefabc59a56c",
+      "utf8_bytes": 1161,
+      "characters": 977,
+      "tokens": null
+    }
+  ],
+  "controlled_output": {
+    "sha256": "f62b4216da56c4119487352b12e3959154e51d64a417d0347b781f3abbb03516",
+    "utf8_bytes": 2577,
+    "characters": 2085,
+    "tokens": null
+  },
+  "totals": {
+    "page_context": null,
+    "lock_projection": null
+  },
+  "targets": {
+    "page_context_max_tokens": 2000,
+    "lock_projection_max_tokens": 1000
+  },
+  "untracked": [
+    "source-material reads",
+    "once-per-execution-context reference payloads",
+    "other session-level prompt references"
+  ]
+}

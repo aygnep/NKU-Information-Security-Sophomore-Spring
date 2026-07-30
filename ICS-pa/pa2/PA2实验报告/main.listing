@@ -1,0 +1,2 @@
+cd ~/ics2017/nemu
+make clean && make -n

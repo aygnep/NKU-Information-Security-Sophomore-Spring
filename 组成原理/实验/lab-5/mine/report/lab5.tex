@@ -1,0 +1,379 @@
+\documentclass[12pt, a4paper]{article}
+
+% 从父目录引用 yibin.sty
+\usepackage{yibin}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}%标题横线
+
+%-------------------------字体设置--------------
+\newcommand{\yihao}{\fontsize{26pt}{36pt}\selectfont}
+\newcommand{\erhao}{\fontsize{22pt}{28pt}\selectfont}
+\newcommand{\xiaoer}{\fontsize{18pt}{18pt}\selectfont}
+\newcommand{\sanhao}{\fontsize{16pt}{24pt}\selectfont}
+\newcommand{\xiaosan}{\fontsize{15pt}{22pt}\selectfont}
+\newcommand{\sihao}{\fontsize{14pt}{21pt}\selectfont}
+\newcommand{\xiaosi}{\fontsize{12pt}{18pt}\selectfont}
+
+% 编译命令：xelatex --shell-escape lab5.tex（minted 需要 shell-escape）
+
+\title{\textbf{实验五：单周期CPU改进实验报告}}
+
+\author{
+  \begin{tabular}{ll}
+    姓名：& 彭亚滨 \\
+    学号：& 2413460 \\
+    班级：& 信息安全 \\
+  \end{tabular} \\[10pt]
+}
+\date{\today}
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{images/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{密码与网络空间安全学院}}}\\[0.5cm]
+    \textsc{\Large \textbf{组成原理实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries 单周期CPU改进实验}\\[0.4cm]
+    { \LARGE \bfseries ---新增SUB、BGTZ指令与斐波那契数列计算}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 董前琨}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+%=============================================================
+\section{实验目的}
+%=============================================================
+
+\begin{enumerate}
+    \item 了解单周期MIPS CPU的数据通路与控制逻辑结构。
+    \item 熟悉R型指令（SUB）和I型指令（BGTZ）的编码格式。
+    \item 在已有CPU框架上完成新指令的添加，涉及译码、ALU控制、写回和分支逻辑。
+    \item 认识寄存器堆同步写/异步读对相邻指令执行结果的影响。
+    \item 用MIPS汇编编写斐波那契数列计算程序，在CPU上运行验证。
+\end{enumerate}
+
+%=============================================================
+\section{实验原理}
+%=============================================================
+
+\subsection{单周期CPU整体结构}
+
+本实验使用的单周期MIPS CPU基于龙芯教学平台，每条指令在一个时钟周期内完成取指、译码、执行、访存和写回。CPU包含以下模块：
+
+\begin{itemize}
+    \item \textbf{指令存储器（inst\_rom）}：异步读出，根据PC地址输出对应指令。
+    \item \textbf{寄存器堆（regfile）}：32个32位寄存器，同步写（posedge clk）、异步读。
+    \item \textbf{ALU}：支持12种运算操作，采用one-hot编码控制。
+    \item \textbf{数据存储器（data\_ram）}：同步写、异步读，用于lw/sw指令。
+    \item \textbf{控制逻辑}：根据指令操作码和功能码生成各模块的控制信号。
+\end{itemize}
+
+原有CPU支持16条指令：算术类ADDU/SUBU，逻辑类AND/OR/XOR/NOR，移位SLL/SRL，比较SLT，立即数ADDIU/LUI，访存LW/SW，分支BEQ/BNE，跳转J。
+
+\subsection{新增指令格式}
+
+\subsubsection{SUB指令（R型）}
+
+SUB是R型减法指令，功能与SUBU相同（不检测溢出），但funct编码不同。格式如下：
+
+\begin{table}[H]
+\centering
+\caption{SUB指令格式}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{op (31:26)} & \textbf{rs (25:21)} & \textbf{rt (20:16)} & \textbf{rd (15:11)} & \textbf{sa (10:6)} & \textbf{funct (5:0)} \\
+\midrule
+000000 & 源寄存器1 & 源寄存器2 & 目的寄存器 & 00000 & 100010 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+功能：\texttt{R[rd] = R[rs] - R[rt]}，其中op=000000（R型标识），funct=100010（SUB标识）。
+
+\subsubsection{BGTZ指令（I型）}
+
+BGTZ是I型条件分支指令，源寄存器值大于零时跳转。格式如下：
+
+\begin{table}[H]
+\centering
+\caption{BGTZ指令格式}
+\begin{tabular}{cccc}
+\toprule
+\textbf{op (31:26)} & \textbf{rs (25:21)} & \textbf{00000 (20:16)} & \textbf{offset (15:0)} \\
+\midrule
+000111 & 源寄存器 & 固定为0 & 有符号偏移量 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+功能：若 \texttt{R[rs] > 0}（符号位为0且值不为0），则 \texttt{PC = (PC+4) + sign\_ext(offset) $\times$ 4}。
+
+\subsection{寄存器堆时序特性}
+
+寄存器堆采用同步写、异步读设计：写操作在时钟上升沿生效（非阻塞赋值），读操作是纯组合逻辑，地址变化后立即输出。
+
+这意味着：一条指令写入某寄存器的值，在同一周期内不会被后续指令读到——读到的是旧值。斐波那契循环中，SUB写\$3和BGTZ读\$3发生在同一周期，BGTZ拿到的是减法前的值，循环会多跑一轮。因此计数器从9开始而非10，靠时序偏差来补偿。
+
+\subsection{斐波那契数列计算}
+
+斐波那契数列：$F(0)=0$，$F(1)=1$，$F(n)=F(n-1)+F(n-2)$（$n \geq 2$）。目标是计算$F(10)$，算法如下：
+
+\begin{enumerate}
+    \item 初始化：\$1 = 0（Fib(0)），\$2 = 1（Fib(1)），\$3 = 9（循环计数器）
+    \item 循环体：
+    \begin{itemize}
+        \item \$5 = \$1 + \$2（计算下一个斐波那契数）
+        \item \$1 = \$2（Fib(i-2) $\leftarrow$ Fib(i-1)）
+        \item \$2 = \$5（Fib(i-1) $\leftarrow$ Fib(i)）
+        \item \$3 = \$3 - 1（计数器递减，使用SUB指令）
+        \item 若 \$3 > 0 则跳转回循环体起始（使用BGTZ指令）
+    \end{itemize}
+    \item 存储结果：将\$2（即Fib(10)=55）存入Memory[0x20]
+\end{enumerate}
+
+%=============================================================
+\section{实验步骤}
+%=============================================================
+
+\subsection{新增SUB指令}
+
+在\texttt{single\_cycle\_cpu.v}中新增SUB指令的译码和控制逻辑：
+
+\subsubsection{指令译码}
+
+新增\texttt{inst\_SUB}译码信号，条件为op全0（R型）、sa全0、funct=100010：
+
+\begin{maccode}[single\_cycle\_cpu.v --- SUB指令译码]{verilog}
+wire inst_SUB;
+assign inst_SUB = op_zero & sa_zero & (funct == 6'b100010);
+\end{maccode}
+
+\subsubsection{ALU控制}
+
+SUB复用ALU已有的减法路径，ALU控制信号\texttt{inst\_sub}由SUBU和SUB共同驱动：
+
+\begin{maccode}[single\_cycle\_cpu.v --- ALU控制信号]{verilog}
+wire inst_sub;
+assign inst_sub = inst_SUBU | inst_SUB;
+\end{maccode}
+
+减法通过取反操作数2并置进位实现：$A - B = A + \overline{B} + 1$。SUB和SUBU共用同一条ALU路径，ALU模块无需改动。
+
+\subsubsection{写回逻辑}
+
+SUB为R型指令，写回目标寄存器为rd：
+
+\begin{maccode}[single\_cycle\_cpu.v --- 写回控制]{verilog}
+wire inst_wdest_rd;
+assign inst_wdest_rd = inst_ADDU | inst_SUBU | inst_SUB | inst_SLT | ...;
+\end{maccode}
+
+\subsection{新增BGTZ指令}
+
+\subsubsection{指令译码}
+
+\texttt{inst\_BGTZ}的解码条件为op=000111：
+
+\begin{maccode}[single\_cycle\_cpu.v --- BGTZ指令译码]{verilog}
+wire inst_BGTZ;
+assign inst_BGTZ = (op == 6'b000111);
+\end{maccode}
+
+\subsubsection{分支条件判断}
+
+分支条件：源寄存器值大于零，即符号位为0且值不全为0：
+
+\begin{maccode}[single\_cycle\_cpu.v --- BGTZ分支条件]{verilog}
+wire bgtz_taken;
+assign bgtz_taken = ~rs_value[31] & (|rs_value);
+\end{maccode}
+
+\subsubsection{分支目标计算}
+
+目标地址：$\text{target} = (PC+4) + \text{sign\_ext(offset)} \times 4$。偏移量是字偏移，符号扩展后加到PC高位：
+
+\begin{maccode}[single\_cycle\_cpu.v --- 分支目标计算]{verilog}
+wire [31:0] br_target;
+assign br_target[31:2] = pc[31:2] + {{14{offset[15]}}, offset};
+assign br_target[1:0]  = pc[1:0];
+\end{maccode}
+
+\subsubsection{跳转控制}
+
+BGTZ加入已有的跳转/分支控制：
+
+\begin{maccode}[single\_cycle\_cpu.v --- 跳转控制]{verilog}
+assign jbr_taken = j_taken
+                 | inst_BEQ & beq_taken
+                 | inst_BNE & bne_taken
+                 | inst_BGTZ & bgtz_taken;
+assign jbr_target = j_taken ? j_target : br_target;
+\end{maccode}
+
+\subsection{编写斐波那契汇编程序}
+
+斐波那契机器码写在\texttt{inst\_rom.v}中，从地址0x4C（index 19）开始，共11条指令。BGTZ偏移量的计算：BGTZ在index 27（地址0x6C），目标是index 23（地址0x5C），$PC+4=0x70$，$\text{offset} = (0x5C - 0x70)/4 = -5$，补码为0xFFFB。
+
+\begin{maccode}[inst\_rom.v --- 斐波那契汇编程序]{verilog}
+// Fibonacci calculation code (4CH onwards)
+// $1 = Fib(i-2), $2 = Fib(i-1), $3 = counter, $4 = 1
+assign inst_rom[19] = 32'h24010000; // 4CH: addiu $1 ,$0,#0   | $1 = 0 (Fib(0))
+assign inst_rom[20] = 32'h24020001; // 50H: addiu $2 ,$0,#1   | $2 = 1 (Fib(1))
+assign inst_rom[21] = 32'h24030009; // 54H: addiu $3 ,$0,#9   | $3 = 9 (counter)
+assign inst_rom[22] = 32'h24040001; // 58H: addiu $4 ,$0,#1   | $4 = 1 (for decrement)
+assign inst_rom[23] = 32'h00222821; // 5CH: addu  $5 ,$1,$2   | $5 = Fib(i-2)+Fib(i-1)
+assign inst_rom[24] = 32'h00020821; // 60H: addu  $1 ,$0,$2   | $1 = Fib(i-1)
+assign inst_rom[25] = 32'h00051021; // 64H: addu  $2 ,$0,$5   | $2 = Fib(i)
+assign inst_rom[26] = 32'h00641822; // 68H: sub   $3 ,$3,$4   | $3 = $3 - 1
+assign inst_rom[27] = 32'h1C60FFFB; // 6CH: bgtz  $3 ,#-5     | if $3>0 goto 5CH
+assign inst_rom[28] = 32'hAC020020; // 70H: sw    $2 ,#32($0) | Mem[0x20] = 55
+assign inst_rom[29] = 32'h08000000; // 74H: j     00H         | jump to start
+\end{maccode}
+
+\subsection{仿真验证}
+
+测试平台\texttt{tb.v}实例化CPU模块，生成10ns周期时钟，复位后运行200个周期。仿真结束后读取\$1、\$2、\$3、\$5和Memory[0x20]的值来验证结果。
+
+在Vivado中需运行至少2500ns，确保循环完整执行。
+
+\subsection{上箱验证操作流程}
+
+生成比特流后下载到FPGA实验箱。用\texttt{btn\_clk}按键单步执行，每按一次走一条指令。LCD显示PC、指令、内存地址/数据和32个寄存器。
+
+\begin{enumerate}
+    \item \textbf{复位}：按下\texttt{resetn}按键，PC清零，所有寄存器初始化为0。
+    \item \textbf{单步执行原有测试代码}：连续按\texttt{btn\_clk}约19次，执行完原有测试指令（0x00--0x48）。此阶段LCD的INST栏依次显示各条原有指令的机器码。
+    \item \textbf{单步执行斐波那契初始化}：继续按\texttt{btn\_clk} 4次，执行初始化指令（0x4C--0x58）。此时LCD应显示：
+    \begin{itemize}
+        \item REG01 = 0x00000000（\$1 = Fib(0) = 0）
+        \item REG02 = 0x00000001（\$2 = Fib(1) = 1）
+        \item REG03 = 0x00000009（\$3 = 9，循环计数器）
+        \item REG04 = 0x00000001（\$4 = 1，递减量）
+    \end{itemize}
+    \item \textbf{单步执行斐波那契循环体}：每次循环包含5条指令（0x5C--0x6C），共循环10次，需要按\texttt{btn\_clk} 50次。每轮循环后，LCD上寄存器值的变化如下表所示：
+\end{enumerate}
+
+\begin{table}[H]
+\centering
+\caption{斐波那契循环各轮寄存器变化}
+\label{tab:fib_trace}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{c|cccc|c}
+\toprule
+\textbf{循环轮次} & \textbf{\$1 (Fib(i-2))} & \textbf{\$2 (Fib(i-1))} & \textbf{\$5 (Fib(i))} & \textbf{\$3 (计数器)} & \textbf{PC范围} \\
+\midrule
+初始 & 0 & 1 & - & 9 & 0x4C--0x58 \\
+第1轮 & 1 & 1 & 1 & 8 & 0x5C--0x6C \\
+第2轮 & 1 & 2 & 2 & 7 & 0x5C--0x6C \\
+第3轮 & 2 & 3 & 3 & 6 & 0x5C--0x6C \\
+第4轮 & 3 & 5 & 5 & 5 & 0x5C--0x6C \\
+第5轮 & 5 & 8 & 8 & 4 & 0x5C--0x6C \\
+第6轮 & 8 & 13 & 13 & 3 & 0x5C--0x6C \\
+第7轮 & 13 & 21 & 21 & 2 & 0x5C--0x6C \\
+第8轮 & 21 & 34 & 34 & 1 & 0x5C--0x6C \\
+第9轮 & 34 & 55 & 55 & 0 & 0x5C--0x6C \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{enumerate}
+    \setcounter{enumi}{4}
+    \item \textbf{查看结果}：第9轮循环后\$3=0，BGTZ不再跳转，执行sw指令（0x70）将\$2=55存入Memory[0x20]。此时设置MADDR=0x00000020，LCD的MDATA栏应显示0x00000037（即十进制55）。
+\end{enumerate}
+
+\textbf{总按键次数}：复位1次 + 单步执行约52次 = 共约53次按键。
+
+%=============================================================
+\section{实验结果与分析}
+%=============================================================
+
+\subsection{仿真结果}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.95\textwidth]{images/simulation.png}
+    \caption{单周期CPU斐波那契计算仿真波形}
+    \label{fig:sim}
+\end{figure}
+
+图\ref{fig:sim}中选取了\texttt{clk}、\texttt{resetn}、\texttt{rf\_addr}、\texttt{mem\_addr}、\texttt{rf\_data}、\texttt{mem\_data}、\texttt{cpu\_pc}、\texttt{cpu\_inst}、\texttt{cycle\_count}和\texttt{fib\_result}等关键信号。仿真运行到约2020ns后，\texttt{mem\_addr}被设置为\texttt{0x00000020}，\texttt{mem\_data}读出\texttt{0x00000037}，同时\texttt{fib\_result}稳定为\texttt{0x00000037}，说明斐波那契结果已经被正确写入数据存储器。
+
+\subsection{SUB指令验证}
+
+SUB负责循环计数器递减（\$3 = \$3 - 1）。在仿真过程中，\texttt{cpu\_inst}执行到\texttt{0x00641822}时对应\texttt{sub \$3,\$3,\$4}，寄存器\$3从9逐轮递减到0，循环退出前最终值为\texttt{0x00000000}。SUB和SUBU的区别只在funct编码（100010 vs 100011），本设计未实现溢出异常，因此两者共用同一条ALU减法路径。
+
+\subsection{BGTZ指令验证}
+
+BGTZ控制循环跳转。仿真中执行\texttt{0x1C60FFFB}时，如果\$3为正数，PC从0x6C跳回0x5C继续循环；当\$3变为0时，分支条件\texttt{\~{}rs\_value[31] \& (|rs\_value)}不成立，PC顺序进入0x70执行\texttt{sw}。这说明偏移量-5（0xFFFB）计算正确，且BGTZ的有符号大于零判断逻辑正确。
+
+\subsection{斐波那契结果验证}
+
+Memory[0x20]中存放的是Fib(10)的结果。仿真波形中\texttt{mem\_data}和\texttt{fib\_result}均为\texttt{0x00000037}，即十进制55；上箱照片中寄存器\$2和\$5也在循环末尾显示为\texttt{0x00000037}。二者相互印证，说明新增SUB和BGTZ指令能够支撑完整的斐波那契程序执行。
+
+\subsection{上箱验证结果}
+
+上箱验证采用单步时钟方式进行：复位后连续按下\texttt{btn\_clk}，观察LCD上的PC、当前指令、寄存器和数据存储器显示。三张实拍图分别覆盖原有测试程序、斐波那契循环中间状态和循环退出前状态。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.58\textwidth]{images/微信图片_20260525181531_4496_83.jpg}
+    \caption{FPGA上箱验证：原有测试程序执行阶段}
+    \label{fig:box_original}
+\end{figure}
+
+图\ref{fig:box_original}中PC为\texttt{0x00000034}，当前指令为\texttt{0x8C2A0013}，即执行原有测试程序中的\texttt{lw \$10,\#19(\$1)}。LCD显示\$1为\texttt{0x00000001}、\$2为\texttt{0x00000010}、\$5为\texttt{0x0000000D}、\$6为\texttt{0xFFFFFFE2}、\$7为\texttt{0xFFFFFFF3}，与前序原有指令的预期结果一致，说明新增指令前的原CPU功能没有被破坏。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.58\textwidth]{images/微信图片_20260525181632_4504_83.jpg}
+    \caption{FPGA上箱验证：斐波那契循环中间状态}
+    \label{fig:box_mid}
+\end{figure}
+
+图\ref{fig:box_mid}中PC为\texttt{0x00000064}，当前指令为\texttt{0x00051021}，对应\texttt{addu \$2,\$0,\$5}。此时\$1和\$2均为\texttt{0x00000022}（十进制34），\$5为\texttt{0x00000037}（十进制55），\$3为\texttt{0x00000001}。这说明循环已经计算出下一项55，后续写回\$2并执行SUB递减计数器。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.58\textwidth]{images/微信图片_20260525181714_4507_83.jpg}
+    \caption{FPGA上箱验证：BGTZ退出前状态}
+    \label{fig:box1}
+\end{figure}
+
+图\ref{fig:box1}中PC为\texttt{0x0000006C}，当前指令为\texttt{0x1C60FFFB}，即新增的\texttt{bgtz \$3,\#-5}。LCD显示\$2为\texttt{0x00000037}、\$3为\texttt{0x00000000}、\$5为\texttt{0x00000037}。由于\$3已经减为0，BGTZ分支条件不成立，下一条指令将顺序执行0x70处的\texttt{sw \$2,\#32(\$0)}，把55写入Memory[0x20]。该状态直接验证了SUB递减结果和BGTZ退出条件。
+
+%=============================================================
+\section{问题与反思}
+%=============================================================
+
+\subsection{BGTZ偏移量计算}
+
+偏移量是相对于PC+4的字偏移，不是字节偏移。计算时先算目标地址和PC+4的字节差，除以4，再转成16位补码。第一次写成-4（0xFFFC），跳转目标跳过了SUB指令，循环没法递减。改成-5（0xFFFB）后才对。
+
+\subsection{寄存器堆读写时序}
+
+SUB和BGTZ紧挨着执行时出了问题：SUB在时钟沿写\$3（非阻塞赋值，下一周期才生效），但BGTZ在同一周期就读\$3，拿到的是旧值。结果循环多跑了一轮，算出Fib(11)=89。
+
+把计数器从10改成9就解决了——虽然BGTZ多判断了一次，但实际减了9次，刚好是计算Fib(10)需要的迭代次数。
+
+\subsection{SUB与SUBU}
+
+本实验中SUB和SUBU功能一样——都做减法、都不检测溢出。区别只在funct编码：SUB是100010，SUBU是100011。按MIPS规范SUB应该检测溢出，但这里没实现溢出异常，所以两者行为完全相同。加SUB就多了一条assign译码语句，再把\texttt{inst\_SUB}接到ALU控制和写回控制的驱动信号里。
+
+\subsection{单周期CPU的局限}
+
+单周期CPU的问题很明显：时钟周期卡在最慢的那条指令上，快的指令白白浪费时间。另外同步写/异步读的寄存器堆虽然简化了数据通路，但相邻指令之间有隐含的时序依赖，写汇编的时候得自己留意。后面做流水线CPU应该能解决第一个问题。
+
+\end{document}

@@ -1,0 +1,390 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\begin{document}
+
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\newcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+
+% 封面
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{images/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{密码与网络空间安全学院}}}\\[0.5cm]
+    \textsc{\Large \textbf{《软件安全》实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries 程序插桩及 Hook 实验}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 李想}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+
+
+\textbf{程序插桩及 Hook 实验}
+
+
+\section{实验要求}
+
+复现实验内容，在 Windows MyPinTool 或 Kali 环境中复现 \texttt{malloctrace} 这一 PinTool，理解 Pin 插桩工具的核心步骤与相关 API，并重点关注 \texttt{malloc} 和 \texttt{free} 函数的输入与输出信息。
+
+
+\section{实验过程}
+
+\subsection{实验目标与环境准备}
+
+本实验的目标是基于 Intel Pin 动态插桩框架，在 Kali 环境中编译并运行示例 PinTool，观察目标程序运行时 \texttt{malloc} 与 \texttt{free} 的调用情况，进而理解 PinTool 的基本开发框架与工作流程。
+
+实验环境中由于虚拟机无法直接联网，因此采用”在宿主机下载 Pin 安装包到 U 盘，再通过 U 盘传输到 Kali 虚拟机中解压”的方式完成安装。实验使用的版本为 \texttt{Pin 4.2}。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/01-pin-download-page.png}
+    \caption{在宿主机下载 Pin 安装包}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/02-pin-extracted-directory.png}
+    \caption{在虚拟机解压 Pin 安装包}
+\end{figure}
+
+\subsubsection{查看 Pin 目录结构}
+
+解压后可以看到 Pin 的目录结构，其中 \texttt{source/tools/ManualExamples} 目录下包含大量官方提供的示例 PinTool，如 \texttt{inscount0.cpp}、\texttt{malloctrace.cpp} 等，这些示例是理解 Pin 插桩机制的良好入口。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/03-manualexamples-directory.png}
+    \caption{Pin 解压后目录结构及 ManualExamples 目录}
+\end{figure}
+
+
+\subsection{编译并使用示例 PinTool}
+
+\subsubsection{编译 \texttt{inscount0.cpp}}
+
+首先进入 \texttt{source/tools/ManualExamples} 目录，对 \texttt{inscount0.cpp} 进行编译：
+
+\begin{maccode}[代码]{bash}
+make inscount0.test TARGET=intel64
+\end{maccode}
+
+编译完成后，会在对应的 \texttt{obj-intel64} 目录中生成 \texttt{inscount0.so} 等文件。同时还会得到输出结果文件，用来记录目标程序运行时执行过的指令数。
+
+这一步的作用在于验证 Pin 编译环境可正常工作，并熟悉“将一个示例源码编译为可用 PinTool 动态库”的过程。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/04-inscount-compile.png}
+    \caption{编译 inscount0.cpp 并生成 inscount0.so}
+\end{figure}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/05-inscount-output.png}
+    \caption{查看 inscount0 输出文件}
+\end{figure}
+
+\subsubsection{编译 \texttt{malloctrace.cpp}}
+
+随后编译本实验重点使用的 \texttt{malloctrace.cpp}：
+
+\begin{maccode}[代码]{bash}
+make malloctrace.test TARGET=intel64
+\end{maccode}
+
+编译成功后，会生成 \texttt{malloctrace.so} 动态链接库，以及相关输出文件。\texttt{malloctrace} 的功能是跟踪目标程序中 \texttt{malloc} 与 \texttt{free} 的调用，并记录其参数和返回值。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/07-malloctrace-output.png}
+    \caption{编译 malloctrace.cpp 并生成 malloctrace.out}
+\end{figure}
+
+\subsection{进行插桩实验}
+
+\subsubsection{准备被插桩的目标程序}
+
+为了验证 PinTool 的使用，可以先写一个非常简单的目标程序：
+
+\begin{maccode}[代码]{c}
+#include <stdio.h>
+
+int main() {
+    printf("hello NKU!\n");
+    return 0;
+}
+\end{maccode}
+
+将其编译为可执行文件：
+
+\begin{maccode}[代码]{bash}
+gcc -o test test.c
+\end{maccode}
+
+随后分别使用 \texttt{inscount0.so} 和 \texttt{malloctrace.so} 对该程序进行插桩：
+
+\begin{maccode}[代码]{bash}
+./pin -t ./source/tools/ManualExamples/obj-intel64/inscount0.so -- /home/kali/Desktop/test
+./pin -t ./source/tools/ManualExamples/obj-intel64/malloctrace.so -- /home/kali/Desktop/test
+\end{maccode}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/06-malloctrace-compile.png}
+    \caption{编译 malloctrace.cpp 并生成 malloctrace.so}
+\end{figure}
+
+若程序正常输出 \texttt{hello NKU!}，则说明插桩执行成功。对应的输出文件中还可以看到工具统计到的信息，例如执行指令数、内存分配与释放记录等。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/08-pintools-run.png}
+    \caption{使用 inscount0.so 和 malloctrace.so 对目标程序进行插桩}
+\end{figure}
+
+\subsubsection{观察 \texttt{malloctrace} 输出结果}
+
+\texttt{malloctrace} 输出日志中会出现类似如下内容：
+
+\begin{maccode}[代码]{text}
+malloc(0x12000)
+  returns 0x351e12a0
+malloc(0x208)
+  returns 0x351f32b0
+...
+free(0x351f36a0)
+free(0x351f34c0)
+\end{maccode}
+
+其中：
+
+1. \texttt{malloc(size)} 表示程序申请指定大小的堆内存。
+2. \texttt{returns addr} 表示 \texttt{malloc} 成功返回的地址。
+3. \texttt{free(addr)} 表示释放对应地址处的内存。
+
+通过这些日志，可以直观地看到目标程序运行过程中发生的动态内存分配与释放行为。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/09-instrumentation-outputs.png}
+    \caption{插桩后生成的 inscount 和 malloctrace 输出结果}
+\end{figure}
+
+
+\subsection{对 \texttt{malloc} 和 \texttt{free} 输入输出的理解}
+
+从 \texttt{malloctrace} 的输出可以总结出：
+
+1. \texttt{malloc} 的输入是申请的字节数。
+
+2. \texttt{malloc} 的输出是返回给程序使用的堆内存首地址。
+
+3. \texttt{free} 的输入是先前由 \texttt{malloc} 返回的地址。
+
+4. \texttt{free} 本身通常不需要像 \texttt{malloc} 一样记录返回值，重点是它释放了哪块内存。
+
+在实际日志中，前面大量 \texttt{malloc} 调用往往来自程序启动、库加载和运行环境初始化阶段，而不一定全是用户自己写的代码触发的。因此通过 Pin 观察到的内存操作，常常比源代码层面看到的更丰富，这也体现了动态插桩在运行时分析中的价值。
+
+
+\subsection{分析 \texttt{malloctrace.cpp} 的基本框架}
+
+\subsubsection{完整源码}
+
+\texttt{malloctrace.cpp} 的完整代码如下：
+
+\begin{maccode}[代码]{c++}
+/*
+ * Copyright (C) 2004-2023 Intel Corporation.
+ * SPDX-License-Identifier: MIT
+ */
+
+#include "pin.H"
+#include <iostream>
+#include <fstream>
+
+/* ===================================================================== */
+/* Names of malloc and free */
+/* ===================================================================== */
+#define MALLOC "malloc"
+#define FREE "free"
+
+/* ===================================================================== */
+/* Global Variables */
+/* ===================================================================== */
+
+std::ofstream TraceFile;
+
+/* ===================================================================== */
+/* Commandline Switches */
+/* ===================================================================== */
+
+KNOB< std::string > KnobOutputFile(KNOB_MODE_WRITEONCE, "pintool", "o", "malloctrace.out", "specify trace file name");
+
+/* ===================================================================== */
+
+/* ===================================================================== */
+/* Analysis routines                                                     */
+/* ===================================================================== */
+
+VOID Arg1Before(CHAR* name, ADDRINT size) { TraceFile << name << "(" << size << ")" << std::endl; }
+
+VOID MallocAfter(ADDRINT ret) { TraceFile << "  returns " << ret << std::endl; }
+
+/* ===================================================================== */
+/* Instrumentation routines                                              */
+/* ===================================================================== */
+
+VOID Image(IMG img, VOID* v)
+{
+    // Instrument the malloc() and free() functions.  Print the input argument
+    // of each malloc() or free(), and the return value of malloc().
+    //
+    //  Find the malloc() function.
+    RTN mallocRtn = RTN_FindByName(img, MALLOC);
+    if (RTN_Valid(mallocRtn))
+    {
+        RTN_Open(mallocRtn);
+
+        // Instrument malloc() to print the input argument value and the return value.
+        RTN_InsertCall(mallocRtn, IPOINT_BEFORE, (AFUNPTR)Arg1Before, IARG_ADDRINT, MALLOC, IARG_FUNCARG_ENTRYPOINT_VALUE, 0,
+                       IARG_END);
+        RTN_InsertCall(mallocRtn, IPOINT_AFTER, (AFUNPTR)MallocAfter, IARG_FUNCRET_EXITPOINT_VALUE, IARG_END);
+
+        RTN_Close(mallocRtn);
+    }
+
+    // Find the free() function.
+    RTN freeRtn = RTN_FindByName(img, FREE);
+    if (RTN_Valid(freeRtn))
+    {
+        RTN_Open(freeRtn);
+        // Instrument free() to print the input argument value.
+        RTN_InsertCall(freeRtn, IPOINT_BEFORE, (AFUNPTR)Arg1Before, IARG_ADDRINT, FREE, IARG_FUNCARG_ENTRYPOINT_VALUE, 0,
+                       IARG_END);
+        RTN_Close(freeRtn);
+    }
+}
+
+/* ===================================================================== */
+
+VOID Fini(INT32 code, VOID* v) { TraceFile.close(); }
+
+/* ===================================================================== */
+/* Print Help Message                                                    */
+/* ===================================================================== */
+
+INT32 Usage()
+{
+    std::cerr << "This tool produces a trace of calls to malloc." << std::endl;
+    std::cerr << std::endl << KNOB_BASE::StringKnobSummary() << std::endl;
+    return -1;
+}
+
+/* ===================================================================== */
+/* Main                                                                  */
+/* ===================================================================== */
+
+int main(int argc, char* argv[])
+{
+    // Initialize pin & symbol manager
+    PIN_InitSymbols();
+    if (PIN_Init(argc, argv))
+    {
+        return Usage();
+    }
+
+    // Write to a file since std::cout and std::cerr maybe closed by the application
+    TraceFile.open(KnobOutputFile.Value().c_str());
+    TraceFile << std::hex;
+    TraceFile.setf(std::ios::showbase);
+
+    // Register Image to be called to instrument functions.
+    IMG_AddInstrumentFunction(Image, 0);
+    PIN_AddFiniFunction(Fini, 0);
+
+    // Never returns
+    PIN_StartProgram();
+
+    return 0;
+}
+
+/* ===================================================================== */
+/* eof */
+/* ===================================================================== */
+\end{maccode}
+
+\subsubsection{关键分析函数}
+
+\texttt{malloctrace.cpp} 的核心分析函数包括：
+
+1. \texttt{Arg1Before}：这是插在函数调用前的分析函数。它接收函数名和第一个参数，因此既可以记录 \texttt{malloc(size)} 中申请的字节数，也可以记录 \texttt{free(addr)} 中被释放的地址。
+
+2. \texttt{MallocAfter}：这是专门插在 \texttt{malloc} 调用后的分析函数。由于 \texttt{malloc} 的返回值就是分配到的堆内存地址，所以它通过 \texttt{IARG\_FUNCRET\_EXITPOINT\_VALUE} 取得返回值并写入日志。
+
+3. \texttt{Image}：这是主要插桩函数。Pin 在加载每个程序映像时会调用它，它先用 \texttt{RTN\_FindByName} 查找 \texttt{malloc} 和 \texttt{free}，再通过 \texttt{RTN\_InsertCall} 把分析函数插到 \texttt{IPOINT\_BEFORE} 或 \texttt{IPOINT\_AFTER}。
+
+4. \texttt{Fini}：这是程序结束时的回调函数，作用是关闭 \texttt{TraceFile}，保证输出文件正常写完。
+
+5. \texttt{main}：主函数负责初始化 Pin 和符号系统，打开输出文件，注册 \texttt{Image} 与 \texttt{Fini} 回调，最后通过 \texttt{PIN\_StartProgram()} 启动目标程序。
+
+其中最关键的是 \texttt{Image} 函数中的两组插桩：对 \texttt{malloc}，在调用前记录输入参数，在调用后记录返回地址；对 \texttt{free}，只需要在调用前记录待释放地址。这样生成的 \texttt{malloctrace.out} 就能同时体现内存申请的输入、输出以及释放操作。
+
+\subsubsection{PinTool 的一般框架}
+
+结合 \texttt{malloctrace.cpp}，可以将一个典型 PinTool 的基本框架总结为：
+
+1. \textbf{初始化}
+通过 \texttt{PIN\_InitSymbols()} 和 \texttt{PIN\_Init()} 初始化 Pin 框架，并解析命令行参数。
+
+2. \textbf{定义分析函数}
+分析函数负责真正执行记录、统计、输出等逻辑。
+
+3. \textbf{定义插桩函数}
+插桩函数负责说明“把哪个分析函数插到目标程序的什么位置”。
+
+4. \textbf{注册退出回调}
+使用 \texttt{PIN\_AddFiniFunction()} 注册程序结束时执行的清理逻辑。
+
+5. \textbf{启动目标程序}
+通过 \texttt{PIN\_StartProgram()} 启动目标程序运行，并让 Pin 在其执行过程中动态插入分析逻辑。
+
+从这个角度看，PinTool 的本质是“在不修改目标程序源码的前提下，为运行中的二进制程序动态插入自定义分析代码”。
+
+
+\subsection{实验总结}
+
+通过本实验，成功在 Kali 环境中完成了 Pin 的安装、示例 PinTool 的编译、目标程序的插桩执行以及输出结果分析。借助 \texttt{malloctrace}，能够清晰地观察到程序运行期间 \texttt{malloc} 和 \texttt{free} 的参数与返回值信息，从而更直观地理解动态内存操作行为。
+
+同时，通过对 \texttt{malloctrace.cpp} 源码的分析，进一步掌握了 PinTool 的基本结构，包括分析函数、插桩函数、映像处理、退出回调与程序启动等核心环节。这些内容为后续开展更复杂的动态插桩分析、行为监控和二进制安全研究打下了基础。
+
+
+\section{心得体会}
+
+通过本次实验，我对 Pin 动态插桩工具的使用流程有了较清晰的认识。相比静态分析，Pin 的优势在于可以在程序实际运行时动态插入自定义逻辑，因此特别适合观察函数调用、参数变化和运行时行为。
+
+实验中最有价值的部分，是通过 \texttt{malloctrace} 具体观察到了 \texttt{malloc} 与 \texttt{free} 的输入输出信息。这样不仅能更直观地理解内存分配与释放的过程，也让我认识到一个简单的目标程序在运行时实际上会触发很多底层库调用，而这些行为仅靠阅读源代码往往无法完全把握。
+
+另外，通过分析 \texttt{malloctrace.cpp}，我进一步理解了 PinTool 的基本开发模式：先初始化框架，再在程序加载时定位目标函数，然后把分析函数插入到调用前后，最后在程序结束时完成收尾工作。这种模式对后续学习更复杂的程序行为监控和 Hook 技术很有帮助。
+
+这次的kali桌面和上次实验的不太一样，因为这次实验要求\texttt{kali x86\_64版本}，而上次实验我使用的是\texttt{arm}版本，所以为了完成实验，尝试用云电脑或者云主机之类的，探索下来发现太麻烦了，最后还是又装了\texttt{kali x86\_64}的虚拟机，总的来说还是有点坎坷。
+\end{document}

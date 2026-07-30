@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}聚合统计 - Clash Royale 卡牌管理系统{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>聚合统计查询</h2>
+    <p>统计每个玩家拥有各稀有度卡牌的种类数和总数量。</p>
+</section>
+
+<section class="panel">
+    {% if rows %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>玩家ID</th>
+                        <th>昵称</th>
+                        <th>稀有度</th>
+                        <th>卡牌种类数</th>
+                        <th>卡牌总数量</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                        <tr>
+                            <td>{{ row.player_id }}</td>
+                            <td>{{ row.nickname }}</td>
+                            <td>{{ row.rarity_name }}</td>
+                            <td>{{ row.card_count }}</td>
+                            <td>{{ row.total_quantity }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="hint">暂无统计结果。</p>
+    {% endif %}
+</section>
+{% endblock %}

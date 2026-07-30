@@ -1,0 +1,21 @@
+- generic [active] [ref=e1]:
+  - heading "学习路径探索智能体" [level=1] [ref=e2]
+  - paragraph [ref=e3]: 协调智能体将需求委派给“学习者诊断”和“路径规划”子智能体，再通过本地校验工具生成三阶段学习计划。
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - text: 学习目标
+        - textbox "学习目标" [ref=e7]:
+          - /placeholder: 例如：8 周入门 Python
+          - text: 8 周入门 Python
+      - generic [ref=e8]:
+        - text: 当前基础
+        - textbox "当前基础" [ref=e9]: 零基础
+      - generic [ref=e10]:
+        - text: 每周可投入时间（小时）
+        - spinbutton "每周可投入时间（小时）" [ref=e11]: "6"
+      - generic [ref=e12]:
+        - text: 学习偏好
+        - textbox "学习偏好" [ref=e13]: 项目实践
+    - button "子智能体规划中…" [disabled] [ref=e15]
+  - generic [ref=e16]: 正在诊断学习者画像并规划路径…

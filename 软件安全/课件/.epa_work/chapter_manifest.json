@@ -1,0 +1,13 @@
+{
+  "target_dir": "/Users/peng/大二下/软件安全/课件",
+  "epa_dir": "/Users/peng/大二下/软件安全/课件/EPA",
+  "chapters": {
+    "课件": {
+      "bundle_path": "/Users/peng/大二下/软件安全/课件/.epa_work/chapters/课件/_extraction_bundle.json",
+      "work_dir": "/Users/peng/大二下/软件安全/课件/.epa_work/chapters/课件",
+      "file_count": 18,
+      "image_count": 378,
+      "text_length": 154819
+    }
+  }
+}

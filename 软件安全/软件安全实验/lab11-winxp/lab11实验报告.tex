@@ -1,0 +1,366 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\begin{document}
+
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\newcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+
+% 封面
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{images/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{密码与网络空间安全学院}}}\\[0.5cm]
+    \textsc{\Large \textbf{《软件安全》实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries 跨站脚本攻击}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 李想}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+
+
+
+\textbf{跨站脚本攻击}
+
+
+\section{实验要求}
+
+复现教材第十一章实验三，通过 \texttt{script} 和 \texttt{img} 两种方式实现跨站脚本攻击，并撰写实验报告。有能力者可进一步尝试编写更安全的过滤程序。
+
+
+\section{实验过程}
+
+\subsection{实验目标与测试页面构造}
+
+本实验搭建了一个简单的 PHP 页面，手动构造 \texttt{script} 和 \texttt{img} 两种 payload 来触发反射型 XSS，再尝试给出更安全的输出处理方案。
+
+测试页面 \texttt{xss\_test.php} 的核心代码如下：
+
+\begin{maccode}[代码]{php}
+<!DOCTYPE html>
+<head>
+<meta http-equiv="content-type" content="text/html;charset=utf-8">
+<script>
+window.alert = function()
+{
+    confirm("Congratulations~");
+}
+</script>
+</head>
+<body>
+<h1 align=center>--Welcome To The Simple XSS Test--</h1>
+<?php
+ini_set("display_errors", 0);
+$str  = strtolower($_GET["keyword"]);
+$str2 = str_replace("script", "", $str);
+$str3 = str_replace("on", "", $str2);
+$str4 = str_replace("src", "", $str3);
+echo "<h2 align=center>Hello ".htmlspecialchars($str).".</h2>".'<center>
+<form action=xss_test.php method=GET>
+<input type=submit name=submit value=Submit />
+<input name=keyword value="'.$str4.'">
+</form>
+</center>';
+?>
+</body>
+</html>
+\end{maccode}
+
+页面的工作逻辑是：
+
+1. 从 \texttt{GET} 参数 \texttt{keyword} 中读取用户输入。
+
+2. 将输入转换为小写。
+
+3. 依次删除 \texttt{script}、\texttt{on}、\texttt{src} 这几个关键词。
+
+4. 在标题区域显示经过 \texttt{htmlspecialchars()} 处理后的原始输入。
+
+5. 在输入框中回显经过关键字替换后的字符串。
+
+页面还重写了 \texttt{window.alert}，攻击成功触发 \texttt{alert()} 时会弹出 \texttt{Congratulations~}，用来判断是否利用成功。
+
+\subsection{Script 方式攻击}
+
+\subsubsection{黑盒测试}
+
+先不看源码，只通过页面输入框试探过滤规则。
+
+最基础的脚本输入是：
+
+\begin{maccode}[代码]{html}
+<script>alert('xss')</script>
+\end{maccode}
+
+提交后发现页面把 \texttt{script} 关键字删掉了，payload 没有生效。
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\textwidth]{images/1-blackbox-phptest1.png}
+\caption{输入基础 script payload 后被过滤}
+\end{figure}
+
+后端只替换了一次，所以可以试试”双写”绕过：
+
+\begin{maccode}[代码]{html}
+<scrscriptipt>alert('xss')</scrscriptipt>
+\end{maccode}
+
+删除一次关键字后，回显确实还原成了 \texttt{<script>alert('xss')</script>}，但脚本还是没有执行。
+
+查看页面源码才发现，构造出的脚本仍然卡在：
+
+\begin{maccode}[代码]{html}
+<input name=keyword value="...">
+\end{maccode}
+
+这个 \texttt{input} 标签的属性值里，浏览器只当它是普通文本，不会执行。
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\textwidth]{images/2-blackbox-phptest2.png}
+\caption{双写 script 后输入框回显}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{images/append.png}
+\caption{查看页面源代码发现 payload 位于 input value 中}
+\end{figure}
+
+\subsubsection{利用闭合标签构造有效注入}
+
+脚本被困在 \texttt{value="..."} 里，需要先闭合前面的 \texttt{input} 标签，再注入新代码：
+
+\begin{maccode}[代码]{html}
+"><scrscriptipt>alert('xss')</scscriptript><!--
+\end{maccode}
+
+其中：
+
+1. \texttt{">} 用于结束原本的 \texttt{value} 属性和 \texttt{input} 标签。
+
+2. 后面的双写 \texttt{scrscriptipt} 用于绕过关键字过滤。
+
+3. \texttt{<!--} 用于注释掉后面多余的字符，避免页面结构混乱。
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\textwidth]{images/5-blackbox-phptest3.png}
+\caption{输入脚本未输出congratulaiton,但回显\texttt{\textbackslash}},
+\end{figure}
+
+但提交后攻击没有成功。原因是 PHP 默认开启了 \texttt{magic\_quotes\_gpc = On}，引号被自动转义，payload 闭合不了标签。
+
+因此需要修改 PHP 配置，将：
+
+\begin{maccode}[代码]{text}
+magic_quotes_gpc = On
+\end{maccode}
+
+改为：
+
+\begin{maccode}[代码]{text}
+magic_quotes_gpc = Off
+\end{maccode}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\textwidth]{images/3-search-php2.png}
+\caption{在文件夹中搜索php-apache2handler.ini文件}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\textwidth]{images/4-search-magic.png}
+\caption{搜索magic\_quotes\_gpc变量并修改}
+\end{figure}
+
+重启服务后再提交 payload，成功触发了 \texttt{alert()}，弹出 \texttt{Congratulations~}。
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.65\textwidth]{images/6-congratulation-1.png}
+\caption{script 方式攻击成功弹出 Congratulations}
+\end{figure}
+
+
+\subsection{对白盒逻辑的分析}
+
+回头看源码，过滤逻辑的缺陷很明显：
+
+\begin{maccode}[代码]{php}
+$str  = strtolower($_GET["keyword"]);
+$str2 = str_replace("script", "", $str);
+$str3 = str_replace("on", "", $str2);
+$str4 = str_replace("src", "", $str3);
+\end{maccode}
+
+其问题主要有：
+
+1. \textbf{只替换一次} 双写就能绕过，比如 \texttt{scrscriptipt} 删掉中间的 \texttt{script} 还原成 \texttt{script}。
+
+2. \textbf{黑名单机制} 危险关键字太多，根本列不完。
+
+3. \textbf{输出位置不一致} 标题区用了 \texttt{htmlspecialchars(\$str)}，是安全的；但输入框的 \texttt{value} 直接拼了 \texttt{\$str4}，用户输入照样能逃出来。
+
+所以靠替换这几个关键字来防 XSS，基本防不住。
+
+\subsection{Img 方式攻击}
+
+\subsubsection{基本思路}
+
+不用 \texttt{script} 标签，也能通过 HTML 事件属性执行脚本：
+
+\begin{maccode}[代码]{html}
+<img src=ops! onerror="alert('xss')">
+\end{maccode}
+
+原理很简单：\texttt{src=ops!} 是个无效地址，图片加载失败会触发 \texttt{onerror}，里面写的 JavaScript 就会执行。
+
+但页面会过滤 \texttt{src} 和 \texttt{on}，同样用双写绕过：
+
+\begin{maccode}[代码]{html}
+"><img ssrcrc=ops! oonnerror="alert('xss')"><!--
+\end{maccode}
+
+一次替换后还原出有效的 \texttt{img} 标签和 \texttt{onerror} 事件。
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\textwidth]{images/7-img-congratulation-2.png}
+\caption{img 双写绕过方式攻击成功}
+\end{figure}
+
+\subsubsection{结合编码绕过的写法}
+
+另一种思路是用 URL 编码隐藏 payload 特征：
+
+\begin{maccode}[代码]{html}
+"><img srsrcc=x oonnerror="eval(unescape('%63%6f%6e%66%69%72%6d%28%27%78%73%73%27%29'))"><!--
+\end{maccode}
+
+其中：
+
+1. \texttt{">} 闭合前面的 \texttt{input} 标签。
+2. \texttt{srsrcc} 双写绕过 \texttt{src} 过滤，还原后为 \texttt{src=x}，指定一个无效的图片地址。
+3. \texttt{oonnerror} 双写绕过 \texttt{on} 过滤，还原后为 \texttt{onerror}，当图片加载失败时触发。
+4. \texttt{unescape('\%63\%6f\%6e\%66\%69\%72\%6d\%28\%27\%78\%73\%73\%27\%29')} 对 URL 编码的字符串进行解码，还原为 \texttt{confirm('xss')}。
+5. \texttt{eval()} 执行解码后的 JavaScript 代码。
+6. \texttt{<!--} 注释掉尾部多余字符。
+
+核心技巧是用 \texttt{unescape()} 把 \texttt{confirm('xss')} 编码成 \texttt{\%63\%6f\%6e\%66\%69\%72\%6d\%28\%27\%78\%73\%73\%27\%29}，隐藏了代码的直接特征，骗过了关键字过滤。
+
+提交后页面弹出了 \texttt{xss} 提示框，攻击成功。
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.65\textwidth]{images/8-congratulation-3.png}
+\caption{使用 img + onerror + 编码绕过成功触发弹窗}
+\end{figure}
+
+
+\subsection{更安全的过滤与输出处理}
+
+前面的实验说明黑名单过滤靠不住。更安全的做法是让所有用户输入在输出时都被当成纯文本，不管它看起来像什么。
+
+更安全的过滤程序 \texttt{xss\_safe.php} 的完整源码如下：
+
+\begin{maccode}[代码]{php}
+<!DOCTYPE html>
+<head>
+<meta http-equiv=”content-type” content=”text/html;charset=utf-8”>
+<script>
+window.alert = function()
+{
+    confirm(“Congratulations~”);
+}
+</script>
+</head>
+<body>
+<h1 align=center>--Welcome To The Safe XSS Test--</h1>
+<?php
+ini_set(“display_errors”, 0);
+$str = strtolower($_GET[“keyword”]);
+echo “<h2 align=center>Hello “.htmlspecialchars($str, ENT_QUOTES, 'UTF-8').”.</h2>”.'<center>
+<form action=xss_safe.php method=GET>
+<input type=submit name=submit value=Submit />
+<input name=keyword value=”'.htmlspecialchars($str, ENT_QUOTES, 'UTF-8').'”>
+</form>
+</center>';
+?>
+</body>
+</html>
+\end{maccode}
+
+和原始版本相比，主要改了三点：
+
+1. \textbf{去掉了黑名单替换} 不再用 \texttt{str\_replace()} 逐个删关键字。
+
+2. \textbf{所有输出位置都用 \texttt{htmlspecialchars()}} 标题和输入框的 \texttt{value} 都做了实体编码。
+
+3. \textbf{加了 \texttt{ENT\_QUOTES} 和 \texttt{UTF-8} 参数} 单引号和双引号都会被转义，也防了多字节字符绕过。
+
+\texttt{htmlspecialchars()} 会把特殊字符转成实体：
+
+1. \texttt{<} 转成 \texttt{\&lt;}
+
+2. \texttt{>} 转成 \texttt{\&gt;}
+
+3. \texttt{“} 转成 \texttt{\&quot;}
+
+4. \texttt{\&} 转成 \texttt{\&amp;}
+
+这样不管用户输入什么，浏览器都只会显示为文本，不会当成代码执行。
+
+用前面三种 payload 分别测试，都无法触发弹窗。\texttt{htmlspecialchars()} 在输出端做了正确的编码，比黑名单过滤可靠得多。
+
+
+\subsection{实验中遇到的问题和困难}
+
+实验中遇到了管理员权限问题，需要重装 PHPnow。重装时会要求重新指定端口，其实可以跳过——原来已经装好了，不装也行。但我当时选了重新指定，随便输了个数字，然后就忘了。打开 localhost 默认端口发现进不去，最后是去安装目录下的 init 文件里找到原来指定的端口，改成 \texttt{localhost:<你的端口>} 才恢复正常。
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.75\textwidth]{images/9-解决问题-查看端口.png}
+\caption{查看 init 文件中记录的端口信息}
+\end{figure}
+
+
+\subsection{实验总结}
+
+本实验复现了两种反射型 XSS：\texttt{script} 标签注入和 \texttt{img} 标签的 \texttt{onerror} 事件触发。写法不同，但本质一样——让浏览器把用户输入当成页面源码来执行。
+
+实验也验证了关键字黑名单过滤拦不住 XSS。双写绕过、闭合标签、事件属性、编码方式都能突破。在输出端用 \texttt{htmlspecialchars()} 做编码才是靠谱的防御。
+
+
+\section{心得体会}
+
+做之前我以为 XSS 就是”往页面里塞一段 script”，实际动手才发现关键不在于脚本本身，而在于怎么让浏览器把输入当成代码来执行。同一个 payload 放在 \texttt{input value} 里和放在标签外面，结果完全不同，上下文决定了浏览器怎么解释内容。
+
+最大的收获是搞清楚了黑名单过滤为什么不行。替换 \texttt{script}、\texttt{on}、\texttt{src} 看起来能拦住一些，但双写、闭合标签、事件属性、编码绕过都能轻松过去。输出端用 \texttt{htmlspecialchars()} 把特殊字符转义掉，比任何黑名单都管用。
+
+这次实验也让我对”输入验证”和”输出编码”的区别有了更清楚的认识。输入验证不能不做，但真正起作用的是输出时的处理方式。不同上下文（HTML 标签、属性值、JavaScript、URL）需要不同的编码策略，这是后面继续学 WEB 安全时需要深入的方向。
+
+
+\end{document}

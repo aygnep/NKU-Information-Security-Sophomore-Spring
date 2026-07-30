@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第八章_漏洞挖掘进阶_基础卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第八章_漏洞挖掘进阶_基础卷</h1>
+</header>
+<h1 id="第八章-漏洞挖掘进阶---基础卷">第八章 漏洞挖掘进阶 - 基础卷</h1>
+<h2 id="一选择题每题2分共20分">一、选择题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>模糊测试（Fuzzing）的主要目的是（ ） A. 发现软件功能缺陷 B.
+发现软件安全漏洞 C. 测试软件性能 D. 验证软件需求</p></li>
+<li><p>以下哪个不是模糊测试的类型？（ ） A. 基于变异的模糊测试 B.
+基于生成的模糊测试 C. 基于符号执行的模糊测试 D.
+基于编译的模糊测试</p></li>
+<li><p>静态分析的主要优点是（ ） A. 不需要运行程序 B. 可以发现所有漏洞
+C. 误报率低 D. 速度快</p></li>
+<li><p>以下哪个是常用的静态分析工具？（ ） A. IDA Pro B. GDB C. OllyDbg
+D. WinDbg</p></li>
+<li><p>动态分析的主要优点是（ ） A. 不需要运行程序 B. 可以发现运行时漏洞
+C. 误报率高 D. 速度慢</p></li>
+<li><p>以下哪个是常用的动态分析工具？（ ） A. IDA Pro B. GDB C. OllyDbg
+D. 以上都是</p></li>
+<li><p>符号执行的主要目的是（ ） A. 程序分析 B. 漏洞挖掘 C. 测试用例生成
+D. 以上都是</p></li>
+<li><p>以下哪个是符号执行工具？（ ） A. angr B. KLEE C. Symbolic
+PathFinder D. 以上都是</p></li>
+<li><p>污点分析的主要目的是（ ） A. 跟踪数据流 B. 发现安全漏洞 C.
+分析程序行为 D. 以上都是</p></li>
+<li><p>以下哪个是污点分析工具？（ ） A. Valgrind B. Pin C. DynamoRIO D.
+以上都是</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>模糊测试可以发现所有类型的软件漏洞。（ ）</p></li>
+<li><p>静态分析不需要运行程序，因此没有误报。（ ）</p></li>
+<li><p>动态分析可以发现运行时才出现的漏洞。（ ）</p></li>
+<li><p>符号执行可以覆盖程序的所有执行路径。（ ）</p></li>
+<li><p>污点分析可以跟踪数据从源到汇的传播。（ ）</p></li>
+<li><p>模糊测试的效率主要取决于测试用例的质量。（ ）</p></li>
+<li><p>静态分析工具的误报率通常比动态分析工具高。（ ）</p></li>
+<li><p>符号执行的主要问题是路径爆炸。（ ）</p></li>
+<li><p>污点分析可以用于检测SQL注入漏洞。（ ）</p></li>
+<li><p>漏洞挖掘只需要使用自动化工具，不需要人工分析。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请简述模糊测试（Fuzzing）的基本原理和主要类型。</p></li>
+<li><p>请解释符号执行（Symbolic
+Execution）的基本原理和主要挑战。</p></li>
+<li><p>请说明污点分析（Taint Analysis）的基本原理和应用场景。</p></li>
+</ol>
+<h2 id="四论述题每题15分共30分">四、论述题（每题15分，共30分）</h2>
+<ol type="1">
+<li><p>请比较静态分析和动态分析的优缺点，并说明如何将两者结合以提高漏洞挖掘效率。</p></li>
+<li><p>请论述模糊测试在漏洞挖掘中的应用，包括其优势、局限性和改进方向。</p></li>
+</ol>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>B 2. D 3. A 4. A 5. B 6. D 7. D 8. D 9. D 10. D</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>× 2. × 3. √ 4. × 5. √ 6. √ 7. √ 8. √ 9. √ 10. ×</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>模糊测试基本原理和类型</strong>：
+<ul>
+<li><strong>原理</strong>：通过向程序输入大量随机或半随机数据，观察程序是否出现异常行为</li>
+<li><strong>主要类型</strong>：
+<ul>
+<li>基于变异的模糊测试：对已有测试用例进行变异</li>
+<li>基于生成的模糊测试：根据输入格式生成新的测试用例</li>
+<li>基于覆盖引导的模糊测试：根据代码覆盖率调整测试用例</li>
+</ul></li>
+</ul></li>
+<li><strong>符号执行基本原理和挑战</strong>：
+<ul>
+<li><strong>原理</strong>：使用符号值代替具体值执行程序，收集路径约束条件</li>
+<li><strong>主要挑战</strong>：
+<ul>
+<li>路径爆炸：程序执行路径数量随分支数量指数增长</li>
+<li>约束求解复杂：某些约束难以求解</li>
+<li>环境建模：需要模拟系统调用和库函数</li>
+</ul></li>
+</ul></li>
+<li><strong>污点分析基本原理和应用</strong>：
+<ul>
+<li><strong>原理</strong>：跟踪不可信数据（污点）在程序中的传播</li>
+<li><strong>应用场景</strong>：
+<ul>
+<li>检测SQL注入漏洞</li>
+<li>检测XSS漏洞</li>
+<li>检测信息泄露漏洞</li>
+<li>分析恶意软件行为</li>
+</ul></li>
+</ul></li>
+</ol>
+<h3 id="四论述题">四、论述题</h3>
+<ol type="1">
+<li><p><strong>静态分析与动态分析比较</strong>：</p>
+<p><strong>静态分析</strong>：</p>
+<ul>
+<li>优点：不需要运行程序、覆盖所有代码、早期发现漏洞</li>
+<li>缺点：误报率高、难以分析动态行为、无法发现运行时漏洞</li>
+</ul>
+<p><strong>动态分析</strong>：</p>
+<ul>
+<li>优点：误报率低、可以发现运行时漏洞、可以分析实际行为</li>
+<li>缺点：覆盖率低、需要运行环境、无法发现未执行代码中的漏洞</li>
+</ul>
+<p><strong>结合方法</strong>：</p>
+<ul>
+<li>使用静态分析识别可疑代码点</li>
+<li>使用动态分析验证可疑点</li>
+<li>使用符号执行生成测试用例</li>
+<li>使用模糊测试提高覆盖率</li>
+</ul></li>
+<li><p><strong>模糊测试在漏洞挖掘中的应用</strong>：</p>
+<p><strong>优势</strong>：</p>
+<ul>
+<li>自动化程度高</li>
+<li>可以发现未知漏洞</li>
+<li>适用于各种类型软件</li>
+<li>实现简单，成本低</li>
+</ul>
+<p><strong>局限性</strong>：</p>
+<ul>
+<li>覆盖率有限</li>
+<li>难以发现需要特定输入的漏洞</li>
+<li>测试用例生成效率低</li>
+<li>难以分析复杂的程序逻辑</li>
+</ul>
+<p><strong>改进方向</strong>：</p>
+<ul>
+<li>结合符号执行提高覆盖率</li>
+<li>使用机器学习优化测试用例生成</li>
+<li>结合静态分析指导模糊测试</li>
+<li>开发更高效的模糊测试工具</li>
+</ul></li>
+</ol>
+</body>
+</html>

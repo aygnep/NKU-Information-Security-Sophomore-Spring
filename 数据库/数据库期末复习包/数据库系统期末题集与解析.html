@@ -1,0 +1,1142 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>数据库系统期末题集与试题解析</title>
+  <style>
+    :root {
+      --bg: #f6f3ec;
+      --paper: #fffdf8;
+      --ink: #24211c;
+      --muted: #6f675d;
+      --line: #ded5c7;
+      --soft: #f0eadf;
+      --accent: #22577a;
+      --accent-2: #7a4e22;
+      --ok: #2f6f4e;
+      --warn: #9a5a19;
+      --hot: #9d2f2f;
+      --code: #1f2933;
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--bg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Hiragino Sans GB", "Microsoft YaHei", Arial, sans-serif;
+      line-height: 1.72;
+    }
+
+    .layout {
+      width: min(1220px, calc(100% - 32px));
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: 22px;
+      padding: 24px 0 56px;
+    }
+
+    nav {
+      position: sticky;
+      top: 16px;
+      align-self: start;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      max-height: calc(100vh - 32px);
+      overflow: auto;
+    }
+
+    nav strong {
+      display: block;
+      margin-bottom: 8px;
+      font-size: 16px;
+    }
+
+    nav a {
+      display: block;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 5px 0;
+      font-size: 14px;
+      border-bottom: 1px solid #f0eadf;
+    }
+
+    nav a:hover { text-decoration: underline; }
+
+    main {
+      min-width: 0;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 28px;
+    }
+
+    header {
+      border-bottom: 2px solid var(--line);
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(28px, 4vw, 42px);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 34px 0 14px;
+      padding-top: 8px;
+      border-top: 2px solid var(--line);
+      font-size: 25px;
+      line-height: 1.3;
+    }
+
+    h3 {
+      margin: 22px 0 10px;
+      font-size: 19px;
+      color: #1f3446;
+    }
+
+    p { margin: 0 0 12px; }
+
+    code {
+      background: var(--soft);
+      border: 1px solid #e7ded1;
+      border-radius: 4px;
+      padding: 1px 5px;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+      font-size: 0.92em;
+    }
+
+    pre {
+      margin: 10px 0 12px;
+      padding: 13px 14px;
+      border-radius: 6px;
+      overflow-x: auto;
+      background: var(--code);
+      color: #f4f7fb;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    th, td {
+      border: 1px solid var(--line);
+      padding: 7px 9px;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    th {
+      background: var(--soft);
+      font-weight: 700;
+    }
+
+    .lead {
+      color: var(--muted);
+      max-width: 850px;
+      font-size: 16px;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin: 18px 0 4px;
+    }
+
+    .meta {
+      background: #fbf7ef;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 11px;
+    }
+
+    .meta b {
+      display: block;
+      color: var(--accent-2);
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    .meta span {
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .notice {
+      border-left: 4px solid var(--accent);
+      background: #eef6f8;
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 16px 0;
+    }
+
+    .module-note {
+      background: #fbf7ef;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 13px 14px;
+      margin: 12px 0 16px;
+    }
+
+    .question {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      margin: 14px 0;
+      background: #fff;
+    }
+
+    .q-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .q-title {
+      margin: 0;
+      font-weight: 750;
+      font-size: 17px;
+    }
+
+    .points {
+      white-space: nowrap;
+      color: var(--accent-2);
+      font-weight: 700;
+      font-size: 14px;
+      padding-top: 1px;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 7px 0 10px;
+    }
+
+    .tag {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--soft);
+      color: var(--muted);
+    }
+
+    .tag.exam { background: #ffe8d6; color: #8f3b17; }
+    .tag.must { background: #fee2e2; color: var(--hot); }
+    .tag.basic { background: #e8f3ed; color: var(--ok); }
+    .tag.method { background: #e6eef8; color: var(--accent); }
+
+    .answer {
+      margin-top: 12px;
+      border-top: 1px dashed var(--line);
+      padding-top: 10px;
+    }
+
+    details {
+      background: #fcfaf5;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      padding: 10px 12px;
+      margin-top: 10px;
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 750;
+      color: var(--accent);
+    }
+
+    .why, .pitfall, .step {
+      margin: 10px 0 0;
+      padding: 9px 11px;
+      border-radius: 5px;
+    }
+
+    .why { background: #eef6f8; }
+    .pitfall { background: #fff4df; }
+    .step { background: #f0f7f2; }
+
+    .blank {
+      display: inline-block;
+      min-width: 110px;
+      border-bottom: 1px solid var(--ink);
+      height: 1.1em;
+      vertical-align: -0.1em;
+    }
+
+    .mini {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .print-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 18px;
+    }
+
+    .button {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      background: var(--accent);
+      color: #fff;
+      border-radius: 6px;
+      padding: 8px 12px;
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .button.secondary {
+      background: #fff;
+      color: var(--accent);
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      nav { position: static; max-height: none; }
+      main { padding: 20px; }
+      .meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media print {
+      body { background: #fff; }
+      .layout { display: block; width: auto; padding: 0; }
+      nav, .print-bar { display: none; }
+      main { border: 0; padding: 0; }
+      .question, details { break-inside: avoid; }
+      details { border-color: #ccc; }
+      details[open] { display: block; }
+      h2 { break-before: page; }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <nav>
+      <strong>题集目录</strong>
+      <a href="#overview">使用说明</a>
+      <a href="#m1">模块一 ER 与关系模型</a>
+      <a href="#m2">模块二 函数依赖与范式</a>
+      <a href="#m3">模块三 SQL 语言</a>
+      <a href="#m4">模块四 关系代数与优化</a>
+      <a href="#m5">模块五 并发控制</a>
+      <a href="#m6">模块六 恢复与日志</a>
+      <a href="#m7">模块七 综合简答</a>
+      <a href="#last">最后冲刺清单</a>
+    </nav>
+
+    <main>
+      <header id="overview">
+        <h1>数据库系统期末题集与试题解析</h1>
+        <p class="lead">按模块和知识点整理。每个核心知识点都安排了概念判断、步骤题、计算题或书写题等不同考查方式。带有“往年真题”标签的题型来自近两年卷面或旧卷反复出现的考点。</p>
+        <div class="meta-grid">
+          <div class="meta"><b>7</b><span>复习模块</span></div>
+          <div class="meta"><b>46</b><span>题目与变式</span></div>
+          <div class="meta"><b>零基础</b><span>每题配步骤解析</span></div>
+          <div class="meta"><b>非百分制</b><span>分值用于提示轻重</span></div>
+        </div>
+        <div class="print-bar">
+          <button class="button" onclick="window.print()">打印或导出 PDF</button>
+          <a class="button secondary" href="#m1">开始做题</a>
+        </div>
+      </header>
+
+      <div class="notice">
+        <b>做题方法：</b>先遮住解析自己写一遍，再展开“解析”。数据库期末的关键不是背结论，而是把步骤写完整：闭包要写增长过程，优先图要写冲突边，恢复题要分清崩溃瞬间可能值和恢复完成值。
+      </div>
+
+      <h2 id="m1">模块一 ER 图与关系模型转换</h2>
+      <div class="module-note">
+        <b>本模块核心：</b>实体变表，属性变列，主键要写清；1:N 把 1 端主键放入 N 端，M:N 单独建联系表，ISA 子类表的主键同时也是外键。近两年均以第 1 大题出现。
+      </div>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">1. 概念判断：下列 ER 转关系模型规则哪些正确？</p>
+          <span class="points">4 分</span>
+        </div>
+        <div class="tags"><span class="tag basic">基础概念</span><span class="tag exam">往年真题 2020-2021 Q1 / 2021-2022 Q1</span></div>
+        <p>A. 实体集通常转换为一张表。 B. M:N 联系通常单独转换为一张表。 C. 子类表的主键不需要引用父类。 D. 联系有属性时，属性应放到联系对应的表或外键所在表中。</p>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p><b>答案：</b>A、B、D 正确，C 错误。</p>
+          <p class="why">ISA/子类的意思是“子类对象首先也是父类对象”。所以子类表的主键通常同时作为外键引用父类表主键。例如“研究生(学号)”的学号要引用“学生(学号)”。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">2. 填表题：学校设置学院，已知一个学校可以设置多个学院，一个学院只属于一个学校。</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag method">关系模式书写</span><span class="tag exam">往年真题 2021-2022 Q7 简答变式</span></div>
+        <p>属性如下：学校(学校ID, 名称, 地址)，学院(学院ID, 学院名称)。请写出关系模式、主键、外键。</p>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <table>
+            <tr><th>表名</th><th>属性</th><th>主键</th><th>外键</th></tr>
+            <tr><td>学校</td><td>学校ID, 名称, 地址</td><td>学校ID</td><td>无</td></tr>
+            <tr><td>学院</td><td>学院ID, 学院名称, 学校ID</td><td>学院ID</td><td>学校ID references 学校(学校ID)</td></tr>
+          </table>
+          <p class="step">判断口诀：一个学校对应多个学院，是 1:N。把 1 端“学校”的主键放入 N 端“学院”作为外键。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">3. 变式题：学生和课程是多对多联系“选课”，联系有属性“成绩”。</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag must">高频必会</span><span class="tag exam">往年真题 2020-2021 Q1</span></div>
+        <p>学生(学号, 姓名)，课程(课号, 课程名)。请写出“学生选课”关系模式。</p>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p><b>学生选课(学号, 课号, 成绩)</b></p>
+          <p>主键：<code>(学号, 课号)</code>。外键：<code>学号 references 学生(学号)</code>，<code>课号 references 课程(课号)</code>。</p>
+          <p class="pitfall">不要把“课号”放进学生表，也不要把“学号”放进课程表。那只能表示一个学生只选一门课或一门课只有一个学生，无法表达多对多。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">4. SQL 建表题：为上题写 <code>CREATE TABLE</code>。</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag must">SQL DDL</span><span class="tag exam">往年真题 2020-2021 Q1 / 2021-2022 Q1</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <pre><code>CREATE TABLE 学生选课 (
+  学号 INT,
+  课号 INT,
+  成绩 DECIMAL(5, 2),
+  PRIMARY KEY (学号, 课号),
+  FOREIGN KEY (学号) REFERENCES 学生(学号),
+  FOREIGN KEY (课号) REFERENCES 课程(课号)
+);</code></pre>
+          <p class="why">联合主键表示“同一个学生对同一门课只能有一条选课记录”。两个外键保证选课记录中的学生和课程都真实存在。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">5. 参照完整性题：判断哪些操作需要检查。</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag method">模板题</span><span class="tag exam">往年真题 2020-2021 Q1 / 2021-2022 Q1</span></div>
+        <p>已知 <code>学生选课.学号</code> 引用 <code>学生.学号</code>，<code>学生选课.课号</code> 引用 <code>课程.课号</code>。请补全：</p>
+        <p>On insert(学生选课) -> <span class="blank"></span><br>On delete(学生) -> <span class="blank"></span><br>On delete(学生选课) -> <span class="blank"></span></p>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>On insert(学生选课) -> 必须存在对应的学生和课程。</p>
+          <p>On delete(学生) -> 若该学生有选课记录，则禁止删除，或级联删除学生选课，或将外键置 NULL（若允许 NULL）。</p>
+          <p>On delete(学生选课) -> 一般允许，因为删除子表记录不会让父表被引用值悬空。</p>
+        </details>
+      </section>
+
+      <h2 id="m2">模块二 函数依赖、候选键、范式与分解</h2>
+      <div class="module-note">
+        <b>本模块核心：</b>先求闭包，再求候选键；先判断左部是不是超键，再判断 3NF/BCNF。近两年均为 15 分大题，参考文件提示该模块约 20 分，是最高优先级之一。
+      </div>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">6. 闭包计算：R(A,B,C,D,E)，F={A->E, B->CD, C->A, D->B, CD->E}，求 (AC)+。</p>
+          <span class="points">5 分</span>
+        </div>
+        <div class="tags"><span class="tag must">闭包</span><span class="tag exam">往年真题 2020-2021 Q3 原型</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>初始：<code>(AC)+ = {A, C}</code>。</p>
+          <p>因为 <code>A->E</code>，加入 E，得到 <code>{A, C, E}</code>。</p>
+          <p>因为 <code>C->A</code> 只能得到已经有的 A，其他依赖左部 B、D、CD 都不满足。</p>
+          <p><b>答案：</b><code>(AC)+ = {A, C, E}</code>。</p>
+          <p class="pitfall">闭包不是“看起来相关的属性全加上”。只有某条依赖的左部已经在闭包中，才能加入右部。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">7. FD 蕴含判断：仍用上题 F，判断 <code>C->AE</code> 是否成立。</p>
+          <span class="points">4 分</span>
+        </div>
+        <div class="tags"><span class="tag method">判断题</span><span class="tag exam">往年真题 2020-2021 Q3</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>求 <code>C+</code>：初始 <code>{C}</code>；由 <code>C->A</code> 得 A；由 <code>A->E</code> 得 E。于是 <code>C+={C,A,E}</code>。</p>
+          <p><b>结论：</b><code>C->AE</code> 成立。</p>
+          <p class="why">判断 <code>X->Y</code> 是否由 F 推出，只需看 <code>Y</code> 是否包含在 <code>X+</code> 中。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">8. 候选键：仍用上题 F，列出 R 的所有候选键。</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag must">候选键</span><span class="tag exam">往年真题 2020-2021 Q3</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p><code>B+ = {B,C,D,A,E}</code>，所以 B 是超键；B 只有一个属性，不能再删，因此 B 是候选键。</p>
+          <p><code>D+ = {D,B,C,A,E}</code>，所以 D 是候选键。</p>
+          <p>A、C 不能推出全部属性，E 也不能推出其他属性。</p>
+          <p><b>答案：</b>B、D。</p>
+          <p class="pitfall">候选键必须是“最小超键”。例如 CD 能推出全部属性，但 D 已经能推出全部属性，所以 CD 不是候选键。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">9. 3NF/BCNF 判断：仍用上题 F，指出两个违反 3NF 的函数依赖。</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag must">范式判断</span><span class="tag exam">往年真题 2020-2021 Q3</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>候选键为 B、D，所以主属性是 B、D；非主属性是 A、C、E。</p>
+          <p><code>A->E</code>：A 不是超键，E 不是主属性，违反 3NF。</p>
+          <p><code>C->A</code>：C 不是超键，A 不是主属性，违反 3NF。</p>
+          <p><b>答案示例：</b><code>A->E</code> 和 <code>C->A</code>。</p>
+          <p class="step">判断流程：先求候选键和主属性；再逐条 FD 判断“左部是不是超键”；若不是，再看“右部是不是主属性”。BCNF 没有第二个宽松条件。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">10. 3NF 分解题：把上题 R 分解为 3NF，要求保持依赖且无损连接。</p>
+          <span class="points">8 分</span>
+        </div>
+        <div class="tags"><span class="tag must">分解</span><span class="tag exam">往年真题 2020-2021 Q3</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>一种可接受答案：<code>R1(A,E)</code>，<code>R2(A,C)</code>，<code>R3(B,C,D,E)</code>。</p>
+          <p><code>A->E</code> 放入 R1，<code>C->A</code> 放入 R2，<code>B->CD</code>、<code>D->B</code>、<code>CD->E</code> 可由 R3 覆盖。R3 中含有候选键 B 或 D，因此整体无损连接。</p>
+          <p class="pitfall">真题答案特别提醒：<code>(A,C,E)</code> 不是 3NF，因为 C->A、A->E 仍会形成非键决定非主属性的问题。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">11. BCNF 变式：R(A,B,C,D,E)，F={BC->D, CD->E, DE->A, AE->B}，求候选键。</p>
+          <span class="points">7 分</span>
+        </div>
+        <div class="tags"><span class="tag method">变式训练</span><span class="tag exam">往年真题 2021-2022 Q3</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p><code>(BC)+</code>：BC -> D，得到 BCD；CD -> E，得到 BCDE；DE -> A，得到 ABCDE。因此 BC 是候选键。</p>
+          <p><code>(CD)+</code>：CD -> E，得到 CDE；DE -> A，得到 ACDE；AE -> B，得到 ABCDE。因此 CD 是候选键。</p>
+          <p><code>(ACE)+</code>：AE -> B，得到 ABCE；BC -> D，得到 ABCDE。因此 ACE 是候选键，且 A、C、E 任意删一项都不行。</p>
+          <p><b>答案：</b>BC、CD、ACE。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">12. 多值依赖：R(A,B,C) 满足 A ->-> B，已有 (1,1,2) 和 (1,7,5)。还必须有什么元组？</p>
+          <span class="points">5 分</span>
+        </div>
+        <div class="tags"><span class="tag method">4NF / MVD</span><span class="tag exam">往年真题 2020-2021 Q7</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p><b>必须有：</b><code>(1,1,5)</code> 和 <code>(1,7,2)</code>。</p>
+          <p class="why">多值依赖 A ->-> B 的直觉：当 A 固定时，B 的取值集合可以和 C 的取值集合自由组合。A=1 时已有 B={1,7}，C={2,5}，所以四种组合都应存在。</p>
+        </details>
+      </section>
+
+      <h2 id="m3">模块三 SQL 语言：DDL、DML、DCL 与查询手算</h2>
+      <div class="module-note">
+        <b>本模块核心：</b>SQL 不是只考上机语法，笔试会考手算查询结果、建表、视图、授权图和参照完整性。尤其注意 GROUP BY/HAVING 和授权级联撤销。
+      </div>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">13. SQL 逻辑执行顺序填空。</p>
+          <span class="points">4 分</span>
+        </div>
+        <div class="tags"><span class="tag basic">零基础必会</span><span class="tag exam">往年真题 2020-2021 Q2 / 2021-2022 Q2</span></div>
+        <p><code>SELECT ... FROM ... WHERE ... GROUP BY ... HAVING ... ORDER BY ...</code> 的逻辑顺序是？</p>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p><b>FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY。</b></p>
+          <p class="why">手算查询结果时按这个顺序列中间表。先得到来源行，再过滤，再分组，再过滤分组，最后投影显示列。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">14. 连接手算：给定 R(A,B,C)={(2,3,4),(3,4,5),(4,6,7)}，S(A,D)={(2,2),(2,4),(3,7),(4,3)}。</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag must">手算结果</span><span class="tag exam">往年真题 2021-2022 Q2 原型</span></div>
+        <pre><code>SELECT R.A, COUNT(R.B) AS CNT
+FROM R, S
+WHERE R.A=2 AND S.A=R.A
+GROUP BY R.A;</code></pre>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>R 中满足 <code>R.A=2</code> 的行只有 <code>(2,3,4)</code>。S 中满足 <code>S.A=2</code> 的行有两条：<code>(2,2)</code> 和 <code>(2,4)</code>。连接后有两行，分组 A=2，COUNT(R.B)=2。</p>
+          <table><tr><th>A</th><th>CNT</th></tr><tr><td>2</td><td>2</td></tr></table>
+          <p class="pitfall">这里 COUNT 不是数 R 表原始行，而是数 WHERE 之后的连接结果行。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">15. 笛卡尔积陷阱：仍用上题 R、S，计算：</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag must">易错题</span><span class="tag exam">往年真题 2021-2022 Q2 原型</span></div>
+        <pre><code>SELECT R.A, SUM(R.C) AS SUMC
+FROM R, S
+WHERE R.A=2
+GROUP BY R.A;</code></pre>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>WHERE 中没有 <code>R.A=S.A</code>，所以 R 中 A=2 的一行会和 S 的 4 行做笛卡尔积，得到 4 行。每行 R.C 都是 4，所以 SUMC=4+4+4+4=16。</p>
+          <table><tr><th>A</th><th>SUMC</th></tr><tr><td>2</td><td>16</td></tr></table>
+          <p class="pitfall">看到 FROM R, S 不要默认它们自动按同名列连接；没有连接条件就是笛卡尔积。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">16. HAVING 题：仍用 R、S，计算：</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag method">聚集分组</span><span class="tag exam">往年真题 2020-2021 Q2 / 2021-2022 Q2</span></div>
+        <pre><code>SELECT R.A, AVG(S.D) AS AVGD
+FROM R, S
+WHERE R.A=S.A
+GROUP BY R.A
+HAVING COUNT(S.D)<3;</code></pre>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>连接后：A=2 对应 S.D=2,4，平均值 3；A=3 对应 7，平均值 7；A=4 对应 3，平均值 3。三组的 COUNT 都小于 3。</p>
+          <table><tr><th>A</th><th>AVGD</th></tr><tr><td>2</td><td>3</td></tr><tr><td>3</td><td>7</td></tr><tr><td>4</td><td>3</td></tr></table>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">17. SQL 查询书写：查询计算机学院在 2020 或 2021 年新加入社团的学生学号和姓名。</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag must">SELECT</span><span class="tag exam">往年真题 2020-2021 Q4</span></div>
+        <p>Student(sno, name, college)，JoinS(sid, sno, year)。</p>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <pre><code>SELECT DISTINCT Student.sno, Student.name
+FROM Student
+JOIN JoinS ON Student.sno = JoinS.sno
+WHERE Student.college = '计算机学院'
+  AND JoinS.year IN (2020, 2021);</code></pre>
+          <p class="why"><code>DISTINCT</code> 防止同一学生在两年内加入多个社团时重复出现。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">18. 分组查询：查询每个社团的参加人数。</p>
+          <span class="points">5 分</span>
+        </div>
+        <div class="tags"><span class="tag method">GROUP BY</span><span class="tag exam">往年真题 2020-2021 Q4</span></div>
+        <p>Society(sid, sname, leader)，JoinS(sid, sno, year)。显示：社团名称、负责人、参加人数。</p>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <pre><code>SELECT Society.sname, Society.leader, COUNT(*) AS member_count
+FROM Society
+JOIN JoinS ON Society.sid = JoinS.sid
+GROUP BY Society.sid, Society.sname, Society.leader;</code></pre>
+          <p class="pitfall">SELECT 中未聚集的列通常要出现在 GROUP BY 中。若只按 sname 分组，重名社团可能混在一起。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">19. 授权图：A 拥有 R 表所有权限，执行以下授权后，各用户有什么权限？</p>
+          <span class="points">8 分</span>
+        </div>
+        <div class="tags"><span class="tag must">DCL</span><span class="tag exam">往年真题 2020-2021 Q7 / 2021-2022 Q7</span></div>
+        <pre><code>A: GRANT SELECT ON R TO B
+A: GRANT SELECT(a) ON R TO C WITH GRANT OPTION
+C: GRANT SELECT(a) ON R TO B WITH GRANT OPTION
+B: GRANT SELECT(a) ON R TO D
+A: REVOKE SELECT ON R FROM B CASCADE</code></pre>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>A：仍拥有 R 表所有权限。</p>
+          <p>C：拥有 <code>SELECT(a)</code>，且有授权该权限的权力。</p>
+          <p>B：A 给 B 的 <code>SELECT ON R</code> 被撤销；但 B 仍可通过 C 获得 <code>SELECT(a)</code> 且带授权权力。</p>
+          <p>D：D 的权限来自 B 的 <code>SELECT(a)</code> 授权，而 B 这条授权能力来自 C，不依赖被撤销的 A->B 整表 SELECT，因此 D 仍有 <code>SELECT(a)</code>。</p>
+          <p class="step">做授权题先画边：谁给谁、给什么权限、是否 WITH GRANT OPTION。CASCADE 只删除依赖被撤销边才能成立的权限；若还有独立路径，权限保留。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">20. 视图题：写 SQL 创建“计算机学院学生”视图。</p>
+          <span class="points">4 分</span>
+        </div>
+        <div class="tags"><span class="tag basic">新增提醒</span><span class="tag exam">参考文件标注新增考点</span></div>
+        <p>Student(sno, name, college)。视图包含 sno, name。</p>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <pre><code>CREATE VIEW CS_Student AS
+SELECT sno, name
+FROM Student
+WHERE college = '计算机学院';</code></pre>
+          <p class="why">视图是查询定义的虚表，对应三级模式中的外模式。</p>
+        </details>
+      </section>
+
+      <h2 id="m4">模块四 关系代数与查询处理优化</h2>
+      <div class="module-note">
+        <b>本模块核心：</b>会写选择、投影、连接；会把 SQL 翻译成关系代数；会说明选择下推、投影下推、连接替代笛卡尔积。参考文件强调只考逻辑优化，不考物理优化。
+      </div>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">21. 符号识别：写出选择、投影、连接、差集分别表示什么。</p>
+          <span class="points">4 分</span>
+        </div>
+        <div class="tags"><span class="tag basic">基础符号</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p><code>σ_condition(R)</code>：选择，按条件过滤行。</p>
+          <p><code>π_attrs(R)</code>：投影，只保留指定列。</p>
+          <p><code>R ⋈_condition S</code>：连接，把两个关系按条件配对。</p>
+          <p><code>R - S</code>：差集，保留在 R 中但不在 S 中的元组。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">22. 关系代数表达：查询年薪超过 20 万的负责人的职员号、姓名和年薪。</p>
+          <span class="points">7 分</span>
+        </div>
+        <div class="tags"><span class="tag must">关系代数</span><span class="tag exam">往年真题 2021-2022 Q4</span></div>
+        <p>职员(职员号, 姓名, 专业技能)，公司(公司名, 城市, 负责人)，工作(职员号, 公司名, 城市, 年薪)。公司.负责人引用职员号。</p>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <pre><code>π_{职员.职员号, 姓名, 年薪}
+(
+  σ_{年薪 > 20万 AND 公司.负责人 = 职员.职员号}
+  (
+    (职员 ⋈_{职员.职员号 = 工作.职员号} 工作)
+    ⋈_{工作.公司名 = 公司.公司名 AND 工作.城市 = 公司.城市} 公司
+  )
+)</code></pre>
+          <p class="why">要同时知道“谁是负责人”和“这个负责人年薪多少”，所以需要职员、公司、工作三张表。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">23. SQL 转关系代数，并给出优化表达式。</p>
+          <span class="points">8 分</span>
+        </div>
+        <div class="tags"><span class="tag must">逻辑优化</span><span class="tag exam">往年真题 2020-2021 Q7 / 2021-2022 Q7</span></div>
+        <pre><code>SELECT A, C
+FROM R, S
+WHERE R.A = S.A AND R.B = 'b' AND S.D = 5;</code></pre>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p><b>未优化：</b></p>
+          <pre><code>π_{A,C}(σ_{R.A=S.A AND R.B='b' AND S.D=5}(R × S))</code></pre>
+          <p><b>优化后：</b></p>
+          <pre><code>π_{A,C}((σ_{R.B='b'}(R)) ⋈_{R.A=S.A} (σ_{S.D=5}(S)))</code></pre>
+          <p class="step">优化策略：选择下推，投影下推，笛卡尔积加选择改写为连接，先做能大幅减少行数的条件。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">24. 等价判断：<code>σ_{A=1}(π_{A,B}(R))</code> 和 <code>π_{A,B}(σ_{A=1}(R))</code> 是否等价？</p>
+          <span class="points">4 分</span>
+        </div>
+        <div class="tags"><span class="tag method">等价变换</span><span class="tag exam">旧卷反复出现关系代数等价题</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p><b>等价。</b>选择条件只用到 A，而投影保留了 A，所以可以先投影再选择，也可以先选择再投影。</p>
+          <p class="pitfall">如果选择条件用到的属性在投影时被删掉，就不能随便交换。例如先投影只保留 B，再按 A=1 选择就做不了。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">25. 查询处理概念：逻辑计划和物理计划有什么区别？</p>
+          <span class="points">4 分</span>
+        </div>
+        <div class="tags"><span class="tag basic">简答</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>逻辑计划描述“做什么”，如选择、投影、连接的关系代数树。</p>
+          <p>物理计划描述“怎么做”，如使用索引扫描、全表扫描、嵌套循环连接、排序归并连接或哈希连接。</p>
+          <p class="why">本次参考文件强调笔试只考逻辑优化，所以重点是关系代数表达式和等价变换。</p>
+        </details>
+      </section>
+
+      <h2 id="m5">模块五 并发控制、两段锁与多粒度锁</h2>
+      <div class="module-note">
+        <b>本模块核心：</b>冲突可串行化看优先图；2PL 保证冲突可串行化但不保证无死锁；加锁解锁必须完整写。近两年均为 16 分大题。
+      </div>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">26. 冲突判断：两个操作什么时候冲突？</p>
+          <span class="points">4 分</span>
+        </div>
+        <div class="tags"><span class="tag basic">基础概念</span><span class="tag exam">往年真题 Q5 必备</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>同时满足三点：来自不同事务；访问同一数据项；至少一个是写操作。</p>
+          <p>例如 <code>R1(A)</code> 与 <code>W2(A)</code> 冲突；<code>R1(A)</code> 与 <code>R2(A)</code> 不冲突；<code>W1(A)</code> 与 <code>W2(B)</code> 不冲突。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">27. 优先图题：S = R1(A) W2(A) R2(B) W1(B)，判断是否冲突可串行化。</p>
+          <span class="points">7 分</span>
+        </div>
+        <div class="tags"><span class="tag must">优先图</span><span class="tag exam">往年真题 2020-2021 Q5 / 2021-2022 Q5</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>A 上：<code>R1(A)</code> 在 <code>W2(A)</code> 前，读写冲突，加边 T1 -> T2。</p>
+          <p>B 上：<code>R2(B)</code> 在 <code>W1(B)</code> 前，读写冲突，加边 T2 -> T1。</p>
+          <p>图中存在 T1 -> T2 -> T1 的环，所以该调度 <b>不是冲突可串行化</b>。</p>
+          <p class="pitfall">不要只看每个事务内部顺序是否正确。冲突可串行化看的是事务之间冲突边有没有环。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">28. 优先图变式：S = R1(A) W1(B) R2(B) W2(C)，给出等价串行顺序。</p>
+          <span class="points">5 分</span>
+        </div>
+        <div class="tags"><span class="tag method">拓扑序</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>B 上 <code>W1(B)</code> 在 <code>R2(B)</code> 前，写读冲突，加边 T1 -> T2。</p>
+          <p>无反向边、无环，所以冲突可串行化。等价串行顺序为 <b>T1, T2</b>。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">29. 两段锁补锁：给 T1 = R1(A) W1(A) R1(B)，写一种满足 2PL 的锁序列。</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag must">补锁</span><span class="tag exam">往年真题 2020-2021 Q5 / 2021-2022 Q5</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <pre><code>lx1(A); R1(A); W1(A);
+ls1(B); R1(B);
+ul1(B); ul1(A);</code></pre>
+          <p>因为 A 要写，所以对 A 加写锁 <code>lx</code>；B 只读，所以加读锁 <code>ls</code>。所有加锁都在解锁之前，满足 2PL。</p>
+          <p class="pitfall">一旦执行了 <code>ul</code>，事务进入收缩阶段，后面不能再加新锁。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">30. 解释题：2PL 为什么能保证冲突可串行化，却不能保证无死锁？</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag must">高频简答</span><span class="tag exam">往年真题 Q5</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>2PL 把每个事务分成增长阶段和收缩阶段，使冲突操作形成可按“锁点”排序的等价串行顺序，因此保证冲突可串行化。</p>
+          <p>但事务可能互相等待锁。例如 T1 已锁 A 等 B，T2 已锁 B 等 A，就产生死锁。顺序封锁法或一次封锁法可以预防死锁。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">31. 多粒度锁：事务要写叶节点 f3.1，应对祖先和目标加什么锁？另一事务要写 f3.2 能否成功？</p>
+          <span class="points">7 分</span>
+        </div>
+        <div class="tags"><span class="tag must">意向锁</span><span class="tag exam">往年真题 2020-2021 Q7 / 2021-2022 Q7</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>写叶节点：从根到目标叶子的所有祖先加 <code>IX</code>，目标节点加 <code>X</code>。</p>
+          <p>另一个事务写 f3.2：若 f3.1 与 f3.2 是不同叶子，且共同祖先只需要兼容的 <code>IX</code>，通常可以成功；但如果它要在已被 X 锁住的同一节点或其冲突范围上加锁，则不成功。</p>
+          <p class="why"><code>IX</code> 表示“我准备在下面某个更细粒度对象写”，多个 IX 可以共存；真正互斥的是目标数据项上的 X。</p>
+        </details>
+      </section>
+
+      <h2 id="m6">模块六 数据库恢复、Undo/Redo 与检查点</h2>
+      <div class="module-note">
+        <b>本模块核心：</b>先分清已提交和未提交；Redo 用新值，Undo 用旧值；崩溃瞬间磁盘可能值和恢复后最终值不是同一问题。近两年均为 14 分大题。
+      </div>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">32. 日志符号：<code>&lt;T, X, v, w&gt;</code> 中 v 和 w 分别什么时候用？</p>
+          <span class="points">4 分</span>
+        </div>
+        <div class="tags"><span class="tag basic">基础概念</span><span class="tag exam">往年真题 Q6 题干直接给出</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p><code>v</code> 是旧值，Undo 未提交事务时使用；<code>w</code> 是新值，Redo 已提交事务时使用。</p>
+          <p class="pitfall">不要把“写日志”理解成“磁盘值一定已经改变”。日志在磁盘上，不代表数据页已经刷盘。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">33. 恢复题：根据下面日志，写出 Redo 集合和 Undo 集合。</p>
+          <span class="points">8 分</span>
+        </div>
+        <div class="tags"><span class="tag must">Redo / Undo</span><span class="tag exam">往年真题 2020-2021 Q6 / 2021-2022 Q6</span></div>
+        <pre><code>&lt;START T1&gt;
+&lt;T1, A, 10, 20&gt;
+&lt;START T2&gt;
+&lt;T2, B, 5, 7&gt;
+&lt;COMMIT T1&gt;
+&lt;START CKPT(T2)&gt;
+&lt;T2, A, 20, 30&gt;
+&lt;START T3&gt;
+&lt;T3, C, 1, 9&gt;
+&lt;END CKPT&gt;
+&lt;T2, B, 7, 8&gt;
+&lt;COMMIT T2&gt;
+&lt;T3, A, 30, 40&gt;
+crash</code></pre>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>T1 已提交，T2 已提交，所以需要 Redo：<b>T1、T2</b>。</p>
+          <p>T3 没有提交，所以需要 Undo：<b>T3</b>。</p>
+          <p class="step">做题先扫 <code>START</code> 和 <code>COMMIT</code>：有 COMMIT 的事务归 Redo；崩溃时还没 COMMIT 的归 Undo。checkpoint 只影响从哪里开始扫描，不改变提交/未提交的本质。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">34. 接上题，恢复完成后 A、B、C 的值是多少？</p>
+          <span class="points">8 分</span>
+        </div>
+        <div class="tags"><span class="tag must">最终值</span><span class="tag exam">往年真题 Q6</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>Redo T1：A=20。Redo T2：A=30，B=8。Undo T3：C 从 9 回到 1，A 从 40 回到 30。</p>
+          <p><b>最终值：</b>A=30，B=8，C=1。</p>
+          <p class="pitfall">T3 写过 A=40，但 T3 未提交，所以最后必须撤销到旧值 30。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">35. 接上题，崩溃瞬间磁盘上 A、B、C 各可能是什么值？</p>
+          <span class="points">7 分</span>
+        </div>
+        <div class="tags"><span class="tag method">可能状态</span><span class="tag exam">参考文件强调恢复状态计算</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>若只考虑日志中出现过且数据页可能已经刷盘的值：</p>
+          <p>A 可能是 10、20、30、40；B 可能是 5、7、8；C 可能是 1、9。</p>
+          <p class="why">崩溃瞬间的磁盘值取决于哪些脏页已经刷盘；恢复完成后才会被 Redo/Undo 变成唯一正确值。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">36. 检查点变式：如果日志里没有 <code>&lt;END CKPT&gt;</code>，处理思路怎么变？</p>
+          <span class="points">5 分</span>
+        </div>
+        <div class="tags"><span class="tag method">检查点</span><span class="tag exam">往年真题 2020-2021 Q6 / 2021-2022 Q6</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>没有 <code>END CKPT</code> 表示该 checkpoint 不完整，恢复时不能把它当作最近完整检查点使用。应回退到更早的完整 checkpoint；若没有更早检查点，就从日志开头扫描。</p>
+          <p class="pitfall">不能只看到 <code>START CKPT</code> 就认为它有效。非静止 checkpoint 要有 START 和 END 才完整。</p>
+        </details>
+      </section>
+
+      <h2 id="m7">模块七 综合简答与小题</h2>
+      <div class="module-note">
+        <b>本模块核心：</b>近年最后一题常把授权、意向锁、MVD、SQL 转关系代数、三级模式等混合考。每题分不高，但很容易因为概念不清丢快分。
+      </div>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">37. 三级模式：数据库管理系统的三级模式分别是什么？举 SQL 例子。</p>
+          <span class="points">5 分</span>
+        </div>
+        <div class="tags"><span class="tag basic">简答</span><span class="tag exam">往年真题 2020-2021 Q7 / 参考文件模块一</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>外模式：用户看到的局部视图，对应 <code>CREATE VIEW</code>。</p>
+          <p>模式/逻辑模式：全局逻辑结构，对应 <code>CREATE TABLE</code>。</p>
+          <p>内模式/物理模式：数据物理存储和访问路径，对应 <code>CREATE INDEX</code> 等。</p>
+          <p>两层映像：外模式-模式映像保证逻辑独立性；模式-内模式映像保证物理独立性。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">38. 异常判断：关系 R(Student, Course, Teacher)，若 Course -> Teacher，会出现什么异常？</p>
+          <span class="points">5 分</span>
+        </div>
+        <div class="tags"><span class="tag basic">范式直觉</span><span class="tag exam">往年真题 2020-2021 Q3 涉及三类异常</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>更新异常：同一课程的教师在多行重复存储，改教师时必须改多行。</p>
+          <p>插入异常：若某课程暂时没有学生，可能无法单独记录课程教师。</p>
+          <p>删除异常：删除最后一个选课学生时，课程教师信息也丢失。</p>
+          <p class="why">范式分解的目的就是减少这种由非键依赖带来的冗余和异常。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">39. 索引、视图、触发器各自一句话解释。</p>
+          <span class="points">4 分</span>
+        </div>
+        <div class="tags"><span class="tag basic">概念</span><span class="tag exam">旧卷出现触发器 / 参考资料列为高级 SQL</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>索引：用额外空间换取查询加速的访问结构。</p>
+          <p>视图：由查询定义出来的虚表。</p>
+          <p>触发器：在插入、删除、更新等事件发生时自动执行的动作。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">40. 下界题：R(A,B), S(B,C), T(C,D)，且 R.B 引用 S.B，S.C 引用 T.C。查询 R JOIN S JOIN T 的结果行数下界是多少？</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag method">参照完整性 + 连接</span><span class="tag exam">往年真题 2020-2021 Q7</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>若 R 中有 r 行，由于 R.B 每一行都能在 S.B 中找到匹配；S.C 又能在 T.C 中找到匹配，所以 R 的每一行至少能连接出一行。</p>
+          <p><b>下界：</b><code>r</code>。</p>
+          <p class="pitfall">外键保证“子表每行有父表匹配”，但不保证每个父表行都被子表引用。因此下界通常从最底层子表行数看。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">41. 无损连接判断：分解 R 为 R1 和 R2 时，二元分解无损的快速条件是什么？</p>
+          <span class="points">5 分</span>
+        </div>
+        <div class="tags"><span class="tag method">分解判断</span><span class="tag exam">往年真题 2021-2022 Q7</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>若 <code>R1 ∩ R2 -> R1</code> 或 <code>R1 ∩ R2 -> R2</code> 能由函数依赖推出，则分解无损。</p>
+          <p class="why">共同属性必须能决定至少一边，连接回来才不会产生额外的虚假元组。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">42. 4NF 判断：R(A,B,C) 有非平凡多值依赖 A ->-> B，若 A 不是超键，R 是否满足 4NF？</p>
+          <span class="points">4 分</span>
+        </div>
+        <div class="tags"><span class="tag method">4NF</span><span class="tag exam">往年真题 2020-2021 Q7 / 参考资料模块九</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p><b>不满足 4NF。</b>4NF 要求每个非平凡多值依赖 <code>X ->-> Y</code> 中，X 必须是超键。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">43. 题型迁移：把“年薪超过 20 万的负责人”改成 SQL 查询。</p>
+          <span class="points">6 分</span>
+        </div>
+        <div class="tags"><span class="tag method">同知识点多考法</span><span class="tag exam">往年真题 2021-2022 Q4</span></div>
+        <p>仍用：职员(职员号, 姓名, 专业技能)，公司(公司名, 城市, 负责人)，工作(职员号, 公司名, 城市, 年薪)。</p>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <pre><code>SELECT e.职员号, e.姓名, w.年薪
+FROM 职员 AS e
+JOIN 公司 AS c ON c.负责人 = e.职员号
+JOIN 工作 AS w
+  ON w.职员号 = e.职员号
+ AND w.公司名 = c.公司名
+ AND w.城市 = c.城市
+WHERE w.年薪 > 200000;</code></pre>
+          <p class="why">同一知识点可能要求写关系代数，也可能要求写 SQL。核心都是把“负责人”和“工作薪资”通过正确连接条件关联起来。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">44. 快速辨析：<code>DELETE FROM R</code> 和 <code>DROP TABLE R</code> 有什么区别？</p>
+          <span class="points">3 分</span>
+        </div>
+        <div class="tags"><span class="tag basic">SQL DML / DDL</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p><code>DELETE FROM R</code> 删除表中的元组，但表结构还在；<code>DROP TABLE R</code> 删除整张表的结构和数据。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">45. 规范书写题：考试中为什么加锁题不能写“...”？</p>
+          <span class="points">3 分</span>
+        </div>
+        <div class="tags"><span class="tag must">答题规范</span><span class="tag exam">参考文件模块六特别警告</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>因为锁题要检查每个读写操作前是否已有合适锁、是否满足两段锁协议、何时释放锁。“...”会隐藏关键步骤，无法判断合法性，容易直接扣分。</p>
+          <p class="step">写法模板：<code>ls/lx -> R/W -> ... -> ul</code>，所有锁和解锁都写出来。</p>
+        </details>
+      </section>
+
+      <section class="question">
+        <div class="q-head">
+          <p class="q-title">46. 总综合：给你一道大题时，推荐的答题顺序是什么？</p>
+          <span class="points">4 分</span>
+        </div>
+        <div class="tags"><span class="tag basic">考试策略</span></div>
+        <details class="answer" open>
+          <summary>解析</summary>
+          <p>ER 题：先标实体和联系类型，再填表，最后写 SQL 和参照完整性。</p>
+          <p>范式题：先闭包，再候选键，再主属性，再判断范式，最后分解。</p>
+          <p>并发题：先列冲突边，再画图，再判断环，再写串行序；补锁题另按 2PL 写完整锁序列。</p>
+          <p>恢复题：先分 Redo/Undo，再算恢复完成值，最后处理磁盘可能值和 checkpoint 变式。</p>
+        </details>
+      </section>
+
+      <h2 id="last">最后冲刺清单</h2>
+      <table>
+        <tr><th>模块</th><th>必须能默写的东西</th><th>必须能手算的东西</th></tr>
+        <tr><td>ER/关系模型</td><td>1:N、M:N、ISA、参照完整性模板</td><td>把大 ER 图填成表名、属性、主键、外键</td></tr>
+        <tr><td>范式</td><td>闭包算法、3NF/BCNF/4NF 定义</td><td>候选键、FD 蕴含、分解是否无损/保持依赖</td></tr>
+        <tr><td>SQL</td><td>CREATE TABLE、CREATE VIEW、GRANT/REVOKE</td><td>连接结果、GROUP BY、HAVING、授权级联</td></tr>
+        <tr><td>关系代数</td><td>σ、π、⋈、- 的含义</td><td>SQL 转代数、选择下推和投影下推</td></tr>
+        <tr><td>并发</td><td>冲突条件、2PL、IS/IX/S/X</td><td>优先图、拓扑序、补锁、死锁示例</td></tr>
+        <tr><td>恢复</td><td>Redo/Undo、WAL、checkpoint</td><td>可能磁盘值、恢复后值、无 END CKPT 变式</td></tr>
+      </table>
+
+      <p class="mini">资料来源：本题集根据本目录中的《数据库系统期末复习资料.md》《数据库期末考试复习参考_2026年6月.md》以及“笔试真题”目录中可抽取文本的 2020-2021、2021-2022、2003-2004、2004-2005 试卷整理生成。</p>
+    </main>
+  </div>
+</body>
+</html>

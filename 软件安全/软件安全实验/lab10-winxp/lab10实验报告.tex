@@ -1,0 +1,438 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\begin{document}
+
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\newcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+\newcommand{\expfigure}[3][0.86\textwidth]{
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=#1]{#2}
+    \caption{#3}
+\end{figure}
+}
+
+% 封面
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{images/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{密码与网络空间安全学院}}}\\[0.5cm]
+    \textsc{\Large \textbf{《软件安全》实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries WEB 开发实践}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 李想}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+\section{实验要求}
+
+复现教材第十章实验三（10.3.5 节），利用 PHP 编写简单的数据库插入、查询与删除操作示例，并在完整示例的基础上进一步理解 WEB 开发中前后端交互、数据库连接和页面跳转等细节。
+
+
+\section{实验过程}
+
+\subsection{实验目标与环境准备}
+
+本实验的目标是在 Windows XP 上搭建 PHP + MySQL 环境，做一个简易新闻管理网站，功能包括：用户登录、新闻列表展示、新闻查看、新闻添加和新闻删除。
+
+实验中主要使用 \texttt{PHPnow} 搭建本地 PHP / MySQL 环境，并借助 \texttt{phpMyAdmin} 管理数据库。
+
+至于Dreamweaver，虽然它是一个功能强大的 WEB 开发工具，但在本实验中并非必需。我们完全可以使用Visual C++ 6.0和记事本来编写 PHP 和 HTML 代码，并通过浏览器访问本地服务器来测试功能。
+
+\subsubsection{安装 PHPnow}
+
+首先需要从课程资料中获取 \texttt{PHPnow-1.5.6.zip}，将其解压并放置到不含中文路径的位置，例如 \texttt{C:\textbackslash} 目录。若直接双击 \texttt{setup.exe} 无法正常安装，通常是因为权限不足，可以通过打开 \verb|C:\Windows\System32\cmd.exe|，在命令行中进入安装目录后执行 \texttt{setup.exe} 来完成安装。
+
+安装过程中需要设置 MySQL \texttt{root} 用户密码，实验中使用的密码为：
+
+\begin{maccode}[代码]{text}
+123456
+\end{maccode}
+
+安装成功后，访问本地地址：
+
+\begin{maccode}[代码]{text}
+http://127.0.0.1
+\end{maccode}
+
+即可看到本地服务页面。
+
+\expfigure{images/1-setup.png}{PHPnow 安装完成并访问本地服务页面}
+
+\subsubsection{实验目录说明}
+
+本实验涉及多个 PHP 页面文件，它们之间的关系如下：
+
+1. \texttt{index.php}
+网站首页，用于显示已有新闻列表，同时提供登录入口。
+
+2. \texttt{loginok.php}
+登录验证页面，用于检查用户名和密码是否正确，决定是否跳转到后台管理页面。
+
+3. \texttt{sys.php}
+后台管理页面，用于显示新闻列表，并提供添加、删除新闻的入口。
+
+4. \texttt{add.php}
+处理新闻插入请求。
+
+5. \texttt{del.php}
+处理新闻删除请求。
+
+6. \texttt{news.php}
+显示某条新闻的完整标题和内容。
+
+整个实验的核心就是通过这些 PHP 文件与 MySQL 数据库进行交互。
+
+\subsection{建立数据库}
+
+\subsubsection{登录 phpMyAdmin}
+
+完成 PHPnow 安装后，打开 \texttt{phpMyAdmin}，使用 \texttt{root} 用户和安装时设置的密码进行登录。
+
+\expfigure{images/2-login.png}{登录 phpMyAdmin 管理页面}
+
+\subsubsection{创建数据库与数据表}
+
+按照实验要求，需要建立一个数据库（例如 \texttt{lab10}），并创建两张表：
+
+1. \texttt{news}
+字段：\texttt{newsid}, \texttt{topic}, \texttt{content}
+
+2. \texttt{userinfo}
+字段：\texttt{username}, \texttt{password}
+
+其中 \texttt{newsid} 一般设置为自增主键（AUTO\_INCREMENT），以方便后续插入和删除操作。
+
+此外，为了测试登录功能，还需要向 \texttt{userinfo} 表中插入一条用户记录，例如：
+
+\begin{maccode}[代码]{text}
+username = root
+password = 123456
+\end{maccode}
+
+\expfigure{images/3-create1.png}{创建实验数据库 lab10}
+
+\expfigure{images/3-create-2.png}{创建新闻表与用户表并插入测试用户}
+
+
+\subsection{页面与功能实现}
+
+\subsubsection{编写 login.html 或首页登录表单}
+
+登录页面的作用是收集用户名和密码，并通过 \texttt{POST} 方法提交到 \texttt{loginok.php}。基本结构如下：
+
+\begin{maccode}[代码]{html}
+<html>
+<body>
+<form id="form1" name="form1" method="post" action="loginok.php">
+  <table width="900" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+      <td height="20">姓名</td>
+      <td height="20"><input name="username" type="text" id="username" /></td>
+    </tr>
+    <tr>
+      <td height="20">口令</td>
+      <td height="20"><input name="pwd" type="password" id="pwd" /></td>
+    </tr>
+    <tr>
+      <td height="20"></td>
+      <td height="20"><input type="submit" name="Submit" value="提交" /></td>
+    </tr>
+  </table>
+</form>
+</body>
+</html>
+\end{maccode}
+
+几个要点：表单用 \texttt{POST} 方法提交，目标地址是 \texttt{loginok.php}，后端通过 \texttt{\$\_POST} 读取用户输入进行校验。
+
+\expfigure{images/4-index.png}{首页登录表单与新闻列表页面}
+
+\subsubsection{编写 loginok.php}
+
+\texttt{loginok.php} 的作用是验证用户输入的用户名和密码是否存在于 \texttt{userinfo} 表中。示例代码如下：
+
+\begin{maccode}[代码]{php}
+<?php
+$loginok = 0;
+$conn = mysql_connect("localhost", "root", "123456");
+$username = $_POST['username'];
+$pwd = $_POST['pwd'];
+$SQLStr = "SELECT * FROM userinfo where username='$username' and password='$pwd'";
+$result = mysql_db_query("lab10", $SQLStr, $conn);
+
+if ($row = mysql_fetch_array($result))
+{
+    $loginok = 1;
+}
+
+mysql_free_result($result);
+mysql_close($conn);
+
+if ($loginok == 1)
+{
+?>
+<script>
+alert("login succes");
+window.location.href="sys.php";
+</script>
+<?php
+}
+else
+{
+?>
+<script>
+alert("login failed");
+history.back();
+</script>
+<?php
+}
+?>
+\end{maccode}
+
+代码逻辑很简单：连上数据库，取出 \texttt{POST} 传来的用户名和密码，拼成 SQL 去 \texttt{userinfo} 表里查。查到了就跳转 \texttt{sys.php}，查不到就弹窗提示失败并返回上一页。
+
+\expfigure[0.62\textwidth]{images/5-loginok.png}{输入正确账号密码后的登录成功提示}
+
+\subsubsection{编写 sys.php}
+
+\texttt{sys.php} 是后台管理页面，负责：
+
+1. 显示新闻列表。
+2. 提供“添加新闻”的输入表单。
+3. 提供每条新闻对应的删除入口。
+
+示例代码结构如下：
+
+\begin{maccode}[代码]{php}
+<?php
+$conn = mysql_connect("localhost", "root", "123456");
+?>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=gb2312" />
+<title>主页</title>
+</head>
+<body>
+<div align="center">
+  <table width="900" border="0" cellspacing="0" cellpadding="0">
+    <tr>
+      <td height="40">
+        <form id="form1" name="form1" method="post" action="add.php">
+          <div align="right">
+            新闻标题：
+            <input name="topic" type="text" id="topic" size="50" />
+            <br>
+            新闻内容：
+            <textarea name="content" cols="60" rows="8" id="content"></textarea><br>
+            <input type="submit" name="Submit" value="添加" />
+          </div>
+        </form>
+      </td>
+    </tr>
+<?php
+$SQLStr = "select * from news";
+$result = mysql_db_query("lab10", $SQLStr, $conn);
+if ($row = mysql_fetch_array($result))
+{
+    mysql_data_seek($result, 0);
+    while ($row = mysql_fetch_row($result))
+    {
+?>
+    <tr>
+      <td><?php echo $row[0] ?></td>
+      <td><?php echo $row[1] ?></td>
+      <td><a href="del.php?newsid=<?php echo $row[0] ?>">删除</a></td>
+    </tr>
+<?php
+    }
+}
+mysql_free_result($result);
+mysql_close($conn);
+?>
+  </table>
+</div>
+</body>
+</html>
+\end{maccode}
+
+页面加载时查询数据库显示所有新闻，表单提交新新闻到 \texttt{add.php}，删除链接通过 \texttt{GET} 把 \texttt{newsid} 传给 \texttt{del.php}。
+
+\subsubsection{编写 add.php}
+
+\texttt{add.php} 用于处理从 \texttt{sys.php} 传来的新闻标题与内容，并将其插入数据库：
+
+\begin{maccode}[代码]{php}
+<?php
+$conn = mysql_connect("localhost", "root", "123456");
+mysql_select_db("lab10");
+$topic = $_POST['topic'];
+$content = $_POST['content'];
+$SQLStr = "insert into news(topic, content) values('$topic', '$content')";
+$result = mysql_query($SQLStr);
+
+mysql_close($conn);
+
+if ($result)
+{
+?>
+<script>
+alert("insert succes");
+window.location.href="sys.php";
+</script>
+<?php
+}
+else
+{
+?>
+<script>
+alert("insert failed");
+history.back();
+</script>
+<?php
+}
+?>
+\end{maccode}
+
+代码从 \texttt{POST} 中取出标题和内容，拼成 \texttt{INSERT} 语句执行。成功就返回后台页面，失败就弹窗提示。
+
+\expfigure{images/6-insert-test.png}{在后台管理页面输入待添加的新闻内容}
+
+\expfigure{images/7-insert-success.png}{新闻插入成功后返回后台列表页面}
+
+\subsubsection{编写 del.php}
+
+\texttt{del.php} 用于处理删除请求：
+
+\begin{maccode}[代码]{php}
+<?php
+$conn = mysql_connect("localhost", "root", "123456");
+mysql_select_db("lab10");
+$newsid = $_GET['newsid'];
+$SQLStr = "delete from news where newsid=$newsid";
+$result = mysql_query($SQLStr);
+
+mysql_close($conn);
+
+if ($result)
+{
+?>
+<script>
+alert("delete succes");
+window.location.href="sys.php";
+</script>
+<?php
+}
+else
+{
+?>
+<script>
+alert("delete failed");
+history.back();
+</script>
+<?php
+}
+?>
+\end{maccode}
+
+通过 \texttt{GET} 参数拿到要删除的新闻编号，执行 \texttt{DELETE} 语句后返回后台页面。
+
+\expfigure[0.72\textwidth]{images/8-delete.png}{点击删除后新闻列表更新}
+
+\subsubsection{编写 index.php}
+
+\texttt{index.php} 是网站首页，上面是登录表单，下面展示所有新闻标题。查询 \texttt{news} 表后，把每条新闻标题渲染成指向 \texttt{news.php} 的链接：
+
+\begin{maccode}[代码]{php}
+<a href="news.php?newsid=<?php echo $row[0] ?>">
+    <?php echo $row[1] ?>
+</a>
+\end{maccode}
+
+这样用户无需进入后台，也能查看当前已有的新闻列表。
+
+\subsubsection{编写 news.php}
+
+\texttt{news.php} 根据首页传来的 \texttt{newsid} 查询并显示对应新闻的标题和内容：
+
+\begin{maccode}[代码]{php}
+<?php
+$conn = mysql_connect("localhost", "root", "123456");
+$newsid = $_GET['newsid'];
+$SQLStr = "select * from news where newsid=$newsid";
+$result = mysql_db_query("lab10", $SQLStr, $conn);
+
+if ($row = mysql_fetch_array($result))
+{
+    mysql_data_seek($result, 0);
+    while ($row = mysql_fetch_row($result))
+    {
+        echo "$row[1]<br>";
+        echo "$row[2]<br>";
+    }
+}
+
+mysql_free_result($result);
+mysql_close($conn);
+?>
+\end{maccode}
+
+点击首页的新闻标题即可跳转到该页面查看完整内容。
+
+
+\subsection{各文件之间的数据交互关系}
+
+各页面之间通过 \texttt{POST} 和 \texttt{GET} 方法传递数据，主要交互路径如下：
+
+\begin{enumerate}
+    \item 用户在首页或登录页输入账号密码，用 \texttt{POST} 提交到 \texttt{loginok.php}。
+    \item \texttt{loginok.php} 验证通过后跳转到 \texttt{sys.php}。
+    \item 在 \texttt{sys.php} 中填写新闻标题和内容，用 \texttt{POST} 提交到 \texttt{add.php}。
+    \item 在 \texttt{sys.php} 中点击删除链接，用 \texttt{GET} 把 \texttt{newsid} 传给 \texttt{del.php}。
+    \item 在 \texttt{index.php} 中点击新闻标题，用 \texttt{GET} 把 \texttt{newsid} 传给 \texttt{news.php}。
+\end{enumerate}
+
+整个系统的工作方式可以这样概括：前端页面负责表单输入和结果展示，PHP 脚本负责接收请求、连接数据库、执行 SQL，MySQL 负责存储数据。
+
+
+\subsection{实验总结}
+
+本实验在 \texttt{PHPnow + MySQL + phpMyAdmin} 环境下实现了一个简易新闻管理系统，包含登录验证、新闻的增删查改等基本功能。
+
+通过这些页面的编写，对以下几点有了更具体的认识：
+
+1. 表单数据通过 \texttt{POST} 或 \texttt{GET} 传递到 PHP 后端，由 \texttt{\$\_POST} 和 \texttt{\$\_GET} 接收。
+2. PHP 使用 \texttt{mysql\_connect} 连接数据库，再通过 \texttt{mysql\_query} 执行 SQL 语句。
+3. 根据查询或操作结果，用 JavaScript 的 \texttt{alert} 和 \texttt{window.location.href} 实现提示和跳转。
+
+
+\section{心得体会}
+
+这次实验让我实际动手写了一遍 PHP 和 HTML 配合的 WEB 程序。之前只写过单文件的程序，这次要同时处理多个页面之间的跳转和数据传递，感觉确实不太一样。前端负责收集输入，后端负责查数据库，再把结果返回给页面——登录、增删新闻、查看内容，走的都是这个路子。
+
+实验过程中遇到的一个实际问题是换行符兼容。在 Mac 上写好的 PHP 代码复制到 WinXP 记事本里，换行全丢了，变成一整行。我试了两种办法：一种是在 Mac 上先把换行符转成 CRLF 格式再传过去；另一种是粘贴到之前装的 VCC 编辑器里，它能识别换行，再另存为 \texttt{.php} 文件。这个坑不大，但确实会让人卡住一会儿。
+
+这个示例程序功能比较简单，不过登录、增删改查、页面跳转这些基本要素都有了。如果要做得更完善，输入校验、SQL 注入防护这些安全措施是下一步需要考虑的。
+
+
+\end{document}

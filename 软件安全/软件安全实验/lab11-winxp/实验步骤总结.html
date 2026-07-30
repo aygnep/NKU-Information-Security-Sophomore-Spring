@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lab11 跨站脚本攻击 - 实验步骤总结</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: -apple-system, "Helvetica Neue", "PingFang SC", "Microsoft YaHei", sans-serif; background: #f5f5f7; color: #1d1d1f; line-height: 1.7; padding: 2rem 1rem; }
+  .container { max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 1.8rem; text-align: center; margin-bottom: .3rem; }
+  .subtitle { text-align: center; color: #6e6e73; font-size: .95rem; margin-bottom: 2.5rem; }
+  h2 { font-size: 1.3rem; margin: 2rem 0 .8rem; padding-bottom: .4rem; border-bottom: 2px solid #0071e3; color: #0071e3; }
+  h3 { font-size: 1.1rem; margin: 1.4rem 0 .5rem; color: #1d1d1f; }
+  p, li { font-size: .95rem; margin-bottom: .5rem; }
+  ol, ul { padding-left: 1.6rem; margin-bottom: 1rem; }
+  li { margin-bottom: .4rem; }
+  pre { background: #1e1e2e; color: #cdd6f4; border-radius: 8px; padding: 1rem 1.2rem; overflow-x: auto; font-size: .85rem; line-height: 1.6; margin: .6rem 0 1rem; }
+  code { font-family: "SF Mono", "Fira Code", "Consolas", monospace; }
+  p code, li code { background: #e8e8ed; padding: .1em .4em; border-radius: 4px; font-size: .88em; color: #c7254e; }
+  .note { background: #fff3cd; border-left: 4px solid #ffc107; padding: .8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; font-size: .9rem; }
+  .tip { background: #d4edda; border-left: 4px solid #28a745; padding: .8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; font-size: .9rem; }
+  .danger { background: #f8d7da; border-left: 4px solid #dc3545; padding: .8rem 1rem; border-radius: 0 6px 6px 0; margin: 1rem 0; font-size: .9rem; }
+  .step-num { display: inline-block; width: 1.6rem; height: 1.6rem; line-height: 1.6rem; text-align: center; background: #0071e3; color: #fff; border-radius: 50%; font-size: .8rem; font-weight: 700; margin-right: .4rem; }
+  table { width: 100%; border-collapse: collapse; margin: 1rem 0; font-size: .9rem; }
+  th, td { border: 1px solid #d2d2d7; padding: .5rem .8rem; text-align: left; }
+  th { background: #f5f5f7; font-weight: 600; }
+  .flow { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; font-size: .88rem; }
+  .flow span { background: #0071e3; color: #fff; padding: .3rem .7rem; border-radius: 4px; white-space: nowrap; }
+  .flow .arrow { background: none; color: #86868b; padding: 0; font-size: 1.2rem; }
+  footer { text-align: center; color: #86868b; font-size: .8rem; margin-top: 3rem; }
+</style>
+</head>
+<body>
+<div class="container">
+
+<h1>Lab11 跨站脚本攻击（XSS）</h1>
+<p class="subtitle">实验步骤总结 &mdash; 基于教材第十一章实验三</p>
+
+<h2>一、实验环境搭建</h2>
+<ol>
+  <li><span class="step-num">1</span> 安装 PHP 集成环境（如 PHPnow / XAMPP），确保 Apache + PHP 可用。</li>
+  <li><span class="step-num">2</span> 在 <code>htdocs</code> 目录下创建 <code>xss_test.php</code>，写入以下代码：</li>
+</ol>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;head&gt;
+&lt;meta http-equiv="content-type" content="text/html;charset=utf-8"&gt;
+&lt;script&gt;
+window.alert = function() {
+    confirm("Congratulations~");
+}
+&lt;/script&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;h1 align=center&gt;--Welcome To The Simple XSS Test--&lt;/h1&gt;
+&lt;?php
+ini_set("display_errors", 0);
+$str  = strtolower($_GET["keyword"]);
+$str2 = str_replace("script", "", $str);
+$str3 = str_replace("on", "", $str2);
+$str4 = str_replace("src", "", $str3);
+echo "&lt;h2 align=center&gt;Hello ".htmlspecialchars($str).".&lt;/h2&gt;".'&lt;center&gt;
+&lt;form action=xss_test.php method=GET&gt;
+&lt;input type=submit name=submit value=Submit /&gt;
+&lt;input name=keyword value="'.$str4.'"&gt;
+&lt;/form&gt;
+&lt;/center&gt;';
+?&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+<ol start="3">
+  <li><span class="step-num">3</span> 浏览器访问 <code>http://127.0.0.1/xss_test.php</code>，确认页面正常加载。</li>
+</ol>
+
+<div class="note"><strong>页面逻辑：</strong>读取 GET 参数 <code>keyword</code> &rarr; 转小写 &rarr; 依次删除 <code>script</code>、<code>on</code>、<code>src</code> &rarr; 标题区用 <code>htmlspecialchars()</code> 安全输出 &rarr; 输入框直接拼接 <code>$str4</code>（<strong>不安全</strong>）。若 <code>alert()</code> 被触发则弹出 <code>Congratulations~</code>。</div>
+
+
+<h2>二、Script 方式攻击</h2>
+
+<h3>Step 1 &mdash; 黑盒测试：基础 payload</h3>
+<p>输入最基础的脚本：</p>
+<pre><code>&lt;script&gt;alert('xss')&lt;/script&gt;</code></pre>
+<p>结果：<code>script</code> 关键字被删除，payload 失效。</p>
+
+<h3>Step 2 &mdash; 双写绕过</h3>
+<p>利用只替换一次的特点，双写关键字：</p>
+<pre><code>&lt;scrscriptipt&gt;alert('xss')&lt;/scrscriptipt&gt;</code></pre>
+<p>结果：输入框回显了完整的 <code>&lt;script&gt;alert('xss')&lt;/script&gt;</code>，但脚本仍未执行。</p>
+
+<h3>Step 3 &mdash; 分析回显位置</h3>
+<p>查看页面源码，发现 payload 被困在 <code>&lt;input name=keyword value="..."&gt;</code> 的属性值中，浏览器只当作普通文本。</p>
+
+<h3>Step 4 &mdash; 闭合标签注入</h3>
+<p>构造 payload 闭合 input 标签：</p>
+<pre><code>"&gt;&lt;scrscriptipt&gt;alert('xss')&lt;/scrscriptipt&gt;&lt;!--</code></pre>
+<ul>
+  <li><code>"&gt;</code> &mdash; 结束 value 属性和 input 标签</li>
+  <li>双写 <code>scrscriptipt</code> &mdash; 绕过过滤</li>
+  <li><code>&lt;!--</code> &mdash; 注释掉尾部多余字符</li>
+</ul>
+
+<h3>Step 5 &mdash; 关闭 magic_quotes_gpc</h3>
+<p>若仍不成功，是因为 PHP 默认转义了引号。修改 <code>php-apache2handler.ini</code>：</p>
+<pre><code>magic_quotes_gpc = Off    # 原为 On</code></pre>
+<p>重启 Apache 服务后再次提交，弹出 <code>Congratulations~</code>，攻击成功。</p>
+
+<div class="danger"><strong>攻击成功的标志：</strong>页面弹出 <code>Congratulations~</code> 确认框。</div>
+
+
+<h2>三、白盒分析过滤逻辑</h2>
+<p>核心过滤代码：</p>
+<pre><code>$str  = strtolower($_GET["keyword"]);   // 转小写
+$str2 = str_replace("script", "", $str); // 删除 script
+$str3 = str_replace("on", "", $str2);    // 删除 on
+$str4 = str_replace("src", "", $str3);   // 删除 src</code></pre>
+
+<table>
+  <tr><th>缺陷</th><th>说明</th></tr>
+  <tr><td>单次替换</td><td>双写即可绕过，如 <code>scrscriptipt</code></td></tr>
+  <tr><td>黑名单机制</td><td>无法穷尽所有危险关键字</td></tr>
+  <tr><td>输出不一致</td><td>标题用 <code>htmlspecialchars()</code>（安全），输入框直接拼接 <code>$str4</code>（不安全）</td></tr>
+</table>
+
+
+<h2>四、Img 方式攻击</h2>
+
+<h3>方法 A &mdash; 双写绕过</h3>
+<p>利用 <code>&lt;img&gt;</code> 的 <code>onerror</code> 事件：</p>
+<pre><code>"&gt;&lt;img ssrcrc=ops! oonnerror="alert('xss')"&gt;&lt;!--</code></pre>
+<p>原理：<code>src</code> 加载失败 &rarr; 触发 <code>onerror</code> &rarr; 执行 <code>alert()</code>。双写 <code>ssrcrc</code> 和 <code>oonnerror</code> 绕过关键字过滤。</p>
+
+<h3>方法 B &mdash; 字符编码绕过</h3>
+<p>在页面源码中直接嵌入：</p>
+<pre><code>&lt;img src="ops!" onerror="var payload=String.fromCharCode(99,111,110,102,105,114,109,40,39,88,83,83,39,41);
+eval(payload)"&gt;</code></pre>
+<p><code>String.fromCharCode(...)</code> 解码为 <code>confirm('XSS')</code>，再由 <code>eval()</code> 执行，弹出 <code>XSS</code> 提示框。</p>
+
+<div class="tip"><strong>编码对照：</strong>99=&rsquo;c&rsquo;, 111=&rsquo;o&rsquo;, 110=&rsquo;n&rsquo;, 102=&rsquo;f&rsquo;, 105=&rsquo;i&rsquo;, 114=&rsquo;r&rsquo;, 109=&rsquo;m&rsquo;, 40=&rsquo;(&rsquo;, 39=&rsquo;&rsquo;&rsquo;, 88=&rsquo;X&rsquo;, 83=&rsquo;S&rsquo;, 41=&rsquo;)&rsquo;</div>
+
+
+<h2>五、安全修复</h2>
+<p>在所有输出位置使用 <code>htmlspecialchars()</code>，将特殊字符转为 HTML 实体：</p>
+<pre><code>// 修改前（不安全）
+&lt;input name=keyword value="'.$str4.'"&gt;
+
+// 修改后（安全）
+&lt;input name=keyword value="'.htmlspecialchars($str4).'"&gt;</code></pre>
+
+<table>
+  <tr><th>字符</th><th>转义后</th><th>作用</th></tr>
+  <tr><td><code>&lt;</code></td><td><code>&amp;lt;</code></td><td>阻止标签解析</td></tr>
+  <tr><td><code>&gt;</code></td><td><code>&amp;gt;</code></td><td>阻止标签解析</td></tr>
+  <tr><td><code>"</code></td><td><code>&amp;quot;</code></td><td>阻止属性逃逸</td></tr>
+  <tr><td><code>&amp;</code></td><td><code>&amp;amp;</code></td><td>阻止实体注入</td></tr>
+</table>
+
+<div class="tip">修复后，script 和 img 两种 payload 均失效，用户输入只作为纯文本显示。</div>
+
+
+<h2>六、攻击流程总览</h2>
+<div class="flow">
+  <span>用户输入</span>
+  <span class="arrow">&rarr;</span>
+  <span>转小写</span>
+  <span class="arrow">&rarr;</span>
+  <span>删除 script/on/src</span>
+  <span class="arrow">&rarr;</span>
+  <span>回显到 input value</span>
+  <span class="arrow">&rarr;</span>
+  <span>闭合标签注入</span>
+  <span class="arrow">&rarr;</span>
+  <span>脚本执行</span>
+</div>
+
+
+<h2>七、关键知识点</h2>
+<ul>
+  <li><strong>反射型 XSS：</strong>用户输入直接嵌入页面响应中，浏览器将其作为代码执行。</li>
+  <li><strong>双写绕过：</strong>利用一次替换的特性，如 <code>scrscriptipt</code> &rarr; 删除中间 <code>script</code> &rarr; 还原为 <code>script</code>。</li>
+  <li><strong>闭合标签：</strong>通过 <code>"&gt;</code> 逃出 HTML 属性上下文，注入新的标签。</li>
+  <li><strong>事件属性：</strong><code>onerror</code>、<code>onload</code> 等 HTML 事件可执行 JavaScript，不依赖 <code>&lt;script&gt;</code> 标签。</li>
+  <li><strong>字符编码：</strong><code>String.fromCharCode()</code> + <code>eval()</code> 可隐藏 payload 特征，绕过关键字检测。</li>
+  <li><strong>防御核心：</strong>输出编码（<code>htmlspecialchars</code>）比输入过滤（黑名单替换）更可靠。</li>
+</ul>
+
+<footer>Lab11 跨站脚本攻击实验步骤总结 &mdash; 软件安全</footer>
+
+</div>
+</body>
+</html>

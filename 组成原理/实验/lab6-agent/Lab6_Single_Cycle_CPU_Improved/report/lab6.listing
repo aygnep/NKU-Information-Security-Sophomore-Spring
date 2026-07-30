@@ -1,0 +1,4 @@
+assign inst_rom[19] = 32'h08000014; // j 50H (跳转到新指令)
+assign inst_rom[20] = 32'h000668C3; // sra  $13,$6,#3  | $13 = FFFFFFFC
+assign inst_rom[21] = 32'h34CE000F; // ori  $14,$6,#15 | $14 = FFFFFFEF
+assign inst_rom[22] = 32'h20CF0001; // addi $15,$6,#1  | $15 = FFFFFFE3

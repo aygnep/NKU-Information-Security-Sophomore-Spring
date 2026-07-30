@@ -1,0 +1,5 @@
+uintptr_t a[4];
+a[0] = SYSCALL_ARG1(r);  // eax
+a[1] = SYSCALL_ARG2(r);  // ebx
+a[2] = SYSCALL_ARG3(r);  // ecx
+a[3] = SYSCALL_ARG4(r);  // edx

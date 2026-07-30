@@ -1,0 +1,14 @@
+{
+  "train": "/root/train/experiment_1/data/train.csv",
+  "test": "/root/train/experiment_1/data/test.csv",
+  "text_col": "text",
+  "label_col": "value_label",
+  "model": "./models/rbt3",
+  "samples": null,
+  "test_samples": null,
+  "max_len": 64,
+  "batch_size": 10,
+  "epochs": 3,
+  "lr": 5e-05,
+  "output_dir": "./trained_bert"
+}

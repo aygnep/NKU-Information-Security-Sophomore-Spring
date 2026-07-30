@@ -1,0 +1,6 @@
+No,Filename,Width,Height,AspectRatio,PixelAspectRatio,RatioSource,UsageCount,DisplayRatioVariants,AssetKind,SvgRenderable,PptxNativeSupported,SizeKB,Category,ImageArea_SxS,TextArea_SxS
+1,01_python_first_session.png,1280,2766,0.46,0.46,pixel,1,,bitmap,True,True,672.1,Portrait,278x600,862x600
+2,02_memory_hit_section.png,724,196,3.69,3.69,pixel,1,,bitmap,True,True,29.4,Ultra-wide,1160x314,1160x266
+3,02_ml_new_session_memory_hit.png,1280,2834,0.45,0.45,pixel,1,,bitmap,True,True,711.0,Portrait,271x600,869x600
+4,02_toolchain_trace.png,724,946,0.77,0.77,pixel,1,,bitmap,True,True,142.9,Portrait,459x600,681x600
+5,02_validated_path.png,724,722,1.00,1.00,pixel,1,,bitmap,True,True,91.5,Near square,602x600,538x600

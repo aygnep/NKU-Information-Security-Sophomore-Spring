@@ -1,0 +1,2103 @@
+# week16_CC_part4-5_1_Handout_2024.pdf
+共 62 页
+
+
+## 第 1 页
+上上上周周周课课课程程程回回回顾顾顾
+Week15_Course
+WWeeeekk1155__CCoouurrssee
+Concurrency Control part1-3
+CCoonnccuurrrreennccyy CCoonnttrrooll ppaarrtt11--33
+Review
+RReevviieeww
+《 week16_CC_part4-5_1_Handout_2024 》 - 1/62⻚ -
+
+## 第 2 页
+主观题 10分
+上上上节节节课课课重重重要要要知知知识识识回回回顾顾顾
+Consider the following two transactions:
+Consider the following two transactions:
+T1 = R1(C) R1(A) R1(B) W1(A) W1(C);
+T1 = R1(C) R1(A) R1(B) W1(A) W1(C);
+T2 = R2(B) W2(A) R2(A) R2(C) W2(C);
+T2 = R2(B) W2(A) R2(A) R2(C) W2(C);
+（（aa))请请添添加加合合适适的的加加锁锁和和解解锁锁命命令令，，使使事事务务TT11和和
+TT22在在并并发发运运⾏⾏时时可可以以保保证证数数据据库库的的⼀⼀致致性性;;
+((bb))请请说说明明这这两两个个事事务务会会引引起起死死锁锁吗吗？？如如果果会会引引
+起起死死锁锁，，请请给给出出死死锁锁的的示示例例；；如如果果不不会会引引起起死死锁锁
+，，请请说说明明为为什什么么？？
+提交
+《 week16_CC_part4-5_1_Handout_2024 》 - 2/62⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 上上上节节节课课课重重重要要要知知知识识识回回回顾顾顾
+Consider the following two transactions:
+Consider the following two transactions:
+T1 = R1(C) R1(A) R1(B) W1(A) W1(C);
+T1 = R1(C) R1(A) R1(B) W1(A) W1(C);
+T2 = R2(B) W2(A) R2(A) R2(C) W2(C);
+T2 = R2(B) W2(A) R2(A) R2(C) W2(C);
+（（aa))请请添添加加合合适适的的加加锁锁和和解解锁锁命命令令，，使使事事务务TT11和和
+TT22在在并并发发运运⾏⾏时时可可以以保保证证数数据据库库的的⼀⼀致致性性;;
+((bb))请请说说明明这这两两个个事事务务会会引引起起死死锁锁吗吗？？如如果果会会引引
+起起死死锁锁，，请请给给出出死死锁锁的的示示例例；；如如果果不不会会引引起起死死锁锁
+，，请请说说明明为为什什么么？？
+提交 |  |
+
+## 第 3 页
+分分分析析析解解解答答答
+T1-LU：：L1(C) R1(C) L1(A) R1(A) L1(B) R1(B) U1(B) W1(A) U1(A) W1(C) U1(C);
+T1-LU L1(C) R1(C) L1(A) R1(A) L1(B) R1(B) U1(B) W1(A) U1(A) W1(C) U1(C);
+①① ③③
+T2-LU: L2(B) R2(B) L2(A) W2(A) R2(A) L2(C) U2(A) U2(B) R2(C) W2(C) U2(C);
+T2-LU: L2(B) R2(B) L2(A) W2(A) R2(A) L2(C) U2(A) U2(B) R2(C) W2(C) U2(C);
+②②
+T2-LU’’ : L1(C) L1(A) L1(B) R2(B) W2(A) R2(A) U1(A) U1(B) R2(C) W2(C) U1(C);
+T2-LU : L1(C) L1(A) L1(B) R2(B) W2(A) R2(A) U1(A) U1(B) R2(C) W2(C) U1(C);
+TT11--LLUU和和TT22--LLUU会会引引起起死死锁锁，，例例如如：：
+SS：： L L 1 1 ( ( C C ) ) R R1 1 ( ( C C ) ) L L 1 1 ( ( A A ) ) L L 2 2 ( ( B B ) ) R R2 2 ( ( B B ) ) L L 2 2 ( ( A A ) ) R R1 1 ( (A A) ) L L 1 1 ( ( B B ) )
+①① ②② 等等待待 ③③ 等等待待
+TT11--LLUU和和TT22--LLUU’’不不会会引引起起死死锁锁，，因因为为他他们们按按照照顺顺序序封封锁锁法法进进⾏⾏的的封封锁锁，，
+即即先先锁锁CC,,再再锁锁AA，，最最后后锁锁BB
+《 week16_CC_part4-5_1_Handout_2024 》 - 3/62⻚ -
+
+## 第 4 页
+Week16_Course
+WWeeeekk1166__CCoouurrssee
+Database System
+DDaattaabbaassee SSyysstteemm
+Concurrency Control part4_1
+CCoonnccuurrrreennccyy CCoonnttrrooll ppaarrtt44__11
+Shared locks Protocol
+SShhaarreedd lloocckkss PPrroottooccooll
+《 week16_CC_part4-5_1_Handout_2024 》 - 4/62⻚ -
+
+## 第 5 页
+SShhaarreedd lloocckkss
+SShhaarreedd lloocckkss
+So far only exclusive locks:
+So far only exclusive locks:
+S = ...l (A) r (A) u (A) …… l (A) r (A) u (A) ……
+S = ...l (A) r (A) u (A) l (A) r (A) u (A)
+11 11 11 22 22 22
+Do not conflict --> locking unnecessary
+Do not conflict > locking unnecessary
+Instead, use shared locks (S) for reading:
+Instead, use shared locks (S) for reading:
+S S= =. .. . . . l ls s 1 1 ( ( A A ) ) r r 1 1 ( ( A A ) ) l l s s 2 2 ( ( A A ) ) r r 2 2 ( ( A A ) ) …… . . u u1 1 ( ( A A ) ) u u 2 2 ( ( A A ) )
+《 week16_CC_part4-5_1_Handout_2024 》 - 5/62⻚ -
+
+## 第 6 页
+Write actions conflict --> use exclusive (X)
+Write actions conflict > use exclusive (X)
+locks for writing
+locks for writing
+Lock actions:
+Lock actions:
+l-m (A): lock A in mode m (S or X) for T
+l-m (A): lock A in mode m (S or X) for T
+k
+k k
+k
+u (A): release (whatever) lock(s) held by
+u (A): release (whatever) lock(s) held by
+k
+k
+transaction T on element A
+transaction Tk on element A
+k
+《 week16_CC_part4-5_1_Handout_2024 》 - 6/62⻚ -
+
+## 第 7 页
+RRuullee ##11 Well-formed transactions
+RRuullee ##11 WWeellll--ffoorrmmeedd ttrraannssaaccttiioonnss
+T =... l-S (A) …… r (A) …… u (A) ……
+T =... l-S (A) r (A) u (A)
+i 1 1 1
+i 1 1 1
+T =... l-X (A) …… w (A) …… u (A) ……
+T =... l-X (A) w (A) u (A)
+i 1 1 1
+i 1 1 1
+Request
+• Request
+– an S-lock for reading
+an S-lock for reading
+– an X-lock for writing
+an X-lock for writing
+Release the locks eventually
+• Release the locks eventually
+《 week16_CC_part4-5_1_Handout_2024 》 - 7/62⻚ -
+
+## 第 8 页
+What about transactions that first read and
+•• WWhhaatt aabboouutt ttrraannssaaccttiioonnss tthhaatt ffiirrsstt rreeaadd aanndd
+later write the same element?
+llaatteerr wwrriittee tthhee ssaammee eelleemmeenntt??
+OOppttiioonn 11:: Request exclusive lock
+OOppttiioonn 11:: RReeqquueesstt eexxcclluussiivvee lloocckk
+T = ...l-X (A) ……… r (A) ... w (A) ... u (A) ………
+TTi == ......ll--XX1 ((AA)) rr1 ((AA)) ...... ww1 ((AA)) ...... uu1 ((AA))
+ii 11 11 11 11
+OOppttiioonn 22:: UUppggrraaddee
+OOppttiioonn 22:: UUppggrraaddee
+(
+(
+(E
+E
+E.
+.
+.g
+g
+g.
+.
+.,
+,
+, n
+n
+ne
+e
+ee
+e
+ed
+d
+d t
+t
+to
+o
+o r
+r
+re
+e
+ea
+a
+ad
+d
+d,
+,
+, b
+b
+bu
+u
+ut
+t
+t d
+d
+do
+o
+on
+n
+n
+’’’t t
+t k
+k
+kn
+n
+no
+o
+ow
+w
+w i
+i
+if
+f
+f w
+w
+wi
+i
+il
+l
+ll
+l
+l w
+w
+wr
+r
+ri
+i
+it
+t
+te
+e
+e
+………) )
+)
+T
+T
+Ti
+i
+i=
+=
+=.
+.
+..
+.
+..
+.
+. l
+l
+l-
+-
+-S
+S
+S1
+1
+1(
+(
+(A
+A
+A)
+)
+)
+………
+r
+r
+r1
+1
+1(
+(
+(A
+A
+A)
+)
+) .
+.
+..
+.
+..
+.
+. l
+l
+l-
+-
+-X
+X
+X1
+1
+1(
+(
+(A
+A
+A)
+)
+)
+………w w
+w1
+1
+1(
+(
+(A
+A
+A)
+)
+) .
+.
+..
+.
+..
+.
+.u
+u
+u(
+(
+(A
+A
+A)
+)
+)
+………
+《 week16_CC_part4-5_1_Handout_2024 》 - 8/62⻚ -
+
+### 表格 1
+
+| OOppttiioonn 11::
+OOppttiioonn 11:: |
+|---|
+|  |
+
+### 表格 2
+
+| T
+TTi
+ii |  | = ...l-X
+== ......ll--XX1
+11 |  | (A)
+((AA)) |
+|---|---|---|---|---|
+|  | i
+ii |  | 1
+11 |  |
+
+### 表格 3
+
+| r
+rr | 1
+11 |
+|---|---|
+
+### 表格 4
+
+| 1
+1 | 1 |
+|---|---|
+
+### 表格 5
+
+|  | 1
+11 |
+|---|---|
+
+### 表格 6
+
+| ( E . g . , n e e d t o r e a d , b u t d o n ’’’
+( (E E. .g g. ., , n ne ee ed d t to o r re ea ad d, , b bu ut t d do on n |  |  | ’’’ |  |  |  |
+|---|---|---|---|---|---|---|
+| Ti=... l-S1(A)
+TTii==...... ll--SS11((AA)) | ……… | r1(A) ... l-X1(A)
+rr11((AA)) ...... ll--XX11((AA)) |  |  | ……… | w1(A) ...u(A)
+ww11((AA)) ......uu((AA)) |
+|  |  |  |  |  |  |  |
+
+### 表格 7
+
+|  |  | )
+)) |
+|---|---|---|
+|  |  |  |
+
+### 表格 8
+
+|  |  |
+|---|---|
+
+## 第 9 页
+RRuullee ##22 Legal scheduler
+RRuullee ##22 LLeeggaall sscchheedduulleerr
+《 week16_CC_part4-5_1_Handout_2024 》 - 9/62⻚ -
+
+## 第 10 页
+AA wwaayy ttoo ssuummmmaarriizzee RRuullee ##22
+AA wwaayy ttoo ssuummmmaarriizzee RRuullee ##22
+Lock requested
+Compatibility matrix: Lock requested
+Compatibility matrix:
+by some Tj
+by some Tj
+S X
+S X
+S true false
+S true false
+Locks already
+Locks already
+X false false
+h h e el l d d b b y y s s o o m me e T T i i X false false
+True <=> OK to give a new lock of requested kind
+True <=> OK to give a new lock of requested kind
+《 week16_CC_part4-5_1_Handout_2024 》 - 10/62⻚ -
+
+## 第 11 页
+RRuullee ## 33 (2PL)
+RRuullee ## 33 ((22PPLL))
+《 week16_CC_part4-5_1_Handout_2024 》 - 11/62⻚ -
+
+## 第 12 页
+PPrrooooff:: Similar to the X locks case
+PPrrooooff:: SSiimmiillaarr ttoo tthhee XX lloocckkss ccaassee
+LLoocckk ttyyppeess bbeeyyoonndd SS//XX
+LLoocckk ttyyppeess bbeeyyoonndd SS//XX
+Examples:
+Examples:
+(1) update lock
+(1) update lock
+( ( 2 2 ) ) i i n n c c r r e e m m e e n n t t l l o o c c k k ( ( s s e e e e t t h h e e t t e e x x t t b b o o o o k k ) )
+《 week16_CC_part4-5_1_Handout_2024 》 - 12/62⻚ -
+
+## 第 13 页
+UUppddaattee lloocckkss
+UUppddaattee lloocckkss
+A common deadlock problem with upgrades:
+A common deadlock problem with upgrades:
+T1 T2
+T1 T2
+l-S (A)
+l-S (A)
+11
+OOppttiioonn 22:: UUppggrraaddee
+OOppttiioonn 22:: UUppggrraaddee
+l-S (A)
+l-S (A)
+22
+ll l-- -XX X (( (AA A)) ) (
+(
+(E
+E
+E.
+.
+.g
+g
+g.
+.
+.,
+,
+, n
+n
+ne
+e
+ee
+e
+ed
+d
+d t
+t
+to
+o
+o r
+r
+re
+e
+ea
+a
+ad
+d
+d,
+,
+, b
+b
+bu
+u
+ut
+t
+t d
+d
+do
+o
+on
+n
+n
+’’’t t
+t k
+k
+kn
+n
+no
+o
+ow
+w
+w i
+i
+if
+f
+f w
+w
+wi
+i
+il
+l
+ll
+l
+l w
+w
+wr
+r
+ri
+i
+it
+t
+te
+e
+e
+………) )
+)
+111
+ll l-- -XX X
+222
+(( (AA A)) )
+T
+T
+Ti
+i
+i=
+=
+=.
+.
+..
+.
+..
+.
+. l
+l
+l-
+-
+-S
+S
+S1
+1
+1(
+(
+(A
+A
+A)
+)
+)
+………
+r
+r
+r1
+1
+1(
+(
+(A
+A
+A)
+)
+) .
+.
+..
+.
+..
+.
+. l
+l
+l-
+-
+-X
+X
+X1
+1
+1(
+(
+(A
+A
+A)
+)
+)
+………w w
+w1
+1
+1(
+(
+(A
+A
+A)
+)
+) .
+.
+..
+.
+..
+.
+.u
+u
+u(
+(
+(A
+A
+A)
+)
+)
+………
+-
+-
+-
+-
+-
+-
+D
+D
+e
+e
+a
+a
+d
+d
+l
+lo
+oc
+ck
+k
+-
+-
+-
+-
+-
+-
+《 week16_CC_part4-5_1_Handout_2024 》 - 13/62⻚ -
+
+### 表格 1
+
+| ( E . g . , n e e d t o r e a d , b u t d o n ’’’
+( (E E. .g g. ., , n ne ee ed d t to o r re ea ad d, , b bu ut t d do on n | ’’’ |  |
+|---|---|---|
+
+### 表格 2
+
+|  |  |  |
+|---|---|---|
+
+### 表格 3
+
+| Ti=... l-S1(A)
+TTii==...... ll--SS11((AA)) |  | r1(A) ... l-X1(A)
+rr11((AA)) ...... ll--XX11((AA)) |  | w1(A) ...u(A)
+ww11((AA)) ......uu((AA)) |
+|---|---|---|---|---|
+|  |  |  |  |  |
+|  |  |  |  |  |
+
+### 表格 4
+
+|  |  |
+|---|---|
+
+## 第 14 页
+SSoolluuttiioonn
+SSoolluuttiioonn
+If T wants to read A and knows it may later want to write
+If Ti wants to read A and knows it may later want to write
+i
+A, it requests an update lock (not shared) l-u (A)
+A, it requests an update lock (not shared) l-u (A)
+k
+k
+New request
+NNeeww rreeqquueesstt
+Comp S X U
+Comp S X U
+S T F T
+S T F T
+L L o o c c k k X X F F F F F F
+already
+already
+h h e el l d d i i n n U U F F F F F F
+《 week16_CC_part4-5_1_Handout_2024 》 - 14/62⻚ -
+
+## 第 15 页
+A common deadlock problem with update:
+A common deadlock problem with update:
+T1 T2
+T1 T2 T1 T2
+T1 T2
+l-S1(A)
+l-S1(A)
+l-u (A);r (A)
+l-u 11(A);r 11(A)
+l-S2(A)
+l-u (A)被被拒拒绝绝 l-S2(A)
+l-u 22(A)
+l l - - X X 11( ( A A ) ) ; ; w w 11( ( A A ) ) ; ; u u 11( ( A A ) ) l l - - u u 1 1 ( ( A A ) ) ; ;
+l l - - u u 22( ( A A ) ) ; ; r r 22( ( A A ) ) ; ; ll l-- -uu u22 2(( (AA A)) )
+l-X (A);w (A);u (A)
+l-X 22(A);w 22(A);u 22(A)
+《 week16_CC_part4-5_1_Handout_2024 》 - 15/62⻚ -
+
+## 第 16 页
+Note: object A may be locked in different modes at the
+Note: object A may be locked in different modes at the
+same time...
+same time...
+S =...l-S (A)……l-S (A)……l-U (A)……
+S
+1
+1=...l-S
+1 1
+(A) l-S
+2 2
+(A) l-U
+3 3
+(A)
+To grant a lock in mode m, mode m
+• To grant a lock in mode m, mode m
+must be compatible with all currently
+must be compatible with all currently
+held locks on object
+held locks on object
+《 week16_CC_part4-5_1_Handout_2024 》 - 16/62⻚ -
+
+## 第 17 页
+多选题 1分
+互互互动动动交交交流流流⼀⼀⼀
+以以下下哪哪⼏⼏个个事事务务是是WWeellll--ffoorrmmeedd ttrraannssaaccttiioonnss并并且且满满⾜⾜两两段段锁锁协协议议？？
+A TT==llss((AA)) llxx((BB)) rr((AA)) ww((BB)) uu((BB)) llxx((CC)) ww((CC)) uu((CC))
+B TT==llss((AA)) rr((AA)) llxx((BB)) ww((BB)) uu((BB)) llxx((CC)) ww((CC)) uu((CC)) uu((AA))
+C
+TT==llss((AA)) rr((AA)) uu((AA)) llss((BB)) ww((BB)) uu((BB)) llxx((CC)) ww((CC)) uu((CC))
+D TT==llss((AA)) llxx((BB)) rr((AA)) ww((BB)) llxx((CC)) uu((BB)) ww((CC)) uu((CC)) uu((AA))
+提交
+《 week16_CC_part4-5_1_Handout_2024 》 - 17/62⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀
+以以下下哪哪⼏⼏个个事事务务是是WWeellll--ffoorrmmeedd ttrraannssaaccttiioonnss并并且且满满⾜⾜两两段段锁锁协协议议？？
+A TT==llss((AA)) llxx((BB)) rr((AA)) ww((BB)) uu((BB)) llxx((CC)) ww((CC)) uu((CC))
+B TT==llss((AA)) rr((AA)) llxx((BB)) ww((BB)) uu((BB)) llxx((CC)) ww((CC)) uu((CC)) uu((AA))
+C
+TT==llss((AA)) rr((AA)) uu((AA)) llss((BB)) ww((BB)) uu((BB)) llxx((CC)) ww((CC)) uu((CC))
+D TT==llss((AA)) llxx((BB)) rr((AA)) ww((BB)) llxx((CC)) uu((BB)) ww((CC)) uu((CC)) uu((AA))
+提交 |  |
+
+## 第 18 页
+多选题 1分
+互互互动动动交交交流流流⼆⼆⼆———不不不定定定项项项选选选择择择题题题
+以以下下哪哪⼏⼏个个调调度度满满⾜⾜合合法法调调度度((LLeeggaall sscchheedduulleerr))的的规规则则？？
+A
+S = ls (A) r (A) ls (B) r (B) u (A) ls (B) r (B) u (B) ls (B) r (B) u (B) u
+S = ls (A) r (A) ls (B) r (B) u (A) ls (B) r (B) u (B) ls (B) r (B) u (B) u
+1 1 1 1 1 2 2 2 3 3 1
+1 1 1 1 1 2 2 2 3 3 1
+B
+S = ls (A) r (A) lx (B) w (B) ls (B) u (B) u (A) r (B) u (B) ls (B) r (B)
+S = ls (A) r (A) lx (B) w (B) ls (B) u (B) u (A) r (B) u (B) ls (B) r (B)
+1 1 1 1 2 1 1 2 2 3 3
+1 1 1 1 2 1 1 2 2 3 3
+C
+S = ls (A) r (A) ls (B) r (B) u (A) lx (B) w (B) u (B) ls (B) r (B) u (B)
+S = ls (A) r (A) ls (B) r (B) u (A) lx (B) w (B) u (B) ls (B) r (B) u (B)
+1 1 1 1 1 2 2 2 3 3 1
+1 1 1 1 1 2 2 2 3 3 1
+提交
+《 week16_CC_part4-5_1_Handout_2024 》 - 18/62⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆———不不不定定定项项项选选选择择择题题题
+以以下下哪哪⼏⼏个个调调度度满满⾜⾜合合法法调调度度((LLeeggaall sscchheedduulleerr))的的规规则则？？
+A
+S = ls (A) r (A) ls (B) r (B) u (A) ls (B) r (B) u (B) ls (B) r (B) u (B)
+S = ls (A) r (A) ls (B) r (B) u (A) ls (B) r (B) u (B) ls (B) r (B) u (B)
+1 1 1 1 1 2 2 2 3 3 1
+1 1 1 1 1 2 2 2 3 3 1
+B
+S = ls (A) r (A) lx (B) w (B) ls (B) u (B) u (A) r (B) u (B) ls (B) r (B)
+S = ls (A) r (A) lx (B) w (B) ls (B) u (B) u (A) r (B) u (B) ls (B) r (B)
+1 1 1 1 2 1 1 2 2 3 3
+1 1 1 1 2 1 1 2 2 3 3
+C
+S = ls (A) r (A) ls (B) r (B) u (A) lx (B) w (B) u (B) ls (B) r (B) u (B)
+S = ls (A) r (A) ls (B) r (B) u (A) lx (B) w (B) u (B) ls (B) r (B) u (B)
+1 1 1 1 1 2 2 2 3 3 1
+1 1 1 1 1 2 2 2 3 3 1
+提交 |  |
+
+### 表格 2
+
+| (A)
+(A) | ls
+ls |
+|---|---|
+
+### 表格 3
+
+| (B)
+(B) | ls
+ls |
+|---|---|
+
+### 表格 4
+
+| (B)
+(B) | u
+u |
+|---|---|
+
+### 表格 5
+
+| (B)
+(B) |  | u
+u |
+|---|---|---|
+
+### 表格 6
+
+| ls
+ls |  | (A) r
+(A) r |  | (A) lx
+(A) lx |  | (B) w
+(B) w |  | (B)
+(B) | ls
+ls |  | (B)
+(B) | u
+u |  | (B) u
+(B) u |  | (A)
+(A) | r
+r |  |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  | 1
+1 |  | 1
+1 |  | 1
+1 |  | 1
+1 |  |  | 2
+2 |  |  | 1
+1 |  | 1
+1 |  |  | 2
+2 |
+
+### 表格 7
+
+| ls
+ls |  | (B) r
+(B) r |  | (B)
+(B) |  |
+|---|---|---|---|---|---|
+|  | 3
+3 |  | 3
+3 |  |  |
+
+### 表格 8
+
+| (A)
+(A) | lx
+lx |
+|---|---|
+
+### 表格 9
+
+| (B)
+(B) | ls
+ls |
+|---|---|
+
+### 表格 10
+
+| (B)
+(B) | u
+u |
+|---|---|
+
+### 表格 11
+
+| (B)
+(B) |  |
+|---|---|
+
+## 第 19 页
+HHooww ddooeess lloocckkiinngg wwoorrkk iinn pprraaccttiiccee??
+HHooww ddooeess lloocckkiinngg wwoorrkk iinn pprraaccttiiccee??
+Every system is different
+• Every system is different
+(E.g., may not even provide
+(E.g., may not even provide
+CONFLICT-SERIALIZABLE schedules)
+CONFLICT-SERIALIZABLE schedules)
+Here is one (simplified) way ...
+• Here is one (simplified) way ...
+《 week16_CC_part4-5_1_Handout_2024 》 - 19/62⻚ -
+
+## 第 20 页
+Sample Locking System:
+Sample Locking System:
+(1) Don’’t trust transactions to
+(1) Don t trust transactions to
+request/release locks
+request/release locks
+(2) Do not release locks until transaction
+(2) Do not release locks until transaction
+commits/aborts:
+commits/aborts:
+##
+lloocckkss
+time
+time
+《 week16_CC_part4-5_1_Handout_2024 》 - 20/62⻚ -
+
+## 第 21 页
+Ti
+Ti
+Read(A),Write(B)
+Read(A),Write(B)
+Scheduler, part I
+IInnsseerrtt aapppprroopprriiaattee lloocckk
+Scheduler, part I
+rreeqquueessttss
+lock
+lock
+l(A),Read(A), l(B),Write(B)……
+table l(A),Read(A), l(B),Write(B)
+table
+Scheduler, part II
+EExxeeccuuttee oorr ddeellaayy,,
+Scheduler, part II
+bbaasseedd oonn eexxiissttiinngg lloocckkss
+Read(A),Write(B)
+Read(A),Write(B)
+DB
+DB
+《 week16_CC_part4-5_1_Handout_2024 》 - 21/62⻚ -
+
+## 第 22 页
+LLoocckk ttaabbllee Conceptually
+LLoocckk ttaabbllee CCoonncceeppttuuaallllyy
+If null, object is unlocked
+If null, object is unlocked
+A
+A
+B
+B Lock info for B
+Lock info for B
+C
+C
+Lock info for C
+Lock info for C
+《 week16_CC_part4-5_1_Handout_2024 》 - 22/62⻚ -
+
+### 表格 1
+
+| A
+A |
+|---|
+| B
+B |
+| C
+C |
+
+### 表格 2
+
+| Lock info for B
+Lock info for B |
+|---|
+| Lock info for C
+Lock info for C |
+
+## 第 23 页
+BBuutt uussee hhaasshh ttaabbllee::
+BBuutt uussee hhaasshh ttaabbllee::
+A
+A
+A
+A Lock info for A
+h Lock info for A
+h
+If object not found in hash table, it is unlocked
+If object not found in hash table, it is unlocked
+《 week16_CC_part4-5_1_Handout_2024 》 - 23/62⻚ -
+
+## 第 24 页
+LLoocckk iinnffoo ffoorr AA - example
+LLoocckk iinnffoo ffoorr AA -- eexxaammppllee
+ttrraann mmooddee wwaaiitt?? NNxxtt TT__lliinnkk
+Element: A
+Element: A S
+T1 S no
+T1 no
+Group mode: U
+Group mode: U
+Waiting: yes
+Waiting: yes
+U
+T2 U no
+List: T2 no
+List:
+X
+T T 3 3 XX y y e es s
+TToo ootthheerr
+lloocckk ttaabbllee
+eennttrriieess ooff
+ttrraannssaaccttiioonn TT33
+《 week16_CC_part4-5_1_Handout_2024 》 - 24/62⻚ -
+
+### 表格 1
+
+| LLoocckk iinnffoo ffoorr AA
+LLoocckk iinnffoo ffoorr AA | - example
+-- eexxaammppllee |
+|---|---|
+
+### 表格 2
+
+| T1
+T1 | S
+S | no
+no |
+|---|---|---|
+
+### 表格 3
+
+| T2
+T2 | U
+U | no
+no |
+|---|---|---|
+
+### 表格 4
+
+| T3
+T3 | X
+XX | yes
+yes |
+|---|---|---|
+
+## 第 25 页
+主观题 10分
+互互互动动动交交交流流流⼆⼆⼆
+Consider the following two transactions:
+Consider the following two transactions:
+T1 = R1(C) R1(A) R1(B) W1(A) W1(C);
+T1 = R1(C) R1(A) R1(B) W1(A) W1(C);
+T2 = R2(B) W2(A) R2(A) R2(C) W2(C);
+T2 = R2(B) W2(A) R2(A) R2(C) W2(C);
+（（aa))请请添添加加合合适适的的加加锁锁和和解解锁锁命命令令，，使使事事务务TT11和和
+TT22在在并并发发运运⾏⾏时时可可以以保保证证数数据据库库的的⼀⼀致致性性;;
+((bb))请请说说明明这这两两个个事事务务会会引引起起死死锁锁吗吗？？如如果果会会引引
+起起死死锁锁，，请请给给出出死死锁锁的的示示例例；；如如果果不不会会引引起起死死锁锁
+，，请请说说明明为为什什么么？？
+提交
+《 week16_CC_part4-5_1_Handout_2024 》 - 25/62⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆
+Consider the following two transactions:
+Consider the following two transactions:
+T1 = R1(C) R1(A) R1(B) W1(A) W1(C);
+T1 = R1(C) R1(A) R1(B) W1(A) W1(C);
+T2 = R2(B) W2(A) R2(A) R2(C) W2(C);
+T2 = R2(B) W2(A) R2(A) R2(C) W2(C);
+（（aa))请请添添加加合合适适的的加加锁锁和和解解锁锁命命令令，，使使事事务务TT11和和
+TT22在在并并发发运运⾏⾏时时可可以以保保证证数数据据库库的的⼀⼀致致性性;;
+((bb))请请说说明明这这两两个个事事务务会会引引起起死死锁锁吗吗？？如如果果会会引引
+起起死死锁锁，，请请给给出出死死锁锁的的示示例例；；如如果果不不会会引引起起死死锁锁
+，，请请说说明明为为什什么么？？
+提交 |  |
+
+## 第 26 页
+Week16_Course
+WWeeeekk1166__CCoouurrssee
+Database System
+DDaattaabbaassee SSyysstteemm
+Concurrency Control part4_2
+CCoonnccuurrrreennccyy CCoonnttrrooll ppaarrtt44__22
+Warning locks Protocol
+WWaarrnniinngg lloocckkss PPrroottooccooll
+《 week16_CC_part4-5_1_Handout_2024 》 - 26/62⻚ -
+
+## 第 27 页
+WWhhaatt aarree tthhee oobbjjeeccttss wwee lloocckk??
+WWhhaatt aarree tthhee oobbjjeeccttss wwee lloocckk??
+Relation A T T u u p p l l e e A A D Di is sk k
+Relation A
+T T u u p p l l e e B B b b l l o o c ck k
+A
+R Re e l l a a t t i i o o n n B B T T u u p p l l e e C C A
+D Di is sk k ? ?
+block
+block
+B
+B
+DB
+DB DB
+DB DB
+DB
+《 week16_CC_part4-5_1_Handout_2024 》 - 27/62⻚ -
+
+### 表格 1
+
+| WWhhaatt aarree tthhee oobbjjeeccttss wwee lloocckk??
+WWhhaatt aarree tthhee oobbjjeeccttss wwee lloocckk?? |
+|---|
+|  |
+
+### 表格 2
+
+| Relation A
+Relation A |
+|---|
+| Relation B
+Relation B |
+
+### 表格 3
+
+| Tuple A
+Tuple A |
+|---|
+| Tuple B
+Tuple B |
+| Tuple C
+Tuple C |
+
+### 表格 4
+
+| Disk
+Disk
+block
+block
+A
+A |
+|---|
+| Disk
+Disk
+block
+block
+B
+B |
+
+## 第 28 页
+Locking works in any case, but should
+• Locking works in any case, but should
+we choose small or large objects?
+we choose small or large objects?
+If we lock large objects (e.g., Relations)
+• If we lock large objects (e.g., Relations)
+– Need few locks
+Need few locks
+– Get low concurrency
+Get low concurrency
+• I If f w w e e l l o o c c k k s s m ma a l l l l o o b b j j e e c c t t s s ( ( e e . . g g . . , , t t u u p p l l e e s s , , f f i i e e l l d d s s ) )
+– Need more locks (=> overhead higher)
+Need more locks (=> overhead higher)
+– Get more concurrency
+Get more concurrency
+《 week16_CC_part4-5_1_Handout_2024 》 - 28/62⻚ -
+
+## 第 29 页
+Warning Protocol
+WWaarrnniinngg PPrroottooccooll
+Hierarchically nesting elements (e.g.
+• Hierarchically nesting elements (e.g.
+relation/block/tuple) can be locked with
+relation/block/tuple) can be locked with
+intention locks IS and IX
+intention locks IS and IX
+Idea
+• Idea
+– ssttaarrtt lloocckkiinngg aatt tthhee rroooott ((rreellaattiioonn)) lleevveell
+– ttoo ppllaaccee aann SS oorr XX lloocckk oonn aa ssuubbeelleemmeenntt,, ffiirrsstt ppllaaccee
+aa ccoorrrreessppoonnddiinngg iinntteennttiioonn lloocckk IISS oorr IIXX tthhee eelleemmeenntt
+iittsseellff
+• Warns others: "I'll be reading/writing some
+Warns others: "I'll be reading/writing some
+subelement of this element"
+subelement of this element"
+《 week16_CC_part4-5_1_Handout_2024 》 - 29/62⻚ -
+
+## 第 30 页
+EExxaammppllee (T reads t , T reads R1)
+EExxaammppllee ((TT rreeaaddss tt ,, TT rreeaaddss RR11))
+1 2 2
+11 22 22
+CCoommpp RReeqquueessttoorr
+IS IX S X
+IS IX S X
+, T (S)
+, T 22(S)
+As before
+As before
+I I S S T T T F
+R1 T T T F
+R1
+HHoollddeerr I I X X
+S
+t t 1 1 t t 4 S T T F F
+t t 4
+t t
+2 3
+2 3 X
+X F F
+F F
+《 week16_CC_part4-5_1_Handout_2024 》 - 30/62⻚ -
+
+### 表格 1
+
+| EExxaammppllee
+EExxaammppllee | (T
+((TT |  |  |
+|---|---|---|---|
+|  |  |  | 1
+11 |
+
+### 表格 2
+
+| reads t
+rreeaaddss tt |  |
+|---|---|
+|  |  |
+
+### 表格 3
+
+| , T
+,, TT |  |  | reads R1)
+rreeaaddss RR11)) |
+|---|---|---|---|
+| , |  | 2
+22 |  |
+
+### 表格 4
+
+| T
+T | T
+T | T
+T | F
+F |
+|---|---|---|---|
+
+### 表格 5
+
+| T
+T | F
+F |
+|---|---|
+| F
+F | F
+F |
+
+## 第 31 页
+EExxaammppllee (T writes t , T writes to t )
+EExxaammppllee ((TT wwrriitteess tt ,, TT wwrriitteess ttoo tt ))
+1 2 2 4
+11 22 22 44
+CCoommpp RReeqquueessttoorr
+IS IX S X
+IS IX S X
+T T 11( ( I I X X) ) , , T T 22( ( I I X X) )
+As before
+As before
+R R 1 1 I I S S T T T T T T F F
+HHoollddeerr I I X X T T F F
+T T F F
+t S
+t 1 1 t t 4 S T T F F
+t t 4
+t t
+2 3
+2 3
+X
+X F F
+F F
+T (X)
+T 11(X)
+《 week16_CC_part4-5_1_Handout_2024 》 - 31/62⻚ -
+
+### 表格 1
+
+| EExxaammppllee
+EExxaammppllee | (T
+((TT |  |  |
+|---|---|---|---|
+|  |  |  | 1
+11 |
+
+### 表格 2
+
+| writes t
+wwrriitteess tt |  |
+|---|---|
+|  |  |
+
+### 表格 3
+
+| , T
+,, TT |  |  |
+|---|---|---|
+| , |  | 2
+22 |
+
+### 表格 4
+
+| writes to t
+wwrriitteess ttoo tt |  |
+|---|---|
+|  |  |
+
+### 表格 5
+
+| )
+)) |
+|---|
+| ) |
+
+### 表格 6
+
+| T
+T | T
+T | T
+T | F
+F |
+|---|---|---|---|
+| T
+T | T
+T | F
+F | F
+F |
+|  |  | T
+T | F
+F |
+|  |  | F
+F | F
+F |
+
+## 第 32 页
+CCoommppaattiibbiilliittyy ooff mmuullttiippllee ggrraannuullaarriittyy lloocckkss
+CCoommppaattiibbiilliittyy ooff mmuullttiippllee ggrraannuullaarriittyy lloocckkss
+Comp Requestor
+Comp Requestor
+IS IX S X
+IS IX S X
+IS
+IS
+T T T F
+T T T F
+Holder IX
+Holder IX
+T T F F
+T T F F
+S
+S
+T F T F
+T F T F
+X
+X
+F F F F
+F F F F
+《 week16_CC_part4-5_1_Handout_2024 》 - 32/62⻚ -
+
+### 表格 1
+
+| T
+T | T
+T | T
+T | F
+F |
+|---|---|---|---|
+| T
+T | T
+T | F
+F | F
+F |
+| T
+T | F
+F | T
+T | F
+F |
+| F
+F | F
+F | F
+F | F
+F |
+
+## 第 33 页
+SQL Server 完完整整的的锁锁兼兼容容性性矩矩阵阵
+SQL Server
+《 week16_CC_part4-5_1_Handout_2024 》 - 33/62⻚ -
+
+## 第 34 页
+RRuulleess
+RRuulleess
+(1) Follow multiple granularity comp function
+(1) Follow multiple granularity comp function
+(2) Lock root of tree first, any mode
+(2) Lock root of tree first, any mode
+(3) Node Q can be locked by Ti in S or IS only if parent(Q) can be
+(3) Node Q can be locked by Ti in S or IS only if parent(Q) can be
+locked by Ti in IX or IS
+locked by Ti in IX or IS
+(4) Node Q can be locked by Ti in X,IX only if parent(Q) locked by Ti
+(4) Node Q can be locked by Ti in X,IX only if parent(Q) locked by Ti
+in IX
+in IX
+(5) Ti is two-phase
+(5) Ti is two-phase
+(6) Ti can unlock node Q only if none of Q’’schildren are locked by Ti
+(6) Ti can unlock node Q only if none of Q schildren are locked by Ti
+《 week16_CC_part4-5_1_Handout_2024 》 - 34/62⻚ -
+
+## 第 35 页
+EExxeerrcciissee::
+EExxeerrcciissee::
+Can T write element f ? What locks will T get?
+• Can T2 write element f2.2? What locks will T2 get?
+2 2.2 2
+T (IX)
+T 11(IX)
+R1
+R1
+t
+t
+1
+1
+T T 11( ( I I X X) ) t t 2 2 t t t 4 4
+t
+3
+3
+T T 11( ( X X) ) f f 2 2 . . 1 1 f f 2 2 . . 2 2 f f 3 3 . . 1 1 f f 3 3 . . 2 2
+《 week16_CC_part4-5_1_Handout_2024 》 - 35/62⻚ -
+
+## 第 36 页
+Phantom tuples
+PPhhaannttoomm ttuupplleess
+Example: relation R (E#,name,……)
+Example: relation R (E#,name, )
+constraint: E# is key
+constraint: E# is key
+use tuple locking
+use tuple locking
+R E# Name FInit …….
+R E# Name FInit .
+t1 55 Bush G
+t1 55 Bush G
+t2 75 Clinton W
+t2 75 Clinton W
+《 week16_CC_part4-5_1_Handout_2024 》 - 36/62⻚ -
+
+## 第 37 页
+T : Insert <99,Gore,A, ………> into R
+TT1:: IInnsseerrtt <<9999,,GGoorree,,AA,, >> iinnttoo RR
+11
+T : Insert <99,Bush,G,………> into R
+TT2:: IInnsseerrtt <<9999,,BBuusshh,,GG,, >> iinnttoo RR
+22
+T T 1 T T 2
+1 2
+l-S (t ) l-S (t )
+l-S1(t1) l-S2(t1)
+1 1 2 1
+l-S (t ) l-S (t )
+l-S1(t2) l-S2(t2)
+1 2 2 2
+Check Constraint Check Constraint
+Check Constraint Check Constraint
+Insert [99,Gore,A,..]
+Insert [99,Gore,A,..]
+Insert [99,Bush,G,..]
+Insert [99,Bush,G,..]
+《 week16_CC_part4-5_1_Handout_2024 》 - 37/62⻚ -
+
+### 表格 1
+
+| T
+TT |  |  | : Insert <99,Gore,A,
+:: IInnsseerrtt <<9999,,GGoorree,,AA,, |
+|---|---|---|---|
+|  |  | 1
+11 |  |
+
+### 表格 2
+
+|  | > into R
+>> iinnttoo RR |
+|---|---|
+|  |  |
+
+### 表格 3
+
+| T
+TT |  |  |
+|---|---|---|
+|  |  | 2
+22 |
+
+### 表格 4
+
+|  | > into R
+>> iinnttoo RR |
+|---|---|
+|  |  |
+
+## 第 38 页
+DDeelleettiioonnss aanndd PPhhaannttoomm ttuupplleess
+DDeelleettiioonnss aanndd PPhhaannttoomm ttuupplleess
+Get an exclusive lock on A Use multiple granularity tree
+• Get an exclusive lock on A •• UUssee mmuullttiippllee ggrraannuullaarriittyy ttrreeee
+b b e e f f o o r r e e d d e e l l e e t t i i n n g g A A •• B B Be e ef f fo o or r re e e i i in n ns s se e er r rt t t o o of f f n n no o od d de e e Q Q Q, , ,
+lock parent(Q) in X mode
+lloocckk ppaarreenntt((QQ)) iinn XX mmooddee
+Insertions more problematic:
+• Insertions more problematic:
+– possible to lock only existing elements
+possible to lock only existing elements
+• P P h h a a n n t t o o m m t t u u p p l l e e s s : : R R 1 1
+– tuples that should have been locked,
+tuples that should have been locked,
+but did not exist when the locks were t
+but did not exist when the locks were t
+1
+1
+t t
+taken t t
+taken 2 3
+2 3
+《 week16_CC_part4-5_1_Handout_2024 》 - 38/62⻚ -
+
+### 表格 1
+
+| Use multiple granularity tree
+UUssee mmuullttiippllee ggrraannuullaarriittyy ttrreeee |
+|---|
+| Before insert of node Q,
+BBeeffoorree iinnsseerrtt ooff nnooddee QQ,, |
+
+## 第 39 页
+Summary-more lock
+SSuummmmaarryy--mmoorree lloocckk
+• 了了解解锁锁的的多多种种类类型型，，重重点点掌掌握握共共享享锁锁和和排排它它锁锁，，可可以以在在⼀⼀
+个个事事务务中中添添加加这这些些锁锁的的动动作作，，使使其其满满⾜⾜规规则则1和和规规则则3
+1 3
+• 掌掌握握带带有有读读锁锁和和写写锁锁的的事事务务如如何何⽣⽣成成合合法法的的可可串串⾏⾏化化调调度度
+• 了了解解DBMS系系统统是是如如何何实实现现两两段段锁锁协协议议的的
+DBMS
+• 掌掌握握意意向向锁锁的的基基本本原原理理
+《 week16_CC_part4-5_1_Handout_2024 》 - 39/62⻚ -
+
+## 第 40 页
+多选题 1分
+互互互动动动交交交流流流三三三———不不不定定定项项项选选选择择择题题题
+如如果果数数据据库库元元素素的的层层次次关关系系和和持持有有锁锁的的情情况况如如图图所所示示，，
+TT 事事务务要要写写ff 元元素素，，能能否否成成功功？？
+22 22..22
+T (IX)
+A B
+T 11(IX)
+YYEESS NNOO R1
+R1
+TT 事事务务要要写写ff 元元素素，，应应该该申申请请哪哪些些锁锁？？
+22 22..22
+C RR11的的 IIXX锁锁 t t 1 1 T T 11( ( X X) ) t t 2 2 t t t 4 4
+t
+3
+3
+D
+tt 的的 IIXX锁锁
+22
+E tt 22 的的 XX锁锁 f f 2 2 . . 1 1 f f 2 2 . . 2 2 f f 3 3 . . 1 1 f f 3 3 . . 2 2
+F
+FF 的的XX锁锁
+22..22 提交
+《 week16_CC_part4-5_1_Handout_2024 》 - 40/62⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流三三三———不不不定定定项项项选选选择择择题题题
+如如果果数数据据库库元元素素的的层层次次关关系系和和持持有有锁锁的的情情况况如如图图所所示示，，
+TT 事事务务要要写写ff 元元素素，，能能否否成成功功？？
+22 22..22
+T (IX)
+T 11(IX)
+A B
+YYEESS NNOO R1
+R1
+TT 事事务务要要写写ff 元元素素，，应应该该申申请请哪哪些些锁锁？？
+22 22..22
+C RR11的的 IIXX锁锁 t t 1 1 T T 11( ( X X) ) t t 2 2 t t t 4 4
+t
+3
+3
+D
+tt 的的 IIXX锁锁
+22
+E tt 22 的的 XX锁锁 f f 2 2 . . 1 1 f f 2 2 . . 2 2 f f 3 3 . . 1 1 f f 3 3 . . 2 2
+F
+FF 的的XX锁锁
+22..22 提交 |  |
+
+## 第 41 页
+多选题 1分
+互互互动动动交交交流流流四四四———不不不定定定项项项选选选择择择题题题
+如如果果数数据据库库元元素素的的层层次次关关系系和和持持有有锁锁的的情情况况如如图图所所示示，，
+TT 事事务务要要写写ff 元元素素，，能能否否成成功功？？
+22 33..22
+T (IX)
+A B
+T 11(IX)
+YYEESS NNOO R1
+R1
+TT 事事务务要要写写ff 元元素素，，应应该该申申请请哪哪些些锁锁？？
+22 33..22
+C RR11的的 IIXX 锁锁 t t 1 1 T T 11( ( X X) ) t t 2 2 t t t 4 4
+t
+3
+3
+D
+tt 的的 IIXX 锁锁
+33
+E FF 33..22 的的 IIXX 锁锁 f f 2 2 . . 1 1 f f 2 2 . . 2 2 f f 3 3 . . 1 1 f f 3 3 . . 2 2
+F
+FF 的的 XX 锁锁
+33..22 提交
+《 week16_CC_part4-5_1_Handout_2024 》 - 41/62⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流四四四———不不不定定定项项项选选选择择择题题题
+如如果果数数据据库库元元素素的的层层次次关关系系和和持持有有锁锁的的情情况况如如图图所所示示，，
+TT 事事务务要要写写ff 元元素素，，能能否否成成功功？？
+22 33..22
+T (IX)
+T 11(IX)
+A B
+YYEESS NNOO R1
+R1
+TT 事事务务要要写写ff 元元素素，，应应该该申申请请哪哪些些锁锁？？
+22 33..22
+C RR11的的 IIXX 锁锁 t t 1 1 T T 11( ( X X) ) t t 2 2 t t t 4 4
+t
+3
+3
+D
+tt 的的 IIXX 锁锁
+33
+E FF 33..22 的的 IIXX 锁锁 f f 2 2 . . 1 1 f f 2 2 . . 2 2 f f 3 3 . . 1 1 f f 3 3 . . 2 2
+F
+FF 的的 XX 锁锁
+33..22 提交 |  |
+
+## 第 42 页
+多选题 1分
+互互互动动动交交交流流流五五五———不不不定定定项项项选选选择择择题题题
+如如果果数数据据库库元元素素的的层层次次关关系系和和持持有有锁锁的的情情况况
+如如右右图图所所示示，，TT 事事务务插插⼊⼊TT 元元组组，，能能否否成成功功？？
+22 55
+T (IX)
+A B
+T 11(IX)
+YYEESS NNOO R1
+R1
+TT 22 事事务务应应该该对对RR11申申请请什什么么锁锁？？ t t 1 1 T T 11( ( X X) ) t t 2 2 t t t t 4 4
+3
+3
+C
+RR11的的 IIXX 锁锁
+D RR11的的 XX 锁锁 f f 2 2 . . 1 1 f f 2 2 . . 2 2 f f 3 3 . . 1 1 f f 3 3 . . 2 2
+提交
+《 week16_CC_part4-5_1_Handout_2024 》 - 42/62⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流五五五———不不不定定定项项项选选选择择择题题题
+如如果果数数据据库库元元素素的的层层次次关关系系和和持持有有锁锁的的情情况况
+如如右右图图所所示示，，TT 事事务务插插⼊⼊TT 元元组组，，能能否否成成功功？？
+22 55
+T (IX)
+T 11(IX)
+A B
+YYEESS NNOO R1
+R1
+TT 22 事事务务应应该该对对RR11申申请请什什么么锁锁？？ t t 1 1 T T 11( ( X X) ) t t 2 2 t t t t 4 4
+3
+3
+C
+RR11的的 IIXX 锁锁
+D RR11的的 XX 锁锁 f f 2 2 . . 1 1 f f 2 2 . . 2 2 f f 3 3 . . 1 1 f f 3 3 . . 2 2
+提交 |  |
+
+## 第 43 页
+课课课程程程实实实践践践
+《 week16_CC_part4-5_1_Handout_2024 》 - 43/62⻚ -
+
+## 第 44 页
+Week16_Course
+WWeeeekk1166__CCoouurrssee
+Database System
+DDaattaabbaassee SSyysstteemm
+Concurrency Control part5-1
+CCoonnccuurrrreennccyy CCoonnttrrooll ppaarrtt55--11
+Timestamp and Validation
+TTiimmeessttaammpp aanndd VVaalliiddaattiioonn
+《 week16_CC_part4-5_1_Handout_2024 》 - 44/62⻚ -
+
+## 第 45 页
+Concurrency Control
+CCoonnccuurrrreennccyy CCoonnttrrooll
+SScchheedduullee
+•
+•
+CCoonnflfliicctt SSeerriiaalliizzaabbllee SSchedule
+chedule
+•
+Two phase locking
+Two phase locking
+•
+Warning Protocol
+Warning Protocol
+•
+Timestamp and Validation
+Timestamp and Validation
+《 week16_CC_part4-5_1_Handout_2024 》 - 45/62⻚ -
+
+## 第 46 页
+防防防⽌⽌⽌出出出现现现不不不可可可串串串⾏⾏⾏化化化的的的主主主要要要技技技术术术
+P Pe es s s s i i m m i i s s t t i i c c s s t t r r a a t t e e g g y y : : L L O O C C K K O O p p t t i i m m i i s s t t i i c c s s t t r r a a t t e e g g y y
+P Pr re e v v e e n n t t o oc c c c u u r rr r e e n n c c e e o o f f c c y y c c l l e e s s i i n n P P ( ( S S ) ) R R u u n n s s y y s s t t e e m m , , r r e e c c o o r r d d i i n n g g P P ( ( S S ) ) ; ;
+check P(S) for cycles,
+check P(S) for cycles,
+T1 T2 …….. Tn
+T1 T2 .. Tn
+T1 T2 …….. Tn
+T1 T2 .. Tn
+Scheduler
+Scheduler
+任任意意交交叉叉顺顺序序
+DB 记记录录PP((SS))
+DB
+可可串串⾏⾏化化顺顺序序
+DB
+DB
+CChheecckk PP((SS))环环
+《 week16_CC_part4-5_1_Handout_2024 》 - 46/62⻚ -
+
+## 第 47 页
+保保保证证证事事事务务务可可可串串串⾏⾏⾏化化化的的的其其其他他他⽅⽅⽅法法法
+时时间间戳戳
+T1 T2 …….. Tn
+T1 T2 .. Tn
+任任意意交交叉叉顺顺序序
+DB 记记录录PP((SS))
+DB 有有效效性性确确认认
+CChheecckk PP((SS))环环
+《 week16_CC_part4-5_1_Handout_2024 》 - 47/62⻚ -
+
+## 第 48 页
+保保保证证证事事事务务务可可可串串串⾏⾏⾏化化化的的的其其其他他他⽅⽅⽅法法法
+时时间间戳戳
+•
+– 每每个个事事务务分分配配⼀⼀个个““时时间间戳戳””
+– 记记录录最最后后读读和和写写每每个个数数据据库库元元素素的的事事务务时时间间戳戳
+– ⽐⽐较较上上述述值值以以保保证证按按照照事事务务的的时时间间戳戳排排序序的的串串⾏⾏调调度度
+•
+有有效效性性确确认认
+– 当当事事务务将将要要提提交交时时，，检检查查事事务务的的时时间间戳戳和和数数据据库库元元素素
+– 按按照照有有效效性性确确认认时时间间对对事事务务进进⾏⾏排排序序的的串串⾏⾏调调度度
+中中⽌⽌并并重重启启试试图图参参与与⾮⾮可可串串⾏⾏化化⾏⾏为为的的事事务务
+《 week16_CC_part4-5_1_Handout_2024 》 - 48/62⻚ -
+
+## 第 49 页
+时时时间间间戳戳戳
+调调度度器器赋赋给给每每个个事事务务TT⼀⼀个个唯唯⼀⼀的的数数值值TTSS((TT))
+•
+每每个个数数据据库库元元素素XX上上有有两两个个时时间间戳戳和和⼀⼀个个附附加加位位
+•
+– RRTT((XX)) 读读XX的的事事务务中中最最⾼⾼的的时时间间戳戳
+– WWTT((XX)) 写写XX的的事事务务中中最最⾼⾼的的时时间间戳戳
+– CC((XX)) XX的的提提交交位位，，该该位位为为真真当当且且仅仅当当最最近近写写XX的的事事务务已已经经提提交交
+物物理理上上不不可可实实现现的的⾏⾏为为：：
+UU读读XX
+UU写写XX TT写写 XX
+rrr (((XXX)))请请请求求求 TT读读 XX
+TTT
+如如如果果果 www (((XXX)))请请请求求求
+TTT
+TTTSSS(((TTT)))<<<WWWTTT(((XXX))),,,此此此
+如如如果果果TTTSSS(((TTT)))<<<RRRTTT(((XXX))),,,
+读读读是是是物物物理理理上上上不不不可可可 TTT必必必须须须回回回滚滚滚
+实实实现现现的的的,,,回回回滚滚滚TTT。。。
+TT开开始始 UU开开始始
+TT开开始始 UU开开始始
+事事务务TT试试图图做做过过晚晚的的写写
+事事务务TT试试图图做做过过晚晚的的读读
+《 week16_CC_part4-5_1_Handout_2024 》 - 49/62⻚ -
+
+### 表格 1
+
+|  |  | (((XXX)))请请请求求求 |
+|---|---|---|
+| rrr
+TTT |  |  |
+|  | TTT |  |
+| 如如如果果果 |  |  |
+| TTTSSS(((TTT)))<<<WWWTTT(((XXX))),,,此此此 |  |  |
+| 读读读是是是物物物理理理上上上不不不可可可 |  |  |
+| 实实实现现现的的的,,,回回回滚滚滚TTT。。。 |  |  |
+
+### 表格 2
+
+|  |  | (((XXX)))请请请求求求 |
+|---|---|---|
+| www | TTT | ((( |
+| 如如如果果果TTTSSS(((TTT)))<<<RRRTTT(((XXX))),,, |  |  |
+| TTT必必必须须须回回回滚滚滚 |  |  |
+
+## 第 50 页
+脏脏脏数数数据据据问问问题题题
+UU写写XX UU写写XX
+TT读读XX TT读读XX TT写写XX
+UU开开始始 TT开开始始 UU终终⽌⽌ TT开开始始 UU开开始始 TT提提交交 UU终终⽌⽌
+CC
+C
+(((XX
+X
+))) 为为为假假假
+rrr (((XXX)))请请请求求求
+TTT
+aa.. 如如如果果果TTTSSS(((TTT)))>>>===WWWTTT(((XXX))),,,此此此读读读是是是物物物理理理上上上可可可实实实现现现的的的
+11.. 如如如果果果CCC(((XXX)))为为为真真真，，，同同同意意意请请请求求求。。。如如如果果果
+TTTSSS(((TTT)))>>>RRRTTT(((XXX)))，，，置置置RRRTTT(((XXX))):::===TTTSSS(((TTT)))
+22.. 如如如果果果CCC(((XXX)))为为为假假假，，，推推推迟迟迟TTT直直直到到到CCC(((XXX)))为为为真真真或或或
+写写写XXX的的的事事事务务务终终终⽌⽌⽌
+《 week16_CC_part4-5_1_Handout_2024 》 - 50/62⻚ -
+
+### 表格 1
+
+| CC (((XX ))
+C X | ) | 为为为假假假 |
+|---|---|---|
+
+### 表格 2
+
+|  |  | (((XXX)))请请请求求求 |
+|---|---|---|
+| rr | r
+TTT | ((( |
+
+### 表格 3
+
+| aa.. | 如如如果果果TTTSSS(((TTT)))>>>===WWWTTT(((XXX))),,,此此此读读读是是是物物物理理理上上上可可可实实实现现现的的的 |
+|---|---|
+
+### 表格 4
+
+| 11.. | 如如如果果果CCC(((XXX)))为为为真真真，，，同同同意意意请请请求求求。。。如如如果果果 |
+|---|---|
+|  | TTTSSS(((TTT)))>>>RRRTTT(((XXX)))，，，置置置RRRTTT(((XXX))):::===TTTSSS(((TTT))) |
+| 22.. | 如如如果果果CCC(((XXX)))为为为假假假，，，推推推迟迟迟TTT直直直到到到CCC(((XXX)))为为为真真真或或或 |
+|  | 写写写XXX的的的事事事务务务终终终⽌⽌⽌ |
+
+## 第 51 页
+基基基于于于时时时间间间戳戳戳调调调度度度的的的规规规则则则
+rrrTTT(((XXX)))请请请求求求
+aa.. 如如如果果果TTTSSS(((TTT)))>>>===WWWTTT(((XXX))),,,此此此读读读是是是物物物理理理上上上可可可实实实现现现的的的
+11.. 如如如果果果CCC(((XXX)))为为为真真真，，，同同同意意意请请请求求求。。。如如如果果果TTTSSS(((TTT)))>>>RRRTTT(((XXX)))，，，
+置置置RRRTTT(((XXX))):::===TTTSSS(((TTT)))
+1. rr
+TT
+((XX))请请求求 22.. 如如如果果果CCC(((XXX)))为为为假假假，，，推推推迟迟迟TTT直直直到到到CCC(((XXX)))为为为真真真或或或写写写XXX的的的事事事
+a. 如如果果TTSS((TT))>>==WWTT((XX)),,此此读读是是物物理理上上可可实实现现的的
+务务务终终终⽌⽌⽌
+1. 如如果果CC((XX))为为真真，，同同意意请请求求。。如如果果TTSS((TT))>>RRTT((XX))，，置置RRTT((XX))::==TTSS((TT))
+2. 如如果果CC((XX))为为假假，，推推迟迟TT直直到到CC((XX))为为真真或或写写XX的的事事务务终终⽌⽌
+a. 如如果果TTSS((TT))<<WWTT((XX)),,此此读读是是物物理理上上不不可可实实现现的的。。回回滚滚TT。。
+RRR (((XXX)))请请请求求求
+1. ww ((XX))请请求求 TTT
+TT 如如如果果果TTTSSS(((TTT)))<<<WWWTTT(((XXX))),,,此此此
+a. 如如果果TTSS((TT))>>==RRTT((XX))并并且且TTSS((TT))>>==WWTT((XX)),,物物理理上上可可实实现现,,必必须须执执⾏⾏ 读读读是是是物物物理理理上上上不不不可可可实实实现现现
+的的的,,,回回回滚滚滚TTT。。。
+为为XX写写⼊⼊新新值值；；置置WWTT((XX))::==TTSS((TT))并并且且置置CC((XX))::==ffaallssee
+b. 如如果果TTSS((TT))>>==RRTT((XX))但但是是TTSS((TT))<<WWTT((XX)),,物物理理上上可可实实现现…………
+c. 如如果果TTSS((TT))<<RRTT((XX)),, TT必必须须回回滚滚
+1. 提提交交TT请请求求………… CC((XX))::==ttrruuee
+www
+TTT
+(((XXX)))请请请求求求
+如如如果果果TTTSSS(((TTT)))<<<RRRTTT(((XXX))),,,
+2. 终终⽌⽌TT请请求求…………
+TTT必必必须须须回回回滚滚滚
+《 week16_CC_part4-5_1_Handout_2024 》 - 51/62⻚ -
+
+### 表格 1
+
+| rrrTTT(((XXX)))请请请求求求 |  |  |  |
+|---|---|---|---|
+|  | aa.. | 如如如果果果TTTSSS(((TTT)))>>>===WWWTTT(((XXX))),,,此此此读读读是是是物物物理理理上上上可可可实实实现现现的的的 |  |
+|  |  | 11.. | 如如如果果果CCC(((XXX)))为为为真真真，，，同同同意意意请请请求求求。。。如如如果果果TTTSSS(((TTT)))>>>RRRTTT(((XXX)))，，， |
+|  |  |  | 置置置RRRTTT(((XXX))):::===TTTSSS(((TTT))) |
+|  |  | 22.. | 如如如果果果CCC(((XXX)))为为为假假假，，，推推推迟迟迟TTT直直直到到到CCC(((XXX)))为为为真真真或或或写写写XXX的的的事事事 |
+|  |  |  | 务务务终终终⽌⽌⽌ |
+
+### 表格 2
+
+| RRR
+TTT |  | (((XXX)))请请请求求求 |
+|---|---|---|
+|  | TTT | ( |
+| 如如如果果果TTTSSS(((TTT)))<<<WWWTTT(((XXX))),,,此此此 |  |  |
+|  |  |  |
+| 读读读是是是物物物理理理上上上不不不可可可实实实现现现 |  |  |
+| 的的的,,,回回回滚滚滚TTT。。。 |  |  |
+
+### 表格 3
+
+|  | (((XXX)))请请请求求求
+TTT |
+|---|---|
+| www | (((
+TTT |
+| 如如如果果果TTTSSS(((TTT)))<<<RRRTTT(((XXX))),,, |  |
+| TTT必必必须须须回回回滚滚滚 |  |
+
+## 第 52 页
+时时时间间间戳戳戳示示示例例例
+《 week16_CC_part4-5_1_Handout_2024 》 - 52/62⻚ -
+
+## 第 53 页
+多多多版版版本本本时时时间间间戳戳戳
+《 week16_CC_part4-5_1_Handout_2024 》 - 53/62⻚ -
+
+## 第 54 页
+时时时间间间戳戳戳与与与封封封锁锁锁
+封封锁锁在在事事务务等等待待锁锁时时会会频频繁繁地地推推迟迟事事务务
+•
+如如果果并并发发事事务务频频繁繁读读写写公公共共元元素素，，回回滚滚会会很很频频繁繁
+•
+《 week16_CC_part4-5_1_Handout_2024 》 - 54/62⻚ -
+
+## 第 55 页
+Concurrency Control
+CCoonnccuurrrreennccyy CCoonnttrrooll
+SScchheedduullee
+• WWhhyy && WWhhaatt
+•
+WWeeeekk 1155 CCoonnflfliicctt SSeerriiaalliizzaabbllee SSchedule
+chedule
+•
+Two phase locking
+Two phase locking
+HHooww ttoo
+•
+Warning Protocol
+Warning Protocol rreeaalliizzee
+WWeeeekk 1166--1177
+•
+Timestamp and Validation
+Timestamp and Validation
+《 week16_CC_part4-5_1_Handout_2024 》 - 55/62⻚ -
+
+## 第 56 页
+WWWhhhyyy dddaaatttaaabbbaaassseee sssyyysssttteeemmm nnneeeeeedddsss cccooonnncccuuurrrrrreeennncccyyy cccooonnntttrrrooolll???
+Constraint: A=B
+Constraint: A=B
+TT11 TT22 …… TTnn
+ccoonnccuurrrreennccyy ccoonnttrrooll
+DB
+DB
+((ccoonnssiisstteennccyy
+ccoonnssttrraaiinnttss))
+DB
+DB
+《 week16_CC_part4-5_1_Handout_2024 》 - 56/62⻚ -
+
+## 第 57 页
+WWWhhhaaattt iiisss ttthhheee cccooorrreee ttteeeccchhhnnniiiqqquuueee ooofff cccooonnncccuuurrrrrreeennncccyyy cccooonnntttrrrooolll???
+cccooorrreee ttteeeccchhhnnniiiqqquuueee
+S S c c h h e ed d u u l l e e = =? ? S S e e r r i i a a l l S S c c h h e e d d u u l l e e
+《 week16_CC_part4-5_1_Handout_2024 》 - 57/62⻚ -
+
+## 第 58 页
+HHHooowww tttooo rrreeeaaallliiizzzeee cccooonnncccuuurrrrrreeennncccyyy cccooonnntttrrrooolll???
+P Pe es s s s i i m m i i s s t t i i c c s s t t r r a a t t e e g g y y : : L L O O C C K K O O p p t t i i m m i i s s t t i i c c s s t t r r a a t t e e g g y y
+Prevent occurrence of cycles in P(S) Run system, recording P(S);
+Prevent occurrence of cycles in P(S) Run system, recording P(S);
+check P(S) for cycles,
+check P(S) for cycles,
+T1 T2 …….. Tn
+T1 T2 .. Tn
+T1 T2 …….. Tn
+T1 T2 .. Tn
+Scheduler
+Scheduler
+任任意意交交叉叉顺顺序序
+cccooorrreee ttteeeccchhhnnniiiqqquuueee
+DB 记记录录PP((SS))
+DB
+可可串串⾏⾏化化顺顺序序
+DB
+DB
+CChheecckk PP((SS))环环
+《 week16_CC_part4-5_1_Handout_2024 》 - 58/62⻚ -
+
+## 第 59 页
+Concurrency Control
+CCoonnccuurrrreennccyy CCoonnttrrooll
+SScchheedduullee
+• WWhhyy && WWhhaatt
+•
+WWeeeekk 1155 CCoonnflfliicctt SSeerriiaalliizzaabbllee SSchedule
+chedule BBaassiiss--PP((SS))
+•
+Two phase locking
+Two phase locking
+PPeessssiimmiissttiicc
+•
+Warning Protocol
+Warning Protocol
+WWeeeekk 1166
+•
+Timestamp and Validation
+Timestamp and Validation
+OOppttiimmiissttiicc
+《 week16_CC_part4-5_1_Handout_2024 》 - 59/62⻚ -
+
+## 第 60 页
+多选题 1分
+互互互动动动交交交流流流⼀⼀⼀———不不不定定定项项项选选选择择择题题题
+以以下下哪哪些些机机制制是是DDBBMMSS采采⽤⽤的的并并发发控控制制策策略略？？
+A 采采⽤⽤两两阶阶段段锁锁的的机机制制，，控控制制并并发发事事务务的的执执⾏⾏
+B 采采⽤⽤串串⾏⾏调调度度顺顺序序，，控控制制并并发发事事务务的的执执⾏⾏
+C
+按按照照事事务务的的时时间间戳戳顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+D 按按照照事事务务有有效效性性确确认认顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+提交
+《 week16_CC_part4-5_1_Handout_2024 》 - 60/62⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀———不不不定定定项项项选选选择择择题题题
+以以下下哪哪些些机机制制是是DDBBMMSS采采⽤⽤的的并并发发控控制制策策略略？？
+A 采采⽤⽤两两阶阶段段锁锁的的机机制制，，控控制制并并发发事事务务的的执执⾏⾏
+B 采采⽤⽤串串⾏⾏调调度度顺顺序序，，控控制制并并发发事事务务的的执执⾏⾏
+C
+按按照照事事务务的的时时间间戳戳顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+D 按按照照事事务务有有效效性性确确认认顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+提交 |  |
+
+## 第 61 页
+多选题 1分
+互互互动动动交交交流流流⼆⼆⼆
+以以下下哪哪些些策策略略，，可可能能会会造造成成数数据据库库事事务务的的频频繁繁回回滚滚？？
+A 采采⽤⽤两两阶阶段段锁锁的的机机制制，，控控制制并并发发事事务务的的执执⾏⾏
+B 采采⽤⽤串串⾏⾏调调度度顺顺序序，，控控制制并并发发事事务务的的执执⾏⾏
+C
+按按照照事事务务的的时时间间戳戳顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+D 按按照照事事务务有有效效性性确确认认顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+提交
+《 week16_CC_part4-5_1_Handout_2024 》 - 61/62⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆
+以以下下哪哪些些策策略略，，可可能能会会造造成成数数据据库库事事务务的的频频繁繁回回滚滚？？
+A 采采⽤⽤两两阶阶段段锁锁的的机机制制，，控控制制并并发发事事务务的的执执⾏⾏
+B 采采⽤⽤串串⾏⾏调调度度顺顺序序，，控控制制并并发发事事务务的的执执⾏⾏
+C
+按按照照事事务务的的时时间间戳戳顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+D 按按照照事事务务有有效效性性确确认认顺顺序序，，形形成成串串⾏⾏调调度度执执⾏⾏
+提交 |  |
+
+## 第 62 页
+多选题 1分
+互互互动动动交交交流流流三三三
+以以下下哪哪种种机机制制，，会会提提⾼⾼只只读读事事务务的的并并发发度度？？
+A 两两阶阶段段封封锁锁
+B 时时间间戳戳
+C
+多多版版本本时时间间戳戳
+D 任任意意机机制制都都可可以以
+提交
+《 week16_CC_part4-5_1_Handout_2024 》 - 62/62⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流三三三
+以以下下哪哪种种机机制制，，会会提提⾼⾼只只读读事事务务的的并并发发度度？？
+A 两两阶阶段段封封锁锁
+B 时时间间戳戳
+C
+多多版版本本时时间间戳戳
+D 任任意意机机制制都都可可以以
+提交 |  |

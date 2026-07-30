@@ -1,0 +1,2544 @@
+# week13_Query Processing_part1-3_handout_2024.pdf
+共 79 页
+
+
+## 第 1 页
+Week13_Handout
+WWeeeekk1133__HHaannddoouutt
+Database System
+DDaattaabbaassee SSyysstteemm
+Query Processing part1-3
+QQuueerryy PPrroocceessssiinngg ppaarrtt11--33
+《 week13_Query Processing_part1-3_handout_2024 》 - 1/79⻚ -
+
+## 第 2 页
+Week13_Handout
+WWeeeekk1133__HHaannddoouutt
+Database System_Query Processing part1
+DDaattaabbaassee SSyysstteemm__QQuueerryy PPrroocceessssiinngg ppaarrtt11
+《 week13_Query Processing_part1-3_handout_2024 》 - 2/79⻚ -
+
+## 第 3 页
+QQuueerryy PPrroocceessssiinngg
+QQuueerryy PPrroocceessssiinngg
+Overview of Query Execution
+• OOvveerrvviieeww ooff QQuueerryy EExxeeccuuttiioonn
+• L Lo og g i i c c a a l l Q Q Q u uu e ee r rr y yy P Pl l a an n - - r r e e l l a a t t i i o o n n a a l l a a l l g g e e b b r r a a o o p p t t i i m m i i z z a a t t i i o o n n
+• P Ph hy y s s i i c c a a l l Q Q Q u uu e ee r rr y yy P Pl l a an n - - p p h h y y s s i i c c a a l l o o p p e e r r a a t t o o r r s s
+《 week13_Query Processing_part1-3_handout_2024 》 - 3/79⻚ -
+
+## 第 4 页
+Example of Query Execution
+EExxaammppllee ooff QQuueerryy EExxeeccuuttiioonn
+eemmppllooyyeeee
+sseelleecctt eemmppnnoo,,eemmppnnaammee
+ffrroomm eemmppllooyyeeee aa,,ddeeppaarrttmmeenntt bb
+wwhheerree aa..ddeeppttnnoo==bb..ddeeppttnnoo aanndd llooccaattiioonn==''天天津津''
+ddeeppaarrttmmeenntt
+《 week13_Query Processing_part1-3_handout_2024 》 - 4/79⻚ -
+
+## 第 5 页
+Video of SQL Server Query Plan
+VViiddeeoo ooff SSQQLL SSeerrvveerr QQuueerryy PPllaann
+《 week13_Query Processing_part1-3_handout_2024 》 - 5/79⻚ -
+
+## 第 6 页
+Overview of Query Execution
+OOvveerrvviieeww ooff QQuueerryy EExxeeccuuttiioonn
+SSQQLL qquueerryy
+ppaarrssee
+逻逻
+ppaarrssee ttrreeee
+辑辑
+查查 ccoonnvveerrtt
+aannsswweerr
+询询
+llooggiiccaall qquueerryy ppllaann
+计计 eexxeeccuuttee
+划划 aappppllyy llaawwss
+PPii
+““iimmpprroovveedd”” ll..qq..pp
+ppiicckk bbeesstt
+eessttiimmaattee rreessuulltt ssiizzeess ssttaattiissttiiccss
+物物
+理理 ll..qq..pp.. ++ssiizzeess
+{{PP11,,CC11>>......}}
+查查
+ccoonnssiiddeerr pphhyyssiiccaall ppllaannss
+eessttiimmaattee ccoossttss
+询询
+计计
+划划
+{{PP11,,PP22,,……....}}
+《 week13_Query Processing_part1-3_handout_2024 》 - 6/79⻚ -
+
+## 第 7 页
+Step 1: Parsing
+SStteepp 11:: PPaarrssiinngg
+Check syntactic correctness of the query,
+• Check syntactic correctness of the query,
+SSQQLL qquueerryy
+and transform it into a parse tree
+and transform it into a parse tree ppaarrssee
+–
+ppaarrssee ttrreeee
+BBaasseedd oonn tthhee ffoorrmmaall ggrraammmmaarr ffoorr SSQQLL
+ccoonnvveerrtt
+– aannsswweerr
+IInnnneerr nnooddeess nnoonntteerrmmiinnaall ssyymmbboollss ((ssyynnttaaccttiicc ccaatteeggoorriieess ffoorr
+llooggiiccaall qquueerryy ppllaann
+eexxeeccuuttee
+tthhiinnggss lliikkee <<QQuueerryy>>,, <<RReellNNaammee>>,, oorr <<CCoonnddiittiioonn>>))
+aappppllyy llaawwss
+PPii
+– LLeeaavveess tteerrmmiinnaall ssyymmbboollss:: nnaammeess ooff rreellaattiioonnss oorr aattttrriibbuutteess,, ““iimmpprroovveedd”” ll..qq..pp
+ppiicckk bbeesstt
+eessttiimmaattee rreessuulltt ssiizzeess ssttaattiissttiiccss
+kkeeyywwoorrddss ((SSEELLEECCTT,, FFRROOMM,, ……)),, ooppeerraattoorrss ((++,, AANNDD,, OORR,, {{PP11,,CC11>>
+ll..qq..pp.. ++ssiizzeess
+......}}
+LLIIKKEE,, ……)),, ooppeerraannddss ((1100,, ''%%11996600'',, ……))
+ccoonnssiiddeerr pphhyyssiiccaall ppllaannss
+eessttiimmaattee ccoossttss
+–
+AAllssoo cchheecckk sseemmaannttiicc ccoorrrreeccttnneessss:: RReellaattiioonnss aanndd aattttrriibbuutteess
+eexxiisstt,, ooppeerraannddss ccoommppaattiibbllee wwiitthh ooppeerraattoorrss,, ……
+{{PP11,,PP22,,……....}}
+《 week13_Query Processing_part1-3_handout_2024 》 - 7/79⻚ -
+
+## 第 8 页
+EExxaammppllee:: SQL query
+EExxaammppllee:: SSQQLL qquueerryy
+Consider querying a movie database with relations
+Consider querying a movie database with relations
+StarsIn(title, year, starName)
+StarsIn(title, year, starName)
+MovieStar(name, address, gender, birthdate)
+MovieStar(name, address, gender, birthdate)
+SSEELLEECCTT ttiittllee
+FFRROOMM SSttaarrssIInn,, MMoovviieeSSttaarr
+WWHHEERREE ssttaarrNNaammee == nnaammee AANNDD bbiirrtthhddaattee LLIIKKEE ‘‘%%11996600’’ ;;
+((FFiinndd tthhee ttiittlleess ffoorr mmoovviieess wwiitthh ssttaarrss bboorrnn iinn 11996600))
+《 week13_Query Processing_part1-3_handout_2024 》 - 8/79⻚ -
+
+### 表格 1
+
+| EExxaammppllee::
+EExxaammppllee:: |
+|---|
+|  |
+
+## 第 9 页
+EExxaammppllee:: Parse Tree
+EExxaammppllee:: PPaarrssee TTrreeee
+<<QQuueerryy>>
+<<SSFFWW>>
+SSEELLEECCTT <<SSeellLLiisstt>> FFRROOMM <<FFrroommLLiisstt>> WWHHEERREE <<CCoonnddiittiioonn>>
+<<AAttttrriibbuuttee>> <<RReellNNaammee>> ,, <<FFrroommLLiisstt>> AANNDD
+ttiittllee SSttaarrssIInn <<RReellNNaammee>>
+MMoovviieeSSttaarr
+<<CCoonnddiittiioonn>> <<CCoonnddiittiioonn>>
+<<AAttttrriibbuuttee>> == <<AAttttrriibbuuttee>> <<AAttttrriibbuuttee>> LLIIKKEE <<PPaatttteerrnn>>
+ssttaarrNNaammee nnaammee bbiirrtthhddaattee ‘‘%%11996600’’
+《 week13_Query Processing_part1-3_handout_2024 》 - 9/79⻚ -
+
+### 表格 1
+
+| EExxaammppllee::
+EExxaammppllee:: |
+|---|
+|  |
+
+## 第 10 页
+Step 2: Parse Tree ---> Logical Query Plan
+SStteepp 22:: PPaarrssee TTrreeee >> LLooggiiccaall QQuueerryy PPllaann
+••
+BB Baa ass sii icc
+c
+ss stt trr raa att tee egg
+g
+yyy :::
+SSQQLL qquueerryy
+SS SEE ELL LEE ECC CTT
+T
+AA A,,
+,
+BB B,,
+,
+CC
+C
+ppaarrssee
+ppaarrssee ttrreeee
+FF FRR ROO OMM
+M
+RR R11 1,,
+,
+RR R22
+2
+WW WHH HEE ERR REE
+E
+CC Coo onn ndd
+d
+;;
+;
+ccoonnvveerrtt
+aannsswweerr
+llooggiiccaall qquueerryy ppllaann
+eexxeeccuuttee
+aappppllyy llaawwss
+bb b eee ccc ooo mmm eee sss PPii
+““iimmpprroovveedd”” ll..qq..pp
+ppp
+AA A,, ,BB B,, ,CC C
+[[
+[
+sss
+CC Coo onn ndd d
+(( (RR R11
+1
+xx
+x
+RR R22 2)) )]]
+] eessttiimmaattee rreessuulltt ssiizzeess ssttaattiissttiiccss
+ppiicckk bbeesstt
+{{PP11,,CC11
+ll..qq..pp.. ++ssiizzeess >>......}}
+StarsIn MovieStar ccoonnssiiddeerr pphhyyssiiccaall ppllaannss
+eessttiimmaattee ccoossttss
+StarsIn MovieStar
+{{PP11,,PP22,,……....}}
+《 week13_Query Processing_part1-3_handout_2024 》 - 10/79⻚ -
+
+### 表格 1
+
+|  |  |
+|---|---|
+
+### 表格 2
+
+| FF FRR ROO OMM
+M |
+|---|
+| WW WHH HEE ERR REE
+E |
+
+### 表格 3
+
+| RR R11 1,, RR R22
+, 2 |
+|---|
+| CC Coo onn ndd ;;
+d ; |
+
+### 表格 4
+
+| ppp
+AA |  |  | [[ sss
+[ |  |  | (( (RR R11 xx RR R22 2)) )]]
+1 x ] |
+|---|---|---|---|---|---|---|
+|  | AA | A,, ,BB B,, ,CC
+C |  | CC
+C | oo onn ndd
+d | (( |
+
+## 第 11 页
+Step 3: Improving the L.Q.P
+SStteepp 33:: IImmpprroovviinngg tthhee LL..QQ..PP
+•• T T Tr r ra a an n ns s sf f f o oo r rr m mm t t th h h e ee l ll o oo g gg i ii c cc a aa l ll q qq u uu e ee r rr y yy
+plan into an equivalent form SSQQLL qquueerryy
+ppllaann iinnttoo aann eeqquuiivvaalleenntt ffoorrmm
+expected to lead to better
+ppaarrssee
+eexxppeecctteedd ttoo lleeaadd ttoo bbeetttteerr
+ppaarrssee ttrreeee
+p p p e ee r rr f ffo o or r rm m ma a an n nc c ce e e ssttaarrNNaammee==nnaammee
+ccoonnvveerrtt
+––
+aannsswweerr
+BB Baa ass
+s
+eee ddd ooo nnn lll aaa www sss ooo fff rrr eee lll aaa ttt iii ooo nnn aaa lll llooggiiccaall qquueerryy ppllaann
+eexxeeccuuttee
+aa all lgg
+g
+eeebb brr raa
+a S
+St
+t
+a
+a
+r
+r
+s
+sI
+I
+n
+n aappppllyy llaawwss
+PPii
+““iimmpprroovveedd”” ll..qq..pp
+––
+NN Noo orr rmm maa all
+l
+tt too
+o
+pp prr roo odd duu ucc cee
+e
+aa
+a
+ss sii inn ngg gll lee
+e eessttiimmaattee rreessuulltt ssiizzeess ssttaattiissttiiccss
+ppiicckk bbeesstt
+{{PP11,,CC11
+oo opp ptt tii imm mii izz zee edd
+d
+ff foo orr rmm m,,
+,
+ww whh hii icc chh
+h
+aa acc ctt tss
+s
+aa ass
+s
+ll..qq..pp.. ++ssiizzeess >>......}}
+ccoonnssiiddeerr pphhyyssiiccaall ppllaannss
+eessttiimmaattee ccoossttss
+ii inn npp puu utt
+t
+ff foo orr
+r
+tt thh hee
+e
+gg gee enn nee err raa att tii ioo onn
+n
+oo off
+f
+pp phh hyy yss sii icc caa all
+l
+qq quu uee err ryy
+y
+pp pll laa ann
+n
+sss M M o o v v i i e e S St t a a r r
+{{PP11,,PP22,,……....}}
+《 week13_Query Processing_part1-3_handout_2024 》 - 11/79⻚ -
+
+### 表格 1
+
+| Transform the logical query
+TTrraannssffoorrmm tthhee llooggiiccaall qquueerryy |
+|---|
+| plan into an equivalent form
+ppllaann iinnttoo aann eeqquuiivvaalleenntt ffoorrmm |
+| expected to lead to better
+eexxppeecctteedd ttoo lleeaadd ttoo bbeetttteerr |
+| performance
+ppeerrffoorrmmaannccee |
+
+### 表格 2
+
+| • | • |
+|---|---|
+
+## 第 12 页
+Step 4: Estimate Result Sizes
+SStteepp 44:: EEssttiimmaattee RReessuulltt SSiizzeess
+•• C C C o oo s sst t t e ee s ss t tt i ii m mma a at t te e es s s o o of f f
+SSQQLL qquueerryy
+database algorithms
+ddaattaabbaassee aallggoorriitthhmmss
+ppaarrssee
+d
+d
+d
+e
+ee
+p
+pp
+e
+ee
+n
+nn
+d
+dd
+o
+oo
+n
+nn
+s
+ss
+i
+ii
+z
+zz
+e
+ee
+s
+ss
+o
+oo
+f
+ff
+i
+ii
+n
+nn
+p
+pp
+u
+uu
+t
+tt
+ppaarrssee ttrreeee
+r r re e e l ll a aa t tt i ii o oo n nn s ss NNeeeedd eexxppeecctteedd ssiizzee ccoonnvveerrtt
+aannsswweerr
+llooggiiccaall qquueerryy ppllaann
+-> Need to estimate sizes
+-->> NNeeeedd ttoo eessttiimmaattee ssiizzeess eexxeeccuuttee
+aappppllyy llaawwss
+o o of f f i ii n nn t tt e ee r rr m mme e ed d di i i a aat t t e ee r rre e es s su u ul l lt t ts s s StarsIn PPii
+StarsIn ““iimmpprroovveedd”” ll..qq..pp
+––EE Ess stt tii imm maa att tee ess s bb baa ass s eee ddd ooo nnn
+ss
+eessttiimmaattee rreessuulltt ssiizzeess ssttaattiissttiiccss
+ppiicckk bbeesstt
+{{PP11,,CC11
+ss stt taa att tii iss stt tii icc css
+s
+aa abb
+b
+ooo uuu ttt rrr eee lll aaa tttii
+i
+ooonn nss
+s
+,,, ll..qq..pp.. ++ssiizzeess >>......}}
+gg gaa att thh hee err ree edd
+d
+pp pee err rii ioo odd dii icc caa all lll lyy
+y
+oo orr
+r
+M M o o v v i i e e S St t a a r r ccoonnssiiddeerr pphhyyssiiccaall ppllaannss
+eessttiimmaattee ccoossttss
+ii inn ncc crr ree emm mee enn ntt taa all lll lyy
+y
+{{PP11,,PP22,,……....}}
+《 week13_Query Processing_part1-3_handout_2024 》 - 12/79⻚ -
+
+### 表格 1
+
+| depend on sizes of input
+ddeeppeenndd oonn ssiizzeess ooff iinnppuutt |
+|---|
+| relations
+rreellaattiioonnss |
+
+### 表格 2
+
+| ss stt taa att tii iss stt tii icc css aa abb ooo uuu ttt rrr eee lll aaa tttii ooonn nss ,,,
+s b i s |
+|---|
+| gg gaa att thh hee err ree edd pp pee err rii ioo odd dii icc caa all lll lyy oo orr
+d y r |
+| ii inn ncc crr ree emm mee enn ntt taa all lll lyy
+y |
+
+## 第 13 页
+Steps 5, 6, ...
+SStteeppss 55,, 66,, ......
+• G Ge e n n e e r r a a t t e e a a n n d d c c o o m m p p a a r r e e q q u u e e r r y y p p l l a a n n s s SSQQLL qquueerryy
+– g ge e n n e e r ra a t t e e a a l l t t e e r r n n a a t t e e q q u u e e r r y y p p l l a a n n s s P P , , …… , , P P ppaarrssee
+11 kk ppaarrssee ttrreeee
+by selecting algorithms and execution
+by selecting algorithms and execution
+ccoonnvveerrtt
+aannsswweerr
+orders for relational operations llooggiiccaall qquueerryy ppllaann
+orders for relational operations
+eexxeeccuuttee
+aappppllyy llaawwss
+PPii
+– E Es s t t i i m ma a t t e e t t h h e e c c o o s s t t o o f f e e a a c c h h p p l la a n n ““iimmpprroovveedd”” ll..qq..pp
+ppiicckk bbeesstt
+eessttiimmaattee rreessuulltt ssiizzeess ssttaattiissttiiccss
+– Choose the plan P estimated to be
+{{PP11,,CC11
+Choose the plan P ii estimated to be ll..qq..pp.. ++ssiizzeess >>......}}
+"best"
+ccoonnssiiddeerr pphhyyssiiccaall ppllaannss
+eessttiimmaattee ccoossttss
+"best"
+{{PP11,,PP22,,……....}}
+• E Ex xe e c c u u t t e e p pl l a a n n P P a a n n d d r r e e t t u u r r n n i i t t s s r r e e s s u u l l t t
+ii
+《 week13_Query Processing_part1-3_handout_2024 》 - 13/79⻚ -
+
+## 第 14 页
+EExxaammppllee:: One Physical Plan
+EExxaammppllee:: OOnnee PPhhyyssiiccaall PPllaann
+Hash joi n
+PPaarraammeetteerrss:: jjooiinn oorrddeerr,,
+Hash join
+mmeemmoorryy ssiizzee,, pprroojjeecctt aattttrriibbuutteess,,......
+Parameters:
+SEQ scan index scan Parameters:
+SEQ scan index scan
+Select Condition,...
+Select Condition,...
+StarsIn MovieStar
+StarsIn MovieStar
+《 week13_Query Processing_part1-3_handout_2024 》 - 14/79⻚ -
+
+### 表格 1
+
+| EExxaammppllee::
+EExxaammppllee:: |
+|---|
+|  |
+
+## 第 15 页
+EExxaammppllee
+EExxaammppllee
+SSS
+S
+EEE
+E
+LLL
+L
+EEE
+E
+CCC
+C
+TTT
+T
+BB B,,
+,
+DD
+D
+FFF
+F
+RRR
+R
+OOO
+O
+MMM
+M
+RR R,,
+,
+SS
+S
+WWW
+W
+HHH
+H
+EEE
+E
+RRR
+R
+EEE
+E
+RR R.. .CC C== =SS S.. .CC
+C
+AAA
+A
+NNN
+N
+DDD
+D
+RR R.. .AA
+A
+==
+=
+"" "cc c""
+"
+AAA
+A
+NNN
+N
+DDD
+D
+SS S.. .EE
+E
+==
+=
+22
+2
+Answer B D
+Answer B D
+2 x
+2 x
+《 week13_Query Processing_part1-3_handout_2024 》 - 15/79⻚ -
+
+### 表格 1
+
+| EExxaammppllee
+EExxaammppllee |
+|---|
+|  |
+
+### 表格 2
+
+| SSS EEE LLL EEE CCC TTT
+S E L E C T |
+|---|
+|  |
+
+### 表格 3
+
+| AAA NNN DDD
+A N D | RR R.. .AA == "" "cc c""
+A = " |
+|---|---|
+
+### 表格 4
+
+| AAA NNN DDD
+A N D | SS S.. .EE == 22
+E = 2 |
+|---|---|
+
+## 第 16 页
+RReellaattiioonnaall AAllggeebbrraa - used to describe logical plans
+RReellaattiioonnaall AAllggeebbrraa -- uusseedd ttoo ddeessccrriibbee llooggiiccaall ppllaannss
+SELECT B,D ->
+SELECT B,D ->
+WHERE ... ->
+WHERE ... ->
+FROM R,S ->
+FROM R,S ->
+《 week13_Query Processing_part1-3_handout_2024 》 - 16/79⻚ -
+
+## 第 17 页
+How to execute query?
+HHooww ttoo eexxeeccuuttee qquueerryy??
+•
+RxS R.A R.B R.C S.C S.D S.E
+RxS R.A R.B R.C S.C S.D S.E
+a 1 10 10 x 2
+a 1 10 10 x 2
+- Do Cartesian product RxS
+-- DDoo CCaarrtteessiiaann pprroodduucctt RRxxSS
+a 1 10 20 y 2
+a 1 10 20 y 2
+- Select tuples
+-- SSeelleecctt ttuupplleess
+.
+.
+- Do projection
+-- DDoo pprroojjeeccttiioonn
+.
+.
+B Bi i n n g g o o ! ! c c 2 2 1 1 0 0 1 1 0 0 x x 2 2
+Got one...
+Got one...
+.
+.
+.
+.
+《 week13_Query Processing_part1-3_handout_2024 》 - 17/79⻚ -
+
+## 第 18 页
+Problem
+PPrroobblleemm
+A Cartesian product RxS may be LARGE
+• A Cartesian product RxS may be LARGE
+– n n e e e e d d t to o c c r r e e a a t t e e a a n n d d e e x x a a m m i i n n e e n n x x m m t t u u p p l l e e s s , ,
+where n = |R| and m = |S|
+where n = |R| and m = |S|
+– For example, n = m = 1000 => 106 6 records
+For example, n = m = 1000 => 10 records
+-> need more efficient evaluation methods
+-> need more efficient evaluation methods
+《 week13_Query Processing_part1-3_handout_2024 》 - 18/79⻚ -
+
+## 第 19 页
+Improved logical query plan:
+IImmpprroovveedd llooggiiccaall qquueerryy ppllaann::
+Plan II
+Plan II
+natural join
+natural join
+《 week13_Query Processing_part1-3_handout_2024 》 - 19/79⻚ -
+
+## 第 20 页
+R S
+R S
+A A B B C C ss ( ( R R) ) ss ( ( S S) ) C C D D E E
+AA==''cc'' EE==22
+a 1 10 A B C C D E 10 x 2
+a 1 10 A B C C D E 10 x 2
+b 1 20 c 2 10 10 x 2 20 y 2
+b 1 20 c 2 10 10 x 2 20 y 2
+c 2 10 20 y 2 30 z 2
+c 2 10 20 y 2 30 z 2
+d 2 35 30 z 2 40 x 1
+d 2 35 30 z 2 40 x 1
+e 3 45 50 y 3
+e 3 45 50 y 3
+《 week13_Query Processing_part1-3_handout_2024 》 - 20/79⻚ -
+
+## 第 21 页
+PPhhyyssiiccaall QQuueerryy PPllaann::
+PPhhyyssiiccaall QQuueerryy PPllaann::
+Detailed description to execute the query:
+Detailed description to execute the query:
+- algorithms to implement operations; order of execution
+- algorithms to implement operations; order of execution
+steps; how relations are accessed;
+steps; how relations are accessed; For example:
+For example:
+(1) Use R.A index to select tuples of R with R.A = ““c””
+(1) Use R.A index to select tuples of R with R.A = c
+(2) For each R.C value found, use the index on S.C to
+(2) For each R.C value found, use the index on S.C to
+find matching tuples
+find matching tuples
+《 week13_Query Processing_part1-3_handout_2024 》 - 21/79⻚ -
+
+### 表格 1
+
+| PPhhyyssiiccaall QQuueerryy PPllaann::
+PPhhyyssiiccaall QQuueerryy PPllaann:: |
+|---|
+|  |
+
+## 第 22 页
+R S
+R S
+A A= =““ c c”” C C
+A
+A B
+B
+C
+C C
+C D
+D
+E
+E
+I I
+I 11 I 22
+a 1 10 10 x 2
+a 1 10 10 x 2
+<c,2,10>
+<c,2,10>
+b 1 20 <10,x,2>20 y 2
+b 1 20 <10,x, 2 > 20 y 2
+check=2?
+c 2 10 check3=02 ? z 2
+c 2 10 30 z 2
+d 2 35 40 x 1
+d 2 35 40 x 1
+output: <2,x>
+output: <2,x>
+e 3 45 50 y 3
+e 3 45 50 y 3
+next tuple:
+next tuple:
+<c,7,15>
+<c,7,15>
+《 week13_Query Processing_part1-3_handout_2024 》 - 22/79⻚ -
+
+## 第 23 页
+Summary -
+SSuummmmaarryy -- Overview of Query Execution
+OOvveerrvviieeww ooff QQuueerryy EExxeeccuuttiioonn
+SSQQLL qquueerryy
+ppaarrssee
+逻逻
+ppaarrssee ttrreeee
+辑辑
+查查 ccoonnvveerrtt
+aannsswweerr
+询询
+llooggiiccaall qquueerryy ppllaann
+计计 eexxeeccuuttee
+划划 aappppllyy llaawwss
+PPii
+““iimmpprroovveedd”” ll..qq..pp
+ppiicckk bbeesstt
+eessttiimmaattee rreessuulltt ssiizzeess ssttaattiissttiiccss
+物物
+理理 ll..qq..pp.. ++ssiizzeess
+{{PP11,,CC11>>......}}
+查查
+ccoonnssiiddeerr pphhyyssiiccaall ppllaannss
+eessttiimmaattee ccoossttss
+询询
+计计
+划划
+{{PP11,,PP22,,……....}}
+《 week13_Query Processing_part1-3_handout_2024 》 - 23/79⻚ -
+
+## 第 24 页
+多选题 1分
+互互动动交交流流⼀⼀-不不定定项项选选择择题题
+-
+在在数数据据库库的的查查询询处处理理过过程程中中，，以以下下哪哪个个描描述述是是正正确确的的？？
+A
+先先⽣⽣成成物物理理查查询询计计划划，，再再⽣⽣成成逻逻辑辑查查询询计计划划
+B
+先先⽣⽣成成逻逻辑辑查查询询计计划划，，再再⽣⽣成成物物理理查查询询计计划划
+C
+⽣⽣成成物物理理查查询询计计划划之之前前，，需需要要估估计计运运算算对对象象的的⼤⼤⼩⼩尺尺⼨⼨
+D ⽣⽣成成逻逻辑辑查查询询计计划划之之前前，，需需要要估估计计运运算算对对象象的的⼤⼤⼩⼩尺尺⼨⼨
+提交
+《 week13_Query Processing_part1-3_handout_2024 》 - 24/79⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流⼀⼀-不不定定项项选选择择题题
+-
+在在数数据据库库的的查查询询处处理理过过程程中中，，以以下下哪哪个个描描述述是是正正确确的的？？
+A
+先先⽣⽣成成物物理理查查询询计计划划，，再再⽣⽣成成逻逻辑辑查查询询计计划划
+B
+先先⽣⽣成成逻逻辑辑查查询询计计划划，，再再⽣⽣成成物物理理查查询询计计划划
+C
+⽣⽣成成物物理理查查询询计计划划之之前前，，需需要要估估计计运运算算对对象象的的⼤⼤⼩⼩尺尺⼨⼨
+D ⽣⽣成成逻逻辑辑查查询询计计划划之之前前，，需需要要估估计计运运算算对对象象的的⼤⼤⼩⼩尺尺⼨⼨
+提交 |  |
+
+## 第 25 页
+单选题 1分
+互互动动交交流流⼆⼆
+在在数数据据库库的的查查询询处处理理过过程程中中，，以以下下哪哪个个描描述述是是正正确确的的？？
+A
+⽣⽣成成多多个个物物理理查查询询计计划划，，⽣⽣成成多多个个逻逻辑辑查查询询计计划划
+B
+⽣⽣成成⼀⼀个个物物理理查查询询计计划划，，⽣⽣成成多多个个逻逻辑辑查查询询计计划划
+C
+⽣⽣成成多多个个物物理理查查询询计计划划，，⽣⽣成成⼀⼀个个逻逻辑辑查查询询计计划划
+D ⽣⽣成成⼀⼀个个物物理理查查询询计计划划，，⽣⽣成成⼀⼀个个逻逻辑辑查查询询计计划划
+提交
+《 week13_Query Processing_part1-3_handout_2024 》 - 25/79⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流⼆⼆
+在在数数据据库库的的查查询询处处理理过过程程中中，，以以下下哪哪个个描描述述是是正正确确的的？？
+A
+⽣⽣成成多多个个物物理理查查询询计计划划，，⽣⽣成成多多个个逻逻辑辑查查询询计计划划
+B
+⽣⽣成成⼀⼀个个物物理理查查询询计计划划，，⽣⽣成成多多个个逻逻辑辑查查询询计计划划
+C
+⽣⽣成成多多个个物物理理查查询询计计划划，，⽣⽣成成⼀⼀个个逻逻辑辑查查询询计计划划
+D ⽣⽣成成⼀⼀个个物物理理查查询询计计划划，，⽣⽣成成⼀⼀个个逻逻辑辑查查询询计计划划
+提交 |  |
+
+## 第 26 页
+单选题 1分
+互互动动交交流流三三
+在在数数据据库库的的查查询询处处理理过过程程中中，，如如果果构构建建索索引引，，会会对对哪哪个个查查询询计计划划⽣⽣成成有有
+影影响响？？
+A
+只只对对逻逻辑辑查查询询计计划划有有影影响响
+B
+只只对对物物理理查查询询计计划划有有影影响响
+C
+对对物物理理查查询询计计划划和和逻逻辑辑查查询询计计划划都都有有影影响响
+D 对对物物理理查查询询计计划划和和逻逻辑辑查查询询计计划划都都没没有有影影响响
+提交
+《 week13_Query Processing_part1-3_handout_2024 》 - 26/79⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流三三
+在在数数据据库库的的查查询询处处理理过过程程中中，，如如果果构构建建索索引引，，会会对对哪哪个个查查询询计计划划⽣⽣成成有有
+影影响响？？
+A
+只只对对逻逻辑辑查查询询计计划划有有影影响响
+B
+只只对对物物理理查查询询计计划划有有影影响响
+C
+对对物物理理查查询询计计划划和和逻逻辑辑查查询询计计划划都都有有影影响响
+D 对对物物理理查查询询计计划划和和逻逻辑辑查查询询计计划划都都没没有有影影响响
+提交 |  |
+
+## 第 27 页
+主观题 10分
+互互动动交交流流四四
+以以下下⼏⼏个个动动作作是是数数据据库库查查询询执执⾏⾏过过程程的的⼏⼏个个基基本本步步骤骤，，请请给给
+出出它它们们执执⾏⾏的的正正确确顺顺序序。。
+1. 解解析析SSQQLL语语句句
+2. 估估计计中中间间运运算算结结果果⼤⼤⼩⼩
+3. ⽣⽣成成物物理理查查询询计计划划
+4. 逻逻辑辑优优化化
+5. ⽣⽣成成逻逻辑辑查查询询计计划划
+6. 执执⾏⾏最最佳佳查查询询计计划划
+提交
+《 week13_Query Processing_part1-3_handout_2024 》 - 27/79⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互动动交交流流四四
+以以下下⼏⼏个个动动作作是是数数据据库库查查询询执执⾏⾏过过程程的的⼏⼏个个基基本本步步骤骤，，请请给给
+出出它它们们执执⾏⾏的的正正确确顺顺序序。。
+1. 解解析析SSQQLL语语句句
+2. 估估计计中中间间运运算算结结果果⼤⼤⼩⼩
+3. ⽣⽣成成物物理理查查询询计计划划
+4. 逻逻辑辑优优化化
+5. ⽣⽣成成逻逻辑辑查查询询计计划划
+6. 执执⾏⾏最最佳佳查查询询计计划划
+提交 |  |
+
+## 第 28 页
+Week13_Handout
+WWeeeekk1133__HHaannddoouutt
+Database System_Query Processing part2
+DDaattaabbaassee SSyysstteemm__QQuueerryy PPrroocceessssiinngg ppaarrtt22
+Algebraic optimization of logical query plans
+AAllggeebbrraaiicc ooppttiimmiizzaattiioonn ooff llooggiiccaall qquueerryy ppllaannss
+《 week13_Query Processing_part1-3_handout_2024 》 - 28/79⻚ -
+
+## 第 29 页
+QQuueerryy PPrroocceessssiinngg
+QQuueerryy PPrroocceessssiinngg
+Overview of Query Execution
+• OOvveerrvviieeww ooff QQuueerryy EExxeeccuuttiioonn
+• L Lo og g i i c c a a l l Q Q Q u uu e ee r rr y yy P Pl l a an n - - r r e e l l a a t t i i o o n n a a l l a a l l g g e e b b r r a a o o p p t t i i m m i i z z a a t t i i o o n n
+• P Ph hy y s s i i c c a a l l Q Q Q u uu e ee r rr y yy P Pl l a an n - - p p h h y y s s i i c c a a l l o o p p e e r r a a t t o o r r s s
+《 week13_Query Processing_part1-3_handout_2024 》 - 29/79⻚ -
+
+## 第 30 页
+Relational Algebra
+RReellaattiioonnaall AAllggeebbrraa
+StarsIn(title, year, starName), MovieStar(name, address, gender, birthdate)
+StarsIn(title, year, starName), MovieStar(name, address, gender, birthdate)
+SELECT title
+SELECT title
+FROM StarsIn, MovieStar
+FROM StarsIn, MovieStar
+WHERE starName = name AND birthdate LIKE ‘‘%1960’’ ;
+WHERE starName = name AND birthdate LIKE %1960 ;
+ssttaarrNNaammee==nnaammee
+ssttaarrNNaammee==nnaammee
+《 week13_Query Processing_part1-3_handout_2024 》 - 30/79⻚ -
+
+## 第 31 页
+Relational Algebra Optimization
+RReellaattiioonnaall AAllggeebbrraa OOppttiimmiizzaattiioonn
+P P l l a a n n I I P P l l a a n n I I I I
+ssttaarrNNaammee==nnaammee
+是是否否等等价价？？
+StarsIn
+StarsIn
+StarsIn MovieStar
+StarsIn MovieStar
+MovieStar
+MovieStar
+《 week13_Query Processing_part1-3_handout_2024 》 - 31/79⻚ -
+
+## 第 32 页
+RReellaattiioonnaall aallggeebbrraa ooppttiimmiizzaattiioonn
+RReellaattiioonnaall aallggeebbrraa ooppttiimmiizzaattiioonn
+• Transformation rules
+Transformation rules
+(preserve equivalence)
+(preserve equivalence)
+• What are good transformations?
+What are good transformations?
+《 week13_Query Processing_part1-3_handout_2024 》 - 32/79⻚ -
+
+## 第 33 页
+RRuulleess:: Natural joins
+RRuulleess:: NNaattuurraall jjooiinnss
+R S = S R
+R S = S R ((ccoommmmuuttaattiivvee))
+(R S) T = R (S T)
+(R S) T = R (S T) ((aassssoocciiaattiivvee))
+Carry attribute names in results, so order
+• Carry attribute names in results, so order
+is not important
+is not important
+-> Can evaluate in any order
+-> Can evaluate in any order
+《 week13_Query Processing_part1-3_handout_2024 》 - 33/79⻚ -
+
+## 第 34 页
+RRuulleess::
+RRuulleess::
+Cross products & union similarly
+CCrroossss pprroodduuccttss && uunniioonn ssiimmiillaarrllyy
+(both associative & commutative):
+((bbootthh aassssoocciiaattiivvee && ccoommmmuuttaattiivvee))::
+(R x S) x T = R x (S x T)
+(R x S) x T = R x (S x T)
+R x S = S x R
+R x S = S x R
+R U (S U T) = (R U S) U T
+R U (S U T) = (R U S) U T
+R U S = S U R
+R U S = S U R
+《 week13_Query Processing_part1-3_handout_2024 》 - 34/79⻚ -
+
+### 表格 1
+
+| Cross products & union similarly
+CCrroossss pprroodduuccttss && uunniioonn ssiimmiillaarrllyy |
+|---|
+| (both associative & commutative):
+((bbootthh aassssoocciiaattiivvee && ccoommmmuuttaattiivvee)):: |
+
+## 第 35 页
+RRuulleess:: Selects
+RRuulleess:: SSeelleeccttss
+ss ss
+p p 1 1 [ [ p p 2 2 ( ( R R ) ) ] ]
+ss ss
+[ [ p p 1 1 ( ( R R ) ) ] ] U U [ [ p p 2 2 ( ( R R ) ) ] ]
+1. Especially useful (applied left-to-right): Allows compound select
+1. Especially useful (applied left-to-right): Allows compound select
+conditions to be split and moved to suitable positions
+conditions to be split and moved to suitable positions
+《 week13_Query Processing_part1-3_handout_2024 》 - 35/79⻚ -
+
+## 第 36 页
+BBaaggss vvss.. SSeettss
+BBaaggss vvss.. SSeettss
+R = {a,a,b,b,b,c}
+R = {a,a,b,b,b,c}
+S = {b,b,c,c,d}
+S = {b,b,c,c,d}
+RUS = ?
+RUS = ?
+Option 1 SUM
+• Option 1 SUM
+RUS = {a,a,b,b,b,b,b,c,c,c,d}
+RUS = {a,a,b,b,b,b,b,c,c,c,d}
+• O O p p t t i i o o n n 2 2 M M A A X X
+RUS = {a,a,b,b,b,c,c,d}
+RUS = {a,a,b,b,b,c,c,d}
+《 week13_Query Processing_part1-3_handout_2024 》 - 36/79⻚ -
+
+## 第 37 页
+Option 2 (MAX) makes this rule work:
+Option 2 (MAX) makes this rule work:
+ss ss ss
+(R) = (R) U (R)
+p1vp2 (R) = p1(R) U p2(R)
+p1vp2 p1 p2
+Example: R={a,a,b,b,b,c}
+Example: R={a,a,b,b,b,c}
+P1 satisfied by a,b; P2 satisfied by b,c
+P1 satisfied by a,b; P2 satisfied by b,c
+ss
+(R) = {a,a,b,b,b,c}
+p1vp2 (R) = {a,a,b,b,b,c}
+p1vp2
+ss
+(R) = {a,a,b,b,b}
+p1(R) = {a,a,b,b,b}
+p1
+ss
+(R) = {b,b,b,c}
+p2(R) = {b,b,b,c}
+p2
+ss ss
+(R) U (R) = {a,a,b,b,b,c}
+p1(R) U p2 (R) = {a,a,b,b,b,c}
+p1 p2
+《 week13_Query Processing_part1-3_handout_2024 》 - 37/79⻚ -
+
+## 第 38 页
+RRuulleess:: Products to Joins
+RRuulleess:: PPrroodduuccttss ttoo JJooiinnss
+Definition of Natural Join:
+Definition of Natural Join:
+pp ss
+R S = [ (R x S)] ;
+R S = [ (R x S)] ;
+LL CC
+Condition C equates attributes common to R
+Condition C equates attributes common to R
+pp
+and S, and projects one copy of them out
+and S, and projects one copy of them out
+LL
+Applied right-to-left
+Applied right-to-left
+- definition of general join applied similarly
+- definition of general join applied similarly
+《 week13_Query Processing_part1-3_handout_2024 》 - 38/79⻚ -
+
+## 第 39 页
+RRuulleess:: sss + combined
+RRuulleess:: ++ ccoommbbiinneedd
+Let p = predicate with only R attribs
+Let p = predicate with only R attribs
+q = predicate with only S attribs
+q = predicate with only S attribs
+m = predicate with attribs common to R,S
+m = predicate with attribs common to R,S
+ss
+(R S) = ss
+(R S) =
+pp [ (R)] S
+[ (R)] S
+p
+p
+ss
+ss
+(R S) =
+(R S) = R [ (S)]
+R [ (S)]
+qq
+q
+q
+MMoorree rruulleess ccaann bbee ddeerriivveedd......
+《 week13_Query Processing_part1-3_handout_2024 》 - 39/79⻚ -
+
+## 第 40 页
+DDeerriivveedd rruulleess ffoorr sss +
+DDeerriivveedd rruulleess ffoorr ++
+《 week13_Query Processing_part1-3_handout_2024 》 - 40/79⻚ -
+
+## 第 41 页
+Some “““good””” transformations- Summary
+SSoommee ggoooodd ttrraannssffoorrmmaattiioonnss-- SSuummmmaarryy
+No transformation is always good
+• No transformation is always good
+Usually good: early selections
+• Usually good: early selections
+《 week13_Query Processing_part1-3_handout_2024 》 - 41/79⻚ -
+
+### 表格 1
+
+| “““ |  |
+|---|---|
+|  |  |
+
+### 表格 2
+
+| ””” |
+|---|
+|  |
+
+## 第 42 页
+单选题 1分
+互互动动交交流流⼀⼀
+已已知知关关系系模模式式RR((AA,,BB))和和SS((BB,,CC))，，有有以以下下两两个个关关系系代代数数运运算算：：
+QQ11:: ss (RR SS)) QQ22:: ((ss ((RR))))
+(
+AA=1 AA=1
+=1 =1
+A
+QQ11和和QQ22产产⽣⽣的的结结果果⼀⼀样样
+B
+QQ11的的结结果果总总是是包包含含QQ22的的结结果果
+C
+QQ22的的结结果果总总是是包包含含QQ11的的结结果果
+D
+QQ11和和QQ22产产⽣⽣不不同同的的结结果果
+提交
+《 week13_Query Processing_part1-3_handout_2024 》 - 42/79⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流⼀⼀
+已已知知关关系系模模式式RR((AA,,BB))和和SS((BB,,CC))，，有有以以下下两两个个关关系系代代数数运运算算：：
+QQ11:: ss (RR SS)) QQ22:: ((ss ((RR))))
+(
+AA=1 AA=1
+=1 =1
+A
+QQ11和和QQ22产产⽣⽣的的结结果果⼀⼀样样
+B
+QQ11的的结结果果总总是是包包含含QQ22的的结结果果
+C
+QQ22的的结结果果总总是是包包含含QQ11的的结结果果
+D
+QQ11和和QQ22产产⽣⽣不不同同的的结结果果
+提交 |  |
+
+## 第 43 页
+多选题 1分
+互互动动交交流流⼆⼆-不不定定项项选选择择题题
+-
+在在关关系系代代数数的的优优化化策策略略中中，，以以下下哪哪个个运运算算符符应应该该尽尽可可能能的的早早做做？？
+A
+B
+C
+D
+ss
+提交
+《 week13_Query Processing_part1-3_handout_2024 》 - 43/79⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流⼆⼆-不不定定项项选选择择题题
+-
+在在关关系系代代数数的的优优化化策策略略中中，，以以下下哪哪个个运运算算符符应应该该尽尽可可能能的的早早做做？？
+A
+B
+C
+D
+ss
+提交 |  |
+
+## 第 44 页
+Week13_Handout
+WWeeeekk1133__HHaannddoouutt
+Database System_Query Processing part
+DDaattaabbaassee SSyysstteemm__QQuueerryy PPrroocceessssiinngg ppaarrtt
+Physical Query Plans
+PPhhyyssiiccaall QQuueerryy PPllaannss
+《 week13_Query Processing_part1-3_handout_2024 》 - 44/79⻚ -
+
+## 第 45 页
+QQuueerryy PPrroocceessssiinngg
+QQuueerryy PPrroocceessssiinngg
+Overview of Query Execution
+• OOvveerrvviieeww ooff QQuueerryy EExxeeccuuttiioonn
+• L Lo og g i i c c a a l l Q Q Q u uu e ee r rr y yy P Pl l a an n - - r r e e l l a a t t i i o o n n a a l l a a l l g g e e b b r r a a o o p p t t i i m m i i z z a a t t i i o o n n
+• P Ph hy y s s i i c c a a l l Q Q Q u uu e ee r rr y yy P Pl l a an n - - p p h h y y s s i i c c a a l l o o p p e e r r a a t t o o r r s s
+《 week13_Query Processing_part1-3_handout_2024 》 - 45/79⻚ -
+
+## 第 46 页
+Physical operators
+PPhhyyssiiccaall ooppeerraattoorrss
+•• P P P r rri i in n n c cc i ii p pp a aa l ll m mme e et t t h hh o oo d dd s ss f ffo o or r r e e ex x xe e ec c cu u ut t ti i in n ng g g ssttaarrNNaammee==nnaammee
+operations of relational algebra
+ooppeerraattiioonnss ooff rreellaattiioonnaall aallggeebbrraa
+SSttaarrssIInn
+Building blocks of physical query
+•• BBuuiillddiinngg bblloocckkss ooff pphhyyssiiccaall qquueerryy
+plans
+ppllaannss
+MMoovviieeSSttaarr
+Major strategies
+•• MMaajjoorr ssttrraatteeggiieess
+–– s s sc c ca a an n nn n ni i i n nn g gg t tt a aa b bb l ll e ee s ss HHaasshh jjooiinn
+sorting, indexing, hashing
+–– ssoorrttiinngg,, iinnddeexxiinngg,, hhaasshhiinngg
+SSEEQQ ssccaann iinnddeexx ssccaann
+SSttaarrssIInn MMoovviieeSSttaarr
+《 week13_Query Processing_part1-3_handout_2024 》 - 46/79⻚ -
+
+### 表格 1
+
+| Principal methods for executing
+PPrriinncciippaall mmeetthhooddss ffoorr eexxeeccuuttiinngg |
+|---|
+| operations of relational algebra
+ooppeerraattiioonnss ooff rreellaattiioonnaall aallggeebbrraa |
+| Building blocks of physical query
+BBuuiillddiinngg bblloocckkss ooff pphhyyssiiccaall qquueerryy |
+| plans
+ppllaannss |
+
+## 第 47 页
+Cost Estimates
+CCoosstt EEssttiimmaatteess
+Estimate only # of disk I/O operations
+• Estimate only # of disk I/O operations
+dominating efficiency factor
+– dominating efficiency factor
+exception: communication of data over network
+• exception: communication of data over network
+Simplifying assumptions
+• Simplifying assumptions
+ignore the cost of writing the result
+– ignore the cost of writing the result
+result blocks often passed in memory to further operations
+• result blocks often passed in memory to further operations
+("pipelining")
+("pipelining")
+I/O happens one block at a time
+– I/O happens one block at a time
+(e.g., ignore usage of cylinder sized blocks)
+(e.g., ignore usage of cylinder sized blocks)
+《 week13_Query Processing_part1-3_handout_2024 》 - 47/79⻚ -
+
+## 第 48 页
+PPaarraammeetteerrss ffoorr EEssttiimmaattiioonn
+PPaarraammeetteerrss ffoorr EEssttiimmaattiioonn
+M: # of available main memory buffers (estimate)
+• M: # of available main memory buffers (estimate)
+• Kept as statistics for each relation R:
+Kept as statistics for each relation R:
+– T(R) : # of tuples in R
+T(R) : # of tuples in R
+– B(R): # of blocks to hold all tuples of R
+B(R): # of blocks to hold all tuples of R
+– V(R, A): # of distinct values for attribute R.A
+V(R, A): # of distinct values for attribute R.A
+= SELECT COUNT (DISTINCT A) FROM R
+= SELECT COUNT (DISTINCT A) FROM R
+《 week13_Query Processing_part1-3_handout_2024 》 - 48/79⻚ -
+
+## 第 49 页
+Cost of Scanning a Relation
+CCoosstt ooff SSccaannnniinngg aa RReellaattiioonn
+Normally assume relation R to be clustered, that is,
+• Normally assume relation R to be clustered, that is,
+stored in blocks exclusively (or predominantly) used for
+stored in blocks exclusively (or predominantly) used for
+representing R
+representing R
+•
+For example, consider a clustered-file organizationof
+For example, consider a clustered-file organization of
+relations
+relations
+DEPT(Name, ……) and EMP(Name, Dname, ……)
+DEPT(Name, ) and EMP(Name, Dname, )
+《 week13_Query Processing_part1-3_handout_2024 》 - 49/79⻚ -
+
+## 第 50 页
+DDEEPPTT:: TTooyy,, ...... DDEEPPTT:: SSaalleess,, ......
+EEMMPP:: AAnnnn,, TTooyy,, ...... EEMMPP:: JJoohhnn,, SSaalleess,, ......
+……
+EEMMPP:: BBoobb,, TTooyy,, ...... EEMMPP:: KKeenn,, SSaalleess,, ......
+…… ……
+Relation EMP might be considered clustered, relation DEPT
+• Relation EMP might be considered clustered, relation DEPT
+probably not
+probably not
+•
+For a clustered relation R, sufficient to read (approx.) B(R)
+For a clustered relation R, sufficient to read (approx.) B(R)
+blocks for a full scan
+blocks for a full scan
+•
+If relation R not clustered, most tuples probably in different
+If relation R not clustered, most tuples probably in different
+blocks => input cost approx. T(R)
+blocks => input cost approx. T(R)
+《 week13_Query Processing_part1-3_handout_2024 》 - 50/79⻚ -
+
+### 表格 1
+
+| DDEEPPTT:: TTooyy,, ...... |
+|---|
+| EEMMPP:: AAnnnn,, TTooyy,, ...... |
+| EEMMPP:: BBoobb,, TTooyy,, ...... |
+| …… |
+
+### 表格 2
+
+| DDEEPPTT:: SSaalleess,, ...... |
+|---|
+| EEMMPP:: JJoohhnn,, SSaalleess,, ...... |
+| EEMMPP:: KKeenn,, SSaalleess,, ...... |
+| …… |
+
+## 第 51 页
+Classification of Physical Operators (1)
+CCllaassssiiffiiccaattiioonn ooff PPhhyyssiiccaall OOppeerraattoorrss ((11))
+• By method:
+By method:
+–
+sort-based
+sort-based
+•
+process relation(s) in the sorted order
+process relation(s) in the sorted order
+–
+hash-based
+hash-based
+•
+process relation(s) partitioned in hash buckets
+process relation(s) partitioned in hash buckets
+–
+index-based
+index-based
+•
+apply existing indexes
+apply existing indexes
+•
+especially useful for selections
+especially useful for selections
+《 week13_Query Processing_part1-3_handout_2024 》 - 51/79⻚ -
+
+## 第 52 页
+Classification of Physical Operators (2)
+CCllaassssiiffiiccaattiioonn ooff PPhhyyssiiccaall OOppeerraattoorrss ((22))
+By applicability and cost:
+• By applicability and cost:
+–
+one-pass methods
+one-pass methods
+•
+if at least one argument relation fits in main memory
+if at least one argument relation fits in main memory
+–
+two-pass methods
+two-pass methods
+•
+if memory not sufficient for one-pass
+if memory not sufficient for one-pass
+•
+process relations twice, storing intermediate results on disk
+process relations twice, storing intermediate results on disk
+–
+multi-pass
+multi-pass
+•
+generalization of two-pass for HUGE relations
+generalization of two-pass for HUGE relations
+《 week13_Query Processing_part1-3_handout_2024 》 - 52/79⻚ -
+
+## 第 53 页
+IImmpplleemmeennttiinngg SSeelleeccttiioonn
+IImmpplleemmeennttiinngg SSeelleeccttiioonn
+R
+R
+••
+H
+H
+H
+o
+oo
+w
+ww
+t
+tt
+o
+oo
+e
+ee
+v
+vv
+a
+aa
+l
+ll
+u
+uu
+a
+aa
+t
+tt
+e
+ee
+sss
+(
+(
+(
+R
+RR
+)
+))
+?
+??
+CC
+C
+––
+Sufficient to examine one tuple at a time
+SSuuffffiicciieenntt ttoo eexxaammiinnee oonnee ttuuppllee aatt aa ttiimmee
+-> Easy to evaluate in one pass:
+-->> EEaassyy ttoo eevvaalluuaattee iinn oonnee ppaassss::
+••
+Read each block of R using one input
+RReeaadd eeaacchh bblloocckk ooff RR uussiinngg oonnee iinnppuutt
+buffer
+bbuuffffeerr
+M
+•• M
+Output records that satisfy condition C
+OOuuttppuutt rreeccoorrddss tthhaatt ssaattiissffyy ccoonnddiittiioonn CC
+––
+If R clustered, cost = B(R); else T(R)
+IIff RR cclluusstteerreedd,, ccoosstt == BB((RR));; eellssee TT((RR))
+••
+P
+P
+Pr
+r
+ro
+o
+oj
+j
+je
+e
+ec
+c
+ct
+t
+ti
+i
+io
+o
+on
+n
+n
+ppp
+AA
+A
+(
+(
+(R
+R
+R
+)
+))
+i
+ii
+n
+nn
+a
+aa
+s
+ss
+i
+ii
+m
+mmi
+i
+il
+l
+la
+a
+ar
+r
+r m
+m
+ma
+a
+an
+n
+nn
+n
+ne
+e
+er
+r
+r ............
+《 week13_Query Processing_part1-3_handout_2024 》 - 53/79⻚ -
+
+### 表格 1
+
+| How to evaluate
+HHooww ttoo eevvaalluuaattee |  |  |
+|---|---|---|
+|  | sss |  |
+|  |  |  |
+
+### 表格 2
+
+| (R)?
+((RR))?? |
+|---|
+| ( |
+
+### 表格 3
+
+| Sufficient to examine one tuple at a time
+SSuuffffiicciieenntt ttoo eexxaammiinnee oonnee ttuuppllee aatt aa ttiimmee |
+|---|
+| -> Easy to evaluate in one pass:
+-->> EEaassyy ttoo eevvaalluuaattee iinn oonnee ppaassss:: |
+
+### 表格 4
+
+| Read each block of R using one input
+RReeaadd eeaacchh bblloocckk ooff RR uussiinngg oonnee iinnppuutt |
+|---|
+| buffer
+bbuuffffeerr |
+
+### 表格 5
+
+| –– |  |
+|---|---|
+|  | If R clustered, cost = B(R); else T(R)
+IIff RR cclluusstteerreedd,, ccoosstt == BB((RR));; eellssee TT((RR)) |
+
+### 表格 6
+
+| Projection
+PPrroojjeeccttiioonn |  |  |  | (R) in a similar manner
+((RR)) iinn aa ssiimmiillaarr mmaannnneerr |
+|---|---|---|---|---|
+|  | ppp |  |  |  |
+|  |  |  | AA
+A | ( |
+
+## 第 54 页
+Index-Based Selection
+IInnddeexx--BBaasseedd SSeelleeccttiioonn
+•• C C C o oo n nn s ss i ii d dd e ee r rr s ss e ee l ll e ee c cc t tt i ii o oo n nn sss ( ( ( R RR ) )) • I I n nd d e e x x i i s s c c l l u u s s t t e e r r i i n n g g , , i if f t t u u p p l l e e s s
+AA A== ='' 'cc
+c
+'''
+•• I I I f ff t tt h hh e ee r rre e e i ii s ss a aa n nn i ii n nn d dd e ee x xx o oo n nn R RR . .. A AA , ,, w ww e ee w w i it t h h A A = = ' ' c c ' ' a a r re e s st to o r r e e d d i i n n
+c c ca a an n n l l l o oo c cc a aat t t e ee t tt u uu p pp l ll e ee s ss t tt w ww i ii t tt h hh t tt . .. A AA = == ' '' c cc ' '' c c o o n ns se ec cu ut t i i v ve e b b l l o o c c k k s s ( ( f f o o r r a a n n y y ' ' c c ' ' ) )
+directly
+ddiirreeccttllyy
+A
+What is the cost? A
+•• WWhhaatt iiss tthhee ccoosstt??
+10
+10
+––H H Ho o ow w w m m ma a a n nny y y t t tu u up p pl l le e es s s a a a r rre e e s s se e el l le e ec c ct t te e ed d d? ? ?
+10
+10
+•• e e es s st t ti i im m ma a a t tt e ee : :: T TT ( (( R RR ) )) / // V VV ( (( R RR , ,, A AA ) )) o oo n nn t tt h hh e ee AA
+average
+iinnddeexx
+aavveerraaggee
+10
+•• i i if f f A A A i i is s s a a a p p pr r ri i im m ma a a r rr y yy k kk e ee y yy , ,, V VV ( (( R RR , ,, A AA ) )) 10
+20
+=T(R) -> 1 disk I/O 20
+==TT((RR)) -->> 11 ddiisskk II//OO
+20
+20
+《 week13_Query Processing_part1-3_handout_2024 》 - 54/79⻚ -
+
+### 表格 1
+
+| Consider selection
+CCoonnssiiddeerr sseelleeccttiioonn |  |  |  | (R)
+((RR))
+' |
+|---|---|---|---|---|
+|  | sss |  |  |  |
+|  |  |  | AA A== ='' 'cc ''
+c | ' |
+| If there is an index on R.A, we
+IIff tthheerree iiss aann iinnddeexx oonn RR..AA,, wwee |  |  |  |  |
+| can locate tuples t with t.A='c'
+ccaann llooccaattee ttuupplleess tt wwiitthh tt..AA==''cc'' |  |  |  |  |
+| directly
+ddiirreeccttllyy |  |  |  |  |
+
+### 表格 2
+
+| A
+A |
+|---|
+| 10
+10 |
+| 10
+10 |
+
+### 表格 3
+
+| estimate: T(R)/V(R,A) on the
+eessttiimmaattee:: TT((RR))//VV((RR,,AA)) oonn tthhee |
+|---|
+| average
+aavveerraaggee |
+| if A is a primary key, V(R,A)
+iiff AA iiss aa pprriimmaarryy kkeeyy,, VV((RR,,AA)) |
+
+### 表格 4
+
+| 10
+10 |
+|---|
+| 20
+20 |
+| 20
+20 |
+
+## 第 55 页
+Index-Based Selection
+IInnddeexx--BBaasseedd SSeelleeccttiioonn
+R
+R
+•• C
+C
+C
+o
+oo
+n
+nn
+s
+ss
+i
+ii
+d
+dd
+e
+ee
+r
+rr
+s
+ss
+e
+ee
+l
+ll
+e
+ee
+c
+cc
+t
+tt
+i
+ii
+o
+oo
+n
+nn
+sss
+(
+(
+(
+R
+RR
+)
+))
+AA A== ='' 'cc
+c
+'''
+If there is an index on R.A, we
+•• IIff tthheerree iiss aann iinnddeexx oonn RR..AA,, wwee
+can locate tuples t with t.A='c'
+ccaann llooccaattee ttuupplleess tt wwiitthh tt..AA==''cc''
+directly
+ddiirreeccttllyy
+What is the cost?
+•• WWhhaatt iiss tthhee ccoosstt??
+M
+––H H Ho o ow w w m m ma a a n nny y y t t tu u up p pl l le e es s s a a a r rre e e s s se e el l le e ec c ct t te e ed d d? ? ? M
+•• e e es s st t ti i im m ma a a t tt e ee : :: T TT ( (( R RR ) )) / // V VV ( (( R RR , ,, A AA ) )) o oo n nn t tt h hh e ee AA
+a a av v ve e er r ra a a g gge e e 1100
+1100
+•• i i if f f A A A i i is s s a a a p p pr r ri i im m ma a a r rr y yy k kk e ee y yy , ,, V VV ( (( R RR , ,, A AA ) ))
+1100
+=T(R) -> 1 disk I/O
+==TT((RR)) -->> 11 ddiisskk II//OO
+2200
+2200
+《 week13_Query Processing_part1-3_handout_2024 》 - 55/79⻚ -
+... ...
+IInneeddxx
+
+### 表格 1
+
+| Consider selection
+CCoonnssiiddeerr sseelleeccttiioonn |  |  |  | (R)
+((RR))
+' |
+|---|---|---|---|---|
+|  | sss |  |  |  |
+|  |  |  | AA A== ='' 'cc ''
+c | ' |
+| If there is an index on R.A, we
+IIff tthheerree iiss aann iinnddeexx oonn RR..AA,, wwee |  |  |  |  |
+| can locate tuples t with t.A='c'
+ccaann llooccaattee ttuupplleess tt wwiitthh tt..AA==''cc'' |  |  |  |  |
+| directly
+ddiirreeccttllyy |  |  |  |  |
+
+### 表格 2
+
+| estimate: T(R)/V(R,A) on the
+eessttiimmaattee:: TT((RR))//VV((RR,,AA)) oonn tthhee |
+|---|
+| average
+aavveerraaggee |
+| if A is a primary key, V(R,A)
+iiff AA iiss aa pprriimmaarryy kkeeyy,, VV((RR,,AA)) |
+| =T(R) -> 1 disk I/O
+==TT((RR)) -->> 11 ddiisskk II//OO |
+
+### 表格 3
+
+| AA |
+|---|
+| 1100 |
+| 1100 |
+
+### 表格 4
+
+| 1100 |
+|---|
+| 2200 |
+| 2200 |
+
+## 第 56 页
+Selection using a clustering index
+SSeelleeccttiioonn uussiinngg aa cclluusstteerriinngg iinnddeexx
+• We estimate a fraction T(R)/V(R,A) of all R tuples to
+We estimate a fraction T(R)/V(R,A) of all R tuples to
+satisfy A='c’’. Apply same estimate to data blocks
+satisfy A='c . Apply same estimate to data blocks
+accessible through a clustering index =>
+accessible through a clustering index =>
+is an estimate for the number of block accesses
+is an estimate for the number of block accesses
+Further simplifications: Ignore, e.g.,
+• Further simplifications: Ignore, e.g.,
+– cost of reading the (few) index blocks
+cost of reading the (few) index blocks
+– unfilled room left intentionally in blocks
+unfilled room left intentionally in blocks
+–
+……
+《 week13_Query Processing_part1-3_handout_2024 》 - 56/79⻚ -
+
+## 第 57 页
+Selection Example
+SSeelleeccttiioonn EExxaammppllee
+C Co o n n s s i i d d e e r r ss ( ( R R) ) w w h h e e n n T T ( ( R R ) ) = = 2 2 0 0 , , 0 0 0 0 0 0 , , T Ti i m me e
+AA==00
+if disk I/O
+B(R)=1000, and there's an index on R.A if disk I/O
+B(R)=1000, and there's an index on R.A
+15 ms
+– simple scan of R 15 ms
+simple scan of R
+5 min
+• if R not clustered: cost = T(R) = 20,000 5 min
+if R not clustered: cost = T(R) = 20,000
+15 sec
+• if R clustered: cost = B(R) = 1000 15 sec
+if R clustered: cost = B(R) = 1000
+– if V(R,A)=100 and index is ……
+if V(R,A)=100 and index is
+3 sec
+3 sec
+• not clustering -> cost = T(R)/V(R,A) = 200
+not clustering -> cost = T(R)/V(R,A) = 200
+• clustering -> cost = B(R)/V(R,A)= 10
+clustering -> cost = B(R)/V(R,A)= 10 0.15 sec
+0.15 sec
+– i i f f V V ( ( R R , , A A ) ) = = 2 2 0 0 , , 0 0 0 0 0 0 ( ( i i . . e e . ., , A A i i s s k k e e y y ) ) - - > > c c o o s s t t = = 1 1 1 1 5 5 m m s s
+《 week13_Query Processing_part1-3_handout_2024 》 - 57/79⻚ -
+
+## 第 58 页
+PPrroocceessssiinngg ooff JJooiinnss
+PPrroocceessssiinngg ooff JJooiinnss
+Consider natural join R(X,Y) S(Y,Z)
+• Consider natural join R(X,Y) S(Y,Z)
+– g g e e n n e e r r a a l l j j o o i i n n s s r r a a t t h h e e r r s s i i m m i i l l a a r r l l y y , , p po o s s s s i i b b l l y y w w i i t t h h a a d d d d i i t t i i o o n n a a l l
+selections (for complex join conditions)
+selections (for complex join conditions)
+•
+Assumptions:
+Assumptions:
+– Y = join attributes common to R and S
+Y = join attributes common to R and S
+– S is the smaller of relations: B(S) ≤≤≤≤B(R)
+S is the smaller of relations: B(S) B(R)
+《 week13_Query Processing_part1-3_handout_2024 》 - 58/79⻚ -
+
+## 第 59 页
+One-Pass Join
+OOnnee--PPaassss JJooiinn
+R S
+R S
+• R R e eq q u u i i r re e m m e e n n t t : : B B ( ( S S ) ) < < M M , , i i . . e e . . , , S S f f i i t t s s i i n n m m e e m m o o r r y y
+• Read entire S in memory (using one buffer);
+Read entire S in memory (using one buffer);
+Build a dictionary (balanced tree, hash table)
+Build a dictionary (balanced tree, hash table)
+using join attributes of tuples as search key
+using join attributes of tuples as search key
+• R R e ea ad d e e a a c c h h b b l l o o c c k k o o f f R R ( ( u u s s i i n n g g o o n n e e b b u u f ff f e e r r ) ) ; ; M M
+For each tuple t, find matching tuples from
+For each tuple t, find matching tuples from
+the dictionary, and output their join
+the dictionary, and output their join
+• I I/ / O O c c o o s s t t : : B B ( ( S S) ) + + B B ( ( R R ) ) ≤≤
+《 week13_Query Processing_part1-3_handout_2024 》 - 59/79⻚ -
+
+## 第 60 页
+What If Memory Insufficient?
+WWhhaatt IIff MMeemmoorryy IInnssuuffffiicciieenntt??
+• B B a a s s i i c c j j o o i in n s s t t r ra a t t e e g g y y : :
+– " "n n e e s s t t e e d d - - l l o o o o p p " " j j o o i i n n
+– ”” 1 1+ +n n p p a a s s s s”” o o p p e e r r a a t t i i o o n n : :
+• o o n ne e r r e e l l a a t t i i o o n n r re e a a d d o o n n c c e e , , t th h e e o o t t h h e e r r
+repeateadly
+repeateadly
+– n no o m me e m m o o r r y y l l i i m m i i t t a a t t i i o o n n s s
+• c c a a n n b be e u u s s e e d d f fo o r r r r e e l la at ti i o o n n s s o o f f a a n ny y s s i iz ze e
+《 week13_Query Processing_part1-3_handout_2024 》 - 60/79⻚ -
+
+## 第 61 页
+Nested-loop join
+NNeesstteedd--lloooopp jjooiinn
+Cost (like for Cartesian product):
+• Cost (like for Cartesian product):
+T(S) *(1 + T(R)) = T(S) + T(S)T(R)
+T(S) *(1 + T(R)) = T(S) + T(S)T(R)
+《 week13_Query Processing_part1-3_handout_2024 》 - 61/79⻚ -
+
+## 第 62 页
+block-based nested-loop join
+bblloocckk--bbaasseedd nneesstteedd--lloooopp jjooiinn
+R S
+R S
+• I If f R R a a n n d d S S c c l l u u s s t t e e r r e e d d , , c c a a n n a a p p p p l l y y b bl l o o c c k k- -
+based nested-loop join:
+based nested-loop join:
+ff foo orr
+r
+eeeaa
+a
+ccc hhh ccc hhhuu unn ncc ckk
+k
+oooff
+f
+MM M-- -11
+1
+bb bll loo occ ckk
+k
+sss oo off
+f
+SS
+S
+dd doo
+o
+RR Ree eaa
+a
+ddd bbbll loo occ
+c
+kkk sss iiinn
+n
+mmm eee mmm ooo rrr yyy ;;;
+II Inn nss see err rtt
+t
+ttt uuu ppp lll eee sss iii nnn aaa dddii icc
+c
+ttt iiioo onn naa
+a
+rrryy
+y
+uuuss sii inn ngg
+g
+ttt hhhee
+e
+jjjoo oii inn
+n
+M
+aa
+a
+ttttt
+t
+rrrii ibb buu utt
+t
+eeess s;;
+;
+M
+ff foo orr
+r
+eeeaa
+a
+ccc hhh bbbll loo occ
+c
+kkk bbb ooo fff RRR ddd ooo
+RR Ree eaa
+a
+ddd bbb iiinn
+n
+mmm eee mmm ooo rrr yyy ;;;
+ff foo orr
+r
+eeeaa
+a
+ccc hhh ttt uuupp
+p
+lllee
+e
+rrr iii nnn bbb ddd ooo
+FF Fii inn ndd
+d
+mmm aaa ttt ccc hhhii inn ngg
+g
+tt
+t
+uuupp pll lee ess
+s
+fffrr roo omm
+m
+ttt hhh eee ddd iii ccc ttt iii ooo nnn aaa rrr yyy ;;;
+oo ouu utt
+t
+pppuu utt
+t
+ttt hhh eee iii rrr jjj ooo iii nnn www iii ttt hhh rrr ;;;
+《 week13_Query Processing_part1-3_handout_2024 》 - 62/79⻚ -
+
+## 第 63 页
+Analysis of Nested-Loop join
+AAnnaallyyssiiss ooff NNeesstteedd--LLoooopp jjooiinn
+R S
+R S
+•• B B B ( (( S SS ) )) / // ( (( M MM - -- 1 11 ) )) o oo u uu t tt e ee r rr - -- l ll o oo o oo p pp i ii t tt e ee r rr a aa t tt i ii o oo n nn s ss ; ;;
+Each reads M-1 + B(R) blocks
+EEaacchh rreeaaddss MM--11 ++ BB((RR)) bblloocckkss
+-> total cost = B(S) + B(S)B(R)/(M-1),
+-->> ttoottaall ccoosstt == BB((SS)) ++ BB((SS))BB((RR))//((MM--11)),,
+or approx. B(S)B(R)/M blocks
+oorr aapppprrooxx.. BB((SS))BB((RR))//MM bblloocckkss
+M
+M
+•• N N N o oo t tt t tt h hh e ee b bb e ee s ss t tt m mm e ee t tt h hh o oo d dd , ,, b bb u uu t tt s ss o oo m mme e e t tt i ii m mme e es s s
+the only choice
+tthhee oonnllyy cchhooiiccee
+•• N N N e ee x xx t tt : :: M MM o oo r rre e e e e ef f ff f fi i ic c ci i ie e en n nt t t j j jo o oi i i n nn a aa l ll g gg o oo r rr i iit t th h hm m ms s s
+《 week13_Query Processing_part1-3_handout_2024 》 - 63/79⻚ -
+
+## 第 64 页
+Cost of Block-Based Nested-Loop Join
+CCoosstt ooff BBlloocckk--BBaasseedd NNeesstteedd--LLoooopp JJooiinn
+• C Co o n n s s i i d d e e r r R R ( ( X X , , Y Y ) ) S S ( ( Y Y, , Z Z ) ) w w h h e e n n B B ( ( R R ) ) = = 1 1 0 0 0 0 0 0 , , B B ( ( S S ) ) = = 5 5 0 0 0 0 , ,
+and M = 101
+and M = 101
+–
+Use 100 buffers for loading S
+Use 100 buffers for loading S
+-> 500/100 = 5 chunks
+-> 500/100 = 5 chunks
+–
+Total I/O cost = 5 x (100 + 1000) = 5500 blocks
+Total I/O cost = 5 x (100 + 1000) = 5500 blocks
+R as the outer-loop relation -> I/O cost 6000
+• R as the outer-loop relation -> I/O cost 6000
+– i i n n g g e e n n e e r r a al l, , u u s s i i n n g g t t h h e e s s m m a al ll l e e r r r r e e l l a a t t i i o o n n i i n n t t h h e e o o u u t t e e r r l l o o o o p p g g i i v v e e s s a an n
+advantage of B(R) - B(S) operations
+advantage of B(R) - B(S) operations
+《 week13_Query Processing_part1-3_handout_2024 》 - 64/79⻚ -
+
+## 第 65 页
+Sort-Based Two-Pass Join
+SSoorrtt--BBaasseedd TTwwoo--PPaassss JJooiinn
+• I I d de e a a : : J J o o i i n n i i n n g g r re e l l a a t t i i o o n n s s R R a a n n d d S S o o n n a a t t t t r r i i b b u u t t e e Y Y i i s s r r a a t t h h e e r r e e a a s s y y , , i i f f
+the relations are sorted using Y
+the relations are sorted using Y
+– I IF F n n o o t t t t o o o o m ma a n n y y t t u u p p l l e e s s j j o o i i n n f fo o r r a a n n y y v v a a l l u u e e o o f f t t h h e e j j o o i i n n
+attributes. (E.g. if pp (R) = pp (S) = {y}, all tuples match, and
+attributes. (E.g. if (R) = (S) = {y}, all tuples match, and
+YY YY
+we may need to resort to nested-loop join)
+we may need to resort to nested-loop join)
+•
+If relations not sorted already, they have to be sorted (with
+If relations not sorted already, they have to be sorted (with
+two-phase multi-way merge sort, since they do not fit in
+two-phase multi-way merge sort, since they do not fit in
+memory)
+memory)
+《 week13_Query Processing_part1-3_handout_2024 》 - 65/79⻚ -
+
+## 第 66 页
+OOnnee wwaayy ttoo ssoorrtt:: Merge Sort
+OOnnee wwaayy ttoo ssoorrtt:: MMeerrggee SSoorrtt
+(i) For each main-memory-sized chunk of R:
+(i) For each main-memory-sized chunk of R:
+- Read chunk
+- Read chunk
+- Sort in memory (say, using quicksort)
+- Sort in memory (say, using quicksort)
+- Write to disk
+- Write to disk
+sorted
+L1 sorted
+L1
+R chunks
+R chunks
+L2
+L2
+(sublists)
+(sublists)
+Ln
+Memory Ln
+Memory
+《 week13_Query Processing_part1-3_handout_2024 》 - 66/79⻚ -
+
+### 表格 1
+
+| OOnnee wwaayy ttoo ssoorrtt::
+OOnnee wwaayy ttoo ssoorrtt:: |
+|---|
+|  |
+
+## 第 67 页
+OOnnee wwaayy ttoo ssoorrtt:: Merge Sort (cont.)
+OOnnee wwaayy ttoo ssoorrtt:: MMeerrggee SSoorrtt ((ccoonntt..))
+(ii) Read all chunks + merge + write out
+(ii) Read all chunks + merge + write out
+Sorted file Memory
+Sorted file Memory
+...
+...
+Sorted
+Sorted
+...
+... sublists
+sublists
+...
+...
+Always move the smallest head element to the output buffer
+Always move the smallest head element to the output buffer
+《 week13_Query Processing_part1-3_handout_2024 》 - 67/79⻚ -
+
+### 表格 1
+
+| OOnnee wwaayy ttoo ssoorrtt::
+OOnnee wwaayy ttoo ssoorrtt:: |
+|---|
+|  |
+
+### 表格 2
+
+| ...
+...
+Sorted
+Sorted |
+|---|
+| ...
+... |
+
+## 第 68 页
+Example: Join of R and S sorted on Y
+EExxaammppllee:: JJooiinn ooff RR aanndd SS ssoorrtteedd oonn YY
+R R( ( X X , , Y Y ) ) S S ( ( Y Y , , Z Z ) )
+1 1 a a b b 1 1 1 1 5 5 a ae e b b 1 1 2 2 c c 2 2
+2 2 c c c c 2 2 2 2 . . . . . .c c c c 2 2 2 2 c c 3 3
+2 c 4
+2 c 4
+3 3 c c c c 3 3 3 3 c c c c 3 3 3 3 c c 2 2
+4 4 d d c c 4 4 4 4 d d c c 4 4
+3 c 3
+3 c 3
+5 5 e e e e 5 5 e e 5 5 3 3 c c 4 4
+...
+. .. . . . . . . .. . ...
+……
+…… …… Main memory
+Main memory
+《 week13_Query Processing_part1-3_handout_2024 》 - 68/79⻚ -
+
+### 表格 1
+
+| c 3
+c 3
+c 4
+c 4 |
+|---|
+| e 5
+e 5
+...
+... |
+
+## 第 69 页
+Sort-Based Two-Pass Join
+SSoorrtt--BBaasseedd TTwwoo--PPaassss JJooiinn
+《 week13_Query Processing_part1-3_handout_2024 》 - 69/79⻚ -
+
+## 第 70 页
+AAnnaallyyssiiss ooff SSoorrtt--BBaasseedd TTwwoo--PPhhaassee JJooiinn
+AAnnaallyyssiiss ooff SSoorrtt--BBaasseedd TTwwoo--PPhhaassee JJooiinn
+R S
+R S
+••
+Limitations? Sorting requires
+LLiimmiittaattiioonnss?? SSoorrttiinngg rreeqquuiirreess
+m m ma a ax x x( ( (B B B( ( (R R R) ) ), , , B B B( ( (S S S) ) )) ) ) ≤≤≤≤≤≤M M M 22 2
+•• Variation: Perform only phase I (building of
+VVaarriiaattiioonn:: PPeerrffoorrmm oonnllyy pphhaassee II ((bbuuiillddiinngg ooff
+sorted sublists) of the sorting, and merge all
+ssoorrtteedd ssuubblliissttss)) ooff tthhee ssoorrttiinngg,, aanndd mmeerrggee aallll
+of them (can handle at most M) for the join
+ooff tthheemm ((ccaann hhaannddllee aatt mmoosstt MM)) ffoorr tthhee jjooiinn
+M
+M
+––I I
+I
+/
+//
+O
+OO
+c
+cc
+o
+oo
+s
+sst
+t
+t
+=
+== 3
+3
+3
+x
+xx
+(
+((
+B
+BB
+(
+((
+R
+RR
+)
+))
++
+++
+B
+BB
+(
+((
+S
+SS
+)
+))
+)
+))
+––r r
+re
+e
+e
+q
+qq
+u
+uu
+i
+ii
+r
+rr
+e
+ee
+s
+ss
+t
+tt
+h
+hh
+e
+ee
+u
+uu
+n
+nn
+i
+ii
+o
+oo
+n
+nn
+o
+oo
+f
+ff
+R
+RR
+a
+aa
+n
+nn
+d
+dd
+S
+SS
+t
+tt
+o
+oo
+f
+ff
+i
+iit
+t
+t i
+i
+in
+n
+n a
+a
+at
+t
+t
+most M sublists, each of which at most M
+mmoosstt MM ssuubblliissttss,, eeaacchh ooff wwhhiicchh aatt mmoosstt MM
+blocks long
+bblloocckkss lloonngg
+––
+i i if f f B BB ( (( R RR ) )) + ++ B BB ( (( S SS ) )) ≤≤≤≤≤≤M M M 22 2
+《 week13_Query Processing_part1-3_handout_2024 》 - 70/79⻚ -
+
+### 表格 1
+
+| max(B(R), B(S))
+mmaaxx((BB((RR)),, BB((SS)))) | ≤≤≤≤≤≤ |  | M
+MM | 22
+2 |
+|---|---|---|---|---|
+
+### 表格 2
+
+| Variation: Perform only phase I (building of
+VVaarriiaattiioonn:: PPeerrffoorrmm oonnllyy pphhaassee II ((bbuuiillddiinngg ooff |
+|---|
+| sorted sublists) of the sorting, and merge all
+ssoorrtteedd ssuubblliissttss)) ooff tthhee ssoorrttiinngg,, aanndd mmeerrggee aallll |
+| of them (can handle at most M) for the join
+ooff tthheemm ((ccaann hhaannddllee aatt mmoosstt MM)) ffoorr tthhee jjooiinn |
+
+### 表格 3
+
+| requires the union of R and S to fit in at
+rreeqquuiirreess tthhee uunniioonn ooff RR aanndd SS ttoo ffiitt iinn aatt |
+|---|
+| most M sublists, each of which at most M
+mmoosstt MM ssuubblliissttss,, eeaacchh ooff wwhhiicchh aatt mmoosstt MM |
+| blocks long
+bblloocckkss lloonngg |
+
+### 表格 4
+
+| –– | if B(R)+ B(S)
+iiff BB((RR))++ BB((SS)) | ≤≤≤≤≤≤ | M
+MM |  | 22
+2 |
+|---|---|---|---|---|---|
+
+## 第 71 页
+AAnnaallyyssiiss ooff SSoorrtt--BBaasseedd TTwwoo--PPhhaassee JJooiinn
+AAnnaallyyssiiss ooff SSoorrtt--BBaasseedd TTwwoo--PPhhaassee JJooiinn
+• C Co o n n s s i i d d e e r r R R ( ( X X , , Y Y ) ) S S ( ( Y Y, , Z Z ) ) w w h h e e n n B B ( ( R R ) ) = = 1 1 0 0 0 0 0 0 , , B B ( ( S S ) ) = = 5 5 0 0 0 0 , ,
+and M = 101
+and M = 101
+– RReemmeemmbbeerr ttwwoo--pphhaassee mmuullttiiwwaayy mmeerrggee ssoorrtt::
+• each block read + written + read + written once
+each block read + written + read + written once
+-> 4 x (B(R) + B(S)) = 6000 disk I/Os
+-> 4 x (B(R) + B(S)) = 6000 disk I/Os
+– MMeerrggee ooff ssoorrtteedd rreellaattiioonnss ffoorr tthhee jjooiinn::
+• B(R) + B(S)= 1500 disk I/Os
+B(R) + B(S)= 1500 disk I/Os
+– TToottaall II//OO ccoosstt == 55 xx ((B B( ( R R ) ) + + B B ( ( S S ) ))) == 77550000
+• S S e ee e m ms s b b i i g g , , b b u u t t f fo o r r l l a a r r g g e e R R a a n n d d S S m m u u c c h h b b e e t t t t e e r r t t h h a a n n
+B(R)B(S)/M of block-based nested loop join
+B(R)B(S)/M of block-based nested loop join
+《 week13_Query Processing_part1-3_handout_2024 》 - 71/79⻚ -
+
+## 第 72 页
+Two-Phase Join with Hashing
+TTwwoo--PPhhaassee JJooiinn wwiitthh HHaasshhiinngg
+• I I d de e a a : : I I f f r re el l a a t t i i o o n n s s d d o o n n o o t t f f i i t t i i n n m m e e m m o o r r y y , , f f i i r r s s t t h h a a s s h h t t h h e e t t u u p p l l e e s s o o f f
+each relation in buckets. Then join tuples in each pair of
+each relation in buckets. Then join tuples in each pair of
+buckets.
+buckets.
+•
+For a join on attributes Y, use Y as the hash key
+For a join on attributes Y, use Y as the hash key
+– Hash Phase: For each relation R and S:
+Hash Phase: For each relation R and S:
+• Use 1 input buffer, and M-1 output buffers as hash buckets
+Use 1 input buffer, and M-1 output buffers as hash buckets
+• Read each block and hash its tuples; When output buffer gets full,
+Read each block and hash its tuples; When output buffer gets full,
+write it on disk as the next block of that bucket
+write it on disk as the next block of that bucket
+《 week13_Query Processing_part1-3_handout_2024 》 - 72/79⻚ -
+
+## 第 73 页
+Two-Phase Join with Hashing
+TTwwoo--PPhhaassee JJooiinn wwiitthh HHaasshhiinngg
+R S
+R S
+M
+M
+《 week13_Query Processing_part1-3_handout_2024 》 - 73/79⻚ -
+
+## 第 74 页
+Hash-Join: The JJooiinn PPhhaassee
+HHaasshh--JJooiinn:: TThhee JJooiinn PPhhaassee
+M
+M
+•• F F Fo o or r r e e ea a ac c ch h h i i i = == 1 1 1, , , ………, , , M MM - -- 1 11 , ,, p pp e ee r rr f ffo o or r rm m m o o on n ne e e- - -
+pass join between buckets R and S
+ppaassss jjooiinn bbeettwweeeenn bbuucckkeettss RR aanndd SS
+ii
+i
+ii
+i
+-> the smaller one has to fit in M-1
+-->> tthhee ssmmaalllleerr oonnee hhaass ttoo ffiitt iinn MM--11
+main memory buffers
+mmaaiinn mmeemmoorryy bbuuffffeerrss
+•• A A Av v ve e e r rr a aa g gg e ee s ss i ii z zz e ee f ff o oo r rr b bb u uu c cc k kke e e t tt R RR i i i s ss a aap p p p pp r rr o oo x xx . ..
+ii
+i
+B(R)/M, and B(S)/M for bucket S
+BB((RR))//MM,, aanndd BB((SS))//MM ffoorr bbuucckkeett SS
+ii
+i
+-> Approximated memory requirement
+-->> AApppprrooxxiimmaatteedd mmeemmoorryy rreeqquuiirreemmeenntt
+m m mi i in n n( ( (B B B( ( (R R R) ) ), , , B B B( ( (S S S) ) )) ) ) < < < M M M 22 2
+《 week13_Query Processing_part1-3_handout_2024 》 - 74/79⻚ -
+
+### 表格 1
+
+|  |  |
+|---|---|
+
+### 表格 2
+
+| pass join between buckets R
+ppaassss jjooiinn bbeettwweeeenn bbuucckkeettss RR
+ii
+i |  | and S
+aanndd SS
+ii
+i |  |
+|---|---|---|---|
+|  | ii
+i |  | ii
+i |
+|  |  |  |  |
+
+### 表格 3
+
+| Average size for bucket R
+AAvveerraaggee ssiizzee ffoorr bbuucckkeett RR
+ii
+i |  | is approx.
+iiss aapppprrooxx.. |
+|---|---|---|
+|  | ii
+i |  |
+
+### 表格 4
+
+| B(R)/M, and B(S)/M for bucket S
+BB((RR))//MM,, aanndd BB((SS))//MM ffoorr bbuucckkeett SS
+ii
+i |  |
+|---|---|
+|  | ii
+i |
+
+### 表格 5
+
+| min(B(R), B(S)) < M
+mmiinn((BB((RR)),, BB((SS)))) << MM |  | 22
+2 |
+|---|---|---|
+
+## 第 75 页
+Index-Based Join
+IInnddeexx--BBaasseedd JJooiinn
+R
+R
+S
+S
+Still consider R(X,Y) S(Y,Z)
+• Still consider R(X,Y) S(Y,Z)
+• A As ss s u u m m e e t t h h e e r r e e ' ' s s a a n n i i n n d d e e x x o o n n S S. . Y Y
+Can compute the join by
+• Can compute the join by
+reading each tuple t of R
+– reading each tuple t of R
+– l lo o c c a at ti i n n g g m ma a t t c c h h i i n n g g t tu u p p l l e e s s o o f f
+S by index-lookup for t.Y,
+S by index-lookup for t.Y,
+M
+and M
+and
+outputting their join with
+– outputting their join with
+tuple t
+tuple t
+Efficiency depends on many
+• Efficiency depends on many
+factors
+factors
+《 week13_Query Processing_part1-3_handout_2024 》 - 75/79⻚ -
+
+## 第 76 页
+Cost of Index-Based Join
+CCoosstt ooff IInnddeexx--BBaasseedd JJooiinn
+• C Co o s st t o o f f s s c c a an nn n i i n n g g R R : :
+– B B( ( R R ) ) , , i if f c c l l u u s s t t e e r r e e d d ; ; T T( ( R R ) ) , , i if f n n o o t t I/O of R:
+II//OO ooff RR::
+• O O n n t t h h e e a av v e e r r a a g g e e , , T T ( ( S S) ) / / V V ( ( S S, , Y Y ) ) m m a a t t c c h h i i n n g g t t u u p p l l e es s f fo o u u n n d d B(R) or T(R)
+BB((RR)) oorr TT((RR))
+by index lookup; Cost of loading them (total for all
+by index lookup; Cost of loading them (total for all
+tuples of R):
+tuples of R):
+I/O of S:
+– T T( ( R R ) ) T T ( ( S S ) ) / / V V ( ( S S, , Y Y ) ) , , i i f f i i n n d d e e x x n n o o t t c c l l u us st te e r r e e d d II//OO ooff SS::
+– T T( ( R R ) ) B B ( ( S S ) ) / / V V ( ( S S, , Y Y ) ) , , i i f f i i n n d d e e x x c c l l u u s s t t e e r r e e d d T T T ( (( R RR ) )) T TT ( (( S SS ) )) / // V VV ( (( S SS, , ,Y Y Y) ) )
+• C Co o s st t o o f f l l o o a a d d i i n n g g t t u u p p l l e e s s o o f f S S d d o o m m i i n n a a t t e e s s
+T(R)B(S)/V(S,Y)
+TT((RR))BB((SS))//VV((SS,,YY))
+• i i f f Y Y p p r r i i m ma a r r y y k k e e y y o o f f S S : :
+– BB((RR)) ++ TT((RR)),, iiff RR cclluusstteerreedd,, aanndd
+– TT((RR)) ++ TT((RR)) == 22TT((RR)),, iiff RR nnoott cclluusstteerreedd
+《 week13_Query Processing_part1-3_handout_2024 》 - 76/79⻚ -
+
+## 第 77 页
+Joins Using a Sorted Index
+JJooiinnss UUssiinngg aa SSoorrtteedd IInnddeexx
+Still consider R(X,Y) S(Y,Z)
+• Still consider R(X,Y) S(Y,Z)
+Assume there's a sorted index on both R.Y
+• Assume there's a sorted index on both R.Y
+and S.Y
+and S.Y
+B-tree or a sorted sequential index
+– B-tree or a sorted sequential index
+Scan both indexes in the increasing order of Y
+• Scan both indexes in the increasing order of Y
+like merge-join, without need to sort first
+– like merge-join, without need to sort first
+if index dense, can skip nonmatching
+– if index dense, can skip nonmatching
+tuples without loading them
+tuples without loading them
+very efficient
+– very efficient
+Details to excercises?
+• Details to excercises?
+《 week13_Query Processing_part1-3_handout_2024 》 - 77/79⻚ -
+
+## 第 78 页
+SSuummmmaarryy - Query Processing
+SSuummmmaarryy -- QQuueerryy PPrroocceessssiinngg
+Overall picture
+• Overall picture
+Query -> logical plan -> physical plan -> execution
+Query -> logical plan -> physical plan -> execution
+Relational algebra level
+Relational algebra level
+•
+– transformations
+transformations
+– good transformations
+good transformations
+Physical operators
+• Physical operators
+– s s e e l l e e c c t ti io o n n s s , , j jo o i i n n s s
+– o o n n e e - - p p a a s s s s , , t t w w o o- - p p a a s s s s , , ( ( m m u u l l t t i i - - p p a a s s s s ) )
+– b b a a s s e e d d o on n s sc c a a n n n n i i n n g g , , s so o r r t t i i n n g g , , h h a a s sh h i i n n g g , , e e x x i i s s t t i i n n g g i i n n d d e e x x e e s s
+《 week13_Query Processing_part1-3_handout_2024 》 - 78/79⻚ -
+
+## 第 79 页
+课课课后后后练练练习习习（（（⾃⾃⾃选选选完完完成成成）））
+FFoorr tthhee ffiirrsstt pprroobblleemmss,, uussee tthhee ffoolllloowwiinngg sscchheemmaa,, ffoorr aann oonn--lliinnee bbooookkssttoorree ::
+CCuusstt ((CCuussttIIDD,, NNaammee,, AAddddrreessss,, SSttaattee,, ZZiipp))
+BBooookk ((BBooookkIIDD,, TTiittllee,, AAuutthhoorr,, PPrriiccee,, CCaatteeggoorryy))
+OOrrddeerr ((OOrrddeerrIIDD,, CCuussttIIDD,, BBooookkIIDD,, SShhiippDDaattee))
+FFoorr tthhee jjooiinn OOrrddeerr CCuusstt,, ssttaattee tthhee mmiinniimmuumm nnuummbbeerr ooff mmeemmoorryy bblloocckkss yyoouu wwoouulldd nneeeedd ttoo
+ppeerrffoorrmm eeaacchh ooff tthhee ffoolllloowwiinngg jjooiinn aallggoorriitthhmmss.. AAggaaiinn,, yyoouu mmaayy aassssuummee BB((OOrrddeerr)) == 33,,000000
+bblloocckkss aanndd BB((CCuusstt)) == 11,,000000 bblloocckkss..
+aa.. OOnnee ppaassss jjooiinn
+bb.. NNeesstteedd lloooopp jjooiinn
+cc.. TTwwoo ppaassss ssiimmppllee ssoorrtt jjooiinn
+dd.. TTwwoo ppaassss SSoorrtt jjooiinn ((aallssoo kknnoowwnn aass ssoorrtt--mmeerrggee jjooiinn))
+ee.. TTwwoo ppaassss hhaasshh jjooiinn
+《 week13_Query Processing_part1-3_handout_2024 》 - 79/79⻚ -

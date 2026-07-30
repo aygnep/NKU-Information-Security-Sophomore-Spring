@@ -1,0 +1,283 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\begin{document}
+
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\newcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献} 
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+
+
+
+% 封面
+\title{{\Huge 《软件安全》实验报告{\large\linebreak\\}}{\Large 实验名称：格式化字符串漏洞\linebreak\linebreak}}
+\author{
+  \begin{tabular}{ll}
+    姓名：& 彭亚滨 \\
+    学号：& 2413460 \\
+    班级：& 信息安全 \\
+  \end{tabular} \\[10pt]
+}
+\date{\today}
+\maketitle
+\newpage
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+\section{实验要求}
+以第四章示例4-7代码，完成任意地址的数据获取，观察Release模式和Debug模式的差异，并进行总结。
+
+实验代码如下所示：
+
+\begin{maccode}[示例4-7代码]{c}
+#include <stdio.h>
+int main(int argc, char *argv[])
+{
+    char str[200];
+    fgets(str,200,stdin);
+    printf(str);
+    return 0;
+}
+\end{maccode}
+
+\section{实验过程}
+
+\subsection{一、Debug模式分析}
+
+\subsubsection{1.1 编译与调试准备}
+在VC6中输入源代码，选择Debug模式进行编译，生成可执行文件后导入到OllyDBG中进行动态调试。
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/1.png}
+\end{center}
+
+\subsubsection{1.2 定位main函数}
+通过\texttt{call printf}指令，找到main函数的调用指令\texttt{call 00401005}。按下\texttt{F7}进入main函数，得到以下汇编代码：
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/2.png}
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/3.png}
+\end{center}
+
+\subsubsection{1.3 Debug模式下main函数的汇编代码分析}
+Debug模式下main函数开头的汇编代码如下：
+
+\begin{maccode}[Debug模式main函数开头汇编]{nasm}
+push ebp                        ; 保存旧的基址指针
+mov ebp,esp                     ; 将栈顶指针赋值给基址指针
+sub esp,108                     ; 分配0x108（264）字节的栈空间
+push edi                        ; 保存EDI寄存器
+push esi                        ; 保存ESI寄存器
+push ebx                        ; 保存EBX寄存器
+\end{maccode}
+
+由上图可以看出，Debug模式下：
+\begin{itemize}
+    \item 执行了标准的栈帧建立过程（\texttt{push ebp; mov ebp,esp}）
+    \item 分配了较大的栈空间（0x108字节），远大于\texttt{str}所需的200字节
+    \item 将EDI、ESI、EBX三个寄存器的值保存到栈中
+\end{itemize}
+
+\subsubsection{1.4 栈空间初始化}
+接下来的代码会对分配出的栈空间进行初始化。通过\texttt{rep stos}等指令，将整个栈空间全部填充为\texttt{0xCCCCCCCC}。
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/ccccc.png}
+\end{center}
+
+设置断点进行观察，确认整个栈确实被赋值成了\texttt{0xCCCCCCCC}。
+
+\subsubsection{1.5 输入测试数据并}
+接下来，三个参数入栈，调用\texttt{fgets}函数。\texttt{lea ecx,[ebp-0C8h]}就是\texttt{str}的起始地址，将\texttt{str}地址压入栈中作为参数。
+
+输入测试字符串\texttt{AAAA\%x\%x\%x\%x}
+
+\subsubsection{1.6 执行printf,分析输出并观察栈}
+接下来执行\texttt{printf}函数。代码中先将\texttt{str}字符串的起始地址存到寄存器中，然后入栈作为\texttt{printf}的参数进行调用。
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/printf参数调用.png}
+\end{center}
+
+执行后，程序输出结果为：
+
+\begin{maccode}[Debug模式输出]{text}
+AAAA007ffd8000cccccccc
+\end{maccode}
+
+\subsubsection{1.7 Debug模式输出结果分析}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/执行结果.png}
+\end{center}
+
+在Debug模式下，栈中的内容布局如下：
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{llc}
+    \toprule
+    地址 & 值 & 说明 \\
+    \midrule
+    str起始地址 & 41414141 & "AAAA" \\
+    str+4 & 25 78 25 78 25 78 25 78 & "\%x\%x\%x\%x" \\
+    后续栈单元 & 00000000 & 第一个\%x参数 \\
+    后续栈单元 & 00000000 & 第二个\%x参数 \\
+    后续栈单元 & 7FFD8000 & 第三个\%x参数 \\
+    后续栈单元 & CCCCCCCC & 第四个\%x参数 \\
+    \bottomrule
+    \end{tabular}
+    \caption{Debug模式下栈的详细布局}
+\end{table}
+
+程序正常输出"AAAA"，但遇到\texttt{\%x}时，自动从栈中读取后续地址的内容作为参数输出。由于Debug模式下栈空间被\texttt{0xCCCCCCCC}填充，且寄存器被压入栈中，因此四个\texttt{\%x}对应的输出分别为\texttt{00000000}、\texttt{00000000}、\texttt{7FFD8000}、\texttt{CCCCCCCC}。
+上图是我们栈中的内容，我们在输入AAAA时，程序正常输出四个A；但是当程序遇到后面的%x时，
+自动读取后面的地址作为输出，因此四个%x对应的输出分别是， 00000000(0)、 00000000(0)、
+7FFD8000、 CCCCCCCC。所以，对应的程序输出为： AAAA007ffd8000cccccccc。这样我们就完成了
+在debug模式下的调试运行
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/debug_stack.png}
+\end{center}
+
+\subsection{二、Release模式分析}
+
+\subsubsection{2.1 编译与调试准备}
+在VC6中将编译模式切换为Release，编译后同样将生成的可执行文件导入到OllyDBG中。
+
+\subsubsection{2.2 Release模式下main函数的汇编代码分析}
+直接从地址开头0x00401000进入主函数，观察汇编代码：
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/release_MAIN.png}
+\end{center}
+
+Release模式下main函数的开头代码如下：
+
+\begin{maccode}[Release模式main函数开头汇编]{nasm}
+sub esp,0C8                     ; 直接分配0xC8（200）字节的栈空间
+push ebx                        ; 保存EBX寄存器
+push esi                        ; 保存ESI寄存器
+push edi                        ; 保存EDI寄存器
+\end{maccode}
+
+\textbf{关键区别：}
+\begin{itemize}
+    \item \textbf{不执行标准的栈帧建立}（没有\texttt{push ebp; mov ebp,esp}）
+    \item \textbf{不进行栈空间初始化}（没有\texttt{rep stos}指令，栈中保留旧数据）
+    \item \textbf{栈空间分配更紧凑}，仅分配200字节（0xC8），与\texttt{str[200]}大小一致
+    \item \textbf{在程序末尾处才恢复栈帧}
+\end{itemize}
+
+猜测两次call就是两次函数调用，那么第一次就是输入，第二次就是printf(str),那么我们在第二个call打上断点。
+
+\subsubsection{2.3 输入测试数据并观察栈}
+执行\texttt{fgets}函数，输入与Debug模式相同的\texttt{AAAA\%x\%x\%x\%x}。观察栈的情况，发现\texttt{fgets}的返回地址与\texttt{str}的地址是紧挨着的，进一步说明Release模式下栈分配更为紧凑。
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/fgets_stack.png}
+\end{center}
+
+\subsubsection{2.4 执行printf并分析输出}
+执行\texttt{printf}函数时，\texttt{str}的地址作为第一个参数入栈。\texttt{printf}先输出"AAAA"，接着四个\texttt{\%x}格式化操作符依次读取栈中后续内容作为四个参数输出。
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/release_printf_stack.png}
+\end{center}
+
+程序输出结果为：
+
+\begin{maccode}[Release模式输出]{text}
+AAAA12FEBCBB40603041414141
+\end{maccode}
+
+\subsubsection{2.5 Release模式输出结果分析}
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/release-out.png}
+\end{center}
+
+在Release模式下，栈中的内容布局如下：
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{llc}
+    \toprule
+    地址 & 值 & 说明 \\
+    \midrule
+    str起始地址 & 41414141 & "AAAA" \\
+    栈中后续 & 12FEBC & printf参数（str的地址） \\
+    栈中后续 & BB406030 & 旧栈数据 \\
+    栈中后续 & 41414141 & "AAAA"本身（出现在栈中） \\
+    \bottomrule
+    \end{tabular}
+    \caption{Release模式下栈的详细布局}
+\end{table}
+
+由于Release模式不初始化栈空间，栈中保留的是之前的旧数据（如函数地址等），因此\texttt{\%x}读取到的值是栈中残留的数据，与Debug模式不同。
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/release_stack.png}
+\end{center}
+
+程序执行完毕后，最后的两条汇编指令为：
+\begin{maccode}[栈帧恢复代码]{nasm}
+xor eax,eax                     ; 将eax寄存器置零（返回值0）
+add esp,xxx                     ; 恢复esp寄存器位置，完成栈帧恢复
+\end{maccode}
+
+\subsection{三、Debug模式与Release模式的差异总结}
+
+在完成两个模式的分析后，总结两种模式的主要差异：
+
+\begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{lll}
+    \toprule
+    对比项 & Debug模式 & Release模式 \\
+    \midrule
+    栈帧建立 & 标准过程（push ebp; mov ebp,esp） & 无标准栈帧建立 \\
+    栈空间分配 & 0x108（264字节），远大于需要 & 0xC8（200字节），精确分配 \\
+    栈空间初始化 & 用0xCCCCCCCC填充整个栈 & 不初始化，保留旧数据 \\
+    寄存器保存 & 在函数开头保存EDI、ESI、EBX & 也在函数开头保存，但不建立标准栈帧 \\
+    str与栈底的关系 & str从靠近EBP的地址分配，读到str地址需要更多格式化字符 & 栈分配紧凑，str地址紧邻其他数据 \\
+    printf调用方式 & str地址存入ECX再入栈 & str地址直接入栈 \\
+    \%x读取到的值 & 00000000, 00000000, 7FFD8000, CCCCCCCC & 12FEBC, BB406030, 41414141（旧栈数据） \\
+    \bottomrule
+    \end{tabular}
+    }
+    \caption{Debug模式与Release模式差异总结}
+\end{table}
+
+\textbf{详细分析：}
+
+\begin{enumerate}
+    \item \textbf{栈空间差异}：Debug模式下\texttt{main}函数一开始\texttt{sub esp}会分配更大的栈空间，\texttt{char str[200]}是从靠近\texttt{EBP}的地址分配空间，因此在Debug模式下如果要读到\texttt{str}的地址，需要更多的格式化字符。
+    \item \textbf{编译优化差异}：Release模式下，\texttt{main}函数不执行严格的栈帧转换（即\texttt{push ebp, mov ebp,esp}），也不对栈空间进行统一初始化（即\texttt{rep stos}指令），也不通过\texttt{push}保存寄存器原来的值。会在程序的最后处完成栈帧的恢复。
+    \item \textbf{安全性差异}：Debug模式用\texttt{0xCCCCCCCC}填充栈空间，一定程度上掩盖了格式化字符串漏洞的效果（\%x读到的是填充值）；而Release模式下栈中保留旧数据，\%x可以直接泄露敏感信息（如函数地址等），漏洞危害更为严重。
+    \item \textbf{\%s的危险性}：如果使用\texttt{\%s}格式化符替代\texttt{\%x}，\texttt{printf}会将栈中的值作为地址去读取对应内存中的字符串。在Debug模式下，由于栈被初始化为\texttt{0xCCCCCCCC}，尝试读取该地址会导致程序崩溃；在Release模式下，同样可能因为栈中的值不是有效的字符串地址而导致崩溃。
+\end{enumerate}
+
+理论上来说，release模式下，\texttt{\%s}格式化符会尝试将栈中的值作为地址去读取字符串，由于栈中保留了旧数据，这些值很可能不是有效的字符串地址，导致程序崩溃。
+
+实测在Release模式下使用\texttt{\%s}格式化符，程序并没有崩溃，而是一直循环在某个片段里，也没有输出。这可能是因为栈中的某个值被当作地址去读取时，指向了一个有效的内存区域，导致程序进入了一个死循环或者无限递归的状态，而不是直接崩溃。这也说明了格式化字符串漏洞的危害性，不仅可能泄露信息，还可能导致程序进入不可预期的状态。
+
+\section{实验心得体会}
+
+通过本次实验，我真正理解了格式化字符串漏洞的原理，动手实践的效果远胜于理论学习。我对比了Debug和Release两种编译模式的差异：Release模式下编译器优化后栈空间更紧凑，很容易利用格式化字符串泄露内存信息；而Debug模式下栈中存在0xcccccccc等调试填充数据，改变了内存布局，影响漏洞利用的效果。我使用%s读取字符串，验证了栈参数的排列方式，加深了对底层内存的理解。
+
+我发现不止\texttt{\%x}，多种格式化字符都存在安全风险。结合已经学习的堆溢出知识，我深刻认识到，编写代码不能只追求功能实现，安全防护必须重视。
+
+这次实验让我熟练掌握了调试工具的使用，提升了底层分析和漏洞利用的动手能力，为后续的软件安全学习打下了扎实的基础。
+
+\appendix
+
+\end{document}

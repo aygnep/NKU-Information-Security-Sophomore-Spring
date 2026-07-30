@@ -1,0 +1,481 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\begin{document}
+
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\newcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+
+% 封面
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{images/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{密码与网络空间安全学院}}}\\[0.5cm]
+    \textsc{\Large \textbf{《软件安全》实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries Shellcode编写及编码}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 李想}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+
+
+
+\textbf{Shellcode 编写及编码}
+
+
+\section{实验要求}
+
+复现教材第五章相关实验，完成 shellcode 的提取、编写、编码、解码与验证过程，并说明 shellcode 编码的原理以及 shellcode 提取的基本思路。
+
+
+\section{实验过程}
+
+\subsection{实验目标与基本思路}
+
+本实验的目标是手工构造一段可执行的 shellcode，使其能够调用 \texttt{MessageBoxA} 弹出窗口；随后对 shellcode 进行异或编码，并在前面拼接解码器，使其恢复执行能力，最后再将完整 shellcode 写入验证程序中进行测试。
+
+整个过程可以分为四步：
+
+1. 获取目标 API \texttt{MessageBoxA} 的实际地址。
+2. 根据期望功能编写汇编代码，并提取对应机器码。
+3. 对 shellcode 主体进行编码，避免坏字符并降低直接特征。
+4. 编写解码器并与编码后的 shellcode 拼接，形成完整载荷。
+
+
+\subsection{提取基础 shellcode}
+
+\subsubsection{获取 `MessageBoxA` 地址}
+
+为了构造最基础的弹窗 shellcode，需要先知道当前环境下 \texttt{MessageBoxA} 的地址。可以通过 \texttt{LoadLibrary} 与 \texttt{GetProcAddress} 动态获取：
+
+\begin{maccode}[代码]{c}
+#include <windows.h>
+#include <stdio.h>
+
+int main()
+{
+    HINSTANCE LibHandle;
+    FARPROC ProcAdd;
+    LibHandle = LoadLibrary("user32");
+    printf("user32 = 0x%x\n", LibHandle);
+    ProcAdd = (FARPROC)GetProcAddress(LibHandle, "MessageBoxA");
+    printf("MessageBoxA = 0x%x\n", ProcAdd);
+    getchar();
+    return 0;
+}
+\end{maccode}
+
+在实验环境中，得到 \texttt{MessageBoxA} 地址为：
+
+\begin{maccode}[代码]{text}
+0x77d507ea
+\end{maccode}
+
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/01.png}
+\end{center}
+
+\subsubsection{编写最基础的弹窗汇编逻辑}
+
+首先构造一个最简单的目标：调用 \texttt{MessageBoxA(NULL, NULL, NULL, 0)}。为了避免指令中直接出现 \texttt{push 0} 带来的空字节，可以先将寄存器清零，再多次压栈：
+
+\begin{maccode}[代码]{c}
+#include <stdio.h>
+#include <windows.h>
+
+void main()
+{
+    LoadLibrary("user32.dll");
+    _asm
+    {
+        xor ebx, ebx
+        push ebx
+        push ebx
+        push ebx
+        push ebx
+        mov eax, 0x77d507ea
+        call eax
+    }
+    return;
+}
+\end{maccode}
+
+这里的关键点有两个：
+
+1. \texttt{xor ebx, ebx} 将 \texttt{ebx} 清零，避免直接写出带空字节的立即数。
+2. \texttt{mov eax, 0x77d507ea} 后 \texttt{call eax}，完成对 \texttt{MessageBoxA} 的调用。
+
+另外，注意要把刚刚的代码清空，否则会报两个main函数重复定义的错误。梦回大一哈哈哈。
+验证该程序可成功弹出窗口，说明逻辑正确。
+
+
+%\begin{center}
+%\includegraphics[width=0.8\textwidth]{images/03.png}
+%\end{center}
+
+%\begin{center}
+%\includegraphics[width=0.8\textwidth]{images/02.png}
+%\end{center}
+
+\begin{figure}[htbp]
+    \centering
+    % 第一个图片
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/03.png}
+    \end{minipage}
+    % 这里用 \hfill 分隔，自动填充空白
+    \hfill
+    % 第二个图片
+    \begin{minipage}{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/02.png}
+    \end{minipage}
+\end{figure}
+
+\subsubsection{提取对应机器码}
+
+在 VC6 / OllyDBG 中定位上述汇编段的地址范围（一般都是在ollydbg开头位置）后，可以读出其机器码：
+
+\begin{maccode}[代码]{text}
+33 DB 53 53 53 53 B8 EA 07 D5 77 FF D0
+\end{maccode}
+
+将其转换为转义后的 shellcode 字节串形式：
+
+\begin{maccode}[代码]{c}
+"\x33\xDB\x53\x53\x53\x53\xB8\xEA\x07\xD5\x77\xFF\xD0"
+\end{maccode}
+
+这就是最基本的 shellcode 主体。
+
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/04.png}
+\end{center}
+
+\subsubsection{验证提取出的 shellcode}
+
+为了验证提取结果，可以编写一个简单验证程序，通过覆盖返回地址使程序跳转到 shellcode 执行：
+
+\begin{maccode}[代码]{c}
+#include <stdio.h>
+#include <windows.h>
+
+char ourshellcode[] = "\x33\xDB\x53\x53\x53\x53\xB8\xEA\x07\xD5\x77\xFF\xD0";
+
+void main()
+{
+    LoadLibrary("user32.dll");
+    int *ret;
+    ret = (int *)&ret + 2;
+    (*ret) = (int)ourshellcode;
+    return;
+}
+\end{maccode}
+
+该程序的核心在于修改返回地址，使函数 \texttt{return} 时不再跳回正常流程，而是转到 \texttt{ourshellcode} 所在地址执行。实验中验证成功，窗口能够正常弹出。
+
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/05.png}
+\end{center}
+
+\subsection{编写带字符串参数的 shellcode}
+
+\subsubsection{构造自定义提示字符串}
+
+在基础弹窗成功后，可以继续编写带字符串参数的 shellcode，例如让 \texttt{MessageBoxA} 输出 \texttt{"Hello world"} 或 \texttt{"I love NKU"}。其思路都是将字符串按小端序逆序压栈，再用 \texttt{esp} 取得字符串首地址。
+
+以 \texttt{"Hello world"} 为例，其构造方式如下：
+
+\begin{maccode}[代码]{c}
+#include <stdio.h>
+#include <windows.h>
+
+void main()
+{
+    LoadLibrary("user32.dll");
+    _asm
+    {
+        xor ebx, ebx
+        push ebx
+        push 20646C72h
+        push 6F77206Fh
+        push 6C6C6568h
+        mov eax, esp
+
+        push ebx
+        push eax
+        push eax
+        push ebx
+        mov eax, 77d507eah
+        call eax
+    }
+    return;
+}
+\end{maccode}
+
+上述过程中的关键思路是：
+
+1. 将字符串拆成若干个 4 字节块。
+2. 按照小端序和栈逆序压入内存。
+3. 使用 \texttt{mov eax, esp} 获取字符串首地址。
+4. 将该地址作为 \texttt{MessageBoxA} 的文本参数和标题参数压栈。
+
+验证后程序会成功弹出自定义文本窗口。
+
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/06.png}
+\end{center}
+
+\subsubsection{提取自定义 shellcode 的机器码}
+
+与基础版相同，在定位汇编区间后可以提取对应机器码。示例 shellcode 可表示为：
+
+\begin{maccode}[代码]{text}
+\x33\xDB\x53\x68\x72\x6C\x64\x20\x68\x6F\x20\x77\x6F\x68\x68\x65\x6C\x6C\x8B\xC4\x53\x50\x50\x53\xB8\xEA\x07\xD5\x77\xFF\xD0
+\end{maccode}
+
+这一阶段说明：shellcode 的本质并不是“直接写机器码”，而是先明确目标行为，再通过汇编和反汇编手段提取出对应机器表示。
+
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/helloworld_shellcode.png}
+\end{center}
+
+
+\subsection{对 shellcode 进行异或编码}
+
+\subsubsection{编码目的}
+
+实际利用过程中，原始 shellcode 往往会遇到坏字符、过滤规则或静态特征匹配等问题。因此通常需要先对 shellcode 主体做编码，等执行时再在内存中解码恢复。
+
+本实验采用最常见的异或编码方式，选取固定密钥 \texttt{0x44} 对每个字节逐位异或。为便于解码结束判断，在 shellcode 结尾追加一个 \texttt{0x90} 作为结束标记。
+
+\subsubsection{编码程序}
+
+\begin{maccode}[代码]{c}
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+
+void encoder(char *input, unsigned char key)
+{
+    int i = 0, len = 0;
+    FILE *fp;
+    len = strlen(input);
+    unsigned char *output = (unsigned char *)malloc(len + 1);
+    for (i = 0; i < len; i++)
+        output[i] = input[i] ^ key;
+
+    fp = fopen("encode.txt", "w+");
+    fprintf(fp, "\"");
+    for (i = 0; i < len; i++)
+    {
+        fprintf(fp, "\\x%0.2x", output[i]);
+        if ((i + 1) % 16 == 0)
+            fprintf(fp, "\"\n\"");
+    }
+    fprintf(fp, "\"");
+    fclose(fp);
+    printf("dump the encoded shellcode to encode.txt OK!\n");
+    free(output);
+}
+
+int main()
+{
+    char sc[] =
+        "\x33\xDB\x53\x68\x72\x6C\x64\x20\x68\x6F\x20\x77\x6F\x68\x68\x65"
+        "\x6C\x6C\x8B\xC4\x53\x50\x50\x53\xB8\xEA\x07\xD5\x77\xFF\xD0\x90";
+    encoder(sc, 0x44);
+    getchar();
+    return 0;
+}
+\end{maccode}
+
+编码后的结果会被写入 \texttt{encode.txt}。实验结果如下：
+
+\begin{maccode}[代码]{text}
+\x77\x9f\x17\x2c\x36\x28\x20\x64\x2c\x2b\x64\x33\x2b\x2c\x2c\x21
+\x28\x28\xcf\x80\x17\x14\x14\x17\xfc\xae\x43\x91\x33\xbb\x94\xd4
+\end{maccode}
+
+异或编码的本质很简单：
+
+\begin{maccode}[代码]{text}
+encoded_byte = original_byte ^ 0x44
+\end{maccode}
+
+只要执行时再用相同的密钥异或一次，就能恢复原始字节。
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/encode.png}
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/encode-txt.png}
+\end{center}
+
+\subsection{编写解码器并拼接完整 shellcode}
+
+\subsubsection{如何定位 shellcode 起始地址}
+
+解码器执行时，首先要知道“编码后的 shellcode 从哪里开始”。实验中采用经典技巧：
+
+\begin{maccode}[代码]{nasm}
+call label
+label: pop eax
+\end{maccode}
+
+其原理是：
+
+1. \texttt{call label} 会先把下一条指令地址压栈。
+2. 跳转到 \texttt{label} 后执行 \texttt{pop eax}。
+3. 这样 \texttt{eax} 中就得到了当前位置附近的地址。
+4. 再根据解码器本身长度做偏移，即可得到真正的 shellcode 起始地址。
+
+\subsubsection{解码器代码}
+
+\begin{maccode}[代码]{c}
+#include <stdlib.h>
+#include <string.h>
+#include <stdio.h>
+
+int main()
+{
+    __asm
+    {
+        call label
+    label:
+        pop eax
+        add eax, 0x15
+        xor ecx, ecx
+    decode_loop:
+        mov bl, [eax + ecx]
+        xor bl, 0x44
+        mov [eax + ecx], bl
+        inc ecx
+        cmp bl, 0x90
+        jne decode_loop
+    }
+    return 0;
+}
+\end{maccode}
+
+这段解码器的逻辑是：
+
+1. 先用 \texttt{call/pop} 定位编码 shellcode 的起始地址。
+2. 循环读取每个字节，与 \texttt{0x44} 异或完成解码。
+3. 将解码后的结果写回原位置。
+4. 一直处理到解码结果为结尾标记 \texttt{0x90} 时停止。
+
+对应机器码可以提取为：
+
+\begin{maccode}[代码]{text}
+\xE8\x00\x00\x00\x00\x58\x83\xC0\x15\x33\xC9\x8A\x1C\x08\x80\xF3\x44\x88\x1C\x08\x41\x80\xFB\x90\x75\xF1
+\end{maccode}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/assem-call-label.png}
+\end{center}
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/decode-shellcode.png}
+\end{center}
+
+\subsubsection{拼接完整 shellcode}
+
+最终的完整 shellcode = 解码器 + 编码后的 shellcode 主体。例如：
+
+\begin{maccode}[shellcode]{text}
+\xE8\x00\x00\x00\x00\x58\x83\xC0\x15\x33\xC9\x8A\x1C\x08\x80\xF3\x44
+\x88\x1C\x08\x41\x80\xFB\x90\x75\xF1
+\x77\x9F\x17\x2C\x36\x28\x20\x64\x2C\x2B\x64\x33\x2B\x2C\x2C\x21\x28
+\x28\xCF\x80\x17\x14\x14\x17\xFC\xAE\x43\x91\x33\xBB\x94\xD4
+\end{maccode}
+
+这样处理后，shellcode 在执行时会先完成解码，再继续执行恢复出来的主体代码。
+
+
+\subsection{验证完整 shellcode}
+
+最后将完整 shellcode 放入验证程序中执行：
+
+\begin{maccode}[代码]{c}
+#include <stdio.h>
+#include <windows.h>
+
+char ourshellcode[] =
+"\xE8\x00\x00\x00\x00\x58\x83\xC0\x15\x33\xC9\x8A\x1C\x08\x80\xF3\x44"
+"\x88\x1C\x08\x41\x80\xFB\x90\x75\xF1\x77\x9F\x17\x2C\x36\x28\x20\x64"
+"\x2C\x2B\x64\x33\x2B\x2C\x2C\x21\x28\x28\xCF\x80\x17\x14\x14\x17\xFC"
+"\xAE\x43\x91\x33\xBB\x94\xD4";
+
+void main()
+{
+    LoadLibrary("user32.dll");
+    int *ret;
+    ret = (int *)&ret + 2;
+    (*ret) = (int)ourshellcode;
+    return;
+}
+\end{maccode}
+
+程序运行后，能够正确弹出目标窗口，说明：
+
+1. shellcode 主体提取正确。
+2. 编码与解码过程正确。
+3. 解码器与主体拼接后的执行链条正确。
+
+至此，本实验完成了从 shellcode 编写、提取、编码、解码到最终验证的完整流程。
+
+\begin{center}
+\includegraphics[width=0.8\textwidth]{images/final.png}
+\end{center}
+
+\subsection{实验总结}
+
+本实验说明，shellcode 的构造并不是单一步骤，而是一个逐层细化的过程：
+
+1. 先确定目标行为，例如调用某个 API。
+2. 再将目标行为转化为可控的汇编代码。
+3. 通过反汇编提取出机器码，形成 shellcode 主体。
+4. 为绕过限制与过滤，对主体进行编码。
+5. 在前面加入解码器，使 shellcode 具备运行时恢复能力。
+
+同时，利用验证程序改写返回地址的方式，也体现了 shellcode 注入和执行的典型思路，即通过控制程序返回流程，使 CPU 转去执行攻击者自定义的字节序列。
+
+\section{心得体会}
+
+通过本次实验，我对 shellcode 的编写流程有了更加完整的认识。以前只知道 shellcode 是一段“可执行的机器码”，但在实验中真正操作后，才理解它的形成过程实际上包括 API 地址获取、汇编逻辑设计、机器码提取、编码、解码和最终验证多个步骤。
+
+实验中最重要的收获之一，是理解了为什么 shellcode 往往不能直接裸用。原始 shellcode 中可能包含空字节或其他坏字符，也可能因为特征明显而容易被检测，因此需要通过异或等方式先编码，再在运行时动态解码恢复。这种“编码器 + 解码器 + 主体”的结构，是 shellcode 设计中的经典模式。
+
+另外，验证阶段通过修改返回地址来执行 shellcode，也让我更直观地理解了栈溢出利用的基本思路。攻击的关键并不只是把代码写出来，而是找到机会改变程序控制流，让处理器真正跳到这段代码上执行。后续还需要继续加强对 shellcode 优化、坏字符绕过和利用链拼接的练习。
+
+最后，我意识到优秀的debug能力对于顺利的完成实验非常重要，做实验难免会碰到这那的bug，比如前面说到的两个main函数，虽然很简单，却也能让人意识到debug的重要性。
+
+\end{document}

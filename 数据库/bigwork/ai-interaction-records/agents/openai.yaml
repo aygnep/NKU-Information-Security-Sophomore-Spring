@@ -1,0 +1,7 @@
+interface:
+  display_name: "AI Interaction Records"
+  short_description: "Record AI collaboration logs as Markdown"
+  default_prompt: "Use $ai-interaction-records to summarize and save this AI collaboration as a Markdown record."
+
+policy:
+  allow_implicit_invocation: true

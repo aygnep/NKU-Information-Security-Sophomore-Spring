@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第五章_漏洞利用基础_进阶卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第五章_漏洞利用基础_进阶卷</h1>
+</header>
+<h1 id="第五章-漏洞利用基础---进阶卷">第五章 漏洞利用基础 - 进阶卷</h1>
+<h2 id="一选择题每题2分共20分">一、选择题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>Shellcode编码的目的是（ ） A. 减小体积 B. 绕过检测 C. 提高兼容性
+D. 以上都是</p></li>
+<li><p>以下哪个是常见的Shellcode编码技术？（ ） A. XOR编码 B. Base64编码
+C. URL编码 D. 以上都是</p></li>
+<li><p>Return-to-libc攻击的目的是（ ） A. 绕过DEP B. 绕过ASLR C.
+绕过Stack Canary D. 以上都是</p></li>
+<li><p>ROP攻击的全称是（ ） A. Return-Oriented Programming B.
+Run-Oriented Programming C. Random-Oriented Programming D.
+以上都不是</p></li>
+<li><p>以下哪个是ROP攻击的基本单元？（ ） A. Gadget B. Shellcode C. NOP
+Sled D. 以上都不是</p></li>
+<li><p>Heap Spray攻击的目的是（ ） A. 提高漏洞利用成功率 B. 崩溃程序 C.
+泄露信息 D. 以上都不是</p></li>
+<li><p>以下哪个是Shellcode的常见功能？（ ） A. execve(“/bin/sh”) B. bind
+shell C. reverse shell D. 以上都是</p></li>
+<li><p>漏洞利用的可靠性取决于（ ） A. 漏洞类型 B. 目标环境 C. 防护机制
+D. 以上都是</p></li>
+<li><p>以下哪个是Shellcode的优化技术？（ ） A. 代码压缩 B. 多态编码 C.
+自修改代码 D. 以上都是</p></li>
+<li><p>漏洞利用的测试环境应该是（ ） A. 生产环境 B. 测试环境 C. 隔离环境
+D. 开发环境</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>Shellcode编码可以绕过所有检测机制。（ ）</p></li>
+<li><p>Return-to-libc攻击不需要注入Shellcode。（ ）</p></li>
+<li><p>ROP攻击可以绕过DEP保护。（ ）</p></li>
+<li><p>Heap Spray攻击可以提高漏洞利用的可靠性。（ ）</p></li>
+<li><p>Shellcode必须使用汇编语言编写。（ ）</p></li>
+<li><p>漏洞利用代码可以在任何环境下运行。（ ）</p></li>
+<li><p>Shellcode的长度没有限制。（ ）</p></li>
+<li><p>ROP攻击需要目标程序中存在特定的Gadget。（ ）</p></li>
+<li><p>Shellcode可以使用动态链接。（ ）</p></li>
+<li><p>漏洞利用的编写需要考虑目标系统的版本。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请解释Return-to-libc攻击的原理和实现方式。</p></li>
+<li><p>请说明ROP攻击的基本原理和实现步骤。</p></li>
+<li><p>请介绍Shellcode编码的常见技术和目的。</p></li>
+</ol>
+<h2
+id="四综合分析题每题15分共30分">四、综合分析题（每题15分，共30分）</h2>
+<ol type="1">
+<li>分析以下Shellcode的功能：</li>
+</ol>
+<pre><code>\x31\xc0\x50\x68\x2f\x2f\x73\x68\x68\x2f\x62\x69\x6e\x89\xe3\x50\x53\x89\xe1\xb0\x0b\xcd\x80</code></pre>
+<ol start="2" type="1">
+<li>请设计一个绕过DEP和ASLR的漏洞利用方案。</li>
+</ol>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>D 2. A 3. A 4. A 5. A 6. A 7. D 8. D 9. D 10. C</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>× 2. √ 3. √ 4. √ 5. × 6. × 7. × 8. √ 9. × 10. √</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>Return-to-libc攻击</strong>：
+<ul>
+<li><strong>原理</strong>：利用程序中已存在的libc函数，不需要注入Shellcode</li>
+<li><strong>实现方式</strong>：
+<ul>
+<li>覆盖返回地址为libc函数地址</li>
+<li>在栈上布置函数参数</li>
+<li>跳转到libc函数执行</li>
+</ul></li>
+<li><strong>常用函数</strong>：system()、execve()</li>
+</ul></li>
+<li><strong>ROP攻击原理</strong>：
+<ul>
+<li><strong>基本原理</strong>：利用程序中已存在的代码片段（Gadget）</li>
+<li><strong>实现步骤</strong>：
+<ul>
+<li>在内存中查找有用的Gadget</li>
+<li>构造ROP链</li>
+<li>覆盖返回地址为第一个Gadget</li>
+<li>依次执行Gadget完成攻击</li>
+</ul></li>
+</ul></li>
+<li><strong>Shellcode编码技术</strong>：
+<ul>
+<li><strong>XOR编码</strong>：使用XOR指令对Shellcode编码</li>
+<li><strong>多态编码</strong>：每次生成不同的编码结果</li>
+<li><strong>自解码</strong>：Shellcode包含解码器</li>
+<li><strong>目的</strong>：绕过特征检测、避免空字节</li>
+</ul></li>
+</ol>
+<h3 id="四综合分析题">四、综合分析题</h3>
+<ol type="1">
+<li><strong>Shellcode功能分析</strong>：
+<ul>
+<li>功能：execve(“/bin/sh”)</li>
+<li>分析：
+<ul>
+<li>：xor eax, eax</li>
+<li>：push eax</li>
+<li>2f2f：push “//sh”</li>
+<li>2f6e：push “/bin”</li>
+<li>：mov ebx, esp</li>
+<li>：push eax</li>
+<li>：push ebx</li>
+<li>：mov ecx, esp</li>
+<li>0b：mov al, 0xb</li>
+<li>：int 0x80</li>
+</ul></li>
+</ul></li>
+<li><strong>绕过DEP和ASLR方案</strong>：
+<ul>
+<li><strong>绕过ASLR</strong>：
+<ul>
+<li>信息泄露获取libc基地址</li>
+<li>暴力破解（32位系统）</li>
+</ul></li>
+<li><strong>绕过DEP</strong>：
+<ul>
+<li>ROP攻击</li>
+<li>Return-to-libc</li>
+<li>JIT Spray</li>
+</ul></li>
+<li><strong>综合方案</strong>：
+<ul>
+<li>使用信息泄露获取libc地址</li>
+<li>计算system()地址</li>
+<li>构造ROP链</li>
+<li>执行system(“/bin/sh”)</li>
+</ul></li>
+</ul></li>
+</ol>
+</body>
+</html>

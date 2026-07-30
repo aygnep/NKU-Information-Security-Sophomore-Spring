@@ -1,0 +1,2036 @@
+commit 98316ad46b0b72edcd4ef74a0d509ea0b084fa73
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Thu May 14 00:41:07 2026 +0800
+
+    pa2报告完成
+
+commit 82f4186f6c5e685c190c1c837873ead6faecf745
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 14 00:06:48 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     00:06:48 up 1 day,  1:46,  4 users,  load average: 2.74, 2.59, 2.45
+    746d7251aa9f2c325e4ef2fc57e2f5eb2669520
+
+commit b4b7d47ac034e958d1008535746e5cf43e987310
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 14 00:03:06 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     00:03:06 up 1 day,  1:42,  4 users,  load average: 2.65, 2.44, 2.36
+    802169593e4acf81c82551b1959ad81ec5beb91
+
+commit 10d05835d8fbe71fd0b29d36bf097dde4a87639c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 14 00:00:47 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     00:00:47 up 1 day,  1:40,  4 users,  load average: 2.60, 2.41, 2.35
+    3aa44c51f4010235746e8d24ec4d7caab569690
+
+commit 87ecb0cf1611525995379f90f53919f2652c8222
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:59:07 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:59:07 up 1 day,  1:38,  4 users,  load average: 2.65, 2.39, 2.33
+    3c33e4e3c9f534f294dcfd5c5827235948c1a7a
+
+commit 58b54a894c110bc2cc960aa158dd0840f27c910b
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:56:28 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:56:28 up 1 day,  1:35,  4 users,  load average: 2.38, 2.35, 2.32
+    e6e1ead3cab04c88fe1832d66ca89fabbfbb480d
+
+commit e294aca5e6df9c31c30eaed85e55e2354aa2ed2a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:55:42 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:55:42 up 1 day,  1:35,  4 users,  load average: 2.26, 2.34, 2.32
+    9d2621dd88ddb85b7e0211a127edbf9ca0e1f7
+
+commit 315a7d481b2cb2cbfcaadf4a85c5987250ee5aa5
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:54:47 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:54:47 up 1 day,  1:34,  4 users,  load average: 2.45, 2.39, 2.33
+    d8bb745c46461167ab920aed8d40a4625c3cf5cb
+
+commit 5303856932f2202db7f49afb9df71f1ee426f7fc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:54:33 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:54:33 up 1 day,  1:33,  4 users,  load average: 2.39, 2.38, 2.33
+    92422621487bacc331a9deec5e56fb08f2793dcc
+
+commit 412bbbb7d0a61efc9ea7e726c5a812bc25de16e7
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:52:26 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:52:26 up 1 day,  1:31,  3 users,  load average: 2.55, 2.44, 2.34
+    2a0fc5deea3beb7c343f31f46b9e6638965ab74d
+
+commit 8cea227b79c159ff8efb4d38c5f6a8a612c210e2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:50:35 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:50:35 up 1 day,  1:29,  3 users,  load average: 2.74, 2.46, 2.34
+    f5f1249993945aee7dba7ac67c1622b9bd449dde
+
+commit 4b8f46c7f95c30d5949df83f835409807ba1d787
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:47:31 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:47:31 up 1 day,  1:26,  3 users,  load average: 2.69, 2.45, 2.32
+    255c355cdbe119f08a8703d7134f5de7e1abdc8f
+
+commit 85b49823be461ca85d0f7182842d9b5fc79ec3a7
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:46:33 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:46:33 up 1 day,  1:25,  3 users,  load average: 2.41, 2.37, 2.29
+    64909b6795d6448593de1eb0d6308cb81ad587a1
+
+commit 5eab58d13311ec1b2baeddf423a3098bd0f517ec
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:42:44 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:42:44 up 1 day,  1:22,  3 users,  load average: 2.53, 2.43, 2.29
+    c316dfc155bf8880226340c317e1526ec2b2e986
+
+commit 2d938af7e9e6cb9eb51e1a4012c0903c92ab7f88
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:38:28 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:38:28 up 1 day,  1:17,  3 users,  load average: 3.12, 2.49, 2.27
+    975d6147fa777833eeb6a8d8e719ff56c2651ea4
+
+commit a49b92289058903a91ee1ac2923497f460fae835
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:22:49 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:22:49 up 1 day,  1:02,  3 users,  load average: 2.66, 2.38, 2.17
+    6f35ff14c63baab46d11e7b95fe8ee34af233828
+
+commit 198677e6d246dee24405888b16b953d61f145f7f
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:16:49 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:16:49 up 1 day, 56 min,  3 users,  load average: 2.09, 2.12, 2.05
+    57157a96e2cc37f63fad0fb2ee430228e2e8ce49
+
+commit 0357e2a3da6833150652ed688e6d1ec5bae90810
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:16:36 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:16:36 up 1 day, 55 min,  3 users,  load average: 2.12, 2.12, 2.05
+    17c32aeccc70ca619f6ebe13f40f31dc70c1dd6e
+
+commit e7415a7d7bac75002804b9275d80446073894a10
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:16:30 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:16:30 up 1 day, 55 min,  3 users,  load average: 2.13, 2.12, 2.05
+    4e41a8ea97d0d9054746b5267cbc9dfc2d84e32b
+
+commit 0afeadba06967a9939eeccc970d44ebf381eed15
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:14:53 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:14:53 up 1 day, 54 min,  3 users,  load average: 2.57, 2.16, 2.05
+    e38e9b4e7b9e36a85f2ca41c840fa15fd873a483
+
+commit 411b00d34b45bd891b60bd858c93ee30b6e8ff12
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 21:46:35 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:46:34 up 23:25,  3 users,  load average: 2.30, 2.09, 2.02
+    b59f68b2d3cbc02d71256eb11d176a941905ebb3
+
+commit aad594eb07920333096c37b205f31392bcb1c890
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 19:57:42 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     19:57:42 up 21:37,  5 users,  load average: 0.34, 0.38, 0.79
+    f21b9193d9c91223e848e390769ac905c89b08bc
+
+commit 10fbdda59f41456ec7842a9053b1dfce1c5eb8da
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 19:46:28 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     19:46:27 up 21:25,  5 users,  load average: 2.95, 2.39, 1.46
+    5e808480cceabc68a8cf825ca924418de0d5293d
+
+commit 892cf567840342b99625b92eb6785c629aa2495e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 19:38:57 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     19:38:57 up 21:18,  5 users,  load average: 1.61, 1.27, 0.70
+    fdb7c49abfb14795f161f87e3b9fb59c1ea93d78
+
+commit 7120091f0af1c0d5f4b91b08659c6218ee6e9b88
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Wed May 13 19:31:11 2026 +0800
+
+    运行速度过慢，尝试换docker
+
+commit fbeafefd1b3a918a11cdccb56542472e6a2f6714
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 19:28:55 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     19:28:55 up 21:08,  5 users,  load average: 0.14, 0.04, 0.01
+    124e82f1c694df873a2719515cca217b5331b60
+
+commit e9c0716e71429df6d77ca437d47df6d6bafb00ad
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 18:38:12 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     18:38:12 up 20:17,  6 users,  load average: 0.08, 0.02, 0.00
+    6f735374b72de0f1687266ca960245ac882fd6c0
+
+commit b1a1d564b8cc2fbf3c7b0a478e10bc4a70b4ad87
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 14:14:07 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     14:14:07 up 20:16,  5 users,  load average: 0.03, 0.01, 0.00
+    36438a21a0538e914e9182d7bc6f4fba93255715
+
+commit d9ca3f53ad7c87404a4362605b81afe28a1c77e0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 13:59:12 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     13:59:12 up 20:01,  4 users,  load average: 0.11, 0.04, 0.01
+    a9c289465f4c3c4e5fa6c071b7315e79a56bf6d7
+
+commit ef1d2671a891191036e392d64a638484077a92b6
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 12:47:33 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     12:47:33 up 18:49,  4 users,  load average: 0.02, 0.07, 0.02
+    5582206270982f97a70e2294e41a6e0f779edeb4
+
+commit f26af3436bbe8f295ef0d7359ff7303fe1e3cae7
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 12:46:45 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     12:46:45 up 18:48,  4 users,  load average: 0.04, 0.08, 0.03
+    e9bad1a89c3e93fd3d6d4dc7beafaeab50709bb5
+
+commit 79b3d94c59f4f72e03b6c846ba74847136a8e7f2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 12:35:02 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     12:35:02 up 18:37,  4 users,  load average: 0.08, 0.05, 0.01
+    2e9c4a7e15939fe3caff174b435d26697316f6c0
+
+commit a3c22f5e1b95230faee4b9538e3fd3eb4b62d5fd
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 12:34:04 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     12:34:04 up 18:36,  4 users,  load average: 0.13, 0.04, 0.01
+    bbfa0717639b228cd0f8cdb7a921e4a4ac36cbd
+
+commit acc2836ab1078f829b0516f6d8d1a0b5a0ab53fa
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 12:33:18 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     12:33:18 up 18:35,  4 users,  load average: 0.15, 0.03, 0.01
+    cdedd3de44765f3fe6298f6dd0b747a3934a6c8c
+
+commit 876aeba19ffa0f98cc9feb140380efa4d5273482
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 12:32:05 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     12:32:05 up 18:34,  4 users,  load average: 0.00, 0.00, 0.00
+    1b57e1b936f639ba6ece0ada2c3a45061e9447b0
+
+commit 0bf657f5d12bbf5e14da6b7b9e16bf41c3e15b61
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:45:43 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:45:43 up 10:47,  3 users,  load average: 0.33, 0.21, 0.11
+    36dda3d8aae0619fa7071726d5be611a1bf61d4d
+
+commit 7467287622e6eb85eb8a9ea5948b1eef14225d6c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:45:33 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:45:33 up 10:47,  3 users,  load average: 0.13, 0.17, 0.10
+    62e25393c07036683b7923518b4eac596c773ae2
+
+commit df0e4f98f51f0974e8614a3ab1a6a3fbf75e7369
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:45:23 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:45:22 up 10:47,  3 users,  load average: 0.15, 0.17, 0.10
+    f47b49a0dda64cde52b1a7a1fe3559f9a81809d8
+
+commit 72d759884f29b570ec9297602baa11db348a6315
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:44:13 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:44:13 up 10:46,  3 users,  load average: 0.31, 0.19, 0.10
+    fdf56a4c7d84a81ed80df67cdae689563fa4ab3
+
+commit e5dc9c7df667e5be2ed6056432dca53a6d2cd0c5
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:44:12 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:44:12 up 10:46,  3 users,  load average: 0.31, 0.19, 0.10
+    8c20c8696d0ccb53ec24f817ec2a45efa988cc09
+
+commit 37b9982f4ecc95b88bdc36f743f8c8ea17e33170
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:41:40 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:41:40 up 10:43,  3 users,  load average: 0.11, 0.15, 0.08
+    eb4c0bec649db61c205938133b5e95392d712a03
+
+commit 7301331ac0eef3bdd4ac276bbd868825c4fcb076
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:41:40 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:41:40 up 10:43,  3 users,  load average: 0.11, 0.15, 0.08
+    6e8c243d80311b1f16680d3274833a20c89915a0
+
+commit 4fcbc1b6bca0c8d0492cfe655e5228074b9487d0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:31:28 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:31:28 up 10:33,  3 users,  load average: 0.12, 0.08, 0.01
+    83a48f5ac9d837c81d625c7e8b182d65ac03505f
+
+commit c7210010e2dbf3a3a96e07505f3ce0365d7e3052
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:31:08 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:31:08 up 10:33,  3 users,  load average: 0.16, 0.08, 0.01
+    7f837578e5aa10603c020cf6c8fdfcd7ce8fc2c
+
+commit 6d5343c10a60df482390046f0741adc4244b7daf
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:30:09 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:30:09 up 10:32,  3 users,  load average: 0.05, 0.05, 0.00
+    4da67a51b246633fa9ceab4d4757df2ea29fe4f
+
+commit 04f845bc03316d7bf1e429dbf93bc5d802415b4d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:28:58 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:28:58 up 10:30,  3 users,  load average: 0.16, 0.06, 0.01
+    88193110219ccb4c29651c55c2cb4ee876ec3d83
+
+commit b97c11f11fc479e7b67f624410593fa75d4a5983
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:28:57 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:28:57 up 10:30,  3 users,  load average: 0.16, 0.06, 0.01
+    cf49dc1fad87e017ba1657e6d2684c26dbf732f1
+
+commit 288a01d8d394106206327dce98a6b97403ba81ce
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 01:45:33 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:45:33 up  7:47,  2 users,  load average: 0.36, 0.15, 0.06
+    3268b5e082ddf39b2a404f535513c5d5e8798df
+
+commit 131129d31355a2830ab00a47b09d45b552687060
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 01:43:58 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:43:58 up  7:45,  2 users,  load average: 0.30, 0.08, 0.02
+    86f970bbcf69b847262931d33115c229edb2189a
+
+commit 3f71265a1c47a9d40fc73f34ad65b2a339bb0426
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Sat May 9 22:20:32 2026 +0800
+
+    pa2-2 finish，部分小隐患已经记录到本地，目前先不改
+
+commit 21f31f144370fe2d2841f4d6d5a4341e70b3e939
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 22:14:00 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     22:14:00 up  2:26,  2 users,  load average: 0.27, 0.09, 0.03
+    59a057a3d0de4ce84af89bcdb5929683d492fc0c
+
+commit ebc9c45d893fa82503a6e47e5a563c6863cb484f
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:50:11 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:50:11 up  2:02,  2 users,  load average: 0.24, 0.14, 0.06
+    7fcf0976dfcb32733c3667a01fc48dc07346b5e1
+
+commit d5a40864ba744dadd14bc023dc5b2a458f71275d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:49:31 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:49:31 up  2:01,  2 users,  load average: 0.47, 0.16, 0.06
+    6c0a135e3d82ba5cf1aeca8da6d64233e1c18be1
+
+commit f05de24aaa7dcd01825d20aaf8e2b93285e1654d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:49:28 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:49:28 up  2:01,  2 users,  load average: 0.33, 0.13, 0.05
+    ce75e47194188d5e4864d14539096cb485640bd
+
+commit e4117bee33485f96e3434d87a7016a929f49705e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:47:57 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:47:57 up  2:00,  2 users,  load average: 0.03, 0.04, 0.02
+    131a9012d9f5435c67945ae391ee5cb1516499f
+
+commit d1c35d438d1435436d82212301c4bb02f45de3bd
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:45:30 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:45:30 up  1:57,  2 users,  load average: 0.08, 0.02, 0.02
+    ccd1335eea377bbd4ea3696c227a83347f5bead
+
+commit c217f8bf65373ee14dc629ed4e6d3d776946ae2b
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:28:14 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:28:14 up  1:40,  2 users,  load average: 0.09, 0.06, 0.07
+    883cce2412df36e0eb848a655eaf9b8ad651ca6c
+
+commit 6b7f17bfc51bf74cfc89a53342e8da8f9f25747e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:22:33 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:22:33 up  1:34,  2 users,  load average: 0.00, 0.04, 0.06
+    322f80ffbb7f98525a161c7bd2ca0d421330ed98
+
+commit 2aaa718697e71805218b0c05b3fa97544c14b5d0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:15:07 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:15:07 up  1:27,  2 users,  load average: 0.29, 0.11, 0.08
+    2e8c285bc26d4deb365c02b4638e207b25294cc4
+
+commit 7c45c1419facb525ef8151e0ca9cd1649034cc70
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:11:10 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:11:10 up  1:23,  2 users,  load average: 0.10, 0.02, 0.06
+    b41b5f75d907f1d0c5b23bc39f770d2d98339b22
+
+commit dd9f7f99195bb981d75a371863ec0e9d676c7e6a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:47:38 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:47:38 up  1:00,  2 users,  load average: 0.28, 0.37, 0.23
+    a998afac2d0fa6c588e0575c4c7fae9466a2cac1
+
+commit ffe69d1c834e3e996ae7e15d4b3f5663fbca958c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:44:50 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:44:50 up 57 min,  2 users,  load average: 0.20, 0.26, 0.16
+    2d2c7cf7860ccbafcb40ac9777ded541c6f15d2d
+
+commit bc7136398c38bc40d03f7883ac41ce5c8c1401c0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:41:46 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:41:46 up 54 min,  2 users,  load average: 0.11, 0.10, 0.09
+    ffce18f2fbbe7a235a658ee1ba3cdb105aa1db61
+
+commit c2b60585055ef7a0f36534e2c6784f3225c3cecd
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:39:10 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:39:10 up 51 min,  2 users,  load average: 0.04, 0.07, 0.08
+    2cc30445bc97d3308b466f011b5084b3ddfcdd65
+
+commit 20d4425c0c42d5e549f25f1154fbc5264fca1071
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:30:33 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:30:33 up 42 min,  2 users,  load average: 0.10, 0.07, 0.07
+    2595697cfff2cf756c2f3c7750aaedd454854222
+
+commit f17214564a3e41e5354424d54e478c20093289a9
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:28:42 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:28:42 up 41 min,  2 users,  load average: 0.00, 0.05, 0.07
+    5d43fc5dee116f35ced85eeaee0674ce76fc4e92
+
+commit b394086becce478fe1e14028dd77aab55cef2f58
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:24:15 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:24:15 up 36 min,  2 users,  load average: 0.12, 0.10, 0.08
+    5ee6738c8162b02b534647472bcdc8e544e8837
+
+commit a3debc08d923d247aa8818ee83766a538d91573c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:21:47 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:21:47 up 34 min,  2 users,  load average: 0.17, 0.07, 0.07
+    8de6fa9d7902c87aea60615f55a40eb0def6fe67
+
+commit 6d4a71b4178563593dc23726f07a42ef7933d48d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:19:38 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:19:38 up 32 min,  2 users,  load average: 0.00, 0.02, 0.05
+    2e2e066ad46935979ae7bf0b21b1d46dc3789ea
+
+commit e8617bae561204e207bd6b5337879f35b94b9aa8
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:11:47 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:11:47 up 24 min,  2 users,  load average: 0.06, 0.07, 0.09
+    b07dcec9372af896f02a08dff130021e0cd3420
+
+commit 9df36985b93953020561846730b3eebb564093fb
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:25:08 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:25:08 up  2:53,  1 user,  load average: 0.29, 0.12, 0.09
+    52ed863a582a87211770d320485056f56199e31b
+
+commit ec5be455987f24d7847dee6b2d0c64edd8dd196d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:16:34 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:16:34 up  2:44,  1 user,  load average: 0.15, 0.18, 0.09
+    93bf93b654fb7a738ca2f941f5e1ca40e59050
+
+commit 4d085e4b618e628e38f684b981a6a0c26ee64115
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:14:27 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:14:27 up  2:42,  1 user,  load average: 0.11, 0.16, 0.07
+    a4255f02325a51d35cda9533b336c0e91e83b63
+
+commit 3a1bc76279f04a7fccfe35a0af86675a43e98f25
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:12:50 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:12:50 up  2:40,  1 user,  load average: 0.25, 0.16, 0.06
+    a939f836564c44f8ce188d39254960686c805328
+
+commit 151f14aa4d275d60d2099791c5286d015a46fc8b
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:11:46 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:11:46 up  2:39,  1 user,  load average: 0.15, 0.12, 0.04
+    ebf6d7c0876612223093a614a8e149bc4f04181
+
+commit b449b8449d28cc42dd3787d9ee7ac3c3a116b6ea
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:10:09 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:10:09 up  2:38,  1 user,  load average: 0.11, 0.10, 0.03
+    f7d5406eefdf27567df59967346f32e9dd59015c
+
+commit 71cf1985656ce8dc3d032e7e5190f906554415ed
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:07:44 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:07:44 up  2:35,  1 user,  load average: 0.25, 0.10, 0.02
+    4138560e8d72aff3a6b82f08397f60003e343c36
+
+commit 7015680e35aeba619d98da8e928f5886e35a53c8
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:04:06 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:04:06 up  2:32,  1 user,  load average: 0.00, 0.03, 0.00
+    d6559c3ead707b9d36acd32ed9a3153a3dc77f2e
+
+commit 7ff4619fe7afeb497ff73ca2243f4dd8470631dc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 00:59:05 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     00:59:05 up  2:27,  1 user,  load average: 0.33, 0.10, 0.02
+    969433ba26b65e71e8ba4bab59931453cf673c0d
+
+commit 015750231dd71bd8f2382230fe9cad89af79a880
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Sat May 9 00:03:04 2026 +0800
+
+    提交一下control，logic，cc
+
+commit 1f323776bbd2b0b8d36c26c8d728019e211fc3e2
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Tue May 5 12:14:01 2026 -0400
+
+    写了一下datamov和arith，还剩下control，logic和cc，system，顺便新绑了个ssh，push到github
+
+commit caf93d6c14b8efb0cf6584b30a17a31b8988b9ad
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Tue May 5 10:40:52 2026 -0400
+
+    补充arith.c
+
+commit cc96d672508793e6b3a3bac3aee2ae967df1e46a
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Fri Apr 24 14:33:20 2026 -0400
+
+    补了一下rtl函数和cpustate，还补了一下SI译码，上个电脑坏了，还好那时候做完了pa1，现在从新电脑重新开始，原来的用户名好像和现在的不一样，我好像没改姓名和学号，明天再看吧，我只改了一下global的name和email
+
+commit f38374a1e1968fce03ebec2a4cb20b7405420647
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri Apr 24 04:04:41 2026 -0400
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:04:41 up 7 min,  2 users,  load average: 0.14, 0.10, 0.07
+    2bf4911ba77647e53a9a0c97450dd34899008c00
+
+commit 9d6f2033772c60bffe6d1b247d4309e444d2de41
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri Apr 24 04:04:37 2026 -0400
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:04:37 up 7 min,  2 users,  load average: 0.15, 0.10, 0.07
+    92e5db05889e4f89787f28af14fe2f3a6f8f821b
+
+commit 3b24b716cc62556508156e76722cc355c07223d2
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Fri Apr 24 03:46:24 2026 -0400
+
+    before starting pa2
+
+commit ed853cd9ba5e62c01c82a38c5b55913680265b76
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri Apr 24 02:43:15 2026 -0400
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     02:43:15 up 3 min,  2 users,  load average: 0.33, 0.31, 0.15
+    4b0fd0462d86dfa7ed5efc727966f3d7398e29e5
+
+commit 51778aa8fd333f339af7ac02889b7481309978fd
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 28 17:50:45 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     17:50:45 up 1 day,  7:17,  2 users,  load average: 0.38, 0.43, 0.45
+    6d0aac7b8e40eefadf0b69f8c60c600dbdc7168
+
+commit 7805ae5f514260ab746b055a6695605adc3920b6
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 28 17:50:13 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     17:50:13 up 1 day,  7:17,  2 users,  load average: 0.21, 0.41, 0.44
+    8d3ae71d3f90379e777fcb7a4a737d7cf44d49fd
+
+commit 332fe06fca85f3983f2a30c22638a720847a877c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 28 17:50:10 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     17:50:10 up 1 day,  7:17,  2 users,  load average: 0.14, 0.40, 0.43
+    44a55a09ce79579e5f7d24d859334a61a7482b
+
+commit 29a35b5f6dd4f4b6d45982a701c87886d120fe6f
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Tue Mar 24 20:15:43 2026 +0800
+
+    很奇怪，有时候明明做了修改但是diff看不到，先留个档吧。负号的bug
+    以及各个操作都调整完了。pa1第二阶段finish，接下来只要实现断点就行，w已经实现了
+
+commit a76dc97cd6a9425947a91194ffa68f6f82c07fc3
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 20:13:08 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     20:13:08 up 1 day,  2:02,  2 users,  load average: 0.08, 0.02, 0.01
+    a11c7c2ff8862ef7b23225da899dd7e53b5ebbf
+
+commit 8e0d7701007ff2687a103966c3bd7be5dcbe110c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 20:01:14 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     20:01:14 up 1 day,  1:50,  2 users,  load average: 0.09, 0.03, 0.01
+    237267227d2f1855851fc6f3c7b348cebbf9a8af
+
+commit b4e14c51abd1231df894cefa300065418ee8790a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 20:01:14 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     20:01:14 up 1 day,  1:50,  2 users,  load average: 0.09, 0.03, 0.01
+    806e968cdf5d97a9676a6101ac8173e4883507dc
+
+commit 228ff19405fe6961046228ef3b404c737b7dac38
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:59:17 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:59:17 up 1 day,  1:48,  2 users,  load average: 0.07, 0.02, 0.00
+    2410ff45a3c7d46153d0894e593f95334963e0cc
+
+commit 47e3c9af80569b0d31e17cf645b9424984d29cef
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:59:12 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:59:12 up 1 day,  1:48,  2 users,  load average: 0.08, 0.02, 0.01
+    34c752d62e24843aaa698ac07f8ddd8687889fce
+
+commit a02f36356f67ab37b4b5bfa19138dc80c980b0da
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:52:37 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:52:37 up 1 day,  1:41,  2 users,  load average: 0.00, 0.00, 0.00
+    f542f9c2a3dd74dadd09873f488fa33b6e8a889
+
+commit 50c796fde598d4e594a9d47717996178d544bd38
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:52:34 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:52:34 up 1 day,  1:41,  2 users,  load average: 0.00, 0.00, 0.00
+    b1b4d79191fcde9ba23e9fde788d4f30f065e572
+
+commit c7f423e6c0b1f9d08cb2371fb476f5e7efeb10ec
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:44:37 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:44:37 up 1 day,  1:33,  2 users,  load average: 0.09, 0.08, 0.02
+    b68d96839a1d56c1a825a086a732c404b931930f
+
+commit 3a79734a0b1b27573a06adc58e7a9c95d365f5a1
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:44:26 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:44:26 up 1 day,  1:33,  2 users,  load average: 0.11, 0.08, 0.02
+    85b4224296cae1fb9f69efbfa67d18e10fb2eb2
+
+commit 01617569a5e6bb71ef38bafedab6696a4fe13218
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:44:26 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:44:26 up 1 day,  1:33,  2 users,  load average: 0.11, 0.08, 0.02
+    dd955e01b1267595d75c1cb110576581371bea2d
+
+commit 8495a503c7eb29f38b63c35f523ebad507ed1381
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:44:21 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:44:21 up 1 day,  1:33,  2 users,  load average: 0.03, 0.06, 0.02
+    2c295db1ceb76f987260f7ec1c162963f1357728
+
+commit 32fa3a96231fc0a08e5cbf7efd7af2b47c305ee9
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:44:21 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:44:20 up 1 day,  1:33,  2 users,  load average: 0.03, 0.06, 0.02
+    28f2f87a1e7af5074027e558de46edfc5e5b56a7
+
+commit 221e6e3eca1dc6edbedab6bcaef0505956d17a31
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:42:50 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:42:50 up 1 day,  1:32,  2 users,  load average: 0.16, 0.09, 0.03
+    8e05658ac1513bacda69b7df60c9e80e42aaa96a
+
+commit edfee34bdcd2471c5e1f2710607a6fbd8bc02dde
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:42:50 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:42:50 up 1 day,  1:32,  2 users,  load average: 0.16, 0.09, 0.03
+    46bc49e9400b5d02af0d4102afed992c91319b0
+
+commit 3d2d9650dbe45d6883b938d26aaeb42082af6e1e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:39:03 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:39:03 up 1 day,  1:28,  2 users,  load average: 0.15, 0.03, 0.01
+    a70770e1975b5e7d8150e45857ea6da8eb144fd9
+
+commit 82ddad465ab67793c50b70b9dff2c66d1c594c3e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:38:51 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:38:51 up 1 day,  1:28,  2 users,  load average: 0.08, 0.02, 0.01
+    1fbf85e0aab7b7dddf6ca23a37d5e67eec3e49b0
+
+commit 2e9db37de4151a378d91f8576afb339244e167be
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:38:51 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:38:51 up 1 day,  1:28,  2 users,  load average: 0.08, 0.02, 0.01
+    4e5f9e3849fd7089a90efcf9750fb0ff3b408325
+
+commit ed7bb198b516729fbed760c8553fe988cb21a2b2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:28:34 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:28:34 up 1 day,  1:17,  2 users,  load average: 0.00, 0.02, 0.00
+    ac3f0d64ca3ff708917750cfa9632bec4f2a7fc
+
+commit e36dea103cc17474adbdb3de0728d8405c03f526
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:27:36 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:27:36 up 1 day,  1:16,  2 users,  load average: 0.00, 0.03, 0.00
+    a358cd86c7395b3023c0ba6694b480e97c4b87c
+
+commit 3edf15e264ed228f1ebbb1713f6d2a5500c0b121
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:27:27 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:27:27 up 1 day,  1:16,  2 users,  load average: 0.01, 0.03, 0.00
+    45722702b9b667398f11c959331aec8775ca0023
+
+commit 29557169855636dba8965a5170a289f463380a77
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:27:24 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:27:24 up 1 day,  1:16,  2 users,  load average: 0.01, 0.03, 0.00
+    30ae8ef53441dce8ea0acc5b326888afd360aef6
+
+commit 5f24c4900e46926e960b4de3b678458c553294f5
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:26:58 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:26:58 up 1 day,  1:16,  2 users,  load average: 0.01, 0.03, 0.00
+    41e7fc9c5a19cc1b38d1a3431fade1226c3838
+
+commit 7ba90218a06d169f915cd64a1d88fbcd251fc806
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:26:58 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:26:58 up 1 day,  1:16,  2 users,  load average: 0.01, 0.03, 0.00
+    be526a29ec6086191e5a0466c27a25f95b2ccf4c
+
+commit e14fa68413a3788521c9fd1884b37a80248112bd
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:25:05 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:25:05 up 1 day,  1:14,  2 users,  load average: 0.08, 0.05, 0.01
+    14cef55959ab2c9ba41aa2dc4dd6439131219fd
+
+commit 554661b28c70fad4adeb0b32da1d9762b0aa4f77
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:24:07 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:24:07 up 1 day,  1:13,  2 users,  load average: 0.01, 0.05, 0.01
+    d780ed7fb389aa624a2df9f2088847e55af1e5f
+
+commit 2dd5f5fad3251dcf267e84c744dc83b29674e642
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:24:07 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:24:07 up 1 day,  1:13,  2 users,  load average: 0.01, 0.05, 0.01
+    fdbe3ab33787d9fce0ead10697fe578df29ae38
+
+commit e8edc903d10969df86471e1a3805d0f1103decc8
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:08:53 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:08:53 up 1 day, 58 min,  2 users,  load average: 0.05, 0.05, 0.00
+    8e73cb2f8adc2d967b9baf4684c1183c119b770
+
+commit 6667d61cf0c67154b3748991cacd7064d14825e0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:08:53 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:08:53 up 1 day, 58 min,  2 users,  load average: 0.05, 0.05, 0.00
+    b96f2faae42efdb3a6b4ee7a21f63f2995f751e6
+
+commit 6fd689986796eb0a8c135f070019e5124d85e889
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:04:47 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:04:47 up 1 day, 54 min,  2 users,  load average: 0.08, 0.05, 0.01
+    35e82e6586ab746ae2431071d06ae925ad5d8764
+
+commit 2f516c1313f39214f75773766b40c358e5e2a08a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:04:45 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:04:45 up 1 day, 53 min,  2 users,  load average: 0.08, 0.05, 0.01
+    369d1c77c9a2883942b44074d997286cc5fc09b4
+
+commit 84bfd97d1fa5b260aa725b9ec49f92785cac55a5
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:02:36 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:02:36 up 1 day, 51 min,  2 users,  load average: 0.03, 0.05, 0.02
+    76a1f3521512b2372d2978dfc139a0568af8488a
+
+commit f18a525cc68da04c3cf2909da26c12f7c8acf795
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:02:33 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:02:33 up 1 day, 51 min,  2 users,  load average: 0.04, 0.06, 0.02
+    5c2a7d505efb40e6d014709d953418082a9fcfb6
+
+commit 82e0de0d8e587c8907d387401e9b092b34bc4b4a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 18:36:24 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     18:36:24 up 1 day, 25 min,  2 users,  load average: 0.07, 0.08, 0.03
+    1bfc781f947d31e1efa0610be098faa6f5329478
+
+commit d6d6df80eb974e603e9a54345669813dcbc7b59e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 18:36:21 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     18:36:21 up 1 day, 25 min,  2 users,  load average: 0.08, 0.08, 0.03
+    e1ea68cbc29df90557171de3a30eb06ffdf30d63
+
+commit f998f497cb93857e4271834c6478259982dab00b
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Mon Mar 23 00:46:08 2026 +0800
+
+    改完了但是测试出问题，接下来调试加改代码
+
+commit 6b4c749289faf525922bc493468a0438a797b5bb
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Mon Mar 23 00:39:29 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     00:39:29 up 1 day, 0 min,  2 users,  load average: 0.13, 0.05, 0.01
+    88c1a7331520473bad479fc2bd153de8b3c91ca
+
+commit b3edeba5628abfab3a16e090636b6aa844799ca3
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Mon Mar 23 00:39:29 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     00:39:29 up 1 day, 0 min,  2 users,  load average: 0.13, 0.05, 0.01
+    fa8b1fcbdaf94982f90bf700868ad45b1063c9d8
+
+commit ef3ad4dca673609801c9340545142d1b55aeda0e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Mon Mar 23 00:38:28 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     00:38:28 up 23:59,  2 users,  load average: 0.01, 0.02, 0.00
+    d0afb232e04c9421a24bc7166cd020497fbba305
+
+commit 0b4e1e9b8aca3ee27a761e260563a2ec0307d305
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Mon Mar 23 00:38:16 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     00:38:16 up 23:59,  2 users,  load average: 0.01, 0.02, 0.00
+    7c2b9b6569bf8191b21a3fe608165547ddf084d
+
+commit 24771604bc48222562051c5ae364590b11f5734e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Mon Mar 23 00:38:12 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     00:38:12 up 23:59,  2 users,  load average: 0.02, 0.02, 0.00
+    3ffa31a639ddaebcdf56a6772e5aa10bd584a462
+
+commit aa095c94a102655244b2a0f2fd3225bb4eed40c1
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Sun Mar 22 19:47:56 2026 +0800
+
+    初步实现了new_wp和free_up，todo：1.改ui.c2.改new函数3.测试
+
+commit 2e52d19856db1d5023f22403c3540faa1816f7b0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun Mar 22 19:30:18 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:30:18 up 18:51,  2 users,  load average: 0.01, 0.01, 0.00
+    38aa4b5ed8b5fbb89f059b8a37bdf7f7362cfa6b
+
+commit aab2b2a761984bcdc92e20be7aa74c5a9e27c98c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun Mar 22 19:30:18 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:30:18 up 18:51,  2 users,  load average: 0.01, 0.01, 0.00
+    71787a87e5d491f574a02376653ab5983c0e531d
+
+commit a0a7bc8c8c0feb57ac4dc01ed4685381d486db48
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun Mar 22 17:15:21 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     17:15:21 up 16:36,  2 users,  load average: 1.46, 1.01, 0.50
+    9a35bb74d899d9665e5a39732b2fcf2827d3fcbf
+
+commit dfc6cad75ff10bfd00287c35e5fddeee4512434d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun Mar 22 17:15:18 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     17:15:18 up 16:36,  2 users,  load average: 1.46, 1.01, 0.50
+    5bdf42d2fd18eab81c26488d4b3006cbd9321641
+
+commit 65e9cbf2575a5d803f42d3e76a7eb9794dfc46fd
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Sun Mar 22 00:56:47 2026 +0800
+
+    PA1阶段二基本完成，负数的运算还有bug，阶段三half,完成后修改ui
+
+commit 5dfdb7c74936a226637e2bc43e7f33b413c89243
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:32:20 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:32:20 up 14:37,  2 users,  load average: 0.04, 0.03, 0.00
+    3cd9ad0b6ea769b150eb64a9ecba08b778ce0fc
+
+commit 6f219b115d750420077eb5eb6eb452e31ff47def
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:32:18 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:32:18 up 14:37,  2 users,  load average: 0.04, 0.03, 0.00
+    f2e3b5987bda70e573f1965f83615b618c3c03a
+
+commit d97fc6fa41491add004d49f960232adab300d675
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:31:35 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:31:35 up 14:36,  2 users,  load average: 0.08, 0.04, 0.01
+    27a54b571bb825a5c6cc8d501eeb7d43f418f1c
+
+commit 2357cb6a07f86806edb255c4a0ddb8a8a031f191
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:31:16 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:31:16 up 14:36,  2 users,  load average: 0.00, 0.02, 0.00
+    9af4a70ffefe09eb9e727f07b4ec32c619f78cd
+
+commit a55a567ccfd47879860cf5dff535815c48e8252a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:31:14 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:31:14 up 14:36,  2 users,  load average: 0.00, 0.02, 0.01
+    979acc9b3f96d4291ecc2c6abd39a409fc2b6d1d
+
+commit 75e12d733bffa9c92de8692fd4af6a9091110288
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:26:04 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:26:04 up 14:31,  2 users,  load average: 0.03, 0.05, 0.02
+    15b66f3b9a0647e86dbd42c71920fcccb9631a71
+
+commit d441bc7f5486668680be0d79f1b9150e8f6af3bc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:23:29 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:23:29 up 14:28,  2 users,  load average: 0.01, 0.08, 0.03
+    2b680ac0a24a4c90bd423dcfe647540adb35e965
+
+commit 2e0dfa7cd14e99fa0d3481c55eaeb5a0e2c2e876
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:23:26 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:23:26 up 14:28,  2 users,  load average: 0.01, 0.08, 0.03
+    1c386c7d11519be7e2c81dd5b4370afdf1be281a
+
+commit 38fb88fb7bdd302318e5a2975a87af775b657391
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:23:20 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:23:20 up 14:28,  2 users,  load average: 0.01, 0.08, 0.03
+    33ca663ed1f4c2a4e4a07f9960d9f0cb47253865
+
+commit 6e81e48c7854fade5394315864d9c2ecdbe74246
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:11:42 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:11:42 up 14:16,  2 users,  load average: 0.00, 0.00, 0.00
+    9246a386ef4693d5a262ee017efe04ce7bc41c58
+
+commit 39c13e934ee654cc23dbd5558a91b04b762fb9f9
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:11:40 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:11:40 up 14:16,  2 users,  load average: 0.00, 0.00, 0.00
+    4099cf557963859fce53fe62cde76d01170a557
+
+commit f2c23d67af408090ce335937a3bef462583a1907
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:09:15 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:09:15 up 14:14,  2 users,  load average: 0.00, 0.01, 0.00
+    e9ce2de72d8da20a8bb2751c11472276af2569e6
+
+commit 7b5166a87e04afebe7e86980d894e047d9515dc4
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:08:54 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:08:54 up 14:13,  2 users,  load average: 0.00, 0.02, 0.00
+    e0dbac2e27f9cd1baa41fa6ce5dd25254352a3e6
+
+commit 526dc50cb0b89508188aba90ed2ebd0db0e0c915
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:08:51 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:08:51 up 14:13,  2 users,  load average: 0.00, 0.02, 0.00
+    3029764f5e2e55ec6defad525b1d3f946aced542
+
+commit 5717c08c2996aefa4cf214054781ed07308a19ce
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:07:20 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:07:20 up 14:12,  2 users,  load average: 0.02, 0.03, 0.00
+    92ce5473deb1b0c5cc523656afdb51ec219d6853
+
+commit 618a88e2a78a0b0e90295ee1e50421c0993bec39
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:07:09 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:07:09 up 14:12,  2 users,  load average: 0.02, 0.03, 0.00
+    78caf20b8a57bf112e943fd8487bb1a28a06e90e
+
+commit cbbd0792f7c37563123e04d45ea8a40a3b36bd8a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:07:06 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:07:06 up 14:12,  2 users,  load average: 0.02, 0.03, 0.00
+    655d7d933985ebdfcee8f0a68af08c1375761a4
+
+commit 1f88293140499ec06177e938ad0ce2d81ec2dd74
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:04:52 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:04:52 up 14:09,  2 users,  load average: 0.02, 0.03, 0.00
+    25e6ae2cb9b48a4887e08f6e80243dbc34e7c487
+
+commit b6d8869b7e14e830d3b5cd088e61ae29649e7c3b
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:04:49 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:04:49 up 14:09,  2 users,  load average: 0.02, 0.03, 0.00
+    5801727d90a1f8c91ad1ca5d96b06ab1de0df0d
+
+commit e1dbeaec74348a66217764ddc50a66fb69d62241
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:02:57 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:02:57 up 14:07,  2 users,  load average: 0.00, 0.03, 0.01
+    6c33b6697ed0861bd863526d2fb44a5cacf02b57
+
+commit 2e3e6a3f40c519a5ec53277d31cbe06e7b4a86bc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:00:59 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:00:59 up 14:05,  2 users,  load average: 0.04, 0.06, 0.02
+    ea73452ba4294d8b168aae4a485a55459b5d4cbb
+
+commit 4841722bfe58d6e6f6bfeaee0c50c427707f90dc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 14:59:48 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     14:59:48 up 14:04,  2 users,  load average: 0.13, 0.07, 0.03
+    bd84d70c8f9f6ac94d6500b92b5fb61b21cadd79
+
+commit 04c434f076d4315c4c580950571b1d0cbb1e544e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 14:59:45 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     14:59:45 up 14:04,  2 users,  load average: 0.14, 0.08, 0.03
+    faeaee8e7af21dc2c42e3b6e1361e4a81ab7e753
+
+commit bf7aae4ee20f40dc728ff0fc75c052f22a53b97a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 14:59:25 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     14:59:25 up 14:04,  2 users,  load average: 0.19, 0.08, 0.03
+    9f3ef69ee038ef60cc4925c46913ee83319651a
+
+commit ad07fbda2d6367ff2a8ba6bfc66d71df41c5490d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 14:59:25 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     14:59:25 up 14:04,  2 users,  load average: 0.19, 0.08, 0.03
+    196dd47f4aa1a35d99125712901f3e164dc08ef
+
+commit c7da420335dd8ba4b3de17590075cc603df88c23
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 14:49:14 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     14:49:14 up 13:54,  2 users,  load average: 0.07, 0.04, 0.01
+    a9d17aa2e9924113f9905c5f997c5ea4928e2fb
+
+commit bdf665db50a68d9de14e9046972caa7804a4c627
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 14:49:10 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     14:49:10 up 13:54,  2 users,  load average: 0.08, 0.04, 0.01
+    ef9b4760ad9d01dcff2a5616bc9e6ba24a8bc8e
+
+commit 776019f8e405b4e819da90948166817db5013ffc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:52:59 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:52:59 up 12:57,  2 users,  load average: 0.05, 0.05, 0.00
+    1f0bfa0f71796d41e662787bbec05e946cf09ebd
+
+commit 1d0d63d7ed409ebdb35b643a8ba34d5c8208f595
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:51:27 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:51:27 up 12:56,  2 users,  load average: 0.05, 0.05, 0.01
+    7fd2085a71de12e62e3e776a25bac4f6bf14fa13
+
+commit 60850433c2b2ac2040c1a867c9a7c6ab58b1190f
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:50:50 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:50:50 up 12:55,  2 users,  load average: 0.08, 0.06, 0.01
+    b1b5958f47ae752ce2ccd25f0cdc25e8e2cd415
+
+commit 2244ab230030381c1b45703b22ce8aea36fe5165
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:50:50 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:50:50 up 12:55,  2 users,  load average: 0.08, 0.06, 0.01
+    2270603dd492b9253ece02af75c7766d16a368b7
+
+commit cc86c87afe04bdbfc82c822109423bd5a00800b9
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:47:10 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:47:10 up 12:52,  2 users,  load average: 0.10, 0.05, 0.01
+    b800787d3d26473430ef26a4470cf13e743c3c65
+
+commit baf0ad10faa3e1b43c3f2774740fc3c4ee49dce3
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:47:10 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:47:10 up 12:52,  2 users,  load average: 0.10, 0.05, 0.01
+    3376efb6da3a02235d3f58c7f97e3295937dc7ce
+
+commit 67689ef26286473613cc75b107560a78c52f11b2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:34:57 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:34:57 up 12:39,  2 users,  load average: 0.22, 0.05, 0.02
+    4836407baabaf6848c3a1b6af8b7b3f65028cd5f
+
+commit 8d4bad97e127ad2e5a190df7b4f946725dc5f378
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:34:57 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:34:57 up 12:39,  2 users,  load average: 0.22, 0.05, 0.02
+    89ed43c9fea019d6f4a5089f8d8746e09bd73733
+
+commit 6f5c2e2d1cecc43747087f773c48ee52e4c2f41e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:27:40 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:27:40 up 12:32,  2 users,  load average: 0.09, 0.03, 0.01
+    42f827389e7b57563d6a741be52eddc8868b9940
+
+commit 7b0867246100fd6c618dbac705b9315603779633
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:07:23 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:07:23 up 12:12,  2 users,  load average: 0.08, 0.02, 0.03
+    9f3660f64fc79722247c180a82b530c585f9fe0b
+
+commit 54cb64007340af09af5515db786da924a93d9211
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:07:23 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:07:23 up 12:12,  2 users,  load average: 0.08, 0.02, 0.03
+    a5fd45e281accd1ac05cc895d45139a2a19513e
+
+commit 39cea33038c7580992917610af001800c6e2e006
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:00:07 2026 +0800
+
+    >  gdb
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:00:07 up 12:05,  2 users,  load average: 0.00, 0.03, 0.07
+    7f3ed44c590ff90f50a7a29079433b3837f30082
+
+commit 17df0efed5abd77f1edeac50f2af7585e147c02b
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 12:59:50 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     12:59:50 up 12:04,  2 users,  load average: 0.00, 0.03, 0.07
+    95aa8f2740810cc8568be3c764065d331a5a8a0d
+
+commit ce455a2938ab06c7a7309c87b604de835ce231d3
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Thu Mar 19 15:23:24 2026 +0800
+
+    pa0_committed
+
+commit 44db3c366b27becab2a0816f46595321bf829357
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 17 19:30:58 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:30:58 up  1:08,  1 user,  load average: 0.19, 0.10, 0.02
+    8f4dcbe5cb73c86e5e76661e848f01d5e6e93eec
+
+commit 811dfa8a4e4bf82ec8f177b013dc2a92e863828e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 17 19:30:05 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:30:05 up  1:07,  1 user,  load average: 0.07, 0.08, 0.02
+    2dc7e3a769356fab91b81a8be8dafcd93105ed6
+
+commit 316dedce783a7827795c089a6d92a38feebeb2d2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 17 19:28:28 2026 +0800
+
+    >  gdb
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:28:28 up  1:05,  1 user,  load average: 0.18, 0.08, 0.02
+    a14e3ba79233f12e64708250514e6b88cec5a5ab
+
+commit db9b5c3b43ea5a2e04ac59d02e8def7224b099fc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 17 19:25:50 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:25:50 up  1:04,  1 user,  load average: 0.03, 0.04, 0.00
+    bf13d758b6a0d6de1a58a8d9a6e6b4a8be816a4a
+
+commit fe7568bba8d2ca0902066409cfc1215be25adf03
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 17 19:25:50 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:25:50 up  1:04,  1 user,  load average: 0.03, 0.04, 0.00
+    a8c0e2142eb0e8ba8ad99b044320e102c9ceb30
+
+commit fe410459e698129c5eb887c7a1b8c251e9b8f09f
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 17 19:25:06 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:25:06 up  1:03,  1 user,  load average: 0.06, 0.05, 0.01
+    af7254de8ab6c2a576b6df0cd1bf24babf43c5d
+
+commit 871d38a9f9d28132de60a48d4b8d952943860446
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Tue Mar 17 19:19:15 2026 +0800
+
+    modified my STU_ID
+
+commit 06bb1b20481e310b4a9c5f9dfbe8ba85206350aa
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Tue Mar 17 19:15:09 2026 +0800
+
+    ics2017 initialized
+
+commit 5b5b182ef51f58176117571d6b4780eb312b263a
+Merge: a811862 a7f5ac6
+Author: Zihao Yu <19884013+sashimi-yzh@users.noreply.github.com>
+Date:   Sat Feb 10 15:13:59 2018 +0800
+
+    Merge pull request #2 from CURAS/patch-1
+    
+    Typo
+
+commit a7f5ac6cb38888516858918b60fa669c53f0119d
+Author: CURAS <3398519433@qq.com>
+Date:   Sat Feb 10 11:19:34 2018 +0800
+
+    Typo
+
+commit a8118623d11f2c540825821d29d1737b1f714c8b
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Sat Aug 26 11:50:37 2017 +0800
+
+    init.sh: add retry
+
+commit 7d0c8943ce4ee05eda975d3c29678ac25fc59af4
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Fri Aug 25 17:24:20 2017 +0800
+
+    add README.md
+
+commit bfdc521994b2df6e29920ae635aa78920936eff4
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Wed Aug 23 22:41:17 2017 +0800
+
+    init.sh: record the HEADs of each subproject in the initialization commit log
+
+commit d53485895c5fe21c9b5aafd31bf06f7f7ba681ff
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Wed Aug 23 22:40:35 2017 +0800
+
+    init.sh: use readlink to get absolute path
+    
+    * ubuntu may not have realpath installed by default
+
+commit ae4e3e77574ebce23ad4f2d8b212f16ed775c5f4
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Wed Aug 23 16:03:56 2017 +0800
+
+    init.sh: source bashrc
+
+commit 1f274c0dd14e79370c7df1e743bec5326d3fe6a4
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Wed Aug 23 16:03:14 2017 +0800
+
+    Makefile: print a message by default, instead of cleaning everything
+
+commit 650f6930847f41c6c921806c27ed34ca75ebbeee
+Author: yzh <yuzihao@ict.ac.cn>
+Date:   Thu Aug 17 00:21:47 2017 +0800
+
+    Makefile: fix tar path
+
+commit 322acff6af13038101c6d0647873e6fd7b88f516
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Wed Aug 16 20:57:54 2017 +0800
+
+    first commit

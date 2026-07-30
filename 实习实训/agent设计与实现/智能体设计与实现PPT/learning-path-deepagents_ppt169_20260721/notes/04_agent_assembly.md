@@ -1,0 +1,1 @@
+这张代码页展示的是真实组装入口。create_deep_agent 一次接收模型、工具、子智能体、结构化输出、检查点和长期存储，因此角色与状态不是后期拼接出来的。profile-analyst 只负责记忆读取和预算，path-planner 只负责预算与路径校验，Coordinator 最后汇总为稳定的 AgentPlanOutput。

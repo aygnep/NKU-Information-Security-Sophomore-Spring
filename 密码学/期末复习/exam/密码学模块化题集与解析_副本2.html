@@ -1,0 +1,1773 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>密码学期末模块化题集与解析</title>
+  <style>
+    :root {
+      --ink: #172033;
+      --muted: #5f6b7a;
+      --line: #d8dee8;
+      --paper: #fffdf8;
+      --accent: #145c9e;
+      --accent2: #8a4b12;
+      --soft: #eef6ff;
+      --tag: #fff2d8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: #f4f6f9;
+      line-height: 1.75;
+    }
+    .page {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 32px 22px 56px;
+      background: var(--paper);
+      min-height: 100vh;
+      box-shadow: 0 0 0 1px rgba(20, 37, 63, 0.08);
+    }
+    header {
+      border-bottom: 2px solid var(--ink);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 30px;
+      letter-spacing: 0;
+      text-align: center;
+    }
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .meta {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+    .meta div {
+      border: 1px solid var(--line);
+      padding: 8px 10px;
+      background: #fff;
+    }
+    .notice {
+      border-left: 4px solid var(--accent);
+      background: var(--soft);
+      padding: 12px 14px;
+      margin: 18px 0;
+      color: #173b62;
+    }
+    .source {
+      display: inline-block;
+      border: 1px solid #e8c27a;
+      background: var(--tag);
+      color: #6f3d06;
+      border-radius: 4px;
+      padding: 0 6px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .method {
+      display: inline-block;
+      border: 1px solid #bdd4ec;
+      background: #f4f9ff;
+      color: var(--accent);
+      border-radius: 4px;
+      padding: 0 6px;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+    .nav {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 18px 0;
+    }
+    .nav a {
+      color: #fff;
+      background: var(--accent);
+      text-decoration: none;
+      border-radius: 5px;
+      padding: 8px 12px;
+      font-weight: 650;
+    }
+    h2 {
+      margin: 30px 0 12px;
+      padding: 8px 10px;
+      border-left: 6px solid var(--accent);
+      background: #f0f4f8;
+      font-size: 21px;
+    }
+    h3 {
+      margin: 22px 0 8px;
+      font-size: 18px;
+      color: #22354f;
+    }
+    .topic-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 4px 18px;
+      margin: 12px 0 18px;
+      padding: 12px 18px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+    .topic {
+      break-inside: avoid;
+      margin: 18px 0 24px;
+    }
+    .topic-head {
+      display: flex;
+      gap: 10px;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+    }
+    .tags { display: flex; gap: 7px; flex-wrap: wrap; }
+    .zero {
+      margin: 10px 0 4px;
+      color: #173b62;
+      background: var(--soft);
+      border-left: 4px solid #8ab8e6;
+      padding: 9px 12px;
+    }
+    .q {
+      break-inside: avoid;
+      padding: 11px 0;
+      border-bottom: 1px dashed #d8dee8;
+    }
+    .qtop {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .qno {
+      font-weight: 700;
+      color: var(--accent2);
+    }
+    .qtext { margin: 6px 0 8px; }
+    details {
+      margin: 6px 0 0;
+      background: #fff;
+      border: 1px solid var(--line);
+      padding: 7px 10px;
+    }
+    summary {
+      cursor: pointer;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .answer, .explain { margin-top: 8px; }
+    .answer { color: #173b62; }
+    .explain { color: #334155; }
+    code, .mono {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      background: #f6f8fa;
+      border: 1px solid #e5e8ec;
+      border-radius: 4px;
+      padding: 1px 4px;
+    }
+    footer {
+      margin-top: 36px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      padding-top: 14px;
+    }
+    @media (max-width: 720px) {
+      .page { padding: 24px 16px 42px; }
+      .meta { grid-template-columns: 1fr 1fr; }
+      .topic-head { display: block; }
+      .tags { margin-top: 6px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .page { box-shadow: none; max-width: none; }
+      .nav { display: none; }
+      h2, h3, .topic, .q { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h1>密码学期末模块化题集与解析</h1>
+      <div class="subtitle">按模块和知识点组织，面向零基础复习；风格对齐模拟试题版式</div>
+      <div class="meta">
+        <div>题目总数：104</div>
+        <div>模块数：9</div>
+        <div>往年真题知识点：32</div>
+        <div>适用：0 基础期末冲刺</div>
+      </div>
+    </header>
+
+    <div class="nav"><a href='#m1'>模块一</a><a href='#m2'>模块二</a><a href='#m3'>模块三</a><a href='#m4'>模块四</a><a href='#m5'>模块五</a><a href='#m6'>模块六</a><a href='#m7'>模块七</a><a href='#m8'>模块八</a><a href='#m9'>模块九</a></div>
+
+    <section class="notice">
+      <strong>做题说明：</strong>先读每个知识点的“零基础先懂”，再直接做题。不会时展开解析，看“为什么”。
+      标有 <span class="source">往年真题</span> 的知识点表示在往年回忆题或旧卷中出现过。
+      <span class="method">考法</span> 标签表示题型或训练方式。
+    </section>
+
+    
+        <section class="module" id="m1">
+          <h2>模块一：古典密码与流密码</h2>
+          <div class="notice"><strong>为什么会考：</strong>往年题最喜欢从这里考“会不会算”和“概念有没有反着记”：仿射密钥空间、Vigenere 频率分析、Z3 上可逆矩阵、置换解密、LFSR 周期都出现过。</div>
+          <ul class="topic-list"><li>仿射密码密钥空间</li><li>Vigenere 与频率分析</li><li>Hill 密码与 Z3 可逆矩阵</li><li>置换密码求逆置换</li><li>LFSR 周期</li></ul>
+        
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>仿射密码密钥空间</h3>
+            <div class="tags"><span class='source'>往年真题：2023Fall 填空</span><span class='method'>基础计算</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>仿射密码就是把字母编号 x 变成 ax+b。能解密的核心不是 b，而是 a 必须有模 m 逆元，也就是 gcd(a,m)=1。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 1</span><span class="method">考法：判断</span></div>
+      <p class="qtext">仿射密码 E(x)=ax+b (mod 26) 中，只要 b 不等于 0 就一定能解密。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>错。</div>
+        <div class="explain"><strong>解析：</strong>解密需要从 y=ax+b 反推出 x，即 x=a^{-1}(y-b)。所以关键是 a^{-1} 是否存在。模 26 下，a 必须与 26 互素；b 可以是任意 0 到 25。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 2</span><span class="method">考法：填空</span></div>
+      <p class="qtext">26 个英文字母上的仿射密码密钥空间大小为 ______。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>312。</div>
+        <div class="explain"><strong>解析：</strong>a 有 phi(26)=12 种取法，b 有 26 种取法，所以总数为 12*26=312。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 3</span><span class="method">考法：计算</span></div>
+      <p class="qtext">在模 26 下，仿射密码 E(x)=5x+8。若密文 y=2，求明文 x。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>x=4。</div>
+        <div class="explain"><strong>解析：</strong>先求 5 在模 26 下的逆元，5*21=105=1 (mod 26)。所以 x=21*(2-8)=21*(-6)=-126=4 (mod 26)。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>Vigenere 与频率分析</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall 判断</span><span class='method'>易错判断</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>Vigenere 是多表代换。直接把整段密文当成一个单表代换做频率分析通常不行，要先估计密钥长度，再分组分析。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 4</span><span class="method">考法：判断</span></div>
+      <p class="qtext">对于 Vigenere 加密，可以直接使用普通单表频率分析求解明文。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>错。</div>
+        <div class="explain"><strong>解析：</strong>Vigenere 的同一明文字母会因密钥位置不同变成多个密文字母。通常先用 Kasiski 测试或重合指数估计密钥长度，再按位置分组做频率分析。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 5</span><span class="method">考法：选择</span></div>
+      <p class="qtext">破解 Vigenere 时，重合指数法主要用来估计什么？ A. 密钥长度 B. 明文字母表大小 C. RSA 模数 D. Hash 摘要长度</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>A。</div>
+        <div class="explain"><strong>解析：</strong>把密文按候选长度分列后，如果每列近似单表代换，重合指数会接近自然语言的水平。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 6</span><span class="method">考法：简答</span></div>
+      <p class="qtext">写出 Vigenere 分析的两步主线。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>先估计密钥长度 m；再把密文按位置分成 m 组，每组近似一个移位密码，用频率匹配求密钥字符。</div>
+        <div class="explain"><strong>解析：</strong>考试不一定要求算完整明文，但要说明“先长度、再分组”的思路。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>Hill 密码与 Z3 可逆矩阵</h3>
+            <div class="tags"><span class='source'>往年真题：2023/2024Fall 判断</span><span class='method'>公式题</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>矩阵密码能解密的前提是密钥矩阵可逆。2x2 矩阵在 F3 上可逆，就是两列向量线性无关。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 7</span><span class="method">考法：判断</span></div>
+      <p class="qtext">Z3 上的 2x2 可逆矩阵数量为 48。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>对。</div>
+        <div class="explain"><strong>解析：</strong>第一列不能是零向量，有 3^2-1=8 种；第二列不能落在第一列张成的 1 维子空间里，有 9-3=6 种。总数 8*6=48。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 8</span><span class="method">考法：填空</span></div>
+      <p class="qtext">有限域 F_q 上 2x2 可逆矩阵个数为 ______。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>(q^2-1)(q^2-q)。</div>
+        <div class="explain"><strong>解析：</strong>第一列任取非零向量，第二列不能与第一列线性相关。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 9</span><span class="method">考法：计算</span></div>
+      <p class="qtext">矩阵 [[1,2],[0,1]] 在 Z3 上是否可逆？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>可逆。</div>
+        <div class="explain"><strong>解析：</strong>行列式为 1*1-0*2=1，在 Z3 中非零且有逆元，所以矩阵可逆。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>置换密码求逆置换</h3>
+            <div class="tags"><span class='source'>往年真题：2023Fall 大题</span><span class='method'>大题流程</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>置换密码不改变字符，只改变位置。解密时不能再套原置换，而要用逆置换把位置搬回去。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 10</span><span class="method">考法：选择</span></div>
+      <p class="qtext">置换密码解密的第一步通常是：A. 求逆置换 B. 求模逆 C. 计算 Hash D. 求椭圆曲线阶</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>A。</div>
+        <div class="explain"><strong>解析：</strong>置换加密把第 i 个位置搬到 pi(i)。解密要反过来，所以先求 pi^{-1}。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 11</span><span class="method">考法：计算</span></div>
+      <p class="qtext">若置换 pi=(1 3 4 2)，意思是 1-&gt;3, 2-&gt;1, 3-&gt;4, 4-&gt;2，求逆置换。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>pi^{-1}: 1-&gt;2, 2-&gt;4, 3-&gt;1, 4-&gt;3。</div>
+        <div class="explain"><strong>解析：</strong>把每条箭头反过来即可：2-&gt;1 反过来就是 1-&gt;2。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 12</span><span class="method">考法：简答</span></div>
+      <p class="qtext">置换密码大题怎样写步骤最稳？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>写明分组长度；列原置换；求逆置换；按逆置换重排密文；最后拼接明文。</div>
+        <div class="explain"><strong>解析：</strong>这类题给步骤分，别只写最后字符串。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>LFSR 周期</h3>
+            <div class="tags"><span class='source'>往年真题：2023/2024Fall 大题</span><span class='method'>作业原题高频</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>LFSR 是用线性反馈产生比特流的寄存器。状态一旦重复，后面输出必然重复，所以周期就是状态循环长度。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 13</span><span class="method">考法：判断</span></div>
+      <p class="qtext">n 级 LFSR 的最大非零周期为 2^n。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>错。</div>
+        <div class="explain"><strong>解析：</strong>全零状态会永远留在全零，所以最大非零周期为 2^n-1，这类最大周期序列常称 m 序列。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 14</span><span class="method">考法：填空</span></div>
+      <p class="qtext">3 级 LFSR 的最大非零周期为 ______。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>7。</div>
+        <div class="explain"><strong>解析：</strong>公式是 2^n-1，代入 n=3 得 7。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 15</span><span class="method">考法：计算</span></div>
+      <p class="qtext">某 2 级 LFSR 状态转移为 (s0,s1)-&gt;(s1,s0+s1 mod 2)，初态 01。列出周期。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>01 -&gt; 11 -&gt; 10 -&gt; 01，周期为 3。</div>
+        <div class="explain"><strong>解析：</strong>每次把右边一位移出，新位等于两位异或。回到 01 时循环闭合。</div>
+      </details>
+    </article>
+    
+</div></section>
+</section>
+        <section class="module" id="m2">
+          <h2>模块二：Shannon 理论、概率与安全概念</h2>
+          <div class="notice"><strong>为什么会考：</strong>这部分常以判断、填空、小计算出现：贝叶斯、完善保密性、熵最大最小、攻击模型、计算安全和信息论安全的区别。</div>
+          <ul class="topic-list"><li>条件概率与贝叶斯</li><li>完善保密性与一次一密</li><li>熵与均匀分布</li><li>攻击模型</li></ul>
+        
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>条件概率与贝叶斯</h3>
+            <div class="tags"><span class='source'>往年真题：2023Fall 填空</span><span class='method'>基础计算</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>贝叶斯就是“看到结果后反推原因概率”。密码学里常用它表达看到密文后明文概率有没有变化。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 16</span><span class="method">考法：填空</span></div>
+      <p class="qtext">贝叶斯公式可写为 P(A|B)=______。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>P(B|A)P(A)/P(B)。</div>
+        <div class="explain"><strong>解析：</strong>只要记住“后验 = 似然 * 先验 / 证据”。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 17</span><span class="method">考法：计算</span></div>
+      <p class="qtext">若 P(M0)=0.4，P(C|M0)=0.5，P(C)=0.25，求 P(M0|C)。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>0.8。</div>
+        <div class="explain"><strong>解析：</strong>P(M0|C)=P(C|M0)P(M0)/P(C)=0.5*0.4/0.25=0.8。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 18</span><span class="method">考法：简答</span></div>
+      <p class="qtext">为什么完善保密性常用贝叶斯公式证明？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>因为完善保密性要比较 P(M|C) 和 P(M)。贝叶斯公式正好把“看到密文后的明文概率”写出来。</div>
+        <div class="explain"><strong>解析：</strong>大题证明常围绕后验概率不变展开。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>完善保密性与一次一密</h3>
+            <div class="tags"><span class='source'>往年真题：旧卷选择/判断</span><span class='method'>概念题</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>完善保密性不是“很难破”，而是“即使算力无限，密文也不泄露明文概率信息”。一次一密是典型例子。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 19</span><span class="method">考法：判断</span></div>
+      <p class="qtext">完善保密性属于计算安全性。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>错。</div>
+        <div class="explain"><strong>解析：</strong>完善保密性是信息论安全/无条件安全，不依赖攻击者算力限制。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 20</span><span class="method">考法：选择</span></div>
+      <p class="qtext">完善保密性的核心等式是：A. P(M|C)=P(M) B. ed=1 mod n C. H(X)=0 D. y^2=x^3+ax+b</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>A。</div>
+        <div class="explain"><strong>解析：</strong>看到密文 C 后，明文 M 的概率分布不变。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 21</span><span class="method">考法：简答</span></div>
+      <p class="qtext">一次一密为什么安全但不方便？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>安全是因为密钥均匀随机、长度等于明文且只用一次；不方便是因为密钥分发和保存开销太大。</div>
+        <div class="explain"><strong>解析：</strong>答题时要同时写安全条件和现实问题。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>熵与均匀分布</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall 判断</span><span class='method'>易错判断</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>熵衡量不确定性。越均匀，越难猜，熵越大；越集中，越容易猜，熵越小。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 22</span><span class="method">考法：判断</span></div>
+      <p class="qtext">一个密钥在所有可能取值上平均分布时，熵最小。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>错。</div>
+        <div class="explain"><strong>解析：</strong>均匀分布时不确定性最大，熵最大。这个题很容易被“平均”二字带偏。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 23</span><span class="method">考法：计算</span></div>
+      <p class="qtext">随机变量 X 取 0/1 且概率均为 1/2，H(X) 为多少 bit？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>1 bit。</div>
+        <div class="explain"><strong>解析：</strong>H=-2*(1/2 log2 1/2)=1。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 24</span><span class="method">考法：选择</span></div>
+      <p class="qtext">下列哪个分布熵最大？ A. (1/2,1/2) B. (1,0) C. (0.9,0.1) D. (0.99,0.01)</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>A。</div>
+        <div class="explain"><strong>解析：</strong>二元分布在均匀时熵最大，在确定时熵为 0。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>攻击模型</h3>
+            <div class="tags"><span class='source'>往年真题：旧卷选择</span><span class='method'>术语辨析</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>攻击模型按攻击者能拿到什么资源分类。能选择明文拿密文，比只看密文强；能选择密文拿明文，又是另一类强模型。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 25</span><span class="method">考法：选择</span></div>
+      <p class="qtext">攻击者能临时使用加密机，提交自己选的明文并得到密文，这叫：A. 选择明文攻击 B. 唯密文攻击 C. 生日攻击 D. 中间相遇攻击</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>A。</div>
+        <div class="explain"><strong>解析：</strong>关键词是“自己选明文”。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 26</span><span class="method">考法：判断</span></div>
+      <p class="qtext">已知明文攻击中，攻击者知道一些明文及其对应密文。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>对。</div>
+        <div class="explain"><strong>解析：</strong>它比唯密文攻击强，但不一定能自由选择明文。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 27</span><span class="method">考法：简答</span></div>
+      <p class="qtext">考试遇到攻击类型题，怎样快速判断？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>先问攻击者看到什么、能选择什么、是否有加密/解密 oracle。按资源强弱匹配术语。</div>
+        <div class="explain"><strong>解析：</strong>不要按攻击结果命名，要按攻击能力命名。</div>
+      </details>
+    </article>
+    
+</div></section>
+</section>
+        <section class="module" id="m3">
+          <h2>模块三：分组密码、AES、SM4 与密码分析</h2>
+          <div class="notice"><strong>为什么会考：</strong>近年难题集中在 AES/SM4、差分表、S 盒、有限域逆元、线性/差分分析。这里计算量可能大，但题目通常给足参数。</div>
+          <ul class="topic-list"><li>SPN、线性分析与堆积引理</li><li>差分分析与差分分布表</li><li>AES 基本参数</li><li>SM2/SM3/SM4 分类与 SM4 S 盒</li></ul>
+        
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>SPN、线性分析与堆积引理</h3>
+            <div class="tags"><span class='method'>作业高频</span><span class='method'>分析题</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>线性分析不是把密码变成线性函数，而是找一个“略微偏离 1/2 的线性关系”，用大量样本放大偏差。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 28</span><span class="method">考法：选择</span></div>
+      <p class="qtext">线性密码分析主要利用：A. 统计偏差 B. 模平方根 C. 密钥复用 k D. 贝叶斯分类</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>A。</div>
+        <div class="explain"><strong>解析：</strong>核心是寻找明文、密文、中间状态、密钥比特之间的线性逼近。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 29</span><span class="method">考法：填空</span></div>
+      <p class="qtext">若线性逼近偏差为 epsilon，所需明密文对数量通常与 ______ 成正比。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>epsilon^{-2}。</div>
+        <div class="explain"><strong>解析：</strong>偏差越小，需要的样本越多；复习材料中写作 T=c epsilon^{-2}。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 30</span><span class="method">考法：简答</span></div>
+      <p class="qtext">堆积引理给分组密码设计什么启发？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>多轮、多活动 S 盒会让整体偏差迅速减小，因此攻击者更难找到可利用的线性关系。</div>
+        <div class="explain"><strong>解析：</strong>答题关键词：偏差、独立近似、活动 S 盒、多轮扩散。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>差分分析与差分分布表</h3>
+            <div class="tags"><span class='source'>往年真题：2023Fall AES 差分表</span><span class='method'>难题</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>差分分析看的是两组输入的异或差分经过 S 盒后，输出差分出现的概率。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 31</span><span class="method">考法：判断</span></div>
+      <p class="qtext">差分密码分析通常属于选择明文攻击。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>对。</div>
+        <div class="explain"><strong>解析：</strong>攻击者希望选择具有特定输入差分的一对明文，观察对应密文差分。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 32</span><span class="method">考法：计算</span></div>
+      <p class="qtext">某 4-bit S 盒的差分表中，非零输入差分对应最大计数为 4。该最大差分概率是多少？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>4/16=1/4。</div>
+        <div class="explain"><strong>解析：</strong>4-bit 输入共有 16 个可能 x，计数除以 16 就是概率。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 33</span><span class="method">考法：简答</span></div>
+      <p class="qtext">看到“AES S 盒差分表最大值”这类题，答案应包含什么？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>说明差分表行列含义；排除零输入差分的平凡行；找到非零行最大计数；把计数转成概率并说明安全含义。</div>
+        <div class="explain"><strong>解析：</strong>真题回忆提示这题难，得分点在表的解释和最大值定位。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>AES 基本参数</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall 判断</span><span class='method'>基础判断</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>AES 的分组长度固定 128 bit，变化的是密钥长度和轮数。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 34</span><span class="method">考法：判断</span></div>
+      <p class="qtext">AES-128、AES-192、AES-256 对应的明文分组长度一样。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>对。</div>
+        <div class="explain"><strong>解析：</strong>三者分组长度都是 128 bit；密钥长度分别为 128/192/256 bit，轮数为 10/12/14。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 35</span><span class="method">考法：填空</span></div>
+      <p class="qtext">AES 的明文分组长度为 ______ bit。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>128。</div>
+        <div class="explain"><strong>解析：</strong>明文状态是 16 字节，即 128 bit。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 36</span><span class="method">考法：选择</span></div>
+      <p class="qtext">AES 每轮中提供列混合扩散的是：A. MixColumns B. SubBytes C. AddRoundKey D. KeyExpansion</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>A。</div>
+        <div class="explain"><strong>解析：</strong>SubBytes 是非线性 S 盒，ShiftRows/MixColumns 做扩散，AddRoundKey 加轮密钥。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>SM2/SM3/SM4 分类与 SM4 S 盒</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall 判断/大题</span><span class='method'>国密高频</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>SM2 是基于椭圆曲线的公钥密码，SM3 是 Hash，SM4 是对称分组密码。不要把它们都叫“加密体制”。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 37</span><span class="method">考法：判断</span></div>
+      <p class="qtext">SM3 是公钥加密算法。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>错。</div>
+        <div class="explain"><strong>解析：</strong>SM3 是密码 Hash 函数；SM2 才是公钥密码相关算法，SM4 是对称分组密码。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 38</span><span class="method">考法：填空</span></div>
+      <p class="qtext">SM2 属于 ______ 密码体系，SM3 属于 ______ 函数，SM4 属于 ______ 密码。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>公钥；Hash/杂凑；对称分组。</div>
+        <div class="explain"><strong>解析：</strong>这是 2024Fall 回忆里明确提到的判断点。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 39</span><span class="method">考法：简答</span></div>
+      <p class="qtext">SM4 S 盒计算题为什么常会卡在 75 的逆元？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>因为 S 盒构造涉及 GF(2^8) 上的求逆和仿射变换。00 的逆通常按约定为 00，而非零字节如 75 需要在有限域中求乘法逆。</div>
+        <div class="explain"><strong>解析：</strong>考试若给具体多项式/表，按题面算；没有表时要写明有限域求逆思路。</div>
+      </details>
+    </article>
+    
+</div></section>
+</section>
+        <section class="module" id="m4">
+          <h2>模块四：Hash、生日攻击与 Merkle-Damgard</h2>
+          <div class="notice"><strong>为什么会考：</strong>Hash 近年常以作业原题、判断题或碰撞题出现。重点不是背 SHA 细节，而是安全目标、生日界、迭代结构定理。</div>
+          <ul class="topic-list"><li>Hash 安全目标</li><li>生日攻击</li><li>Merkle-Damgard 迭代结构</li></ul>
+        
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>Hash 安全目标</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall Hash 碰撞</span><span class='method'>作业原题</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>Hash 把任意长消息压成定长摘要。安全目标常见三件套：抗原像、抗第二原像、抗碰撞。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 40</span><span class="method">考法：填空</span></div>
+      <p class="qtext">Hash 三个常见安全目标包括抗原像、抗第二原像和 ______。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>抗碰撞。</div>
+        <div class="explain"><strong>解析：</strong>抗碰撞是难以找到任意两个不同消息 x!=y 使 h(x)=h(y)。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 41</span><span class="method">考法：判断</span></div>
+      <p class="qtext">抗碰撞一定比抗第二原像更容易满足。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>错。</div>
+        <div class="explain"><strong>解析：</strong>抗碰撞通常是更强、更难的目标：攻击者可自由找任意一对碰撞消息。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 42</span><span class="method">考法：简答</span></div>
+      <p class="qtext">Hash 碰撞题的标准表述是什么？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>找出 x!=y 且 h(x)=h(y)，并展示两者不同但摘要相同。</div>
+        <div class="explain"><strong>解析：</strong>如果是构造题，不要只说“存在碰撞”，要给出具体两个输入。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>生日攻击</h3>
+            <div class="tags"><span class='source'>往年真题：旧卷/复习材料</span><span class='method'>概率计算</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>生日攻击说明：找碰撞不需要枚举 2^n 个摘要，大约 2^{n/2} 次就会有明显概率。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 43</span><span class="method">考法：选择</span></div>
+      <p class="qtext">n bit Hash 摘要抵抗生日攻击的碰撞安全强度约为：A. n/2 bit B. n bit C. 2n bit D. log n bit</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>A。</div>
+        <div class="explain"><strong>解析：</strong>碰撞搜索复杂度约 2^{n/2}。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 44</span><span class="method">考法：计算</span></div>
+      <p class="qtext">40 bit 摘要大约需要多少数量级随机 Hash 才可能找到碰撞？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>约 2^20，约一百万次。</div>
+        <div class="explain"><strong>解析：</strong>生日界：2^{40/2}=2^20。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 45</span><span class="method">考法：简答</span></div>
+      <p class="qtext">为什么实际 Hash 摘要长度不能太短？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>因为碰撞攻击只需要约 2^{n/2} 次尝试。若 n=40，百万级尝试就很危险。</div>
+        <div class="explain"><strong>解析：</strong>答题时把“摘要位数”和“碰撞复杂度减半”说清楚。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>Merkle-Damgard 迭代结构</h3>
+            <div class="tags"><span class='source'>往年真题：2023Fall 判断</span><span class='method'>定理题</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>Merkle-Damgard 用压缩函数一块一块处理消息。课程结论：抗碰撞压缩函数配合合适填充可构造抗碰撞 Hash。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 46</span><span class="method">考法：判断</span></div>
+      <p class="qtext">可以通过抗碰撞的 compression function 迭代构造抗碰撞 Hash 函数。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>对，但要有合适的单射填充/长度处理。</div>
+        <div class="explain"><strong>解析：</strong>这是往年判断题回忆中明确出现的定理点。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 47</span><span class="method">考法：选择</span></div>
+      <p class="qtext">Merkle-Damgard 结构中每一块消息主要更新：A. 链变量 B. RSA 私钥 C. 椭圆曲线基点 D. LFSR 反馈多项式</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>A。</div>
+        <div class="explain"><strong>解析：</strong>压缩函数输入上一轮链变量和当前消息块，输出新链变量。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 48</span><span class="method">考法：简答</span></div>
+      <p class="qtext">为什么填充要避免二义性？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>如果不同原始消息填充后变成同一块序列，就会天然碰撞；单射填充保证处理前不会把不同消息混成同一个输入。</div>
+        <div class="explain"><strong>解析：</strong>这类题考的是结构理解，不是 SHA 常数。</div>
+      </details>
+    </article>
+    
+</div></section>
+</section>
+        <section class="module" id="m5">
+          <h2>模块五：RSA、Rabin、CRT 与素性检测</h2>
+          <div class="notice"><strong>为什么会考：</strong>判断题、填空题和大题都高频：扩欧复杂度、RSA 语义安全、Rabin 解密、Z35 伪平方数、CRT、Miller-Rabin 伪代码。</div>
+          <ul class="topic-list"><li>扩展欧几里得与模逆</li><li>RSA 正确性与语义安全</li><li>Rabin 解密与模平方根</li><li>Z35 伪平方数</li><li>Miller-Rabin 伪代码</li></ul>
+        
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>扩展欧几里得与模逆</h3>
+            <div class="tags"><span class='source'>往年真题：2023/2024Fall 判断</span><span class='method'>PPT 结论</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>扩欧用来求 gcd，也能顺手求 ax+by=gcd(a,b)，从而求模逆。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 49</span><span class="method">考法：判断</span></div>
+      <p class="qtext">按课程 PPT 结论，扩展欧几里得算法时间复杂度可记为 O(k^3)。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>对。</div>
+        <div class="explain"><strong>解析：</strong>往年题按 PPT 结论考过。注意标准算法在不同位复杂度模型下可有更细结果，考试按课件口径写。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 50</span><span class="method">考法：计算</span></div>
+      <p class="qtext">求 7 在模 26 下的逆元。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>15。</div>
+        <div class="explain"><strong>解析：</strong>7*15=105=1 (mod 26)，所以逆元为 15。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 51</span><span class="method">考法：简答</span></div>
+      <p class="qtext">什么时候 a 在模 n 下有逆元？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>当且仅当 gcd(a,n)=1。</div>
+        <div class="explain"><strong>解析：</strong>这是仿射、RSA、ECDSA 里反复出现的基本条件。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>RSA 正确性与语义安全</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall 判断</span><span class='method'>概念辨析</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>Textbook RSA 是确定性的：同一明文每次加密得到同一密文。所以它本身不是语义安全加密。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 52</span><span class="method">考法：判断</span></div>
+      <p class="qtext">RSA 是语义安全的。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>若指 textbook RSA，则错。</div>
+        <div class="explain"><strong>解析：</strong>语义安全需要抵抗选择明文下的信息泄露。确定性 textbook RSA 会泄露相等性，实际要用随机填充如 OAEP。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 53</span><span class="method">考法：计算</span></div>
+      <p class="qtext">RSA 中 n=33, phi(n)=20, e=3。求 d。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>d=7。</div>
+        <div class="explain"><strong>解析：</strong>求 3d=1 (mod 20)，3*7=21=1 (mod 20)。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 54</span><span class="method">考法：简答</span></div>
+      <p class="qtext">RSA 正确性和安全性分别依赖什么？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>正确性依赖 ed=1 mod phi(n) 及模指数性质；安全性通常依赖大整数分解困难及合适填充安全性。</div>
+        <div class="explain"><strong>解析：</strong>别把“能解密回来”和“攻击者解不出来”混成一个理由。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>Rabin 解密与模平方根</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall 填空</span><span class='method'>计算题</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>Rabin 加密常是 c=m^2 mod n。解密就是求模 n 平方根；n=pq 时用 CRT 合并模 p、模 q 的根。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 55</span><span class="method">考法：判断</span></div>
+      <p class="qtext">Rabin 解密通常会得到多个候选明文。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>对。</div>
+        <div class="explain"><strong>解析：</strong>模 pq 下一个二次剩余通常有 4 个平方根，需要冗余格式或语义规则选出真正明文。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 56</span><span class="method">考法：计算</span></div>
+      <p class="qtext">Rabin: n=77=7*11，密文 c=4。求所有 m 满足 m^2=4 (mod 77)。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>m=2, 9, 68, 75。</div>
+        <div class="explain"><strong>解析：</strong>模 7 根为 ±2，即 2,5；模 11 根为 ±2，即 2,9。用 CRT 合并四组：(2,2)-&gt;2，(2,9)-&gt;9，(5,2)-&gt;68，(5,9)-&gt;75。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 57</span><span class="method">考法：简答</span></div>
+      <p class="qtext">Rabin 大题为什么常和 CRT 连在一起？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>因为直接在模 n=pq 下开平方难；知道 p,q 后可分别在模 p、q 下求根，再用 CRT 合并。</div>
+        <div class="explain"><strong>解析：</strong>Rabin 的陷门就是分解 n。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>Z35 伪平方数</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall 填空</span><span class='method'>易错计算</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>在 Rabin/二次剩余语境中，伪平方数常指 Jacobi 符号为 1 但不是模 n 平方剩余的数。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 58</span><span class="method">考法：填空</span></div>
+      <p class="qtext">Z35 中的伪平方数有 ______ 个。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>6 个。</div>
+        <div class="explain"><strong>解析：</strong>35=5*7，单位群大小 phi(35)=24。Jacobi 为 1 的单位有 12 个，真正平方剩余有 24/4=6 个，所以伪平方数有 12-6=6 个。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 59</span><span class="method">考法：计算</span></div>
+      <p class="qtext">列出 Z35 单位中的平方剩余个数。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>6 个。</div>
+        <div class="explain"><strong>解析：</strong>对 n=pq，p、q 为不同奇素数时，单位中的平方剩余数为 phi(n)/4。这里 phi(35)=24，所以为 6。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 60</span><span class="method">考法：简答</span></div>
+      <p class="qtext">为什么不能把“Jacobi 符号为 1”直接当成“平方剩余”？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>合数模 n 下 Jacobi 为 1 只是必要条件，不是充分条件；会混入伪平方数。</div>
+        <div class="explain"><strong>解析：</strong>这是二次剩余题最常见的坑。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>Miller-Rabin 伪代码</h3>
+            <div class="tags"><span class='source'>往年真题：伪代码提示</span><span class='method'>必须会写</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>Miller-Rabin 是概率素性检测。它先把 n-1 写成 2^s*d，然后随机取底数 a，看连续平方是否出现 -1。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 61</span><span class="method">考法：简答</span></div>
+      <p class="qtext">写出 Miller-Rabin 的关键伪代码步骤。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>分解 n-1=2^s d；随机取 a；令 x=a^d mod n；若 x=1 或 n-1 则通过本轮；重复 x=x^2 mod n，若出现 n-1 则通过；否则判合数。</div>
+        <div class="explain"><strong>解析：</strong>伪代码题主要看分解、随机底数、连续平方、判合数四块。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 62</span><span class="method">考法：判断</span></div>
+      <p class="qtext">Miller-Rabin 轮数增加时，错误概率会指数级下降。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>对。</div>
+        <div class="explain"><strong>解析：</strong>课程材料中强调单轮错误概率有上界，多轮独立测试能显著降低误判概率。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 63</span><span class="method">考法：选择</span></div>
+      <p class="qtext">Miller-Rabin 用到的核心事实之一是：A. 非平凡平方根可证明合数 B. Hash 抗碰撞 C. 熵均匀最小 D. AES 分组 64 bit</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>A。</div>
+        <div class="explain"><strong>解析：</strong>若模 n 下存在非 ±1 的平方根，其平方等于 1，则 n 为合数。</div>
+      </details>
+    </article>
+    
+</div></section>
+</section>
+        <section class="module" id="m6">
+          <h2>模块六：ElGamal、离散对数与椭圆曲线</h2>
+          <div class="notice"><strong>为什么会考：</strong>近年大题频繁出现：ElGamal 体制默写与安全性、椭圆曲线阶数、double-and-add、NAF 优化。</div>
+          <ul class="topic-list"><li>ElGamal 加密体制</li><li>椭圆曲线点与阶</li><li>Double-and-add 与 NAF</li></ul>
+        
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>ElGamal 加密体制</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall 大题</span><span class='method'>体制默写</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>ElGamal 的核心是临时随机数 k。加密输出两部分：一部分藏 k，另一部分用共享秘密遮住消息。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 64</span><span class="method">考法：简答</span></div>
+      <p class="qtext">写出乘法群版本 ElGamal 的加密和解密。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>公钥 y=g^a。加密消息 m：随机 k，输出 c1=g^k, c2=m*y^k。解密：m=c2/(c1^a)。</div>
+        <div class="explain"><strong>解析：</strong>因为 c1^a=(g^k)^a=g^{ak}=y^k，正好消去掩码。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 65</span><span class="method">考法：判断</span></div>
+      <p class="qtext">ElGamal 每次加密必须使用新的随机 k。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>对。</div>
+        <div class="explain"><strong>解析：</strong>复用 k 会让同一掩码 y^k 重复，泄露消息之间的关系。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 66</span><span class="method">考法：简答</span></div>
+      <p class="qtext">ElGamal 安全性通常和什么难题有关？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>离散对数问题、计算 Diffie-Hellman 或判定 Diffie-Hellman 等难题，具体取决于安全定义和群。</div>
+        <div class="explain"><strong>解析：</strong>考试可写“基于 DLP/CDH/DDH 困难性”，再结合题面要求细化。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>椭圆曲线点与阶</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall ECDSA 前置计算</span><span class='method'>计算题</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>椭圆曲线有限域题先枚举满足方程的点，再加上无穷远点 O。点的阶是重复加自己直到 O 的次数。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 67</span><span class="method">考法：计算</span></div>
+      <p class="qtext">曲线 E: y^2=x^3+x+6 (mod 11) 上共有多少个点？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>13 个。</div>
+        <div class="explain"><strong>解析：</strong>逐个 x=0..10 代入，能得到 12 个有限点，再加无穷远点 O，共 13。2024Fall 回忆中提到该阶数应为 13。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 68</span><span class="method">考法：判断</span></div>
+      <p class="qtext">椭圆曲线点加法中的无穷远点 O 相当于加法单位元。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>对。</div>
+        <div class="explain"><strong>解析：</strong>任意点 P 满足 P+O=P，P 的负元 -P 与 P 相加得到 O。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 69</span><span class="method">考法：简答</span></div>
+      <p class="qtext">椭圆曲线阶数题的稳妥做法是什么？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>列 x；算右侧 x^3+ax+b；查哪些 y 的平方等于它；统计有限点；最后加 O。</div>
+        <div class="explain"><strong>解析：</strong>小模数题不要凭感觉，列表最稳。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>Double-and-add 与 NAF</h3>
+            <div class="tags"><span class='source'>往年真题：2023Fall 伪代码/优化</span><span class='method'>伪代码</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>标量乘 kP 就是把点 P 加 k 次。double-and-add 用二进制展开减少加法次数。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 70</span><span class="method">考法：简答</span></div>
+      <p class="qtext">写出 double-and-add 的基本思想。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>从 k 的二进制位扫描；每处理一位就倍点；遇到 1 就把当前点加到结果中。</div>
+        <div class="explain"><strong>解析：</strong>伪代码可以从高位或低位写，但要保持初始化和循环一致。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 71</span><span class="method">考法：计算</span></div>
+      <p class="qtext">用二进制思想说明 13P 需要哪些倍点组合。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>13=(1101)_2=8+4+1，所以 13P=8P+4P+P。</div>
+        <div class="explain"><strong>解析：</strong>先连续倍点得到 2P、4P、8P，再选择二进制为 1 的项相加。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 72</span><span class="method">考法：简答</span></div>
+      <p class="qtext">NAF 为什么能提高效率？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>NAF 用 {-1,0,1} 表示且非零位更稀疏，减少点加/点减次数。</div>
+        <div class="explain"><strong>解析：</strong>往年题问过 double-and-add 如何优化，关键词就是减少非零位密度。</div>
+      </details>
+    </article>
+    
+</div></section>
+</section>
+        <section class="module" id="m7">
+          <h2>模块七：数字签名、ECDSA 与随机数 k</h2>
+          <div class="notice"><strong>为什么会考：</strong>ECDSA 计算、固定 k 风险、安全性推导是近年非常明确的大题点。重点是把签名方程写清楚。</div>
+          <ul class="topic-list"><li>ECDSA 签名计算</li><li>固定 k 泄露私钥</li><li>签名安全模型</li></ul>
+        
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>ECDSA 签名计算</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall 大题</span><span class='method'>OJ/数基联动</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>ECDSA 签名不是加密。它用私钥 d 和一次性随机数 k，对消息 Hash 值 e 生成 (r,s)。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 73</span><span class="method">考法：计算</span></div>
+      <p class="qtext">在曲线 y^2=x^3+x+6 (mod 11) 上取 G=(2,4)、阶 q=13、私钥 d=3、Hash e=7、随机数 k=5。已知 5G=(3,5)，求 ECDSA 签名。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>(r,s)=(3,11)。</div>
+        <div class="explain"><strong>解析：</strong>r=x(5G) mod q=3。k^{-1}=8 (mod 13)。s=k^{-1}(e+dr)=8*(7+3*3)=8*16=128=11 (mod 13)。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 74</span><span class="method">考法：判断</span></div>
+      <p class="qtext">ECDSA 中 k 可以公开，只要私钥 d 不公开即可。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>错。</div>
+        <div class="explain"><strong>解析：</strong>若 k 泄露，由 s=k^{-1}(e+dr) 可直接求 d=(sk-e)r^{-1} mod q。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 75</span><span class="method">考法：简答</span></div>
+      <p class="qtext">ECDSA 计算题最容易漏哪两个检查？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>检查 r、s 是否为 0；所有签名标量运算都在阶 q 的模数下进行，不是在底层域 p 下进行。</div>
+        <div class="explain"><strong>解析：</strong>曲线点坐标用 p，签名标量用 q，这个坑很常见。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>固定 k 泄露私钥</h3>
+            <div class="tags"><span class='source'>往年真题：2023Fall 大题</span><span class='method'>必会推导</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>两个签名用了同一个 k，就像两道方程共用同一个隐藏变量。攻击者可以先解 k，再解私钥。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 76</span><span class="method">考法：简答</span></div>
+      <p class="qtext">说明 ECDSA/DSA 固定 k 为什么危险。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>同一 k 会使两个签名有相同或相关 r，并满足 s1=k^{-1}(e1+dr)、s2=k^{-1}(e2+dr)。相减得 k=(e1-e2)/(s1-s2)，再求 d。</div>
+        <div class="explain"><strong>解析：</strong>往年题明确考过固定 K 值风险，必须写出“线性方程可解私钥”。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 77</span><span class="method">考法：计算</span></div>
+      <p class="qtext">模 q=13 下，同一 k 的两签名满足 e1=2,e2=8,s1=5,s2=7。求 k。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>k=3。</div>
+        <div class="explain"><strong>解析：</strong>k=(e1-e2)/(s1-s2) mod 13。e1-e2=-6=7，s1-s2=-2=11，11^{-1}=6，所以 k=7*6=42=3 (mod 13)。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 78</span><span class="method">考法：判断</span></div>
+      <p class="qtext">签名随机数 k 只要不重复，是否可预测无所谓。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>错。</div>
+        <div class="explain"><strong>解析：</strong>k 不仅不能重复，也不能被预测或偏置过强；否则仍可能逐步泄露私钥信息。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>签名安全模型</h3>
+            <div class="tags"><span class='method'>旧卷选择</span><span class='method'>概念题</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>签名关注完整性、认证和不可否认，不提供保密性。攻击目标通常是伪造签名。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 79</span><span class="method">考法：判断</span></div>
+      <p class="qtext">数字签名的主要目标是隐藏消息内容。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>错。</div>
+        <div class="explain"><strong>解析：</strong>隐藏内容是加密的目标；签名主要保证消息来源和未被篡改。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 80</span><span class="method">考法：选择</span></div>
+      <p class="qtext">存在性伪造是指：A. 攻击者能伪造至少一个新消息的有效签名 B. 攻击者恢复所有明文 C. 攻击者找到 Hash 原像 D. 攻击者求出 LFSR 周期</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>A。</div>
+        <div class="explain"><strong>解析：</strong>签名安全定义常围绕选择消息攻击下不可存在性伪造。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 81</span><span class="method">考法：简答</span></div>
+      <p class="qtext">签名题中为什么通常先 Hash 再签名？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>Hash 把任意长消息压成固定长度代表值，便于签名算法处理，也把签名绑定到消息摘要。</div>
+        <div class="explain"><strong>解析：</strong>但 Hash 必须抗碰撞，否则可能出现替换消息风险。</div>
+      </details>
+    </article>
+    
+</div></section>
+</section>
+        <section class="module" id="m8">
+          <h2>模块八：伪随机生成器、区分器与 BBS</h2>
+          <div class="notice"><strong>为什么会考：</strong>2024Fall 明确出现构造区分器；2023Fall 出现 BBS 与 CRT/二次剩余联动。这里要会用“攻击者优势”语言解释。</div>
+          <ul class="topic-list"><li>构造区分器</li><li>BBS 生成器</li><li>下一位不可预测</li></ul>
+        
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>构造区分器</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall 大题</span><span class='method'>抽象题</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>区分器就是一个测试程序：输入一串比特，输出“像真随机”还是“像某生成器”。如果成功率明显高于瞎猜，就区分成功。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 82</span><span class="method">考法：简答</span></div>
+      <p class="qtext">某生成器总输出偶校验比特串，即所有位异或为 0。构造区分器区分它和真随机。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>区分器 D 计算输入串所有位异或；若结果为 0 输出“生成器”，否则输出“真随机”。</div>
+        <div class="explain"><strong>解析：</strong>生成器输出被 D 判断正确的概率为 1；真随机串异或为 0 的概率为 1/2，因此有明显优势。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 83</span><span class="method">考法：判断</span></div>
+      <p class="qtext">只要生成器输出看起来复杂，就一定不可区分。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>错。</div>
+        <div class="explain"><strong>解析：</strong>不可区分是相对所有多项式时间区分器而言的形式化性质，不是肉眼复杂。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 84</span><span class="method">考法：简答</span></div>
+      <p class="qtext">区分器题解析必须写什么？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>写测试规则；分别分析真随机和伪随机下输出概率；给出成功优势或概率差。</div>
+        <div class="explain"><strong>解析：</strong>2024Fall 回忆说“关键要写为什么极限是 0”，说明概率分析是得分点。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>BBS 生成器</h3>
+            <div class="tags"><span class='source'>往年真题：2023Fall 大题</span><span class='method'>数论联动</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>BBS 用 x_{i+1}=x_i^2 mod n 迭代，通常输出最低位等谓词；安全性与模合数平方根/因子分解困难相关。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 85</span><span class="method">考法：填空</span></div>
+      <p class="qtext">BBS 生成器常用递推式 x_{i+1}=______ (mod n)。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>x_i^2。</div>
+        <div class="explain"><strong>解析：</strong>n 通常取两个大素数乘积，且满足特定同余条件。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 86</span><span class="method">考法：简答</span></div>
+      <p class="qtext">为什么 BBS 中 p、q 要很大？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>如果 n=pq 能被分解，攻击者就能利用平方根结构预测或反推状态；p、q 大是为了让因子分解不可行。</div>
+        <div class="explain"><strong>解析：</strong>2023Fall 回忆明确问过“为什么 pq 很大、BBS 安全”。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 87</span><span class="method">考法：判断</span></div>
+      <p class="qtext">BBS 的安全性和二次剩余/平方根问题有关。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>对。</div>
+        <div class="explain"><strong>解析：</strong>它与第 5 章模 n 平方根、CRT、因子分解紧密相连。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>下一位不可预测</h3>
+            <div class="tags"><span class='method'>图谱内重点</span><span class='method'>概念题</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>如果看到前面输出后，仍不能比 1/2 明显更好地预测下一位，就叫下一位不可预测。它和伪随机性有深关系。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 88</span><span class="method">考法：判断</span></div>
+      <p class="qtext">如果生成器最后一位总是 0，它仍可能通过下一位不可预测测试。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>错。</div>
+        <div class="explain"><strong>解析：</strong>攻击者永远猜 0 就能以概率 1 预测该位。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 89</span><span class="method">考法：选择</span></div>
+      <p class="qtext">下一位不可预测关注的是：A. 已知前缀后预测下一位 B. 求 RSA 私钥 C. 找 Hash 碰撞 D. 求置换逆</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>A。</div>
+        <div class="explain"><strong>解析：</strong>关键词是“前面都给你，看你能不能预测下一位”。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 90</span><span class="method">考法：简答</span></div>
+      <p class="qtext">为什么“频率接近 0/1 各一半”不等于安全伪随机？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>频率只是一个统计特征。序列可能 010101 交替，频率均匀但完全可预测。</div>
+        <div class="explain"><strong>解析：</strong>区分器可以利用任何高效可检测规律，不只是一阶频率。</div>
+      </details>
+    </article>
+    
+</div></section>
+</section>
+        <section class="module" id="m9">
+          <h2>模块九：计算专项训练（往年真题变式）</h2>
+          <div class="notice"><strong>为什么会考：</strong>这一组放在最后，专门训练往年大题里最容易丢步骤分的计算：LFSR 状态推进、生日界估算、ECDSA 签名和 k 重用、SM4 轮函数、Rabin/CRT、Z35 伪平方数、椭圆曲线标量乘和 AES 有限域乘法。</div>
+          <ul class="topic-list"><li>LFSR 与流密码计算变式</li><li>Hash 碰撞与生日界计算变式</li><li>ECDSA 计算、验签与 k 重用变式</li><li>SM4 轮函数与 DDT 计算变式</li><li>往年高频补充计算</li></ul>
+        
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>LFSR 与流密码计算变式</h3>
+            <div class="tags"><span class='source'>往年真题：2023/2024Fall LFSR 大题</span><span class='method'>计算专项</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>LFSR 计算题的稳妥方法是逐行写状态。每一轮先输出当前最左端，再按题目给的反馈函数更新状态；一旦状态重复，后面的输出也会重复。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 91</span><span class="method">考法：计算</span></div>
+      <p class="qtext">3 级 LFSR 的状态转移为 (s0,s1,s2)-&gt;(s1,s2,s0⊕s2)，初态为 001。写出第一次回到 001 前的状态循环、输出串和周期。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>状态循环为 001 -&gt; 011 -&gt; 111 -&gt; 110 -&gt; 101 -&gt; 010 -&gt; 100 -&gt; 001；输出串为 0011101；周期为 7。</div>
+        <div class="explain"><strong>解析：</strong>每轮输出当前 s0，再更新状态。7 个非零状态全部出现后回到 001，所以这是 3 级 LFSR 的最大非零周期 2^3-1。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 92</span><span class="method">考法：判断</span></div>
+      <p class="qtext">某 3 级 LFSR 声称工作在最大周期非零循环中，但截获的密钥流里出现连续 3 个 0。这个说法可能成立吗？</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>不可能。</div>
+        <div class="explain"><strong>解析：</strong>若连续输出 3 个 0，按最左端输出模型，某一时刻的 3 个寄存器状态会全为 0。全零状态只能转回全零，不属于最大非零周期循环。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 93</span><span class="method">考法：计算</span></div>
+      <p class="qtext">4 级 LFSR 的状态转移为 (s0,s1,s2,s3)-&gt;(s1,s2,s3,s0⊕s1)，初态为 1001。只写前 8 位密钥流。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>10011010。</div>
+        <div class="explain"><strong>解析：</strong>逐轮状态为 1001, 0011, 0110, 1101, 1010, 0101, 1011, 0111；取每个状态的 s0，得到 10011010。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>Hash 碰撞与生日界计算变式</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall Hash/生日攻击方向</span><span class='method'>计算专项</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>Hash 碰撞不是等所有摘要都试完才出现。随机函数下，抽样次数达到摘要空间平方根量级时，碰撞概率就会明显上升。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 94</span><span class="method">考法：计算</span></div>
+      <p class="qtext">24 bit Hash 的摘要空间大小为 M=2^24。随机取 Q=5000 个输入，用 1-exp(-Q(Q-1)/(2M)) 估计至少一次碰撞的概率。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>约 0.525。</div>
+        <div class="explain"><strong>解析：</strong>代入 Q=5000, M=16777216，指数项约为 -5000*4999/(2*16777216)=-0.745，概率约 1-e^{-0.745}=0.525。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 95</span><span class="method">考法：填空</span></div>
+      <p class="qtext">若希望 Hash 的碰撞安全强度约为 64 bit，摘要长度至少应为多少 bit？并写出 n bit Hash 的原像攻击和碰撞攻击复杂度。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>摘要至少 128 bit；原像攻击约 2^n，碰撞攻击约 2^(n/2)。</div>
+        <div class="explain"><strong>解析：</strong>生日攻击下 n bit 摘要的碰撞复杂度约为 2^(n/2)。要达到 2^64 的碰撞强度，需要 n/2=64，即 n=128。原像攻击是猜中特定摘要，复杂度仍约 2^n，不能和碰撞攻击混用。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>ECDSA 计算、验签与 k 重用变式</h3>
+            <div class="tags"><span class='source'>往年真题：2023/2024Fall ECDSA</span><span class='method'>计算专项</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>ECDSA 计算题要分清两个模数：曲线坐标运算在 p 下做，签名里的 r、s、k、d、z 运算在基点阶 q 下做。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 96</span><span class="method">考法：计算</span></div>
+      <p class="qtext">在 E: y^2=x^3+x+6 (mod 11) 上取 P=(2,7)，阶 q=13，私钥 d=5，消息摘要 z=9，随机数 k=7。已知 7P=(7,2)，按 r=x_R mod q, s=k^{-1}(z+rd) mod q 求 ECDSA 签名。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>(r,s)=(7,10)。</div>
+        <div class="explain"><strong>解析：</strong>R=7P=(7,2)，所以 r=7。7^{-1}=2 (mod 13)，s=2*(9+7*5)=2*44=88=10 (mod 13)。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 97</span><span class="method">考法：计算</span></div>
+      <p class="qtext">同一 ECDSA 随机数 k 被复用。已知 q=13, r=7, z1=2, s1=9, z2=9, s2=10。恢复 k 和私钥 d。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>k=7,d=5。</div>
+        <div class="explain"><strong>解析：</strong>k=(z1-z2)/(s1-s2) mod q。z1-z2=-7=6，s1-s2=-1=12，12^{-1}=12，所以 k=6*12=72=7。再用 d=(s1*k-z1)/r=(9*7-2)/7=61*2=122=5 (mod 13)。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 98</span><span class="method">考法：计算</span></div>
+      <p class="qtext">仍在 q=13 下，签名 (r,s)=(7,10)，消息摘要 z=9，公钥 Q=5P=(3,6)。写出验签中的 w=s^{-1}, u1=zw, u2=rw，并说明模数。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>w=4, u1=10, u2=2；这些标量都模 q=13。</div>
+        <div class="explain"><strong>解析：</strong>10^{-1}=4 (mod 13)，u1=9*4=36=10，u2=7*4=28=2。随后计算 u1P+u2Q，得到点的 x 坐标再与 r 比较；标量计算不要误用坐标域 p=11。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>SM4 轮函数与 DDT 计算变式</h3>
+            <div class="tags"><span class='source'>往年真题：2024Fall SM4 计算；Lab2 作业</span><span class='method'>计算专项</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>SM4 轮函数里的 T 先过 4 个并行 S 盒得到 B，再做线性变换 L。DDT 则是枚举所有输入 x，统计输入差分到输出差分的次数。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 99</span><span class="method">考法：计算</span></div>
+      <p class="qtext">给定 τ(A)=B=0x90E9FECC，计算 L(B)=B⊕(B&lt;&lt;&lt;2)⊕(B&lt;&lt;&lt;10)⊕(B&lt;&lt;&lt;18)⊕(B&lt;&lt;&lt;24)。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>0x43179DE4。</div>
+        <div class="explain"><strong>解析：</strong>把 B 当作 32 bit 字循环左移 2、10、18、24 位后逐位异或，结果为 0x43179DE4。注意这里是循环左移，不是普通左移。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 100</span><span class="method">考法：计算</span></div>
+      <p class="qtext">若某轮中 Xi=0x11111111，且 T(A)=0x43179DE4，计算 Xi+4=Xi⊕T(A)。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>0x52068CF5。</div>
+        <div class="explain"><strong>解析：</strong>逐字节异或：0x11111111 ⊕ 0x43179DE4 = 0x52068CF5。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 101</span><span class="method">考法：计算</span></div>
+      <p class="qtext">玩具 4-bit S 盒 S=[E,4,D,1,2,F,B,8,3,A,6,C,5,9,0,7]。按 DDT[Δx][Δy]=#{x | S(x)⊕S(x⊕Δx)=Δy}，求 DDT[6][3]。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>4。</div>
+        <div class="explain"><strong>解析：</strong>遍历 x=0..15，计算 S(x)⊕S(x⊕6)。等于 3 的 x 有 0, 6, 9, 15，共 4 个。DDT 题的核心是统计次数，不是只写定义。</div>
+      </details>
+    </article>
+    
+</div></section>
+
+        <section class="topic">
+          <div class="topic-head">
+            <h3>往年高频补充计算</h3>
+            <div class="tags"><span class='source'>往年真题：Rabin/CRT、Z35、ECC、AES</span><span class='method'>计算专项</span></div>
+          </div>
+          <p class="zero"><strong>零基础先懂：</strong>这些题来自往年高频计算点：先识别题型，再套固定流程。Rabin 用 CRT，伪平方数用单位群计数，ECC 用点加倍加，AES 有限域乘法用 xtime 约简。</p>
+          <div class="questions">
+        
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 102</span><span class="method">考法：计算</span></div>
+      <p class="qtext">两问合并训练：Rabin/CRT 中 n=77=7*11，c=15，求 x^2≡15 (mod 77) 的 4 个解；再求 Z35 中 Jacobi 符号为 1 但不是真平方剩余的伪平方数个数。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>Rabin 解为 13,20,57,64；Z35 伪平方数有 6 个。</div>
+        <div class="explain"><strong>解析：</strong>Rabin 部分：模 7 下 15=1，根为 1,6；模 11 下 15=4，根为 2,9；CRT 合并得 13,20,57,64。Z35 部分：phi(35)=24，Jacobi 为 1 的单位有 12 个，真平方剩余有 6 个，所以伪平方数为 12-6=6。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 103</span><span class="method">考法：计算</span></div>
+      <p class="qtext">在 E: y^2=x^3+x+6 (mod 11) 上，G=(2,4)。已知点加法按椭圆曲线群规则进行，求 6G。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>(7,2)。</div>
+        <div class="explain"><strong>解析：</strong>逐次倍加可得 2G=(5,9)，3G=(8,8)，4G=(10,9)，5G=(3,5)，6G=(7,2)。小模数考试题建议逐步列点，减少跳步错误。</div>
+      </details>
+    </article>
+    
+
+    <article class="q">
+      <div class="qtop"><span class="qno">题 104</span><span class="method">考法：计算</span></div>
+      <p class="qtext">AES 的 GF(2^8) 乘法使用不可约多项式 x^8+x^4+x^3+x+1。计算 0x57 * 0x83。</p>
+      <details>
+        <summary>查看解析</summary>
+        <div class="answer"><strong>答案：</strong>0xC1。</div>
+        <div class="explain"><strong>解析：</strong>这是 AES 有限域乘法经典测试值。可用 xtime 逐位乘法：按 0x83 的二进制位累加 0x57、xtime(0x57)、...，每次溢出按 0x1B 约简，最终得到 0xC1。</div>
+      </details>
+    </article>
+    
+</div></section>
+</section>
+    <footer>生成文件：/Users/peng/大二下/密码学/期末复习/exam/密码学模块化题集与解析.html。本题集不追求总分 100，而是按考点覆盖训练。</footer>
+  </main>
+</body>
+</html>

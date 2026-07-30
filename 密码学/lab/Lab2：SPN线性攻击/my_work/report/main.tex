@@ -1,0 +1,324 @@
+\documentclass[a4paper]{article}
+
+\usepackage{yibin}
+
+\input{style/ch_xelatex.tex}
+
+\usepackage{xargs}
+\usepackage{todonotes}
+
+\usepackage{ctex}
+\usepackage{color,framed}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup{hidelinks,
+    colorlinks=true,
+    allcolors=black,
+    pdfstartview=Fit,
+    breaklinks=true}
+
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{xcolor}
+\usepackage{bm}
+\usepackage{lastpage}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+\usepackage{geometry}
+\usepackage{graphics}
+\usepackage{float}
+\usepackage{booktabs}
+
+%----- maccode maccode style -----
+%\usemaccodestyle{friendly}
+%\setmaccode{
+%    linenos=true,
+ %%    framesep=2mm,
+%    baselinestretch=1.1,
+%    fontsize=\small,
+%    breaklines=true,
+%    bgcolor=gray!6,
+%}
+%\newmaccode{python}{}
+%\newmintinline{python}{}
+
+%----- algorithm -----
+\usepackage{algorithm}
+\usepackage{algorithmicx}
+\usepackage{algpseudocode}
+\floatname{algorithm}{算法}
+\renewcommand{\algorithmicrequire}{\textbf{输入:}}
+\renewcommand{\algorithmicensure}{\textbf{输出:}}
+
+\geometry{a4paper,left=2.3cm,right=2.3cm,top=2.7cm,bottom=2.7cm}
+
+\pagestyle{fancy}
+\lhead{\kaishu 密码学课程作业}
+\chead{SPN线性密码分析}
+\rhead{{\CJKfontspec{simkai.ttf} 彭亚滨\ (2413460)}}
+\lfoot{}
+\cfoot{\thepage}
+\rfoot{}
+\renewcommand{\headrulewidth}{0.1pt}
+\renewcommand{\footrulewidth}{0pt}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+\setlength{\textfloatsep}{10mm}
+
+\begin{document}
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+
+%--- 封面 ---
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{figure/NKU.png}\\[1cm]
+    \vspace{20mm}
+        \textsc{\Huge \kaishu{\textbf{南开大学}}}\\[0.9cm]
+        \textsc{\huge \kaishu{\textbf{计算机学院和网络空间安全学院}}}\\[0.9cm]
+        \textsc{\Large \textbf{《密码学》课程作业}}\\[0.8cm]
+        \HRule \\[0.9cm]
+        {\LARGE \bfseries SPN线性密码分析}\\[0.4cm]
+        \HRule \\[2.0cm]
+    \vspace{\fill}
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ {\CJKfontspec{simkai.ttf} 彭亚滨}}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{学号\ :\ 2413460}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 苏明}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\renewcommand{\thefigure}{\thesection{}.\arabic{figure}}
+\renewcommand{\figurename}{图}
+\renewcommand{\contentsname}{目录}
+\cfoot{\thepage\ of \pageref{LastPage}}
+
+\newpage
+\tableofcontents
+
+% ============================================================
+\newpage
+\section{实验要求}
+
+利用线性密码分析（Linear Cryptanalysis）破解SPN分组加密算法，恢复第5轮轮密钥 $K_5$（16位）。
+
+% ============================================================
+\section{实验原理}
+
+\subsection{SPN密码结构}
+
+本实验所用SPN密码参数：
+\begin{itemize}
+    \item 块大小16\,bit，密钥32\,bit，派生5个16位轮密钥
+    \item S盒（$4\to4$\,bit）：\texttt{[14,4,13,1,2,15,11,8,3,10,6,12,5,9,0,7]}
+    \item P盒：\texttt{[0,4,8,12,1,5,9,13,2,6,10,14,3,7,11,15]}，输入第$i$位映射到输出第$P[i]$位
+    \item 密钥扩展：以4位步长滑动取16位窗口，$K_i = \text{MasterKey}[(i{-}1){\cdot}4\,:\,(i{-}1){\cdot}4{+}16]$
+    \item 加密：前3轮 $\oplus K_r \to \text{S盒} \to \text{P盒}$；第4轮 $\oplus K_4 \to \text{S盒} \to \oplus K_5$（无P盒）
+\end{itemize}
+
+\subsection{线性逼近表（LAT）}
+
+$$
+\mathrm{LAT}[\alpha][\beta]
+= \#\{x \in \{0,\ldots,15\} : \mathrm{parity}(x \mathbin{\&} \alpha) = \mathrm{parity}(\pi_S(x) \mathbin{\&} \beta)\} - 8
+$$
+
+关键逼近：$\alpha=6$（\texttt{0110}），$\beta=11$（\texttt{1011}），即
+$X_2 \oplus X_3 = Y_1 \oplus Y_3 \oplus Y_4$，$\mathrm{LAT}[6][11]=+4$，偏差 $\varepsilon=+\tfrac{1}{4}$。
+
+\subsection{3轮线性特征}
+
+由堆积引理串联3轮S盒逼近，得（1-indexed比特）：
+$$
+U_{4,6} \oplus U_{4,8} \oplus U_{4,14} \oplus U_{4,16} \oplus P_5 \oplus P_7 \oplus P_8 = \Sigma_K
+$$
+总偏差 $\left(-\tfrac{1}{4}\right)^3 \times 2^2 = -\tfrac{1}{32}$，$\Sigma_K$ 为固定密钥比特异或。
+
+\subsection{攻击策略}
+
+\textbf{第一阶段}：遍历 $K_5$ nibble\,2 和 nibble\,4（共256种），对每对 $(P,C)$ 计算（0-indexed，MSB=0）：
+$$
+z = P_{[4]} \oplus P_{[6]} \oplus P_{[7]}
+    \oplus U_{4,[5]} \oplus U_{4,[7]} \oplus U_{4,[13]} \oplus U_{4,[15]}
+$$
+取 $|\text{count}(z{=}0) - N/2|$ 最大的候选。
+
+\textbf{第二阶段}：固定第一阶段结果，利用两条方程联合评分恢复 nibble\,1 和 nibble\,3：
+\begin{align*}
+z_2 &= P_{[0]} \oplus P_{[1]} \oplus P_{[3]}
+       \oplus U_{4,[0]} \oplus U_{4,[4]} \oplus U_{4,[8]} \oplus U_{4,[12]} \\
+z_3 &= P_{[8]} \oplus P_{[9]} \oplus P_{[11]}
+       \oplus U_{4,[2]} \oplus U_{4,[6]} \oplus U_{4,[10]} \oplus U_{4,[14]}
+\end{align*}
+取两条方程偏差之和最大的候选。
+
+% ============================================================
+\section{实验实现}
+
+\subsection{文件结构}
+
+\begin{verbatim}
+my_work/
+├── spn.py              # SPN加密实现
+├── generate_pairs.py   # 生成8000对明密文
+├── build_lat.py        # 构造并验证LAT
+├── attack.py           # 线性密码分析攻击
+└── data/pairs.txt      # 明密文对（每对两行16位二进制字符串）
+\end{verbatim}
+
+\subsection{SPN加密（spn.py）}
+
+\begin{maccode}{python}
+SBOX = [14, 4, 13, 1, 2, 15, 11, 8, 3, 10, 6, 12, 5, 9, 0, 7]
+PBOX = [0, 4, 8, 12, 1, 5, 9, 13, 2, 6, 10, 14, 3, 7, 11, 15]
+SBOX_INV = [0] * 16
+for i, v in enumerate(SBOX):
+    SBOX_INV[v] = i
+
+def get_round_keys(master_key: int) -> list:
+    keys = []
+    for i in range(5):
+        shift = 32 - 16 - i * 4
+        keys.append((master_key >> shift) & 0xFFFF)
+    return keys
+
+def encrypt(plaintext: int, master_key: int) -> int:
+    keys = get_round_keys(master_key)
+    state = plaintext
+    for r in range(3):
+        state ^= keys[r]
+        state = _apply_sbox(state)
+        state = _apply_pbox(state)
+    state ^= keys[3]
+    state = _apply_sbox(state)
+    state ^= keys[4]
+    return state
+\end{maccode}
+
+\subsection{线性逼近表（build\_lat.py）}
+
+\begin{maccode}{python}
+def build_lat():
+    lat = [[0] * 16 for _ in range(16)]
+    for alpha in range(16):
+        for beta in range(16):
+            count = sum(
+                1 for x in range(16)
+                if parity(x & alpha) == parity(SBOX[x] & beta)
+            )
+            lat[alpha][beta] = count - 8
+    return lat
+
+assert lat[6][11] == 4  # X2^X3 = Y1^Y3^Y4, bias=+1/4
+\end{maccode}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figure/lat.png}
+    \caption{线性逼近表输出及关键逼近验证（$\mathrm{LAT}[6][11]=+4$）}
+    \label{fig:lat}
+\end{figure}
+
+\subsection{明密文对生成（generate\_pairs.py）}
+
+固定主密钥 \texttt{0b00111010100101001101011000111111}，\texttt{random.seed(50)} 生成10000个随机16位明文，加密后写入 \texttt{data/pairs.txt}。
+
+\begin{maccode}{python}
+MASTER_KEY = int('00111010100101001101011000111111', 2)
+random.seed(50)
+plaintexts = [random.randint(0, 0xFFFF) for _ in range(8000)]
+with open(out_path, 'w') as f:
+    for p in plaintexts:
+        c = encrypt(p, MASTER_KEY)
+        f.write(format(p, '016b') + '\n')
+        f.write(format(c, '016b') + '\n')
+\end{maccode}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figure/pairs-txt.png}
+    \caption{Generated 10000 pairs}
+    \label{fig:generate}
+\end{figure}
+
+\subsection{线性密码分析攻击（attack.py）}
+
+\subsubsection{第一阶段：恢复 $K_5$ nibble\,2 和 nibble\,4}
+
+\begin{maccode}{python}
+bias1 = [[0] * 16 for _ in range(16)]
+for p, c in pairs:
+    c_n1 = nibble(c, 1);  c_n3 = nibble(c, 3)
+    p4 = bit(p, 4);  p6 = bit(p, 6);  p7 = bit(p, 7)
+    for k1 in range(16):
+        u4_n1 = SBOX_INV[c_n1 ^ k1]
+        u4_5 = (u4_n1 >> 2) & 1
+        u4_7 = (u4_n1 >> 0) & 1
+        for k3 in range(16):
+            u4_n3 = SBOX_INV[c_n3 ^ k3]
+            u4_13 = (u4_n3 >> 2) & 1
+            u4_15 = (u4_n3 >> 0) & 1
+            if (p4 ^ p6 ^ p7 ^ u4_5 ^ u4_7 ^ u4_13 ^ u4_15) == 0:
+                bias1[k1][k3] += 1
+best_k1, best_k3 = argmax |bias1[k1][k3] - N//2|
+\end{maccode}
+
+\subsubsection{第二阶段：恢复 $K_5$ nibble\,1 和 nibble\,3}
+
+\begin{maccode}{python}
+for k0 in range(16):
+    u4_n0 = SBOX_INV[c_n0 ^ k0]
+    for k2 in range(16):
+        u4_n2 = SBOX_INV[c_n2 ^ k2]
+        z1 = (bit(p,0) ^ bit(p,1) ^ bit(p,3)
+              ^ ((u4_n0>>3)&1) ^ ((u4_n1>>3)&1)
+              ^ ((u4_n2>>3)&1) ^ ((u4_n3>>3)&1))
+        if z1 == 0: bias2a[k0][k2] += 1
+        z2 = (bit(p,8) ^ bit(p,9) ^ bit(p,11)
+              ^ ((u4_n0>>1)&1) ^ ((u4_n1>>1)&1)
+              ^ ((u4_n2>>1)&1) ^ ((u4_n3>>1)&1))
+        if z2 == 0: bias2b[k0][k2] += 1
+best_k0, best_k2 = argmax |bias2a - N//2| + |bias2b - N//2|
+\end{maccode}
+
+% ============================================================
+\section{实验结果}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\linewidth]{figure/attack.png}
+    \caption{线性密码分析攻击结果}
+    \label{fig:result}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{$K_5$ 恢复结果}
+\label{tab:result}
+\begin{tabular}{lll}
+\toprule
+ & 二进制 & 十六进制 \\
+\midrule
+恢复的 $K_5$ & \texttt{1101011000111111} & \texttt{0xD63F} \\
+真实的 $K_5$  & \texttt{1101011000111111} & \texttt{0xD63F} \\
+\midrule
+匹配 & \multicolumn{2}{c}{\textbf{True}} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+第一阶段最大偏差 $347/10000 \approx 0.0347$，理论期望 $1/32 \approx 0.031$，吻合。攻击完整恢复16位 $K_5$。
+
+% ============================================================
+\section{参考文献}
+\begin{enumerate}
+    \item Matsui, M. (1994). Linear Cryptanalysis Method for DES Cipher. In: Desmedt, YG. (eds) \textit{Advances in Cryptology -- CRYPTO 1994}. CRYPTO 1994. Lecture Notes in Computer Science, vol 839. Springer, Berlin, Heidelberg. \url{https://doi.org/10.1007/3-540-48658-5_33}
+    \item Stinson, D. R., \& Paterson, M. B. \textit{Cryptography: Theory and Practice}, 4th ed. CRC Press, 2018.
+    \item \href{https://introspelliam.github.io/2018/04/03/crypto/线性分析法/}{线性分析法 — introspelliam's blog（借鉴部分代码）}
+    \item \href{https://github.com/Luhaozhhhhe/NKU_Lab_Report/tree/main/CSSE0016-密码学}{lhz学长的latex模板}
+\end{enumerate}
+\end{document}

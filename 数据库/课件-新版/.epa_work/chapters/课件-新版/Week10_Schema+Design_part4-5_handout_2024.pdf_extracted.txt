@@ -1,0 +1,1166 @@
+# Week10_Schema+Design_part4-5_handout_2024.pdf
+共 42 页
+
+
+## 第 1 页
+Week10_Course
+WWeeeekk1100__CCoouurrssee
+Database System-Schema+Design part4
+DDaattaabbaassee SSyysstteemm--SScchheemmaa++DDeessiiggnn ppaarrtt44
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 1/42⻚ -
+
+## 第 2 页
+Schema Design and Refinement
+SScchheemmaa DDeessiiggnn aanndd RReeffiinneemmeenntt
+How do we obtain a good design?
+How do we obtain a good design?
+•
+• Functional dependencies & keys
+Functional dependencies & keys
+• Desirable properties of schema refinement
+Desirable properties of schema refinement
+• Boyce Codd Normal Form (BCNF)
+Boyce Codd Normal Form (BCNF)
+• Third Normal Form (3NF)
+Third Normal Form (3NF)
+• Fourth Normal Form (4NF)
+Fourth Normal Form (4NF)
+（（SSSSNN,,NNaammee））（（NNaammee,,PPhhoonnee））??
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 2/42⻚ -
+
+## 第 3 页
+Relational Schema Design
+RReellaattiioonnaall SScchheemmaa DDeessiiggnn
+(or Logical Design)
+((oorr LLooggiiccaall DDeessiiggnn))
+nnaammee
+Conceptual Model:
+Conceptual Model:
+PPrroodduucctt bbuuyyss PPeerrssoonn
+pprriiccee nnaammee ssssnn
+Relational Model:
+Relational Model:
+- create tables
+- create tables
+- specify FD’’s
+- specify FD s
+- find keys
+- find keys
+Normalization
+Normalization
+- use FDs to
+- use FDs to
+decompose tables
+decompose tables
+to achieve better design
+to achieve better design
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 3/42⻚ -
+
+## 第 4 页
+Desirable Properties of Schema Refinement
+DDeessiirraabbllee PPrrooppeerrttiieess ooff SScchheemmaa RReeffiinneemmeenntt
+1) minimize redundancy
+11)) mmiinniimmiizzee rreedduunnddaannccyy
+2) avoid info loss
+22)) aavvooiidd iinnffoo lloossss
+3) preserve dependency
+33)) pprreesseerrvvee ddeeppeennddeennccyy
+4) ensure good query performance
+44)) eennssuurree ggoooodd qquueerryy ppeerrffoorrmmaannccee
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 4/42⻚ -
+
+## 第 5 页
+Recall: Relation Decomposition
+RReeccaallll:: RReellaattiioonn DDeeccoommppoossiittiioonn
+Break the relation into two:
+Break the relation into two:
+SSN Name
+SSN Name
+The original relation schema
+The original relation schema
+123-321-99 Fred
+123-321-99 Fred
+NNaammee SSSSNN PPhhoonnee 9 9 0 0 9 9 - - 4 4 3 3 8 8 - - 4 4 4 4 J J o o e e
+FFrreedd 112233--332211--9999 ((220011)) 555555--11223344
+SSN Phone
+SSN Phone
+FFrreedd 112233--332211--9999 ((220066)) 557722--44331122
+JJooee 990099--443388--4444 ((990088)) 446644--00002288
+1
+1
+2
+2
+3
+3
+-
+-
+3
+3
+2
+2
+1
+1
+-
+-
+9
+9
+9
+9
+(
+(
+2
+2
+0
+0
+1
+1
+)
+)
+5
+5
+5
+5
+5
+5
+-
+-
+1
+1
+2
+2
+3
+3
+4
+4
+JJooee 990099--443388--4444 ((221122)) 555555--44000000
+123-321-99 (206) 572-4312
+123-321-99 (206) 572-4312
+909-438-44 (908) 464-0028
+909-438-44 (908) 464-0028
+909-438-44 (212) 555-4000
+909-438-44 (212) 555-4000
+Desirable Property #1: Minimize redundancy
+DDeessiirraabbllee PPrrooppeerrttyy ##11:: MMiinniimmiizzee rreedduunnddaannccyy
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 5/42⻚ -
+
+## 第 6 页
+Decompositions in General
+DDeeccoommppoossiittiioonnss iinn GGeenneerraall
+Let R be a relation with attributes
+Let R be a relation with attributes
+Create two relations R and R with attributes
+Create two relations R and R with attributes
+11 22
+Such that:
+Such that:
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 6/42⻚ -
+
+## 第 7 页
+Certain Decomposition May Cause Problems
+CCeerrttaaiinn DDeeccoommppoossiittiioonn MMaayy CCaauussee PPrroobblleemmss
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 7/42⻚ -
+
+## 第 8 页
+Lossless Decomposition
+LLoosssslleessss DDeeccoommppoossiittiioonn（（（⽆⽆⽆损损损分分分解解解）））
+A
+A
+d
+d
+e
+e
+c
+c
+o
+o
+m
+m
+p
+p
+o
+o
+s
+s
+i
+it
+ti
+i
+o
+o
+n
+n
+i
+i
+s
+s
+l
+lo
+os
+s
+s
+s
+l
+l
+e
+e
+s
+s
+s
+s
+i
+if
+f w
+w
+e
+e
+c
+c
+a
+a
+n
+n
+r
+r
+e
+e
+c
+c
+o
+o
+v
+v
+e
+e
+r
+r
+:
+:
+R(A,B,C)
+R(A,B,C)
+Decompose
+Decompose
+R1(A,B) R2(A,C)
+R1(A,B) R2(A,C)
+Recover
+Recover
+R’’(A,B,C) should be the same as R(A,B,C)
+R (A,B,C) should be the same as R(A,B,C)
+R’’ is in general larger than R. Must ensure R’’ = R
+R is in general larger than R. Must ensure R = R
+Desirable Property #2: Lossless decomposition
+DDeessiirraabbllee PPrrooppeerrttyy ##22:: LLoosssslleessss ddeeccoommppoossiittiioonn
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 8/42⻚ -
+
+## 第 9 页
+Put Another Way: "Lossless" Joins
+PPuutt AAnnootthheerr WWaayy:: ""LLoosssslleessss"" JJooiinnss
+• The main idea: if you decompose a relation schema, then
+The main idea: if you decompose a relation schema, then
+join the parts of an instance via a natural join, you might
+join the parts of an instance via a natural join, you might
+get more rows than you started with, i.e., spurious tuples
+get more rows than you started with, i.e., spurious tuples
+–
+This is bad!
+This is bad!
+–
+Called a "lossy join".
+Called a "lossy join".
+• Goal: decompositions which produce only "lossless" joins
+Goal: decompositions which produce only "lossless" joins
+–
+"non-additive" join is more descriptive
+"non-additive" join is more descriptive
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 9/42⻚ -
+
+## 第 10 页
+Dependency Preserving
+DDeeppeennddeennccyy PPrreesseerrvviinngg
+（（（保保保持持持函函函数数数依依依赖赖赖）））
+Given a relation R and a set of FDs S
+• Given a relation R and a set of FDs S
+Suppose we decompose R into R1 and R2
+• Suppose we decompose R into R1 and R2
+Suppose
+• Suppose
+– RR11 hhaass aa sseett ooff FFDDss SS11
+– RR22 hhaass aa sseett ooff FFDDss SS22
+– SS11 aanndd SS22 aarree ccoommppuutteedd ffrroomm SS
+We say the decomposition is dependency preserving if by
+• We say the decomposition is dependency preserving if by
+enforcing S1 over R1 and S2 over R2, we can enforce S over R
+enforcing S1 over R1 and S2 over R2, we can enforce S over R
+• ( ( S S 1 1 ∪∪ S S 2 2 ) )++ = = S S++
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 10/42⻚ -
+
+## 第 11 页
+An Example
+AAnn EExxaammppllee
+Unit Company Product
+Unit Company Product
+Unit Company
+Unit Company
+Unit Product
+Unit Product
+No FDs
+No FDs
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 11/42⻚ -
+
+## 第 12 页
+So What’’’s the Problem?
+SSoo WWhhaatt ss tthhee PPrroobblleemm??
+Unit Company Unit Product
+Unit Company Unit Product
+Galaga99 UI Galaga99 databases
+Galaga99 UI Galaga99 databases
+Bingo UI Bingo databases
+Bingo UI Bingo databases
+No problem so far. All local FD’’s are satisfied.
+No problem so far. All local FD s are satisfied.
+Let’’s put all the data back into a single table again:
+Let s put all the data back into a single table again:
+Unit Company Product
+Unit Company Product
+Galaga99 UI databases
+Galaga99 UI databases
+Bingo UI databases
+Bingo UI databases
+Violates the dependency: company, product -> unit!
+Violates the dependency: company, product -> unit!
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 12/42⻚ -
+
+### 表格 1
+
+|  | ’’’ |
+|---|---|
+| So What
+SSoo WWhhaatt |  |
+
+## 第 13 页
+Preserving FDs
+PPrreesseerrvviinngg FFDDss
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 13/42⻚ -
+
+## 第 14 页
+Review
+RReevviieeww
+When decomposing a relation R, we want to
+• When decomposing a relation R, we want to
+decomposition to
+decomposition to
+– minimize redundancy
+minimize redundancy
+– avoid info loss
+avoid info loss
+– preserve dependencies (i.e., constraints)
+preserve dependencies (i.e., constraints)
+– ensure good query performance
+ensure good query performance
+•
+These objectives can be conflicting
+These objectives can be conflicting
+•
+Various normal forms achieve parts of the objectives
+Various normal forms achieve parts of the objectives
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 14/42⻚ -
+
+## 第 15 页
+多选题 1分
+互互互动动动交交交流流流⼀⼀⼀
+已已知知关关系系模模式式：：学学⽣⽣（（身身份份证证号号，，学学号号，，姓姓名名，，籍籍贯贯，，家家庭庭住住址址））
+将将其其分分解解为为两两个个关关系系模模式式：：学学⽣⽣身身份份（（身身份份证证号号，，姓姓名名，，籍籍贯贯））
+学学⽣⽣信信息息（（学学号号，，姓姓名名，，家家庭庭住住址址））
+下下⾯⾯哪哪个个描描述述是是正正确确的的？？（（多多选选题题））
+A 这这个个分分解解是是⽆⽆损损分分解解
+B 这这个个分分解解不不是是⽆⽆损损分分解解
+C 这这是是保保持持⽆⽆损损连连接接的的分分解解
+提交
+D 这这不不是是保保持持⽆⽆损损连连接接的的分分解解
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 15/42⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀
+已已知知关关系系模模式式：：学学⽣⽣（（身身份份证证号号，，学学号号，，姓姓名名，，籍籍贯贯，，家家庭庭住住址址））
+将将其其分分解解为为两两个个关关系系模模式式：：学学⽣⽣身身份份（（身身份份证证号号，，姓姓名名，，籍籍贯贯））
+学学⽣⽣信信息息（（学学号号，，姓姓名名，，家家庭庭住住址址））
+下下⾯⾯哪哪个个描描述述是是正正确确的的？？（（多多选选题题））
+A 这这个个分分解解是是⽆⽆损损分分解解
+B 这这个个分分解解不不是是⽆⽆损损分分解解
+C 这这是是保保持持⽆⽆损损连连接接的的分分解解
+提交
+D 这这不不是是保保持持⽆⽆损损连连接接的的分分解解 |  |
+
+## 第 16 页
+单选题 1分
+互互互动动动交交交流流流⼆⼆⼆
+已已知知关关系系模模式式：：学学⽣⽣（（身身份份证证号号，，学学号号，，姓姓名名，，籍籍贯贯，，家家庭庭住住址址））
+将将其其分分解解为为两两个个关关系系模模式式：：学学⽣⽣身身份份（（身身份份证证号号，，姓姓名名，，籍籍贯贯））
+学学⽣⽣信信息息（（学学号号，，姓姓名名，，家家庭庭住住址址））
+下下⾯⾯哪哪个个描描述述是是正正确确的的？？
+A 这这个个分分解解是是保保持持函函数数依依赖赖的的分分解解
+B 这这个个分分解解是是丢丢失失函函数数依依赖赖的的分分解解
+提交
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 16/42⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆
+已已知知关关系系模模式式：：学学⽣⽣（（身身份份证证号号，，学学号号，，姓姓名名，，籍籍贯贯，，家家庭庭住住址址））
+将将其其分分解解为为两两个个关关系系模模式式：：学学⽣⽣身身份份（（身身份份证证号号，，姓姓名名，，籍籍贯贯））
+学学⽣⽣信信息息（（学学号号，，姓姓名名，，家家庭庭住住址址））
+下下⾯⾯哪哪个个描描述述是是正正确确的的？？
+A 这这个个分分解解是是保保持持函函数数依依赖赖的的分分解解
+B 这这个个分分解解是是丢丢失失函函数数依依赖赖的的分分解解
+提交 |  |
+
+## 第 17 页
+多选题 1分
+互互互动动动交交交流流流三三三
+已已知知关关系系模模式式：：学学⽣⽣（（身身份份证证号号，，学学号号，，姓姓名名，，籍籍贯贯，，家家庭庭住住址址））
+将将其其分分解解为为两两个个关关系系模模式式：：学学⽣⽣身身份份（（身身份份证证号号，，姓姓名名，，籍籍贯贯））
+学学⽣⽣信信息息（（学学号号，，身身份份证证号号，，家家庭庭住住址址））
+下下⾯⾯哪哪个个描描述述是是正正确确的的？？（（多多选选题题））
+A 这这个个分分解解是是⽆⽆损损分分解解
+B 这这个个分分解解不不是是⽆⽆损损分分解解
+C 这这是是保保持持⽆⽆损损连连接接的的分分解解
+提交
+D 这这不不是是保保持持⽆⽆损损连连接接的的分分解解
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 17/42⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流三三三
+已已知知关关系系模模式式：：学学⽣⽣（（身身份份证证号号，，学学号号，，姓姓名名，，籍籍贯贯，，家家庭庭住住址址））
+将将其其分分解解为为两两个个关关系系模模式式：：学学⽣⽣身身份份（（身身份份证证号号，，姓姓名名，，籍籍贯贯））
+学学⽣⽣信信息息（（学学号号，，身身份份证证号号，，家家庭庭住住址址））
+下下⾯⾯哪哪个个描描述述是是正正确确的的？？（（多多选选题题））
+A 这这个个分分解解是是⽆⽆损损分分解解
+B 这这个个分分解解不不是是⽆⽆损损分分解解
+C 这这是是保保持持⽆⽆损损连连接接的的分分解解
+提交
+D 这这不不是是保保持持⽆⽆损损连连接接的的分分解解 |  |
+
+## 第 18 页
+多选题 1分
+互互互动动动交交交流流流四四四
+已已知知关关系系模模式式：：学学⽣⽣（（身身份份证证号号，，学学号号，，姓姓名名，，籍籍贯贯，，家家庭庭住住址址））
+将将其其分分解解为为两两个个关关系系模模式式：：学学⽣⽣身身份份（（身身份份证证号号，，姓姓名名，，籍籍贯贯））
+学学⽣⽣信信息息（（学学号号，，身身份份证证号号，，家家庭庭住住址址））
+下下⾯⾯哪哪个个描描述述是是正正确确的的？？
+A 这这个个分分解解是是保保持持函函数数依依赖赖的的分分解解
+B 这这个个分分解解是是丢丢失失函函数数依依赖赖的的分分解解
+提交
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 18/42⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流四四四
+已已知知关关系系模模式式：：学学⽣⽣（（身身份份证证号号，，学学号号，，姓姓名名，，籍籍贯贯，，家家庭庭住住址址））
+将将其其分分解解为为两两个个关关系系模模式式：：学学⽣⽣身身份份（（身身份份证证号号，，姓姓名名，，籍籍贯贯））
+学学⽣⽣信信息息（（学学号号，，身身份份证证号号，，家家庭庭住住址址））
+下下⾯⾯哪哪个个描描述述是是正正确确的的？？
+A 这这个个分分解解是是保保持持函函数数依依赖赖的的分分解解
+B 这这个个分分解解是是丢丢失失函函数数依依赖赖的的分分解解
+提交 |  |
+
+## 第 19 页
+互互互动动动交交交流流流五五五
+Consider a relation R = (A, B, C, D, E) with FD’’s A→→C,
+Consider a relation R = (A, B, C, D, E) with FD s A C,
+CD→→B, B→→E and E→→D .
+CD B, B E and E D .
+We decompose R into R (B, C, D) and R (A, C, E).
+We decompose R into R (B, C, D) and R (A, C, E).
+1 2
+1 2
+What are the FD’’s that hold in R and R ?
+What are the FD s that hold in R and R ?
+1 2
+1 2
+What are the keys of R and R ?
+What are the keys of R and R ?
+1 2
+1 2
+请请⽤⽤弹弹幕幕回回答答
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 19/42⻚ -
+
+## 第 20 页
+Week10_Course
+WWeeeekk1100__CCoouurrssee
+Database System-Schema+Design part5
+DDaattaabbaassee SSyysstteemm--SScchheemmaa++DDeessiiggnn ppaarrtt55
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 20/42⻚ -
+
+## 第 21 页
+Schema Design and Refinement
+SScchheemmaa DDeessiiggnn aanndd RReeffiinneemmeenntt
+How do we obtain a good design?
+How do we obtain a good design?
+•
+• Functional dependencies & keys
+Functional dependencies & keys
+• Desirable properties of schema refinement
+Desirable properties of schema refinement
+• Boyce Codd Normal Form (BCNF)
+Boyce Codd Normal Form (BCNF)
+• Third Normal Form (3NF) and 3NF Decomposition
+Third Normal Form (3NF) and 3NF Decomposition
+• Fourth Normal Form (4NF)
+Fourth Normal Form (4NF)
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 21/42⻚ -
+
+## 第 22 页
+Normal Forms
+NNoorrmmaall FFoorrmmss
+First Normal Form = all attributes are atomic
+First Normal Form = all attributes are atomic
+Second Normal Form (2NF) = old and obsolete
+Second Normal Form (2NF) = old and obsolete
+Boyce Codd Normal Form (BCNF)
+Boyce Codd Normal Form (BCNF)
+Third Normal Form (3NF)
+Third Normal Form (3NF)
+Fourth Normal Form (4NF)
+Fourth Normal Form (4NF)
+Others...
+Others...
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 22/42⻚ -
+
+## 第 23 页
+What We Want to Do with Normal Forms
+WWhhaatt WWee WWaanntt ttoo DDoo wwiitthh NNoorrmmaall FFoorrmmss
+Take a relation schema……
+• Take a relation schema
+•
+Test it against a normalization criterion……
+Test it against a normalization criterion
+•
+If it passes, fine!
+If it passes, fine!
+–
+Maybe test again with a higher criterion
+Maybe test again with a higher criterion
+•
+If it fails, decompose into smaller relations
+If it fails, decompose into smaller relations
+–
+Each of them will pass the test
+Each of them will pass the test
+–
+Each can then be tested with a higher criterion
+Each can then be tested with a higher criterion
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 23/42⻚ -
+
+## 第 24 页
+Boyce-Codd Normal Form
+BBooyyccee--CCoodddd NNoorrmmaall FFoorrmm
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 24/42⻚ -
+
+## 第 25 页
+Example
+EExxaammppllee
+Name SSN Phone
+Name SSN Phone
+Person(Name, SSN, Phone)
+Person(Name, SSN, Phone)
+Fred 123-321-99 (201) 555-1234
+Fred 123-321-99 (201) 555-1234
+FDs:{SSN →→ Name}
+FDs:{SSN Name}
+Fred 123-321-99 (206) 572-4312
+Fred 123-321-99 (206) 572-4312
+Joe 909-438-44 (908) 464-0028
+Joe 909-438-44 (908) 464-0028
+Joe 909-438-44 (212) 555-4000
+Joe 909-438-44 (212) 555-4000
+What are the dependencies?
+What are the dependencies?
+SSN →→ Name
+SSN Name
+What are the keys?
+What are the keys?
+Is it in BCNF?
+Is it in BCNF?
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 25/42⻚ -
+
+## 第 26 页
+Decompose it into BCNF
+DDeeccoommppoossee iitt iinnttoo BBCCNNFF
+SSN Name
+SSN Name
+123-321-99 Fred
+123-321-99 Fred
+如如果果⼀⼀个个关关系系模模式式只只含含有有两两个个属属性性，，它它是是不不
+909-438-44 Joe
+909-438-44 Joe
+FDs: SSN →→ Name 是是BBCCNNFF范范式式？？
+FDs: SSN Name
+SSN Phone
+SSN Phone
+如如果果⼀⼀个个关关系系模模式式没没有有函函数数依依赖赖，，它它是是不不是是
+123-321-99 (201) 555-1234
+123-321-99 (201) 555-1234
+BBCCNNFF范范式式？？
+123-321-99 (206) 572-4312
+123-321-99 (206) 572-4312
+909-438-44 (908) 464-0028
+909-438-44 (908) 464-0028
+909-438-44 (212) 555-4000
+909-438-44 (212) 555-4000
+FDs: No
+FDs: No
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 26/42⻚ -
+
+## 第 27 页
+Decomposition into BCNF
+DDeeccoommppoossiittiioonn iinnttoo BBCCNNFF
+• Given: relation R with FD’’s F.
+Given: relation R with FD s F.
+•
+Look among the given FD’’s for a BCNF violation X→→B.
+Look among the given FD s for a BCNF violation X B.
+–
+If any FD following from F violates BCNF, then there will surely be an
+If any FD following from F violates BCNF, then there will surely be an
+FD in F itself that violates BCNF.
+FD in F itself that violates BCNF.
+•
+C Co o m m p p u u t t e e X X + + . .
+–
+Not all attributes, or else X is a superkey.
+Not all attributes, or else X is a superkey.
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 27/42⻚ -
+
+## 第 28 页
+Decompose R Using X -> B
+DDeeccoommppoossee RR UUssiinngg XX -->> BB
+Replace R by relations with schemas:
+• Replace R by relations with schemas:
+1.
+R = X
+++
+.
+R = X .
+11
+2.
+R = R –– (X
+++
+- X ).
+R = R (X - X ).
+22
+Project given FD’’s F onto the two new relations.
+Project given FD s F onto the two new relations.
+3. Compute the closure of F = all nontrivial FD’’s that follow from F.
+Compute the closure of F = all nontrivial FD s that follow from F.
+4. Use only those FD’’s whose attributes are all in R or all in R .
+Use only those FD s whose attributes are all in R or all in R .
+11 22
+R
+R
+11
+D De e c c o o m mp p o o s si i t ti i o o n n P P i i c c t t u u r r e e R R - - X X ++ X X X X ++ - - X X
+R
+R R
+22 R
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 28/42⻚ -
+
+### 表格 1
+
+| Decompose
+DDeeccoommppoossee | R
+RR |
+|---|---|
+
+### 表格 2
+
+| Using
+UUssiinngg | X
+XX |
+|---|---|
+
+## 第 29 页
+BCNF Decomposition
+BBCCNNFF DDeeccoommppoossiittiioonn
+Find a dependency that violates the BCNF condition:
+Find a dependency that violates the BCNF condition:
+D De e c c o o m m p p o o s s e e: :
+Continue until
+Continue until
+O Ot th h e er r s s A A’’ s s B B’’ s s t t h h e er r e e a a r r e e n n o o
+Any
+Any
+BCNF violations
+BCNF violations
+2-attribute
+2-attribute
+left.
+relation is left.
+relation is
+i i n n B BC C N N F F. . R R1 1 R R2 2
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 29/42⻚ -
+
+## 第 30 页
+Example
+EExxaammppllee
+Drinkers(name, addr, beersLiked, manf, favBeer)
+Drinkers(name, addr, beersLiked, manf, favBeer)
+F = name →→ addr, name →→ favBeer, beersLiked →→ manf
+F = name addr, name favBeer, beersLiked manf
+• Pick BCNF violation name →→ addr.
+Pick BCNF violation name addr.
+•
+C
+Cl
+l
+o
+o
+s
+s
+e
+e
+t
+t
+h
+h
+e
+e l
+l
+e
+e
+f
+f
+t
+t
+s
+s
+i
+i
+d
+d
+e
+e
+:
+:
+{
+{
+n
+n
+a
+a
+m
+m
+e
+e
+}
+}++
+=
+=
+{
+{
+n
+n
+a
+a
+m
+m
+e
+e
+,
+,
+a
+a
+d
+d
+d
+d
+r
+r
+,
+,
+f
+f
+a
+a
+v
+v
+B
+B
+e
+e
+e
+e
+r
+r
+}
+}
+.
+.
+• Decomposed relations:
+Decomposed relations:
+1. Drinkers1(name, addr, favBeer)
+Drinkers1(name, addr, favBeer)
+2. Drinkers2(name, beersLiked, manf)
+Drinkers2(name, beersLiked, manf)
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 30/42⻚ -
+
+## 第 31 页
+Example, Continued
+EExxaammppllee,, CCoonnttiinnuueedd
+• We are not done; we need to check Drinkers1 and
+We are not done; we need to check Drinkers1 and
+Drinkers2 for BCNF.
+Drinkers2 for BCNF.
+• Projecting FD’’s is complex in general, easy here.
+Projecting FD s is complex in general, easy here.
+• For Drinkers1(name, addr, favBeer), relevant FD’’s are
+For Drinkers1(name, addr, favBeer), relevant FD s are
+name →→ addr and name →→ favBeer.
+name addr and name favBeer.
+–
+Thus, {name} is the only key and Drinkers1 is in BCNF.
+Thus, {name} is the only key and Drinkers1 is in BCNF.
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 31/42⻚ -
+
+## 第 32 页
+Example, Continued
+EExxaammppllee,, CCoonnttiinnuueedd
+• For Drinkers2(name, beersLiked, manf), the only FD is
+For Drinkers2(name, beersLiked, manf), the only FD is
+beersLiked->manf, and the only key is {name, beersLiked}.
+beersLiked->manf, and the only key is {name, beersLiked}.
+–
+Violation of BCNF.
+Violation of BCNF.
+•
+b
+b
+e
+e
+e
+e
+r
+r
+s
+s
+L
+L
+i
+i
+k
+k
+e
+e
+d
+d+ +
+=
+= {
+{
+b
+b
+e
+e
+e
+e
+r
+rs
+s
+L
+L
+i
+i
+k
+k
+e
+e
+d
+d
+,
+,
+m
+m
+a
+a
+n
+n
+f
+f
+}
+}
+,
+,
+s
+s
+o
+o
+w
+w
+e
+e
+d
+d
+e
+e
+c
+c
+o
+o
+m
+m
+p
+p
+o
+o
+s
+s
+e
+e
+Drinkers2 into:
+Drinkers2 into:
+1.
+Drinkers3(beersLiked, manf)
+Drinkers3(beersLiked, manf)
+2.
+Drinkers4(name, beersLiked)
+Drinkers4(name, beersLiked)
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 32/42⻚ -
+
+## 第 33 页
+Example, Concluded
+EExxaammppllee,, CCoonncclluuddeedd
+• The resulting decomposition of Drinkers :
+The resulting decomposition of Drinkers :
+1.
+Drinkers1(name, addr, favBeer)
+Drinkers1(name, addr, favBeer)
+2.
+Drinkers3(beersLiked, manf)
+Drinkers3(beersLiked, manf)
+3.
+Drinkers4(name, beersLiked)
+Drinkers4(name, beersLiked)
+w Notice: Drinkers1 tells us about drinkers, Drinkers3
+Notice: Drinkers1 tells us about drinkers, Drinkers3
+tells us about beers, and Drinkers4 tells us the
+tells us about beers, and Drinkers4 tells us the
+relationship between drinkers and the beers they like.
+relationship between drinkers and the beers they like.
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 33/42⻚ -
+
+## 第 34 页
+Thus,
+TThhuuss,,
+BCNF removes certain types of redundancy
+• BCNF removes certain types of redundancy
+For examples of redundancy that it cannot remove,
+• For examples of redundancy that it cannot remove,
+see "multivalued redundancy" later
+see "multivalued redundancy" later
+BCNF avoids info loss
+• BCNF avoids info loss
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 34/42⻚ -
+
+## 第 35 页
+However
+HHoowweevveerr
+BCNF is not always dependency preserving
+• BCNF is not always dependency preserving
+In fact, some times we cannot find a BCNF
+• In fact, some times we cannot find a BCNF
+decomposition that is dependency preserving
+decomposition that is dependency preserving
+Can handle this situation using 3NF
+• Can handle this situation using 3NF
+See next few slides for example
+• See next few slides for example
+Summary：：：Boyce Codd Normal Form (BCNF)
+SSuummmmaarryy BBooyyccee CCoodddd NNoorrmmaall FFoorrmm ((BBCCNNFF))
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 35/42⻚ -
+
+### 表格 1
+
+| Summary
+SSuummmmaarryy |  |
+|---|---|
+
+## 第 36 页
+单选题 1分
+互互互动动动交交交流流流⼀⼀⼀
+已已知知关关系系模模式式：：学学⽣⽣（（学学号号、、姓姓名名、、系系、、系系主主任任））
+它它存存在在的的函函数数依依赖赖是是:: {{学学号号 →→ 姓姓名名，，学学号号 →→ 系系，，系系 →→ 系系主主任任}}
+请请确确定定它它是是否否属属于于BBCCNNFF范范式式？？
+A
+它它属属于于BBCCNNFF范范式式
+B
+它它不不属属于于BBCCNNFF范范式式
+提交
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 36/42⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀
+已已知知关关系系模模式式：：学学⽣⽣（（学学号号、、姓姓名名、、系系、、系系主主任任））
+它它存存在在的的函函数数依依赖赖是是:: {{学学号号 →→ 姓姓名名，，学学号号 →→ 系系，，系系 →→ 系系主主任任}}
+请请确确定定它它是是否否属属于于BBCCNNFF范范式式？？
+A
+它它属属于于BBCCNNFF范范式式
+B
+它它不不属属于于BBCCNNFF范范式式
+提交 |  |
+
+## 第 37 页
+多选题 1分
+互互互动动动交交交流流流⼆⼆⼆
+已已知知关关系系模模式式：：学学⽣⽣（（学学号号、、姓姓名名、、系系、、系系主主任任））
+它它存存在在的的函函数数依依赖赖是是:: 学学号号 →→ 姓姓名名，，学学号号 →→ 系系，，系系 →→ 系系主主任任
+如如果果将将它它分分解解为为：：RR11（（学学号号、、姓姓名名、、系系主主任任）），，RR22（（学学号号、、系系、、系系主主任任））
+，，RR11和和RR22中中存存在在的的函函数数依依赖赖分分别别为为：：
+A C
+RR11:: {{学学号号 →→ 姓姓名名}} RR22:: {{学学号号 →→ 系系，，系系 →→ 系系主主任任}}
+B D
+RR11:: {{学学号号→→姓姓名名，，学学号号→→系系主主任任}} RR22:: {{学学号号 →→ 系系主主任任，，学学号号→→系系}}
+提交
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 37/42⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆
+已已知知关关系系模模式式：：学学⽣⽣（（学学号号、、姓姓名名、、系系、、系系主主任任））
+它它存存在在的的函函数数依依赖赖是是:: 学学号号 →→ 姓姓名名，，学学号号 →→ 系系，，系系 →→ 系系主主任任
+如如果果将将它它分分解解为为：：RR11（（学学号号、、姓姓名名、、系系主主任任）），，RR22（（学学号号、、系系、、系系主主任任））
+，，RR11和和RR22中中存存在在的的函函数数依依赖赖分分别别为为：：
+A C
+RR11:: {{学学号号 →→ 姓姓名名}} RR22:: {{学学号号 →→ 系系，，系系 →→ 系系主主任任}}
+B D
+RR11:: {{学学号号→→姓姓名名，，学学号号→→系系主主任任}} RR22:: {{学学号号 →→ 系系主主任任，，学学号号→→系系}}
+提交 |  |
+
+### 表格 2
+
+|  |
+|---|
+| 互互互动动动交交交流流流⼆⼆⼆ |
+
+## 第 38 页
+多选题 1分
+互互互动动动交交交流流流三三三
+已已知知关关系系模模式式：：学学⽣⽣（（学学号号、、姓姓名名、、系系、、系系主主任任））
+它它存存在在的的函函数数依依赖赖是是:: 学学号号 →→ 姓姓名名，，学学号号 →→ 系系，，系系 →→ 系系主主任任
+如如果果将将它它分分解解为为：：RR11（（学学号号、、姓姓名名、、系系主主任任）），，RR22（（学学号号、、系系、、系系主主任任））
+，，RR11和和RR22的的kkeeyyss分分别别为为：：
+A C
+RR11的的kkeeyyss:: 学学号号 RR22的的kkeeyyss：：学学号号
+B D
+RR11的的kkeeyyss:: （（学学号号，，系系主主任任）） RR22的的kkeeyyss：：（（学学号号，，系系））
+提交
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 38/42⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流三三三
+已已知知关关系系模模式式：：学学⽣⽣（（学学号号、、姓姓名名、、系系、、系系主主任任））
+它它存存在在的的函函数数依依赖赖是是:: 学学号号 →→ 姓姓名名，，学学号号 →→ 系系，，系系 →→ 系系主主任任
+如如果果将将它它分分解解为为：：RR11（（学学号号、、姓姓名名、、系系主主任任）），，RR22（（学学号号、、系系、、系系主主任任））
+，，RR11和和RR22的的kkeeyyss分分别别为为：：
+A C
+RR11的的kkeeyyss:: 学学号号 RR22的的kkeeyyss：：学学号号
+B D
+RR11的的kkeeyyss:: （（学学号号，，系系主主任任）） RR22的的kkeeyyss：：（（学学号号，，系系））
+提交 |  |
+
+### 表格 2
+
+|  |
+|---|
+| 互互互动动动交交交流流流三三三 |
+
+## 第 39 页
+多选题 1分
+互互互动动动交交交流流流四四四
+已已知知关关系系模模式式：：学学⽣⽣（（学学号号、、姓姓名名、、系系、、系系主主任任））
+它它存存在在的的函函数数依依赖赖是是:: 学学号号 →→ 姓姓名名，，学学号号 →→ 系系，，系系 →→ 系系主主任任
+如如果果将将它它分分解解为为：：RR11（（学学号号、、姓姓名名、、系系主主任任）），，RR22（（学学号号、、系系、、系系主主任任）），，
+请请判判断断分分解解后后的的RR11和和RR22是是否否属属于于BBCCNNFF范范式式？？
+A C
+B D
+提交
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 39/42⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流四四四
+已已知知关关系系模模式式：：学学⽣⽣（（学学号号、、姓姓名名、、系系、、系系主主任任））
+它它存存在在的的函函数数依依赖赖是是:: 学学号号 →→ 姓姓名名，，学学号号 →→ 系系，，系系 →→ 系系主主任任
+如如果果将将它它分分解解为为：：RR11（（学学号号、、姓姓名名、、系系主主任任）），，RR22（（学学号号、、系系、、系系主主任任）），，
+请请判判断断分分解解后后的的RR11和和RR22是是否否属属于于BBCCNNFF范范式式？？
+A C
+B D
+提交 |  |
+
+## 第 40 页
+单选题 1分
+互互互动动动交交交流流流五五五
+A
+B
+C
+D
+提交
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 40/42⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流五五五
+A
+B
+C
+D
+提交 |  |
+
+## 第 41 页
+主观题 10分
+互互互动动动交交交流流流六六六
+已已知知关关系系模模式式：：学学⽣⽣（（学学号号、、姓姓名名、、系系、、系系主主任任））
+它它存存在在的的函函数数依依赖赖是是:: 学学号号 →→ 姓姓名名，，学学号号 →→ 系系，，系系 →→ 系系主主任任
+请请按按照照课课堂堂讲讲授授的的⽅⽅法法，，将将其其分分解解为为⼀⼀组组满满⾜⾜BBCCNNFF范范式式的的关关系系模模式式。。
+提交
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 41/42⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互互动动动交交交流流流六六六
+已已知知关关系系模模式式：：学学⽣⽣（（学学号号、、姓姓名名、、系系、、系系主主任任））
+它它存存在在的的函函数数依依赖赖是是:: 学学号号 →→ 姓姓名名，，学学号号 →→ 系系，，系系 →→ 系系主主任任
+请请按按照照课课堂堂讲讲授授的的⽅⽅法法，，将将其其分分解解为为⼀⼀组组满满⾜⾜BBCCNNFF范范式式的的关关系系模模式式。。
+提交 |  |
+
+## 第 42 页
+往往往年年年的的的期期期末末末考考考题题题
+CCoonnssiiddeerr aa rreellaattiioonn RR == ((AA,, BB,, CC,, DD)) wwiitthh FFDD’’ss AABB→→CC,, CC→→DD,,
+aanndd DD→→BB
+• LLiisstt aallll kkeeyyss ffoorr RR..
+• IIss RR iinn BBCCNNFF?? IIff yyeess,, bbrriieeflflyy eexxppllaaiinn wwhhyy.. OOtthheerrwwiissee,,
+• WWrriittee ddoowwnn ttwwoo ffuunnccttiioonnaall ddeeppeennddeenncciieess tthhaatt ccaauusseess
+tthhiiss rreellaattiioonn ttoo vviioollaattee BBCCNNFF..
+• ddeeccoommppoossee ffuurrtthheerr uunnttiill aallll ddeeccoommppoosseedd rreellaattiioonnss aarree
+iinn BBCCNNFF,, aanndd tthheenn sshhooww yyoouurr fifinnaall rreessuullttss..
+《 Week10_Schema+Design_part4-5_handout_2024 》 - 42/42⻚ -

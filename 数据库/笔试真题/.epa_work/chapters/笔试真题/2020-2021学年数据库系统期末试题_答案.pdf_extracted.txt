@@ -1,0 +1,443 @@
+# 2020-2021学年数据库系统期末试题_答案.pdf
+共 10 页
+
+
+## 第 1 页
+2020—2021 学年第二学期
+数据库系统课程期末考试试卷（A 卷）
+专业： 学号： 姓名： 成绩:
+得分
+QUESTION 1 [16 points]: Data Models
+1) Transform the following E-R diagram into relation model (in 3NF)
+a) Based relation model you designed fill the following table. [8]
+关系表名 表中含有属性 主键 外键 参照表名及属性
+学院 院名，楼号，经费数 院名
+员工号，姓名，职称，
+教师 员工号 所属学院 学院（院名）
+所属学院
+学生 学号，姓名，所属学院 学号 所属学院 学院（院名）
+学号 学生（学号）
+研究生 学号，研究方向，导师 学号
+导师 教师（员工号）
+本科生 学号，已修学分 学号 学号 学生（学号）
+课程 课号，课程名称，学分 课号
+（学号，课 学号 学生（学号）
+学生选课 学号，课号，成绩
+号） 课号 课程（课号）
+（员工号， 员工号 教师（员工号）
+教师授课 员工号，课号，工作量
+课号） 课号 课程（课号）
+1
+
+### 表格 1
+
+| 得分 |
+|---|
+|  |
+
+### 表格 2
+
+| 关系表名 | 表中含有属性 | 主键 | 外键 | 参照表名及属性 |
+|---|---|---|---|---|
+| 学院 | 院名，楼号，经费数 | 院名 |  |  |
+| 教师 | 员工号，姓名，职称，
+所属学院 | 员工号 | 所属学院 | 学院（院名） |
+| 学生 | 学号，姓名，所属学院 | 学号 | 所属学院 | 学院（院名） |
+| 研究生 | 学号，研究方向，导师 | 学号 | 学号
+导师 | 学生（学号）
+教师（员工号） |
+| 本科生 | 学号，已修学分 | 学号 | 学号 | 学生（学号） |
+| 课程 | 课号，课程名称，学分 | 课号 |  |  |
+| 学生选课 | 学号，课号，成绩 | （学号，课
+号） | 学号
+课号 | 学生（学号）
+课程（课号） |
+| 教师授课 | 员工号，课号，工作量 | （员工号，
+课号） | 员工号
+课号 | 教师（员工号）
+课程（课号） |
+
+## 第 2 页
+b) Write SQL statements that create the tables including the foreign key and
+primary key indications according to E-R diagram. [4]
+ 给出研究生和学生选课两个表的SQL描述语句（属性类型可自行定义）：
+create table 研究生
+(
+学号 int references 学生(学号),
+研究方向 varchar(15),
+导师 int references 教师(员工号),
+primary key (学号)
+);
+或写成
+create table 研究生
+(
+学号 int primary key references 学生(学号),
+研究方向 varchar(15),
+导师 int references 教师(员工号)
+);
+create table 学生选课
+(
+学号 int,
+课号 int,
+成绩 double,
+primary key (学号,课号),
+foreign key (学号) references 学生(学号),
+foreign key (课号) references 课程(课号)
+);
+2) For the relational tables you generated in question 1), Describe which insert and
+delete operations in this database must be checked to ensure that referential
+integrity is not violated for that foreign key. Please state specifically which
+operations on which relations can cause problems. [4]
+(参照写法：On insert(SC) -> exists(Student) and exist(Course);
+On delete(Student) -> delete(SC) or not allowed)
+On insert(研究生) -> exists（学号）and exist (员工号)
+On delete(课程) -> delete（学生选课）or not allowed
+delete（教师授课）or not allowed
+On insert(教师) -> exists(院名)
+On delete(学生选课) -> allowed
+2
+
+## 第 3 页
+得分
+QUESTION 2 [12 points]: Join query semantics
+There are 4 questions about two relations given below. Please write each result of the
+followin R g : quer A ie s? B C S : A B D
+2 5 7 2 5 ２
+3 7 4 3 2 4
+7 5 6 3 4 4
+5 3 3
+个数
+1) SELECT R.B, COUNT(R.A) A
+FROM R, S
+WHERE R.B=5 AND R.B=S.B
+GROUP BY R.B
+个数
+B A
+5 2
+个数 最大值
+2) SELECT R.A, COUNT(R.B) B , MAX(S.D) D
+FROM R, S
+WHERE R.A=3
+GROUP BY R.A
+个数 最大值
+A B D
+求和
+3 4 4
+3) SELECT R.B, SUM(S.D) D
+FROM R, S
+WHERE R.B = S.B
+GROUP BY R.B
+求和
+HAVING COUNT(S.D)>1
+B D
+5 4
+σ S.D R S
+<=3 R.B=S.B
+4) ( )
+A B C A B D
+2 5 7 2 5 2
+评7 分5标 准6 ：2表 模5 式2正 确1分，结果正确2分
+3
+
+### 表格 1
+
+| 得分 |
+|---|
+|  |
+
+### 表格 2
+
+| ueries?
+A | B | C |
+|---|---|---|
+| 2 | 5 | 7 |
+| 3 | 7 | 4 |
+| 7 | 5 | 6 |
+
+### 表格 3
+
+| A | B | D |
+|---|---|---|
+| 2 | 5 | ２ |
+| 3 | 2 | 4 |
+| 3 | 4 | 4 |
+| 5 | 3 | 3 |
+
+## 第 4 页
+得分
+QUESTION 3 [15 points]: Normal Form
+草稿区
+R A, B, C, D, E A→E, B→CD, C→A,
+D→B and CD→E
+Consider a relation = ( ) with FD’s
+AC
+1) W(AhCa)+t= i{sA t,hCe,E a}t tribute closure of ? [1]
+2) Of the following FDs, circle the ones that are implied by the
+A→DE √ C→AE √ B→E √ AC→E
+functional dependencies given above: [1]
+i. ii. iii. iv.
+B, D
+3) List all keys for R. [2]
+4) Write down two functional dependencies that causes this
+A→E and C→A
+relation to violate 3NF. [2]
+5)
+√i. Update anomaly √ii. Insertion anomaly
+Which of the following could occur with the table? [1]
+√iii. Deletion anomaly
+6) Decompose R into two or more relations that are all
+in 3NF. And make sure your decomposition is (i)
+dependency preserving, and (ii) lossless join. [2]
+或
+(B,C,D) (A,E) (A,C) (C,D,E)
+不是 ，如出现不给分
+(A,E) (A,C) (B,C,D,E)
+(A,C,E) 3NF R B, D, E R A, C, E
+R R R
+1 2
+7) We decompose R into ( ) and ( ). What are
+R
+1 2 1
+the FD’s that hold in and ? What are the keys of and
+2
+R ?B [,4 D] , E D→B, B→D, D→E or B→E}, R D, B
+R A, C, E A→E, C→A }, R C
+1 1
+( ), { keys of :
+2 2
+( ), { keys of :
+8) R B, D, E R A, C, E
+1 2
+We decompose R into ( ) and ( ), is
+this decomposition (i) dependency preserving, and (ii)
+不los保sle持ss函 jo数in依? [赖2]，不是无损连接
+4
+
+### 表格 1
+
+| 得分 |
+|---|
+|  |
+
+## 第 5 页
+得分
+QUESTION 4 [12 points]: Relational Algebra and SQL Queries
+Consider a database schema with the following relations:
+（为帮助同学理解数据库表的含义，文中用中英文做了对照描述，答题可以用英文表名
+及属性名写查询描述,有下划线的属性为主键）
+学生（学号，姓名，学院）；
+社团（社团号，社团名称，负责人）；--负责人是外键，参照学生表中的学号
+参加（社团号，学号，加入年份）；--社团号是外键，参照社团表中的社团号
+--学号是外键，参照学生表中的学号
+Student（sno, name, college）；
+Society（sid, sname, leader）;
+JoinS（sid, sno, year）
+1) 请用关系代数表达式实现：查询在2020年和2021年新加入社团的所有学生信息，显
+示信息包括：学号、姓名。[3]
+2) 请用SQΠL𝑠𝑠语𝑠𝑠𝑠𝑠言,𝑠𝑠𝑛𝑛实𝑛𝑛𝑛𝑛现(�：Π𝑠𝑠查𝑠𝑠𝑠𝑠询(𝜎𝜎计𝑦𝑦𝑛𝑛𝑛𝑛算𝑦𝑦=机20学20院𝐽𝐽𝐽𝐽𝐽𝐽在𝐽𝐽𝐽𝐽2�0⋃2Π0𝑠𝑠年𝑠𝑠𝑠𝑠和(𝜎𝜎2𝑦𝑦0𝑛𝑛𝑛𝑛2𝑦𝑦1=年202新1𝐽𝐽加𝐽𝐽𝐽𝐽𝐽𝐽入𝐽𝐽社))团⋈的𝐽𝐽𝑆𝑆所𝑆𝑆𝑆𝑆有𝑆𝑆𝐽𝐽学𝑆𝑆)生信
+息，显示信息包括：学号、姓名。[3]
+SELECT sno, name
+FROM Student
+WHERE sno IN (
+SELECT sno
+FROM JoinS
+WHERE year=2020 or 2021
+) AND college = '计算机学院';
+或
+SELECT DISTINCT sno, name
+FROM student natural join JoinS
+where year=2020 or 2021 AND college='计算机学院';
+3) 请用SQL语言实现：查询计算机学院参加不同社团的学生人数，显示信息包括：社团
+名称、社团负责人、参加人数。[3]
+SELECT sname, leader, count(*)
+FROM Student natural join JoinS natural join Society
+WHERE Student.college='计算机学院'
+GROUP BY sname;
+4) 请用SQL语言实现：查询参加社团数超过3个的学生信息，显示信息包括：学号、
+姓名。[3]
+5
+
+### 表格 1
+
+| 得分 |
+|---|
+|  |
+
+## 第 6 页
+SELECT sno, name
+FROM Student natural join JoinS
+GROUP BY sno
+HAVING count(sid)>3;
+评分标准：
+每题3分。逻辑表达基本正确，有语法错误扣1分；逻辑表达基本正确，
+缺少个别逻辑条件扣1分；逻辑表达错误，但查询列基本正确给1分。
+得分
+QUESTION 5 [16 points]: Concurrency Control
+1) For each of the following schedules, answer the questions below:
+Sa= R (B) W (C) W (C) R (A) R (B) W (A) R (D) R (C) R (A) W (D) W (A)
+1 1 3 1 4 2 1 5 4 5 5
+Sb= R (B) W (C) R (A) W (C) W (B)W (A) R (C) R (D) W (D) R (A) W (A)
+4 1 1 3 1 2 5 1 5 4 5
+(a) What is the precedence graph for the schedule Sa and Sb?[4]
+Sa：
+T ->T ->T ->T , T ->T ->T , 画在一张图里
+1 2 4 5 1 3 5
+Sb：
+T ->T ->T ->T , T ->T ，T ->T ->T , 画在一张图里
+1 2 4 5 4 1 1 3 5
+(b) Is the schedule conflict serializable? If so, show all equivalent serial transaction
+orders. If not, describe why not. [4]
+Sa：
+是冲突可串行化，等价的调度顺序可以为：T ->T ->T ->T ->T ；
+1 2 4 3 5
+T ->T ->T ->T ->T ；T -> T ->T ->T ->T
+1 2 3 4 5 1 3 2 4 5
+Sb：
+不是冲突可串行化，优先图里有环：T ->T ->T ->T
+1 2 4 1
+2) Consider the following two transactions:
+1 1 1 1 1 1 1
+T1 = R (C) R (A) R (B) W (C) W (D) R (B) W (A);
+2 2 2 2 2 2 6 2
+T2 = R (A) R (B) R (D) W (C) W (B) R (C) W (A);
+
+### 表格 1
+
+| 得分 |
+|---|
+|  |
+
+## 第 7 页
+添加合适的读锁（ ）、写锁（ ）和解锁（ ）命令使事务 和 在并发
+运行时可以满足冲突可串行化调度。（为提高并发度，只涉及读的元素要加读锁）
+1) ls( ) lx( ) ul( ) T1 T2
+[4]
+加锁和解锁的顺序 满足两段锁协议即可
+加锁和解锁的顺序：满足两段锁协议即可
+T1 :
+T2
+评分标准：加锁和解锁需满足两段锁协议，未考虑到只读操作加读锁扣1
+分。
+根据上一题 和 加锁和解锁的顺序，给出这两个事务交叉运行时的一个可能的
+冲突可串行化调度。
+2) T1 T2
+[2]
+冲突可串行化调度示例：
+请说明这两个事务会引起死锁吗？如果会引起死锁，请给出死锁的示例；如果不会
+引起死锁，请说明为什么？
+3)
+[2]
+评分标准：按顺序封锁法加的锁不会出现死锁，按正常顺序加锁会出现
+死锁。判断是否死锁给1分，说明原因给2分。
+得分
+QUESTION 6 [14 points]: Transaction Management
+Assume that a database using Undo/Redo logging and nonquiescent checkpointing crashes
+with the log records on disk given below. Record <T,X,v,w> means that transaction T
+，
+changed the value of database element X; its former value was v, and its new value is w.
+<START T1>
+，
+<T1, B, 1, 2>
+<START T2>
+<T2, A, 1, 2>
+<START CKPT (T2)>
+<COMMIT T1>
+<START T3>
+<T2, C, 9, 8>
+<START T4>
+<T3, C, 8, 7>
+<T4, B, 2, 4>
+<T3, A, 2, 3>
+<COMMIT T3> 7
+
+### 表格 1
+
+| 得分 |
+|---|
+|  |
+
+## 第 8 页
+<END CKPT>
+<T4, B, 4, 8>
+<T4, C, 7, 6>
+<COMMIT T2>
+评分标准：每小题错1个扣1分，最多扣2分
+1) What are the all of the possible values on disk for each of the database elements A, B
+and C? [3]
+For element A: 2,3 For element B: 2,4,8 For element C: 9,8,7,6
+2) Which, if any, transactions will need to be redone and undone in the recovery
+process?[4]
+Transactions to Redo: T2, T3 Transaction to Undo: T4
+3) If finished the system recovery, what are the values on disk for each of the database
+elements A, B and C? [3]
+For element A: 3 For element B: 2 For element C: 7
+4) How would your answers to parts (a) and (b) change if <END CKPT> were not present
+：
+in the log?[4]
+For element A: 1,2,3 For element B 1,2,4,8 For element C: 9,8,7,6
+T ransactions to Redo: T1,T2,T3
+得分
+QUESTION 7 [15 points]:简答题
+1） 考虑数据库关系R表，现有4个用户分别为A、B、C和D，A用户拥有R表的所有
+权限，其他用户不拥有A表的任何权限，如果4个用户按照如下顺序进行授权，请问
+授权后4个用户对R表各有哪些权限？ [2]
+A: GRANT SELECT ON R TO B
+A: GRANT SELECT(a) ON R TO C WITH GRANT OPTION
+C: GRANT SELECT(a) ON R TO B WITH GRANT OPTION
+B: GRANT SELECT(a) ON R TO D
+A: REVOKE SELECT ON R FROM B CASCADE
+8
+
+### 表格 1
+
+| 得分 |
+|---|
+|  |
+
+## 第 9 页
+A具有的权限：所有权限
+B具有的权限：查询R表a属性值的权限并授权该权限的权限
+C具有的权限：查询R表a属性值的权限并授权该权限的权限
+D具有的权限：查询R表a属性值的权限。 （每个用户0.5分）
+2） 如果数据库元素的层次关系如右图所示，某事务要写f3.1 元素，按照数据库的封锁协
+议，该事务应该对哪些元素加什么类型锁（提示：S/X/IS/IX）？如果另一个事务要
+写f3.2 是否可以成功？[3]
+对R1 加IX，对t3 加IX，对F3.1 加X （2分）
+能成功（1分）
+3） Relation R(A，B，C) satisfies the multi-valued dependency A→→B, and
+has (possibly among others) the following tuples in its current instance: (1,1,2),
+(0,3,6), (1,7,5),(0,1,3)and(2,7,9). Which of the following tuples is necessarily in
+the current instance of R? [2] （每个正确选项0.5分）
+√□(1,7,2) √□(0,1,6) √□(1,1,5) √□(0,3,3) □(1,2,5)
+4） 已知用SQL创建如下模式:
+CREATE TABLE T(C INT PRIMARY KEY, D INT);
+CREATE TABLE S(B INT PRIMARY KEY,C INT REFERENCES T(C));
+CREATE TABLE R(A INT PRIMARY KEY,B INT REFERENCES S(B));
+假设上述表R, S和T分别包含r, s和t行元组，n是下列查询后的元组数
+SELECT * FROM R, S, T WHERE R.B = S.B AND S.C = T.C;请问n的下届是多少？为
+什么？[3]
+下界为0 （2分）
+有可能R表中的B全部为空值，或S表中的C全部为空值 （原因1分）
+）请将下列 语句转为关系代数表达式，并说明是否可以进一步优化？优化的基本策
+略是什么？[3]
+5 SQL
+9
+SELECT A, C
+
+## 第 10 页
+FROM R, S
+（ 分）
+WHERE R.A=S.A AND R.B = "b" AND S.D = 5
+可 𝜎𝜎𝑆𝑆.以𝐷𝐷=进5(𝜎𝜎 一𝑅𝑅步.𝐵𝐵=优′ 𝑏𝑏 ′化 (𝜎𝜎 ，𝑅𝑅.𝐴𝐴优=𝑆𝑆化.𝐴𝐴( 的 Π𝐴𝐴基,𝐶𝐶本 (R 策 × 略 S) 是 ))) 先 做选 2 择和投 影。目前先做笛卡尔积运算，可以先选
+择满足 上 属性为 的元组以及 表上 属性为 的元组，再做笛卡尔积运算。（答出
+优化策略先做选择和投影即给分） （ 分）
+S D 5 R B ’b’
+1
+）请说明数据库管理系统的三层架构（三级模式）。[2]
+底层：物理模式、内模式、存储模式
+6
+中层：模式、逻辑模式
+顶层：外模式、子模式、用户模式
+（每层答出一个即给满分，答错一层扣 分）
+0.5
+10

@@ -1,0 +1,209 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\title{\heiti 平时作业三}
+\author{彭亚滨\\学号：2413460}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{题目一：为什么用时钟边缘（下降沿）做控制信号}
+
+先说结论：用时钟边缘做控制，本质上是为了让状态改变只发生在一个很短的、明确的时间点，而不是在整个高电平或低电平期间反复发生。选择下降沿，通常是为了和上升沿触发的寄存器更新错开半个周期，让控制信号和数据通路有时间稳定下来。
+
+在同步数字电路里，组合逻辑和时序逻辑的分工很清楚：
+
+\begin{maccode}{text}
+寄存器输出当前状态
+        ↓
+组合逻辑根据当前状态和输入计算下一状态/控制信号
+        ↓
+下一个时钟边沿到来时，寄存器一次性采样并更新
+\end{maccode}
+
+如果直接用时钟的电平作为控制信号，例如“时钟为 1 时就写寄存器”，那在整个高电平期间写使能都有效。只要组合逻辑的输出在这个时间窗口内发生变化，后级寄存器就可能被多次写入，甚至形成“输出变了又影响输入、输入又改变输出”的连锁传播。这种行为接近锁存器的透明窗口，容易产生竞争、冒险和时序不确定。
+
+边沿触发就把问题收紧了。上升沿或下降沿只是一个瞬间，寄存器只在这个瞬间采样：
+
+\begin{maccode}{text}
+时钟电平控制：
+  一段时间内持续有效，可能多次写入
+
+时钟边沿控制：
+  只在边沿瞬间有效，只发生一次状态更新
+\end{maccode}
+
+这样就有了清楚的周期边界。一个周期内，组合逻辑可以慢慢传播、译码器可以生成控制信号、ALU 可以计算结果；只要这些信号在下一个采样边沿到来前满足建立时间和保持时间，结果就能被稳定地写入寄存器。
+
+为什么有时专门选下降沿？一个常见原因是把“状态采样”和“控制动作”分到时钟的两个半周期。比如某些寄存器或流水级在上升沿更新，随后组合逻辑根据新状态生成控制信号；等到下降沿时，这些控制信号已经传播稳定，再用下降沿触发写入或控制动作。这样可以减少同一边沿既改变状态、又立刻依赖新状态做控制所带来的时序压力。
+
+\begin{maccode}{text}
+上升沿：寄存器捕获当前数据，状态更新
+半个周期：组合逻辑传播，控制信号稳定
+下降沿：使用稳定后的控制信号触发后续动作
+\end{maccode}
+
+在处理器数据通路里，这种“错半拍”的设计也有直观好处。比如取指、译码、执行、访存、写回这些过程之间有很多控制信号：寄存器堆写使能、存储器读写使能、PC 更新控制、立即数扩展选择等。若所有控制动作都对同一个电平敏感，电路就更容易出现同一周期内重复写、提前写或读写顺序不确定的问题。用边沿触发后，每个状态元件什么时候更新就非常明确。
+
+所以这题可以从三个层次理解：
+
+\begin{center}
+\begin{tabular}{p{3.5cm} p{10cm}}
+\toprule
+角度 & 作用 \\
+\midrule
+同步设计 & 所有状态元件在统一边沿更新，系统行为可预测 \\
+避免重复触发 & 边沿是瞬间事件，不会像电平有效那样在半个周期内持续写入 \\
+时序分离 & 下降沿可以和上升沿错开，让控制信号先稳定再被使用 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+因此，下降沿本身并不神秘。它不是因为下降沿“更强”，而是因为边沿触发能给时序电路一个明确的动作时刻；选下降沿则是为了配合其他上升沿触发的部件，把数据变化和控制动作分开，给组合逻辑留下半个周期的稳定时间。
+
+\section{题目二：\texttt{\_\_gmon\_start\_\_} 的含义}
+
+\texttt{\_\_gmon\_start\_\_} 是 GNU 工具链里和 \texttt{gprof} 性能剖析相关的初始化符号。它通常出现在 ELF 程序的初始化代码或 PLT 表附近，用来在程序启动时尝试初始化 profiling 运行时。
+
+题目图片里的反汇编大概长这样：
+
+\begin{maccode}{asm}
+080483e4: push %ebp
+080483e5: mov  %esp,%ebp
+080483e7: sub  $0x18,%esp
+...
+080483f7: call 0x8048330 <__gmon_start__@plt>
+\end{maccode}
+
+这里的 \texttt{@plt} 表示调用的是 PLT（Procedure Linkage Table，过程链接表）里的入口。动态链接程序调用外部函数时，并不是直接跳到最终函数地址，而是先经过 PLT/GOT 这套延迟绑定机制：
+
+\begin{maccode}{text}
+call __gmon_start__@plt
+        ↓
+PLT 入口跳到动态链接器解析符号
+        ↓
+GOT 中记录最终地址
+        ↓
+后续调用直接跳到已解析地址
+\end{maccode}
+
+\texttt{gmon} 可以理解成 GNU monitor。用 gcc 编译程序时，如果开启 \texttt{-pg}，编译器和运行时库会插入一些统计代码，用来记录函数调用次数和运行时间，最后生成 \texttt{gmon.out}，再由 \texttt{gprof} 分析。此时 \texttt{\_\_gmon\_start\_\_} 就负责初始化这套统计机制。
+
+\begin{maccode}{bash}
+gcc -pg test.c -o test
+./test
+gprof ./test gmon.out
+\end{maccode}
+
+即使没有显式使用 \texttt{-pg}，在一些 32 位动态链接 ELF 程序的启动代码里也可能看到对 \texttt{\_\_gmon\_start\_\_} 的弱引用或 PLT 入口。这是因为 glibc/GCC 的启动文件和 \texttt{.init} 段会保留 profiling hook。若程序没有链接 profiling 支持，这个符号可能不会真正解析到有效实现，启动代码会检查后跳过，或者经过动态链接机制发现它不存在时不产生实际 profiling 行为。
+
+可以把它和普通业务函数区分开：
+
+\begin{center}
+\begin{tabular}{p{4cm} p{9.5cm}}
+\toprule
+符号 & 含义 \\
+\midrule
+\texttt{main} & 用户程序入口，写业务逻辑 \\
+\texttt{\_start} & C 运行时入口，负责调用 \texttt{main} 前后的初始化和收尾 \\
+\texttt{\_\_gmon\_start\_\_} & profiling 初始化钩子，和 \texttt{gprof} 采样统计有关 \\
+\texttt{\_\_gmon\_start\_\_@plt} & 动态链接下通过 PLT 调用该钩子的入口 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+因此，反汇编里看到 \texttt{call \_\_gmon\_start\_\_@plt}，不要把它理解成源码里手写的函数调用。它通常是编译器、链接器和 C 运行时插入的初始化逻辑，用来给 GNU profiling 机制留入口。对普通程序来说，它不影响主要语义；对开启 \texttt{-pg} 的程序来说，它是收集函数调用统计信息的入口之一。
+
+\section{题目三：为什么 \texttt{ori} 指令是 0 扩展，而 load 是符号扩展}
+
+这里的“扩展”通常指把指令里的短立即数字段扩展成寄存器宽度。以 MIPS 风格的 16 位立即数为例，立即数字段只有 16 位，而寄存器和 ALU 通常是 32 位，所以进入 ALU 前必须先扩展：
+
+\begin{maccode}{text}
+16 位立即数 0xffff
+        ↓
+0 扩展：    0x0000ffff
+符号扩展：  0xffffffff
+\end{maccode}
+
+\texttt{ori} 是逻辑或立即数指令，立即数的语义是“位掩码”，不是有符号整数。逻辑运算关心的是每一位本身。如果对 \texttt{ori} 的立即数做符号扩展，那么最高位为 1 的 16 位立即数会把高 16 位全部扩成 1，破坏原本想表达的位模式。
+
+例如：
+
+\begin{maccode}{asm}
+ori $t0, $zero, 0xffff
+\end{maccode}
+
+如果 0 扩展：
+
+\begin{maccode}{text}
+0xffff -> 0x0000ffff
+$t0 = 0x0000ffff
+\end{maccode}
+
+这正是“把低 16 位全置 1”的含义。
+
+如果符号扩展：
+
+\begin{maccode}{text}
+0xffff -> 0xffffffff
+$t0 = 0xffffffff
+\end{maccode}
+
+高 16 位也被置 1，语义就变了。对于 \texttt{ori}、\texttt{andi}、\texttt{xori} 这类逻辑立即数指令，立即数更像无符号 bit mask，所以使用 0 扩展。
+
+load 指令使用符号扩展，要分清两种常见语境。
+
+第一种语境是 load 指令的地址偏移量。例如：
+
+\begin{maccode}{asm}
+lw $t0, -4($sp)
+\end{maccode}
+
+这里 \texttt{-4} 是基址寄存器 \texttt{\$sp} 的偏移量。偏移量显然需要能表示正数和负数，因为栈帧和结构体访问经常会用到负偏移。如果把 load 的 16 位偏移量做 0 扩展，\texttt{-4} 的编码 \texttt{0xfffc} 就会变成很大的正数 \texttt{0x0000fffc}，地址计算完全错掉。
+
+\begin{maccode}{text}
+符号扩展：
+  0xfffc -> 0xfffffffc = -4
+  地址 = $sp - 4
+
+0 扩展：
+  0xfffc -> 0x0000fffc = 65532
+  地址 = $sp + 65532
+\end{maccode}
+
+所以在数据通路控制里，load/store 的立即数通常按有符号偏移量处理，扩展控制信号选择符号扩展。
+
+第二种语境是 load 出来的窄数据本身。例如 \texttt{lb}、\texttt{lh} 从内存读 8 位或 16 位数据到 32 位寄存器。如果这条 load 指令语义上读取的是有符号数，就要符号扩展，才能保持数值不变：
+
+\begin{maccode}{text}
+内存 1 字节：0xff
+作为 int8_t 是 -1
+符号扩展到 32 位：0xffffffff，仍然是 -1
+\end{maccode}
+
+如果读取的是无符号数，就应该使用无符号 load，例如 \texttt{lbu}、\texttt{lhu}，它们会 0 扩展：
+
+\begin{maccode}{text}
+lbu 读 0xff -> 0x000000ff = 255
+lb  读 0xff -> 0xffffffff = -1
+\end{maccode}
+
+因此，\texttt{ori} 和 load 的扩展方式不同，不是随便规定的，而是由指令语义决定的：
+
+\begin{center}
+\begin{tabular}{p{3cm} p{4cm} p{6.5cm}}
+\toprule
+指令/字段 & 扩展方式 & 原因 \\
+\midrule
+\texttt{ori} 立即数 & 0 扩展 & 立即数是位掩码，不能让符号位污染高位 \\
+load 地址偏移 & 符号扩展 & 偏移量需要表示正负，尤其是栈帧负偏移 \\
+\texttt{lb/lh} 数据 & 符号扩展 & 保持有符号窄数据的数值意义 \\
+\texttt{lbu/lhu} 数据 & 0 扩展 & 明确按无符号窄数据读取 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+一句话总结：\texttt{ori} 的立即数是逻辑掩码，所以要 0 扩展；load 的偏移量是地址位移，或者 load 的窄数据可能表示有符号数，所以需要符号扩展来保留负数语义。
+
+\end{document}

@@ -1,0 +1,190 @@
+# 数据库MySQL笔记.pdf
+共 10 页
+
+
+## 第 1 页
+数据库MySQL笔记
+网络空间安全学院 信息安全 陆皓喆 2211044
+2021年上机样题
+信息
+， ， ， ，
+数据库模式如下（分别为 ）：
+部门（部门号，部门名称，位置）
+员工（员工号，姓名，年龄，性别，所在部门号）
+项目种类（项目种类号，项目种类名）
+项目（项目号，项目名称，预算，项目种类号）
+员工工作情况（员工号，项目号，职责，开始日期）
+解答
+1
+给出项目名称为“软件升级”的预算（ ）
+SELECT projectname,budget
+FROM Project
+WHERE projectname='软件升级';
+
+## 第 2 页
+2
+给出姓王的所有员工编号和姓名，并按照员工编号排序（ ）
+SELECT empid,empname
+FROM Employee
+WHERE empname='王%' order by empid asc;
+3
+统计每个项目参与的员工人数。（ ）
+SELECT proid,projectname,count(*) AS count
+FROM Project natural join Workson
+GROUP BY proid;
+4
+给出部门人数超过两人的部门信息（不包括两人）。（ ）
+SELECT depid,depname
+FROM Department natural join Employee
+GROUP BY depid
+HAVING count(empid)>2;
+5
+查找没有参加过项目 的雇员信息。（ ）
+SELECT empid,empname,age,sex,depid
+FROM Employee
+WHERE empid not in (
+select empid from Workson group by empid WHERE proid='p6');
+6
+找出 表中职业为空的员工姓名，编号和所在部门名称（ ）
+SELECT empid,empname,depname
+FROM Workson natrual join Department natrual join Employee
+WHERE job is null;
+
+## 第 3 页
+7
+给出所有女员工的信息及参与项目的个数，如果没有参与项目，显示 。（
+）
+SELECT empid,empname,count(proid) AS procount
+FROM Employee natrual join Workson
+WHERE sex='女'
+GROUP BY empid;
+8
+给出参与人数最少的项目的员工信息（ ）（注：可能存在多个项目参与人
+数数量相同的情况）
+SELECT empid,empname,count(empid) as number
+FROM Employee natural join Workson
+WHERE count(empid)<=ALL(select count(empid) from Employee natural join Workson
+GROUP BY proid);
+9
+给出不同类别项目参与总人数的详细信息，按照参与总人数降序排序，参与总人数相同的按照 升序
+排序（ ）
+SELECT catid,catname,count(empid) as participantcount
+FROM Category natural join Workson natural join Project
+GROUP BY catid order by participantcount desc,catid asc;
+10
+给出参与了除 之外的所有类别的项目的职员信息（ ）
+SELECT empid,empname
+FROM Employee
+WHERE NOT EXISTS
+(select catid from Category WHERE NOT IN
+(SELECT catid from Employee natrual join Category natrual join Project natrual
+join Workson
+where catid<>'c5')
+);
+
+## 第 4 页
+2024年上机样题
+信息
+解答
+1
+查询 ‘选课’ 表中所有不同的课号、平时成绩、期末成绩；要求只包括期末成绩高于平时成绩且课号大于
+3000的记录。（cor_id, mid_score, fin_score）（10分）
+SELECT cor_id,mid_score,fin_score
+FROM takes
+WHERE fin_score>mid_score and cor_id>3000;
+
+## 第 5 页
+2
+查询每个学院的学生平均年龄 (注：过滤学院编号为空的数据)。(col_id, avg_age)（10分）
+SELECT col_id,avg(age) as avg_age
+FROM student where col_id is not null
+GROUP BY col_id;
+3
+查询开设课程数量大于1门的学院编号、开设课程数量，并按课程数量从多到少排序。(col_id, cor_num)
+（10分）
+SELECT col_id,count(*) as cor_num
+FROM course
+GROUP BY col_id
+HAVING count(*)>1
+order by cor_num desc;
+4
+查询身份证号码中包含‘X’的学生的学号、姓名、性别、身份证号。(stu_id, stu_name, gender, idcard)
+（10分）
+
+## 第 6 页
+SELECT stu_id,stu_name,gender,idcard
+FROM student
+WHERE idcard LIKE '%X%';
+5
+查询每门课程的平均成绩和选课人数，其中课程最终成绩=0.3*平时成绩+0.7*期末成绩，按选课人数降
+序。（cor_id，cor_name，avg_score，student_count）（10分）
+SELECT c.cor_id,c.cor_name,AVG(0.3*t.mid_score+0.7*t.fin_score) as
+avg_score,count(t.stu_id) as student_count
+FROM course c join takes t on c.cor_id=t.cor_id
+group by c.cor_name,c.cor_id
+order by student_count desc;
+6
+查询属于同一学院开设且在同一天上课的课程信息对儿。（cor_id, cor_name, dup_id, dup_name）
+（10分）
+
+## 第 7 页
+SELECT c1.cor_id as cor_id,c1.cor_name as cor_name,c2.cor_id as
+dup_id,c2.cor_name as dup_name
+FROM course c1 join course c2
+WHERE c1.cor_id>c2.cor_id and c1.col_id=c2.col_id and c1.day=c2.day;
+7
+找出“高等数学A”课程成绩排名第十的学生信息，其中课程最终成绩=0.3*平时成绩+0.7*期末成绩。
+（stu_id，stu_name，mid_score，fin_score）（10分）
+SELECT t1.stu_id, s.stu_name, t1.mid_score, t1.fin_score
+FROM takes t1
+INNER JOIN student s ON t1.stu_id = s.stu_id
+INNER JOIN course c ON t1.cor_id = c.cor_id
+WHERE c.cor_name = '高等数学A'
+AND (
+SELECT COUNT(*)
+FROM takes t2
+INNER JOIN course c2 ON t2.cor_id = c2.cor_id
+WHERE c2.cor_name = '高等数学A' AND ((t2.mid_score * 0.3) + (t2.fin_score *
+0.7)) > ((t1.mid_score * 0.3) + (t1.fin_score * 0.7))
+) = 9;
+8
+查询所有没在周末（周末对应星期属性值为S）开设课程的学院的编号及院名。（col_id, col_name）(10
+分)
+SELECT c1.col_id,c1.col_name
+FROM college c1
+WHERE NOT EXISTS(select * from course c2 where c2.col_id=c1.col_id and
+c2.day='S');
+
+## 第 8 页
+9
+查询至少选修了6门课程的学生的学号、姓名。（stu_id, stu_name）(10分)
+SELECT
+s.stu_id,
+s.stu_name
+FROM
+student s
+JOIN (
+SELECT
+sc.stu_id
+FROM
+takes sc
+GROUP BY
+sc.stu_id
+HAVING
+COUNT(sc.cor_id) >= 6
+) AS subquery ON s.stu_id = subquery.stu_id;
+
+## 第 9 页
+10
+查询至少选修了一门课程的学生的学号、姓名、学院编号以及他们的加权平均分，并且按照加权平均分
+从高到低排序。其中，加权平均分计算方式：[(课程A期末成绩*课程A学分)+ (课程B期末成绩*课程B学
+分)] / 总课程学分。（stu_id, stu_name, col_id, w_score）（10分）
+SELECT s1.stu_id, s1.stu_name, s1.col_id,
+sum(t1.fin_score*c1.credits)/sum(c1.credits) as w_score
+FROM student s1 join takes t1 on s1.stu_id=t1.stu_id
+join course c1 on c1.cor_id=t1.cor_id
+GROUP BY s1.stu_id
+HAVING sum(c1.credits)>0
+order by w_score desc;
+
+## 第 10 页

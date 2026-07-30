@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SPN 线性密码分析速查</title>
+  <link rel="stylesheet" href="../assets/course.css">
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">Reference 0001</p>
+      <h1>SPN 线性密码分析速查</h1>
+      <p class="lead">把第一节课的关键符号、公式和代码动作压缩到一页。打印时可以当作做题旁边的纸。</p>
+    </section>
+
+    <h2>核心词</h2>
+    <div class="grid">
+      <div class="panel">
+        <h3>掩码 mask</h3>
+        <p>用一个二进制数选择要异或的比特。比如 <code>α=0110</code> 选择输入中间两位。</p>
+      </div>
+      <div class="panel">
+        <h3>奇偶 parity</h3>
+        <p>被选中比特的 XOR。<code>parity(x & α)</code> 就是输入侧线性和。</p>
+      </div>
+      <div class="panel">
+        <h3>LAT</h3>
+        <p><code>LAT[α][β] = count - 8</code>。它记录 <code>parity(x&α)=parity(S(x)&β)</code> 在 16 个输入中比随机多成立多少次。</p>
+      </div>
+      <div class="panel">
+        <h3>偏差 bias</h3>
+        <p><code>ε = Pr[等式成立] - 1/2 = LAT[α][β] / 16</code>。绝对值越大，统计信号越强。</p>
+      </div>
+    </div>
+
+    <h2>三条公式</h2>
+    <div class="panel">
+      <p class="formula">1. LAT[α][β] = #{x : parity(x & α) = parity(S(x) & β)} - 8</p>
+      <p class="formula">2. ε = LAT[α][β] / 16</p>
+      <p class="formula">3. 若 n 个近似独立：ε_total = 2^(n-1) · ε1 · ε2 · ... · εn</p>
+    </div>
+
+    <h2>攻击动作</h2>
+    <div class="panel">
+      <ol>
+        <li>对 S 盒建 LAT，找绝对偏差大的 <code>(α, β)</code>。</li>
+        <li>通过 P 盒把多个 S 盒逼近串成多轮线性路径。</li>
+        <li>把路径停在最后一轮 S 盒输入 <code>U4</code>，不要穿过最后的未知 S 盒。</li>
+        <li>遍历最后一轮子密钥候选 <code>k</code>，计算 <code>U4 = S^-1(C_nibble XOR k)</code>。</li>
+        <li>统计线性等式成立次数 <code>count</code>，令 <code>score = |count - N/2|</code>。</li>
+        <li>分数最大的候选通常就是正确子密钥片段。</li>
+      </ol>
+    </div>
+
+    <h2>代码骨架</h2>
+    <pre><code>for k in range(16):
+    count = 0
+    for p, c in pairs:
+        u = SBOX_INV[c_nibble ^ k]
+        z = selected_plain_bits ^ selected_u_bits
+        if z == 0:
+            count += 1
+    score[k] = abs(count - N / 2)
+
+best_key_guess = argmax(score)</code></pre>
+
+    <p class="footer">主课：<a href="../lessons/0001-spn-linear-cryptanalysis-from-zero.html">0001-spn-linear-cryptanalysis-from-zero</a></p>
+  </main>
+</body>
+</html>

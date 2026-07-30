@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ER 与关系模型：学习节点</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+/* Modern monospace stack — avoids the ugly Courier New fallback on Windows. */
+:root {
+  --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", "Source Code Pro",
+          Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+}
+code {
+  font-family: var(--mono);
+  background: #eee8d8; color: #8a4b1e;
+  padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+}
+pre {
+  font-family: var(--mono);
+  background: #2d2a26; color: #ece6da;
+  padding: 14px 16px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.6; font-size: 0.9em;
+  border: 1px solid #3d3934; tab-size: 2;
+}
+pre code {
+  background: none; color: inherit; padding: 0; font-size: 1em; border-radius: 0;
+}
+
+/* ── Long display formulas: scroll inside their column, never overflow ── */
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* ── Checkpoint self-test ── */
+.checkpoint {
+  background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius);
+  padding: 10px 16px; margin: 18px 0;
+  font-size: 0.95em;
+}
+.checkpoint::before {
+  content: '🧠 自测：';
+  font-weight: 700; color: #1e40af;
+}
+.checkpoint .cp-answer { margin-top: 10px; border-top: 1px dashed #bfdbfe; padding-top: 8px; }
+.checkpoint .cp-answer summary {
+  cursor: pointer; color: #1e40af; font-weight: 600; user-select: none;
+  list-style: none;
+}
+.checkpoint .cp-answer summary::before { content: '💡 '; }
+.checkpoint .cp-answer summary::-webkit-details-marker { display: none; }
+.checkpoint .cp-answer[open] summary { margin-bottom: 6px; }
+.checkpoint .cp-answer ol, .checkpoint .cp-answer p { font-weight: 400; color: var(--ink); }
+
+/* ── TL;DR summary ── */
+.tldr {
+  background: #fefce8; border-left: 3px solid #eab308;
+  padding: 8px 14px; margin: 10px 0;
+  font-weight: 600; font-size: 0.95em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  body { max-width: 100%; padding: 12px 10px 40px; font-size: 11pt; }
+  h1 { font-size: 1.3em; }
+  h2 { font-size: 1.12em; }
+  table { font-size: 0.85em; }
+  td, th { padding: 4px 6px; }
+  pre { font-size: 0.85em; padding: 6px; }
+}
+@media (max-width: 400px) {
+  body { padding: 8px 6px 32px; font-size: 10.5pt; }
+}
+
+
+</style>
+</head>
+<body>
+
+<header id="exampass-header">
+  <div class="header-left"><span class="header-brand">ExamPass Assistant</span></div>
+  <div class="header-right"><span class="header-url">github.com/WUBING2023/ExamPass-Assistant</span></div>
+</header>
+<hr class="header-divider">
+
+<h1>ER 与关系模型：学习节点</h1>
+<div class="toc">
+<h2>目录</h2>
+<ul>
+<li><a href="#s60687275">1. 本章目标</a></li>
+<li><a href="#s33052733">2. 学习节点</a></li>
+  <li><a href="#s25479029">节点 1：ER 基本元素 重点</a></li>
+  <li><a href="#s44748060">节点 2：联系基数决定外键位置 必考</a></li>
+  <li><a href="#s37015621">节点 3：参照完整性检查模板 必考</a></li>
+</ul>
+</div>
+<h2 id="s60687275">1. 本章目标</h2>
+<p><span class="kp">把现实对象建成关系表，并能说明主键、外键和参照完整性。</span><span class="exp">近年 Question 1 基本都在考这个：给 ER 图，转 3NF 关系模式，写建表 SQL，再问哪些 insert/delete 会破坏外键。</span></p>
+
+<h2 id="s33052733">2. 学习节点</h2>
+<h3 id="s25479029">节点 1：ER 基本元素 <span class="tag tag-key">重点</span></h3>
+<p><span class="kp">实体集是矩形，属性是椭圆，联系是菱形，子类是 ISA，弱实体是双线矩形。</span><span class="exp">关系也可以有属性；不要把联系属性误放到实体表里。</span></p>
+<figure style="margin:1.2em 0;padding:1em;border:1px solid #e8decf;border-radius:8px;background:#fffaf1"><img src="assets/manytomany.png" alt="多对多联系：通常需要单独变成联系表" style="max-width:100%;height:auto;display:block;margin:auto"><figcaption style="text-align:center;color:#7a6a55;margin-top:.6em">多对多联系：通常需要单独变成联系表</figcaption></figure>
+<figure style="margin:1.2em 0;padding:1em;border:1px solid #e8decf;border-radius:8px;background:#fffaf1"><img src="assets/weakEntity.png" alt="弱实体：自己的部分键 + 所依赖实体的键共同确定" style="max-width:100%;height:auto;display:block;margin:auto"><figcaption style="text-align:center;color:#7a6a55;margin-top:.6em">弱实体：自己的部分键 + 所依赖实体的键共同确定</figcaption></figure>
+
+<h3 id="s44748060">节点 2：联系基数决定外键位置 <span class="tag tag-must">必考</span></h3>
+<p><span class="kp">1:N 把 1 端主键放到 N 端；M:N 单独成表；1:1 可任选一端放外键但要加唯一性。</span><span class="exp">如果联系本身有属性，就放进联系表；如果是 ISA，子类表主键同时外键引用父类。</span></p>
+<figure style="margin:1.2em 0;padding:1em;border:1px solid #e8decf;border-radius:8px;background:#fffaf1"><img src="assets/ERtoRelation.png" alt="ER 图转关系模式的常见路径" style="max-width:100%;height:auto;display:block;margin:auto"><figcaption style="text-align:center;color:#7a6a55;margin-top:.6em">ER 图转关系模式的常见路径</figcaption></figure>
+
+<h3 id="s37015621">节点 3：参照完整性检查模板 <span class="tag tag-must">必考</span></h3>
+<p><span class="kp">插入子表检查父表存在；删除父表要禁止、级联或置 NULL。</span><span class="exp">真题会给 On insert(研究生)、On delete(课程) 这种填空，按父子表关系套模板即可。</span></p>
+<blockquote>易错：删除子表一般不会造成外键悬空；删除父表才会让子表引用失效。</blockquote>
+
+
+</body>
+</html>

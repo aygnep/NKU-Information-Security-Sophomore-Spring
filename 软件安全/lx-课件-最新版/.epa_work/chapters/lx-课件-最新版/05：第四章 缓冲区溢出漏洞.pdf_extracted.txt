@@ -1,0 +1,1760 @@
+# 05：第四章 缓冲区溢出漏洞.pdf
+共 47 页
+
+
+## 第 1 页
+软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期
+
+### 表格 1
+
+|  |
+|---|
+| 软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期 |
+
+## 第 2 页
+第四章 缓冲区溢出漏洞
+q知识点一：溢出漏洞基本概念
+q知识点二：栈溢出漏洞
+q知识点三：堆溢出漏洞
+q知识点四：其它溢出漏洞
+
+### 表格 1
+
+|  |
+|---|
+| 第四章 缓冲区溢出漏洞
+q知识点一：溢出漏洞基本概念
+q知识点二：栈溢出漏洞
+q知识点三：堆溢出漏洞
+q知识点四：其它溢出漏洞 |
+
+## 第 3 页
+莫里斯(Morris) 利用了UNIX fingered程序不限制输入长度，存在缓冲
+区溢出漏洞及Unix sendmail、rsh/rexec中的已知/未知漏洞以及弱密
+码,编写了Morris蠕虫，造成6200余台计算机陷入瘫痪(占1988年接入互
+联网计算机总数的10%)，直接造成经济损失9600万美元。
+https://zhuanlan.zhihu.com/p/48356177
+3
+https://zhuanlan.zhihu.com/p/83904652
+
+### 表格 1
+
+|  |
+|---|
+| 莫里斯(Morris) 利用了UNIX fingered程序不限制输入长度，存在缓冲
+区溢出漏洞及Unix sendmail、rsh/rexec中的已知/未知漏洞以及弱密
+码,编写了Morris蠕虫，造成6200余台计算机陷入瘫痪(占1988年接入互
+联网计算机总数的10%)，直接造成经济损失9600万美元。
+https://zhuanlan.zhihu.com/p/48356177
+3
+https://zhuanlan.zhihu.com/p/83904652 |
+
+## 第 4 页
+蠕虫病毒与缓冲区溢出
+4
+内容源自https://zhuanlan.zhihu.com/p/83904652
+
+### 表格 1
+
+|  |
+|---|
+| 蠕虫病毒与缓冲区溢出
+4
+内容源自https://zhuanlan.zhihu.com/p/83904652 |
+
+## 第 5 页
+知识点一
+溢出漏洞基本概念
+
+### 表格 1
+
+|  |
+|---|
+| 知识点一
+溢出漏洞基本概念 |
+
+## 第 6 页
+（ ）漏洞（ ）
+1 Vulnerability
+漏洞也称为脆弱性(Vulnerability),是计算机系统的硬件、软件、协议在系统设计、具体实现、系统配置或
+安全策略上存在的缺陷。这些缺陷一旦被发现并被恶意利用,就会使攻击者在未授权的情况下访问或破坏系
+统,从而影响计算机系统的正常运行甚至造成安全损害。
+6
+
+### 表格 1
+
+|  |
+|---|
+| （ ）漏洞（ ）
+1 Vulnerability
+漏洞也称为脆弱性(Vulnerability),是计算机系统的硬件、软件、协议在系统设计、具体实现、系统配置或
+安全策略上存在的缺陷。这些缺陷一旦被发现并被恶意利用,就会使攻击者在未授权的情况下访问或破坏系
+统,从而影响计算机系统的正常运行甚至造成安全损害。
+6 |
+
+## 第 7 页
+（ ）漏洞（ ）
+1 Vulnerability
+对于漏洞有多种称呼，包括：Hole, Error, Fault, Weakness, Failure等，
+这些称呼都不能涵盖漏洞的含义（脆弱性）。
+软件漏洞专指计算机系统中的
+软件系统漏洞。
+7
+
+### 表格 1
+
+|  |
+|---|
+| （ ）漏洞（ ）
+1 Vulnerability
+对于漏洞有多种称呼，包括：Hole, Error, Fault, Weakness, Failure等，
+这些称呼都不能涵盖漏洞的含义（脆弱性）。
+软件漏洞专指计算机系统中的
+软件系统漏洞。
+7 |
+
+## 第 8 页
+（ ）缓冲区溢出漏洞
+2
+缓冲区是一块连续的内存区域，用于存放程序运行时加载到内存的运行代码和数据。
+缓冲区溢出是指程序运行时，向固定大小的缓冲区写入超过其容量的数据，多余的数据会越过缓冲区的边界
+覆盖相邻内存空间，从而造成溢出。
+缓冲区的大小是由用户输入的数据
+决定的，如果程序不对用户输入的
+超长数据作长度检查，同时用户又
+对程序进行了非法操作或者错误输
+入，就会造成缓冲区溢出。
+8
+https://www.cloudflare.com/zh-cn/learning/security/threats/buffer-overflow/
+
+### 表格 1
+
+|  |
+|---|
+| （ ）缓冲区溢出漏洞
+2
+缓冲区是一块连续的内存区域，用于存放程序运行时加载到内存的运行代码和数据。
+缓冲区溢出是指程序运行时，向固定大小的缓冲区写入超过其容量的数据，多余的数据会越过缓冲区的边界
+覆盖相邻内存空间，从而造成溢出。
+缓冲区的大小是由用户输入的数据
+决定的，如果程序不对用户输入的
+超长数据作长度检查，同时用户又
+对程序进行了非法操作或者错误输
+入，就会造成缓冲区溢出。
+8
+https://www.cloudflare.com/zh-cn/learning/security/threats/buffer-overflow/ |
+
+## 第 9 页
+（ ）缓冲区溢出攻击
+3
+缓冲区溢出攻击是指发生缓冲区溢出时，溢出的数据会覆盖相邻内存空间的返回地址、函数指针、
+堆管理结构等合法数据，从而使程序运行失败、或者发生转向去执行其它程序代码、或者执行
+预先注入到内存缓冲区中的代码。
+缓冲区溢出后执行的代码，会以原
+有程序的身份权限运行。
+9
+https://wizardforcel.gitbooks.io/syracuse-sec-lecture-notes/content/4.html
+
+### 表格 1
+
+|  |
+|---|
+| （ ）缓冲区溢出攻击
+3
+缓冲区溢出攻击是指发生缓冲区溢出时，溢出的数据会覆盖相邻内存空间的返回地址、函数指针、
+堆管理结构等合法数据，从而使程序运行失败、或者发生转向去执行其它程序代码、或者执行
+预先注入到内存缓冲区中的代码。
+缓冲区溢出后执行的代码，会以原
+有程序的身份权限运行。
+9
+https://wizardforcel.gitbooks.io/syracuse-sec-lecture-notes/content/4.html |
+
+## 第 10 页
+（ ）缓冲区溢出根本原因
+4
+是缺乏类型安全功能的程序设计语言（C、C++等）出于效率的考虑，部分函数不对数组边界条件和
+函数指针引用等进行边界检查。例如，C 标准库中和字符串操作有关的函数，像strcpy，strcat，
+sprintf，gets等函数中，数组和指针都没有自动边界检查。
+程序员开发时必须自己进行边界检查，防
+范数据溢出，否则所开发的程序就存在缓
+冲区溢出的安全隐患，而实际上这一行为
+往往被程序员忽略或者检查不充分。
+缓冲区溢出通常包括栈溢出、堆溢出、异常处理SEH
+结构溢出、单字节溢出等。
+10
+
+### 表格 1
+
+|  |
+|---|
+| （ ）缓冲区溢出根本原因
+4
+是缺乏类型安全功能的程序设计语言（C、C++等）出于效率的考虑，部分函数不对数组边界条件和
+函数指针引用等进行边界检查。例如，C 标准库中和字符串操作有关的函数，像strcpy，strcat，
+sprintf，gets等函数中，数组和指针都没有自动边界检查。
+程序员开发时必须自己进行边界检查，防
+范数据溢出，否则所开发的程序就存在缓
+冲区溢出的安全隐患，而实际上这一行为
+往往被程序员忽略或者检查不充分。
+缓冲区溢出通常包括栈溢出、堆溢出、异常处理SEH
+结构溢出、单字节溢出等。
+10 |
+
+## 第 11 页
+课堂练习 （单选题 分）
+1 - 1
+Ø 漏洞也称为？
+Hole
+A
+Fault
+B
+Vulnerability
+C
+Weakness
+D
+11
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+1 - 1
+Ø 漏洞也称为？
+Hole
+A
+Fault
+B
+Vulnerability
+C
+Weakness
+D
+11 |
+
+## 第 12 页
+知识点二
+栈溢出漏洞
+
+### 表格 1
+
+|  |
+|---|
+| 知识点二
+栈溢出漏洞 |
+
+## 第 13 页
+（ ）基本概念
+1
+栈溢出漏洞，即发生在栈区的溢出漏洞。被调用的子函数中写入数据的长度，大于栈帧的基址到esp之间预
+留的保存局部变量的空间时，就会发生栈的溢出。要写入数据的填充方向是从低地址向高地址增长，多余的
+数据就会越过栈帧的基址，覆盖基址以上的地址空间。
+高地址
+局部数组buffer的指针
+低地址
+在缓冲区的下方
+13
+https://www.cnblogs.com/fanzhidongyzby/p/3250405.html
+
+### 表格 1
+
+|  |
+|---|
+| （ ）基本概念
+1
+栈溢出漏洞，即发生在栈区的溢出漏洞。被调用的子函数中写入数据的长度，大于栈帧的基址到esp之间预
+留的保存局部变量的空间时，就会发生栈的溢出。要写入数据的填充方向是从低地址向高地址增长，多余的
+数据就会越过栈帧的基址，覆盖基址以上的地址空间。
+高地址
+局部数组buffer的指针
+低地址
+在缓冲区的下方
+13
+https://www.cnblogs.com/fanzhidongyzby/p/3250405.html |
+
+## 第 14 页
+（ ）栈溢出漏洞示例
+2
+下面的程序演示了一个溢出漏洞，代码如下：
+void why_here(void)
+{ printf("why u r here?!\n");
+如程序所示，主函数将调用函数f，并没有
+exit(0);
+调用why_here函数，但是运行结果如下：
+}
+void f()
+{ int buff[1];
+buff[2] = (int)why_here;
+}
+int main(int argc, char * argv[])
+{ f();
+return 0;
+}
+14
+
+### 表格 1
+
+|  |
+|---|
+| （ ）栈溢出漏洞示例
+2
+下面的程序演示了一个溢出漏洞，代码如下：
+void why_here(void)
+{ printf("why u r here?!\n");
+如程序所示，主函数将调用函数f，并没有
+exit(0);
+调用why_here函数，但是运行结果如下：
+}
+void f()
+{ int buff[1];
+buff[2] = (int)why_here;
+}
+int main(int argc, char * argv[])
+{ f();
+return 0;
+}
+14 |
+
+## 第 15 页
+（ ）栈溢出漏洞示例
+2
+在函数f中，所声明的数组buff长度为1，但是由于没有对访问下标的值进行校验，
+程序中对数组外的内存进行了读写，这是一个典型的溢出漏洞。
+void f()
+{
+Buff[0]
+BUFF[0]
+int buff[1];
+BUFF[1] EBP
+buff[2] = (int)why_here; BUFF[2] 返回地址
+}
+更改为why_here函数的地址
+15
+
+### 表格 1
+
+|  |
+|---|
+| （ ）栈溢出漏洞示例
+2
+在函数f中，所声明的数组buff长度为1，但是由于没有对访问下标的值进行校验，
+程序中对数组外的内存进行了读写，这是一个典型的溢出漏洞。
+void f()
+{
+Buff[0]
+BUFF[0]
+int buff[1];
+BUFF[1] EBP
+buff[2] = (int)why_here; BUFF[2] 返回地址
+}
+更改为why_here函数的地址
+15 |
+
+### 表格 2
+
+|  |
+|---|
+| Buff[0] |
+| EBP |
+| 返回地址 |
+
+## 第 16 页
+课堂练习 （填空题 分）
+2 - 1
+void why_here(void)
+{ printf("why u r here?!\n");
+exit(0);
+p
+}
+p
+void f() buff
+{ int buff; int * p = &buff; EBP
+[填空1] = (int)why_here; 返回地址
+}
+int main(int argc, char * argv[])
+答案：*(p+2)或者p[2]
+{ f();
+return 0;
+}
+16
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （填空题 分）
+2 - 1
+void why_here(void)
+{ printf("why u r here?!\n");
+exit(0);
+p
+}
+p
+void f() buff
+{ int buff; int * p = &buff; EBP
+[填空1] = (int)why_here; 返回地址
+}
+int main(int argc, char * argv[])
+答案：*(p+2)或者p[2]
+{ f();
+return 0;
+}
+16 |
+
+### 表格 2
+
+| p |
+|---|
+| buff |
+| EBP |
+| 返回地址 |
+
+## 第 17 页
+（ ）溢出漏洞利用示例
+3
+a. 修改返回地址：栈的存取采用先进后出的策略，程序用它来保存函数调用时的有关信息，如函数参数、
+返回地址，函数中的非静态局部变量存放在栈中。如果返回地址被覆盖，当覆盖后的地址是一个无效地址，
+则程序运行失败。如果覆盖返回地址的是恶意程序的入口地址，则源程序将转向去执行恶意程序。
+void stack_overflow(char* argument)
+{
+char local[4];
+for(int i = 0; argument[i];i++)
+local[i] = argument[i];
+}
+17
+https://blog.csdn.net/guilanl/article/details/61916375
+
+### 表格 1
+
+|  |
+|---|
+| （ ）溢出漏洞利用示例
+3
+a. 修改返回地址：栈的存取采用先进后出的策略，程序用它来保存函数调用时的有关信息，如函数参数、
+返回地址，函数中的非静态局部变量存放在栈中。如果返回地址被覆盖，当覆盖后的地址是一个无效地址，
+则程序运行失败。如果覆盖返回地址的是恶意程序的入口地址，则源程序将转向去执行恶意程序。
+void stack_overflow(char* argument)
+{
+char local[4];
+for(int i = 0; argument[i];i++)
+local[i] = argument[i];
+}
+17
+https://blog.csdn.net/guilanl/article/details/61916375 |
+
+## 第 18 页
+修改返回地址
+函数stack_overflow被调用时堆栈布局如下图所示。图中local是栈中保存局部变量的缓冲区，根据char
+local[4]预先分配的大小为4个字节，当向local中写入超过4个字节的字符时，就会发生溢出。
+local AAAA
+低 低
+BBBB
+前一个栈帧指针
+返回地址 CCCC
+高 高 DDDD
+argument
+如果CCCC地址为攻击代码的入口地址，就会调用攻击代码
+18
+
+### 表格 1
+
+|  |
+|---|
+| 修改返回地址
+函数stack_overflow被调用时堆栈布局如下图所示。图中local是栈中保存局部变量的缓冲区，根据char
+local[4]预先分配的大小为4个字节，当向local中写入超过4个字节的字符时，就会发生溢出。
+local AAAA
+低 低
+BBBB
+前一个栈帧指针
+返回地址 CCCC
+高 高 DDDD
+argument
+如果CCCC地址为攻击代码的入口地址，就会调用攻击代码
+18 |
+
+### 表格 2
+
+| local |
+|---|
+| 前一个栈帧指针 |
+| 返回地址 |
+| argument |
+
+### 表格 3
+
+| AAAA |
+|---|
+| BBBB |
+| CCCC |
+| DDDD |
+
+## 第 19 页
+（ ）溢出漏洞利用示例
+3
+b.覆盖邻接变量：在第三章，我们通过 void main() {
+修改机器码实现了软件破解，接下来我 int valid_flag = 0;
+们通过在输入上做文章（也是漏洞利用 char password[1024];
+方式），试着覆盖邻近变量的值，以便 while(1) {
+更改程序执行流程。 printf("please input password: ");
+scanf("%s", password);
+valid_flag = verify_password(password);
+函数的局部变量在栈中一个挨着一个排
+if(valid_flag) {
+列。如果这些局部变量中有数组之类的缓
+printf ("incorrect password!\n\n");
+冲区，并且程序中存在数组越界的缺陷，
+}
+那么越界的数组元素就有可能破坏栈中相
+else {
+邻变量的值，甚至破坏栈帧中所保存的EBP
+printf("Congratulation! You have passed the verification!\n");
+值、返回地址等重要数据。
+break;
+用一个简单例子来说明破坏栈内局部变量 }
+}
+对程序的安全性有什么影响（VC6）。
+}
+19
+
+### 表格 1
+
+|  |
+|---|
+| （ ）溢出漏洞利用示例
+3
+b.覆盖邻接变量：在第三章，我们通过 void main() {
+修改机器码实现了软件破解，接下来我 int valid_flag = 0;
+们通过在输入上做文章（也是漏洞利用 char password[1024];
+方式），试着覆盖邻近变量的值，以便 while(1) {
+更改程序执行流程。 printf("please input password: ");
+scanf("%s", password);
+valid_flag = verify_password(password);
+函数的局部变量在栈中一个挨着一个排
+if(valid_flag) {
+列。如果这些局部变量中有数组之类的缓
+printf ("incorrect password!\n\n");
+冲区，并且程序中存在数组越界的缺陷，
+}
+那么越界的数组元素就有可能破坏栈中相
+else {
+邻变量的值，甚至破坏栈帧中所保存的EBP
+printf("Congratulation! You have passed the verification!\n");
+值、返回地址等重要数据。
+break;
+用一个简单例子来说明破坏栈内局部变量 }
+}
+对程序的安全性有什么影响（VC6）。
+}
+19 |
+
+## 第 20 页
+覆盖邻接变量
+#include <stdio.h>
+观察一下源代码不难发现，
+#include <iostream>
+authenticated变量的值来源于
+#define PASSWORD "1234567"
+int verify_password(char * password)
+strcmp函数的返回值，之后会返
+{
+回给main函数作为密码验证成功
+int authenticated;
+与否的标志变量：
+char buffer[8]; //add local buff to be overflowed
+authenticated = strcmp(password, PASSWORD); • 当authenticated为0时，表示
+strcpy(buffer, password);
+验证成功;
+return authenticated;
+• 反之，验证不成功。
+}
+20
+
+### 表格 1
+
+|  |
+|---|
+| 覆盖邻接变量
+#include <stdio.h>
+观察一下源代码不难发现，
+#include <iostream>
+authenticated变量的值来源于
+#define PASSWORD "1234567"
+int verify_password(char * password)
+strcmp函数的返回值，之后会返
+{
+回给main函数作为密码验证成功
+int authenticated;
+与否的标志变量：
+char buffer[8]; //add local buff to be overflowed
+authenticated = strcmp(password, PASSWORD); • 当authenticated为0时，表示
+strcpy(buffer, password);
+验证成功;
+return authenticated;
+• 反之，验证不成功。
+}
+20 |
+
+## 第 21 页
+覆盖邻接变量
+如果我们输入的密码超过了7个字符（注意：字符串截断符NULL将占用一个字节），则越界字符的ASCII码会
+修改掉authenticated的值。如果这段溢出数据恰好把authenticated改为0，则程序流程将被改变。
+要成功覆盖临近变量并使其为0，有两个条件：
+char buffer[0-7]
+int authenticated (4B)
+EBP
+返回地址
+输入一个8位的字符串的时候，比如 输入的字符串应该大于“1234567”，因
+int authenticated;
+“22334455”，字符串的结束符是0，则 为执行strcmp之后要确保变量
+char buffer[8];
+覆盖变量authenticated的低字节并使其 authenticated的值为1，也就是只有高
+authenticated = strcmp(password,
+为0；小端模式-低地址存低字节 字节是1，其它字节为0。
+PASSWORD);
+strcpy(buffer, password); 1 0 0 0 0 0 0 0
+return authenticated; 根据strcmp，当参数1的ASCII排序比参数2大时，结果为1；
+在内存分布中，高字节是1，其它字节为0；即buffer[8]为
+1，此时可以被覆盖为0。否则结果为-1，无法全部覆盖。
+21
+
+### 表格 1
+
+|  |
+|---|
+| 覆盖邻接变量
+如果我们输入的密码超过了7个字符（注意：字符串截断符NULL将占用一个字节），则越界字符的ASCII码会
+修改掉authenticated的值。如果这段溢出数据恰好把authenticated改为0，则程序流程将被改变。
+要成功覆盖临近变量并使其为0，有两个条件：
+char buffer[0-7]
+int authenticated (4B)
+EBP
+返回地址
+输入一个8位的字符串的时候，比如 输入的字符串应该大于“1234567”，因
+int authenticated;
+“22334455”，字符串的结束符是0，则 为执行strcmp之后要确保变量
+char buffer[8];
+覆盖变量authenticated的低字节并使其 authenticated的值为1，也就是只有高
+authenticated = strcmp(password,
+为0；小端模式-低地址存低字节 字节是1，其它字节为0。
+PASSWORD);
+strcpy(buffer, password); 1 0 0 0 0 0 0 0
+return authenticated; 根据strcmp，当参数1的ASCII排序比参数2大时，结果为1；
+在内存分布中，高字节是1，其它字节为0；即buffer[8]为
+1，此时可以被覆盖为0。否则结果为-1，无法全部覆盖。
+21 |
+
+### 表格 2
+
+| char buffer[0-7] |
+|---|
+| int authenticated (4B) |
+| EBP |
+| 返回地址 |
+
+### 表格 3
+
+| 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+|---|---|---|---|---|---|---|---|
+
+## 第 22 页
+实验细节
+打开OllyDBG，装载程序后，会停
+在程序入口点，单步执行可以定
+位到主函数：
+• 第一，主函数通过OllyDBG的信
+息提示区域，会显示main函数
+信息；
+• 第二，Windows控制台程序的主
+函数参数包含三个，即_argc、
+_argv和_environ，在函数调用
+前面的参数入栈环节具有鲜明
+的特征，截图如下：
+22
+
+### 表格 1
+
+|  |
+|---|
+| 实验细节
+打开OllyDBG，装载程序后，会停
+在程序入口点，单步执行可以定
+位到主函数：
+• 第一，主函数通过OllyDBG的信
+息提示区域，会显示main函数
+信息；
+• 第二，Windows控制台程序的主
+函数参数包含三个，即_argc、
+_argv和_environ，在函数调用
+前面的参数入栈环节具有鲜明
+的特征，截图如下：
+22 |
+
+## 第 23 页
+实验细节
+此时，选择步入执行
+即可转到主函数。之
+后继续一步步执行程
+序，会遇到Scanf函
+数，弹出对话框，接
+受用户输入，我们输
+入“22334455”，然
+后会回到原来程序，
+继续单步运行，直到
+调用
+verify_password函
+数后，进入该函数代
+码区域。
+23
+
+### 表格 1
+
+|  |
+|---|
+| 实验细节
+此时，选择步入执行
+即可转到主函数。之
+后继续一步步执行程
+序，会遇到Scanf函
+数，弹出对话框，接
+受用户输入，我们输
+入“22334455”，然
+后会回到原来程序，
+继续单步运行，直到
+调用
+verify_password函
+数后，进入该函数代
+码区域。
+23 |
+
+## 第 24 页
+覆盖邻接变量
+在执行完口令比较后，运行完mov dword part [ebp-4], eax语句，该语句含义为将EAX寄存器的值（刚执行
+的strcmp函数的返回值）复制给地址ebp-4的局部变量。也就是，将口令比较的结果复制给我们定义的局部
+变量authenticated。
+通过寄存器窗口，可知当前EBP寄存器值为0x0012FB24，观察此时栈区变化，观察此时ebp-4地址处的变量
+值，同时，我们将数据窗口定位到地址0x0012FB20处（数据窗口区域，点右键，选择“转到à表达式”，出
+现表达式后，输入0x0012FB20或EBP-4，然后选择“跟随表达式”），来观察后续的变化，如下：
+当程序执行到strcpy溢出覆盖后的“mov eax, dword ptr
+[ebp-4]”之前，我们可以观察到，溢出成功的覆盖了变量
+authenticated的值为0x00000000。
+24
+
+### 表格 1
+
+|  |
+|---|
+| 覆盖邻接变量
+在执行完口令比较后，运行完mov dword part [ebp-4], eax语句，该语句含义为将EAX寄存器的值（刚执行
+的strcmp函数的返回值）复制给地址ebp-4的局部变量。也就是，将口令比较的结果复制给我们定义的局部
+变量authenticated。
+通过寄存器窗口，可知当前EBP寄存器值为0x0012FB24，观察此时栈区变化，观察此时ebp-4地址处的变量
+值，同时，我们将数据窗口定位到地址0x0012FB20处（数据窗口区域，点右键，选择“转到à表达式”，出
+现表达式后，输入0x0012FB20或EBP-4，然后选择“跟随表达式”），来观察后续的变化，如下：
+当程序执行到strcpy溢出覆盖后的“mov eax, dword ptr
+[ebp-4]”之前，我们可以观察到，溢出成功的覆盖了变量
+authenticated的值为0x00000000。
+24 |
+
+## 第 25 页
+课堂练习 （单选题 分）
+3 - 1
+Ø 发生缓冲区溢出的主要原因是？
+缺少堆栈安全检查机制
+A
+栈地址是从低地址向高地址增长
+B
+栈帧结构设计不合理
+C
+未对边界进行检查
+D
+25
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+3 - 1
+Ø 发生缓冲区溢出的主要原因是？
+缺少堆栈安全检查机制
+A
+栈地址是从低地址向高地址增长
+B
+栈帧结构设计不合理
+C
+未对边界进行检查
+D
+25 |
+
+## 第 26 页
+知识点三
+堆溢出漏洞
+
+### 表格 1
+
+|  |
+|---|
+| 知识点三
+堆溢出漏洞 |
+
+## 第 27 页
+（ ）堆溢出漏洞
+1
+堆溢出是指在堆中发生的缓冲区溢出。堆溢出后，数据可以覆盖堆区的不同堆块的数据，带来安全威胁。我
+们将通过下面一个简单例子，来演示一个简单的堆溢出漏洞：该漏洞在产生溢出的时候，将覆盖一个目标堆
+块的块身数据。
+示例：从堆区申请两个堆块，处于低
+buf1
+地址的buf1和处于高地址的buf2。
+buf2 buf2存储了一个名为myoutfile 的字
+符串，用来存储文件名。buf1用来接
+收输入，同时将这些输入字符在程序
+执行过程中写入到buf2 存储的文件名
+myoutfile 所指向的文件中。
+27
+
+### 表格 1
+
+|  |
+|---|
+| （ ）堆溢出漏洞
+1
+堆溢出是指在堆中发生的缓冲区溢出。堆溢出后，数据可以覆盖堆区的不同堆块的数据，带来安全威胁。我
+们将通过下面一个简单例子，来演示一个简单的堆溢出漏洞：该漏洞在产生溢出的时候，将覆盖一个目标堆
+块的块身数据。
+示例：从堆区申请两个堆块，处于低
+buf1
+地址的buf1和处于高地址的buf2。
+buf2 buf2存储了一个名为myoutfile 的字
+符串，用来存储文件名。buf1用来接
+收输入，同时将这些输入字符在程序
+执行过程中写入到buf2 存储的文件名
+myoutfile 所指向的文件中。
+27 |
+
+## 第 28 页
+#define FILENAME "myoutfile"
+else
+很明显，往
+int main(int argc,char *argv[])
+strcpy(buf1,argv[1]);
+buf1复制，没
+{
+有边界检查
+FILE *fd;
+printf("buf1存储内容:%s \n",buf1);
+long diff;
+printf("buf2存储内容:%s \n",buf2);
+char bufchar[100];
+printf("将%s\n写入文件 %s中\n\n",buf1,buf2);
+char* buf1 = (char*)malloc(20);
+fd=fopen(buf2,"a");
+char* buf2 = (char*)malloc(20);
+if(fd==NULL) {
+fprintf(stderr,"%s 打开错误\n",buf2);
+diff = (long)buf2-(long)buf1;
+if(diff<=strlen(bufchar))
+printf("提示:buf1内存溢出!\n");
+strcpy(buf2,FILENAME);
+getchar();
+溢出后，导致buf2可能变成设
+exit(1);
+printf("buf1存储地址:%p\n",buf1); 计的目标文件，而非原始文件
+}
+printf("buf2存储地址:%p,存储内容为文件
+fprintf(fd,"%s\n\n",buf1);
+名:%s\n",buf2,buf2);
+fclose(fd);
+printf("两个地址之间的距离:%d个字节 \n",diff);
+if(diff<=strlen(bufchar)){
+if(argc<2){
+printf("提示:buf1已溢出，溢出部分覆盖buf2中的
+printf("请输入要写入文件%s的字符串:\n",buf2);
+myoutfile\n");
+gets(bufchar);
+很明显，往 getchar();
+strcpy(buf1,bufchar); buf1复制，没 return 0;
+} 有边界检查 }
+28
+
+### 表格 1
+
+|  |
+|---|
+| #define FILENAME "myoutfile"
+else
+很明显，往
+int main(int argc,char *argv[])
+strcpy(buf1,argv[1]);
+buf1复制，没
+{
+有边界检查
+FILE *fd;
+printf("buf1存储内容:%s \n",buf1);
+long diff;
+printf("buf2存储内容:%s \n",buf2);
+char bufchar[100];
+printf("将%s\n写入文件 %s中\n\n",buf1,buf2);
+char* buf1 = (char*)malloc(20);
+fd=fopen(buf2,"a");
+char* buf2 = (char*)malloc(20);
+if(fd==NULL) {
+fprintf(stderr,"%s 打开错误\n",buf2);
+diff = (long)buf2-(long)buf1;
+if(diff<=strlen(bufchar))
+printf("提示:buf1内存溢出!\n");
+strcpy(buf2,FILENAME);
+getchar();
+溢出后，导致buf2可能变成设
+exit(1);
+printf("buf1存储地址:%p\n",buf1); 计的目标文件，而非原始文件
+}
+printf("buf2存储地址:%p,存储内容为文件
+fprintf(fd,"%s\n\n",buf1);
+名:%s\n",buf2,buf2);
+fclose(fd);
+printf("两个地址之间的距离:%d个字节 \n",diff);
+if(diff<=strlen(bufchar)){
+if(argc<2){
+printf("提示:buf1已溢出，溢出部分覆盖buf2中的
+printf("请输入要写入文件%s的字符串:\n",buf2);
+myoutfile\n");
+gets(bufchar);
+很明显，往 getchar();
+strcpy(buf1,bufchar); buf1复制，没 return 0;
+} 有边界检查 }
+28 |
+
+### 表格 2
+
+| #define FILENAME "myoutfile"
+int main(int argc,char *argv[])
+{
+FILE *fd;
+long diff;
+char bufchar[100];
+char* buf1 = (char*)malloc(20);
+char* buf2 = (char*)malloc(20);
+diff = (long)buf2-(long)buf1;
+strcpy(buf2,FILENAME);
+printf("buf1存储地址:%p\n",buf1);
+printf("buf2存储地址:%p,存储内容为文件
+名:%s\n",buf2,buf2);
+printf("两个地址之间的距离:%d个字节 \n",diff);
+if(argc<2){
+printf("请输入要写入文件%s的字符串:\n",buf2);
+gets(bufchar);
+很明显，往
+strcpy(buf1,bufchar);
+buf1复制，没
+}
+有边界检查 |
+|---|
+|  |
+
+## 第 29 页
+#define FILENAME "myoutfile"
+printf("buf1存储地址:%p\n",buf1);
+int main(int argc,char *argv[]) { printf("buf2存储地址:%p,存储内容为文件
+FILE *fd; 名:%s\n",buf2,buf2);
+long diff; printf("两个地址之间的距离:%d个字节 \n",diff);
+if(argc<2) {
+char bufchar[100];
+printf("请输入要写入文件%s的字符串:\n",buf2);
+gets(bufchar);
+char* buf1 = (char*)malloc(20);
+strcpy(buf1,bufchar);
+char* buf2 = (char*)malloc(20);
+}else
+strcpy(buf1,argv[1]);
+diff = (long)buf2-(long)buf1;
+• 通过malloc命令，申请了两个堆的存储空间。
+接着定义了diff变量，它记录了buf1和buf2之
+间的地址距离，也就是说buf1和buf2之间还有
+多少存储空间。
+• 输入字符串的长度为大于72个字节，而且刻意
+构造一个自定义的字符串“hostility”，是输
+入为“72字节填充数据”+“hostility”。可
+见buf1的内容长度是超过了72个字节的，而
+buf2的内容就变成了hostility。
+29
+
+### 表格 1
+
+|  |
+|---|
+| #define FILENAME "myoutfile"
+printf("buf1存储地址:%p\n",buf1);
+int main(int argc,char *argv[]) { printf("buf2存储地址:%p,存储内容为文件
+FILE *fd; 名:%s\n",buf2,buf2);
+long diff; printf("两个地址之间的距离:%d个字节 \n",diff);
+if(argc<2) {
+char bufchar[100];
+printf("请输入要写入文件%s的字符串:\n",buf2);
+gets(bufchar);
+char* buf1 = (char*)malloc(20);
+strcpy(buf1,bufchar);
+char* buf2 = (char*)malloc(20);
+}else
+strcpy(buf1,argv[1]);
+diff = (long)buf2-(long)buf1;
+• 通过malloc命令，申请了两个堆的存储空间。
+接着定义了diff变量，它记录了buf1和buf2之
+间的地址距离，也就是说buf1和buf2之间还有
+多少存储空间。
+• 输入字符串的长度为大于72个字节，而且刻意
+构造一个自定义的字符串“hostility”，是输
+入为“72字节填充数据”+“hostility”。可
+见buf1的内容长度是超过了72个字节的，而
+buf2的内容就变成了hostility。
+29 |
+
+## 第 30 页
+printf("buf1存储内容:%s \n",buf1);
+printf("buf2存储内容:%s \n",buf2);
+fprintf(fd,"%s\n\n",buf1);
+printf("将%s\n写入文件 %s中\n\n",buf1,buf2);
+fclose(fd);
+fd=fopen(buf2,"a");
+if(diff<=strlen(bufchar)){
+if(fd==NULL) { printf("提示:buf1已溢出，溢出部分覆盖buf2中
+fprintf(stderr,"%s 打开错误\n",buf2); 的myoutfile\n");
+if(diff<=strlen(bufchar))
+printf("提示:buf1内存溢出!\n");
+getchar();
+exit(1);
+}
+• fopen语句将buf2指向的文件打开，打开的形式
+是追加行，用了关键字“a”。即打开这个文件
+后，如果这个文件是以前存在的，那么写入的
+文件就添加到已有的内容之后；如果是以前不
+存在的一个文件，就创建这个文件并写入相应
+的内容。
+• 用fprintf 语句将buf1中已经获得的语句写入
+到这个文件里。然后关闭文件。
+30
+
+### 表格 1
+
+|  |
+|---|
+| printf("buf1存储内容:%s \n",buf1);
+printf("buf2存储内容:%s \n",buf2);
+fprintf(fd,"%s\n\n",buf1);
+printf("将%s\n写入文件 %s中\n\n",buf1,buf2);
+fclose(fd);
+fd=fopen(buf2,"a");
+if(diff<=strlen(bufchar)){
+if(fd==NULL) { printf("提示:buf1已溢出，溢出部分覆盖buf2中
+fprintf(stderr,"%s 打开错误\n",buf2); 的myoutfile\n");
+if(diff<=strlen(bufchar))
+printf("提示:buf1内存溢出!\n");
+getchar();
+exit(1);
+}
+• fopen语句将buf2指向的文件打开，打开的形式
+是追加行，用了关键字“a”。即打开这个文件
+后，如果这个文件是以前存在的，那么写入的
+文件就添加到已有的内容之后；如果是以前不
+存在的一个文件，就创建这个文件并写入相应
+的内容。
+• 用fprintf 语句将buf1中已经获得的语句写入
+到这个文件里。然后关闭文件。
+30 |
+
+## 第 31 页
+（ ）堆溢出漏洞利用
+2
+相比于栈溢出，堆溢出的实现难度更大，而且往往要求进程在内存中具备特定的组织结构。然而，堆溢出攻
+击也已经成为缓冲区溢出攻击的主要方式之一。堆溢出带来的威胁远远不止上面示例演示的那样，结合堆管
+理结构，堆溢出漏洞可以在任意位置写入任意数据。
+堆（heap）区是一种 回顾一下第二章介绍的堆
+程序运行时动态分配 需要在程序运行的时候
+用户反馈
+管理结构：在Windows系
+的内存。所谓动态， 动态分配 参考用户的反馈。
+就是说所需内存的大 统中，占有态的堆块被使
+小在程序设计时不能
+用户输入
+用它的程序索引，而堆表
+预先确定或者内存过
+运行时决定
+大无法在栈区分配。 程序响应 只索引所有空闲态的堆
+大小变化
+块。其中，最重要的堆表
+内存申请
+堆区
+它是向高地址扩展的 有两种：空闲双向链表
+堆区在使用的时候需要
+虚拟内存
+函数
+数据结构，堆的大小
+程序员使用专有的函数
+freelist（简称空表）和
+限制
+受限于计算机的虚拟
+进行申请，如C语言的
+内存。 快速单向链表lookaside
+malloc malloc函数、C++语言
+计算机限制 的new函数等。
+（简称快表）。
+new
+扩展性
+31
+
+### 表格 1
+
+|  |
+|---|
+| （ ）堆溢出漏洞利用
+2
+相比于栈溢出，堆溢出的实现难度更大，而且往往要求进程在内存中具备特定的组织结构。然而，堆溢出攻
+击也已经成为缓冲区溢出攻击的主要方式之一。堆溢出带来的威胁远远不止上面示例演示的那样，结合堆管
+理结构，堆溢出漏洞可以在任意位置写入任意数据。
+堆（heap）区是一种 回顾一下第二章介绍的堆
+程序运行时动态分配 需要在程序运行的时候
+用户反馈
+管理结构：在Windows系
+的内存。所谓动态， 动态分配 参考用户的反馈。
+就是说所需内存的大 统中，占有态的堆块被使
+小在程序设计时不能
+用户输入
+用它的程序索引，而堆表
+预先确定或者内存过
+运行时决定
+大无法在栈区分配。 程序响应 只索引所有空闲态的堆
+大小变化
+块。其中，最重要的堆表
+内存申请
+堆区
+它是向高地址扩展的 有两种：空闲双向链表
+堆区在使用的时候需要
+虚拟内存
+函数
+数据结构，堆的大小
+程序员使用专有的函数
+freelist（简称空表）和
+限制
+受限于计算机的虚拟
+进行申请，如C语言的
+内存。 快速单向链表lookaside
+malloc malloc函数、C++语言
+计算机限制 的new函数等。
+（简称快表）。
+new
+扩展性
+31 |
+
+## 第 32 页
+堆块操作
+堆块分配、堆块释放和堆块合并，归根结底是对空表链的修改。这些修改无外乎要向链表里链入和卸下堆
+块。根据对链表操作的常识，我们可以知道，从链表上卸载（unlink）一个节点的时候会发生如下操作：
+node—>blink—>flink = node—>flink ;
+node—>flink—>blink = node—>blink ;
+blink Node-blink flink blink node flink blink Node-flink flink
+32
+
+### 表格 1
+
+|  |
+|---|
+| 堆块操作
+堆块分配、堆块释放和堆块合并，归根结底是对空表链的修改。这些修改无外乎要向链表里链入和卸下堆
+块。根据对链表操作的常识，我们可以知道，从链表上卸载（unlink）一个节点的时候会发生如下操作：
+node—>blink—>flink = node—>flink ;
+node—>flink—>blink = node—>blink ;
+blink Node-blink flink blink node flink blink Node-flink flink
+32 |
+
+### 表格 2
+
+| blink | Node-blink | flink |
+|---|---|---|
+
+### 表格 3
+
+| blink | node | flink |
+|---|---|---|
+
+### 表格 4
+
+| blink | Node-flink | flink |
+|---|---|---|
+
+## 第 33 页
+堆块操作
+具体的，在Windows堆内存分配时会调用函数RtlAllocHeap，该函数从空闲堆链上摘下一空闲堆块，完成双
+向链表里相关节点的前后指针的变更操作，它会执行如下操作：
+mov dword ptr [edi], ecx ;
+mov dword ptr [ecx+4], edi ;
+其中ecx为空闲可分配的堆区块的前向指针，edi为该堆区块的后向指针。这两
+条汇编语句恰好对应了上述两个链表卸载节点对应的前后向指针变化的操作。
+空闲堆块的前向指针（数值）写入到
+空闲堆块的后向指针（地址）里去
+33
+
+### 表格 1
+
+|  |
+|---|
+| 堆块操作
+具体的，在Windows堆内存分配时会调用函数RtlAllocHeap，该函数从空闲堆链上摘下一空闲堆块，完成双
+向链表里相关节点的前后指针的变更操作，它会执行如下操作：
+mov dword ptr [edi], ecx ;
+mov dword ptr [ecx+4], edi ;
+其中ecx为空闲可分配的堆区块的前向指针，edi为该堆区块的后向指针。这两
+条汇编语句恰好对应了上述两个链表卸载节点对应的前后向指针变化的操作。
+空闲堆块的前向指针（数值）写入到
+空闲堆块的后向指针（地址）里去
+33 |
+
+## 第 34 页
+攻击
+Dword Shoot
+如果我们通过堆溢出覆写了一个空闲堆块的块首的前向指针flink和后向指针blink，我们可以精心构造一个
+地址和一个数据，当这个空闲堆块从链表里卸下的时候，就获得一次向内存构造的任意地址写入一个任意数
+据的机会。这种能够向内存任意位置写入任意数据的机会称为“Arbitrary Dword Reset”（又称Dword
+Shoot）。具体如下图所示。
+基于Dword Shoot攻击，攻击
+者甚至可以劫持进程，运行
+植入的恶意代码。比如，当
+构造的地址为重要函数调用
+地址、栈帧中函数返回地
+址、栈帧中SEH的句柄等时，
+写入的任意数据可能就是恶
+意代码的入口地址。
+34
+
+### 表格 1
+
+|  |
+|---|
+| 攻击
+Dword Shoot
+如果我们通过堆溢出覆写了一个空闲堆块的块首的前向指针flink和后向指针blink，我们可以精心构造一个
+地址和一个数据，当这个空闲堆块从链表里卸下的时候，就获得一次向内存构造的任意地址写入一个任意数
+据的机会。这种能够向内存任意位置写入任意数据的机会称为“Arbitrary Dword Reset”（又称Dword
+Shoot）。具体如下图所示。
+基于Dword Shoot攻击，攻击
+者甚至可以劫持进程，运行
+植入的恶意代码。比如，当
+构造的地址为重要函数调用
+地址、栈帧中函数返回地
+址、栈帧中SEH的句柄等时，
+写入的任意数据可能就是恶
+意代码的入口地址。
+34 |
+
+## 第 35 页
+（ ）堆溢出漏洞示例
+3
+以下列程序为例，演示堆块分配过程中潜在的Dword Shoot攻击。
+实验环境：VC6.0、Windows XP SP3、Debug模式。
+在讲这个实验之前，先介绍一下Windows的堆使用。
+在Windows里，可以使用Windows缺省堆，也可以用户自己创建新堆：
+• 获取缺省堆可以通过GetProcessHeap函数（无参数）得到句柄；
+• 创建新堆可以用HeapCreat函数。
+• 除了malloc、new等函数外，C/C++也提供了HeapAlloc、HeapFree等函
+数用于堆的分配和释放。
+35
+
+### 表格 1
+
+|  |
+|---|
+| （ ）堆溢出漏洞示例
+3
+以下列程序为例，演示堆块分配过程中潜在的Dword Shoot攻击。
+实验环境：VC6.0、Windows XP SP3、Debug模式。
+在讲这个实验之前，先介绍一下Windows的堆使用。
+在Windows里，可以使用Windows缺省堆，也可以用户自己创建新堆：
+• 获取缺省堆可以通过GetProcessHeap函数（无参数）得到句柄；
+• 创建新堆可以用HeapCreat函数。
+• 除了malloc、new等函数外，C/C++也提供了HeapAlloc、HeapFree等函
+数用于堆的分配和释放。
+35 |
+
+## 第 36 页
+#include <windows.h>
+整个流程解析：
+main() {
+• 程序首先创建了一个大小为0x1000的堆
+HLOCAL h1, h2,h3,h4,h5,h6;
+HANDLE hp;
+区，并从其中连续申请了6个块身大小为 8
+hp = HeapCreate(0,0x1000,0x10000); //创建自主管理的堆
+字节的堆块，加上块首实际上是6个16字节
+h1 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);//从堆里申请空间
+h2 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8); 的堆块。
+h3 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+• 释放奇数次申请的堆块是为了防止堆块合并
+h4 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+的发生。
+h5 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+h6 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+• 三次释放结束后，会形成三个16个字节的空
+闲堆块放入空表。因为是16个字节，所以会
+_asm int 3 //手动增加int3中断指令，会让调试器在此处中断
+//依次释放奇数堆块，避免堆块合并 被依次放入freelist[2]所标识的空表，它
+HeapFree(hp,0,h1); //释放堆块
+们依次是h1、h3、h5。
+HeapFree(hp,0,h3);
+HeapFree(hp,0,h5); //现在freelist[2]有3个元素 • 再次申请8字节的堆区内存，加上块首是16
+个字节，因此会从freelist[2]所标识的空
+h1 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+表中摘取第一个空闲堆块出来，即h1。
+return 0; • 如果我们手动修改h1块首中的前后向指针，
+}
+能够观察到DWORD SHOOT的发生。
+36
+
+### 表格 1
+
+|  |
+|---|
+| #include <windows.h>
+整个
+main() {
+• 程
+HLOCAL h1, h2,h3,h4,h5,h6;
+HANDLE hp;
+区
+hp = HeapCreate(0,0x1000,0x10000); //创建自主管理的堆
+字
+h1 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);//从堆里申请空间
+h2 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8); 的
+h3 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+• 释
+h4 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+的
+h5 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+h6 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+• 三
+闲
+_asm int 3 //手动增加int3中断指令，会让调试器在此处中断
+//依次释放奇数堆块，避免堆块合并 被
+HeapFree(hp,0,h1); //释放堆块
+们
+HeapFree(hp,0,h3);
+HeapFree(hp,0,h5); //现在freelist[2]有3个元素 • 再
+个
+h1 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+表
+return 0; • 如
+}
+能 |
+
+## 第 37 页
+#include <windows.h>
+hp为0x003a0000, h1为0x003a0688（+8B 指向数据）
+main() {
+HLOCAL h1, h2,h3,h4,h5,h6;
+HANDLE hp;
+hp = HeapCreate(0,0x1000,0x10000); //创建自主管理的堆
+h1将被链入到freelist[2]空表中，而此时
+h1 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);//从堆里申请空间
+Flink和Blink的值都是0x003a0198，也是
+h2 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+freelist[2]的地址。
+h3 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+转到0x003a0198处，观察内存为：
+h4 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+h5 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+h6 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+_asm int 3 //手动增加int3中断指令，会让调试器在此处中断
+//依次释放奇数堆块，避免堆块合并
+freelist[2]链表状态为：freelist[2]<=>h1<=>h3<=>h5
+HeapFree(hp,0,h1); //释放堆块
+HeapFree(hp,0,h3);
+摘走h1之后，内存变为：
+HeapFree(hp,0,h5); //现在freelist[2]有3个元素
+• freelist[2]（地址为0x003a0198）的前4个字节变为0x003a06c8
+• h3（地址为0x003a06c8）的Blink变为h1->Blink，即0x003a0198
+h1 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+假设在执行该语句之前，h1的Flink和Blink被改写为特定
+return 0;
+地址和特定数值，那么就完成一次Dword Shoot攻击
+}
+37
+
+### 表格 1
+
+|  |  |  |  |
+|---|---|---|---|
+| #include <windows.h>
+hp为0x
+main() {
+HLOCAL h1, h2,h3,h4,h5,h6;
+HANDLE hp;
+hp = HeapCreate(0,0x1000,0x10000); //创建自主管理的堆
+h1 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);//从堆里申请空间
+h2 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+h3 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+h4 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+h5 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+h6 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+_asm int 3 //手动增加int3中断指令，会让调试器在此处中断
+//依次释放奇数堆块，避免堆块合并
+freeli
+HeapFree(hp,0,h1); //释放堆块
+HeapFree(hp,0,h3);
+摘走h1之后，内
+HeapFree(hp,0,h5); //现在freelist[2]有3个元素
+• freelist[2]（
+• h3（地址为0x
+h1 = HeapAlloc(hp,HEAP_ZERO_MEMORY,8);
+假设在
+return 0;
+地址和
+} |  |  | 003a0000, h1为0x003a0688（+8B 指向数据）
+h1将被链入到freelist[2]空表中，而此时
+Flink和Blink的值都是0x003a0198，也是
+freelist[2]的地址。
+转到0x003a0198处，观察内存为： |
+|  |  | freeli | st[2]链表状态为：freelist[2]<=>h1<=>h3<=>h5 |
+|  |  |  |  |
+|  | 摘走h1之后，内
+• freelist[2]（
+• h3（地址为0x |  | 存变为：
+地址为0x003a0198）的前4个字节变为0x003a06c8
+003a06c8）的Blink变为h1->Blink，即0x003a0198 |
+
+## 第 38 页
+课堂练习 （单选题 分）
+4 - 1
+Ø DWORD SHOOT攻击是指？
+能够读取任意位置内存数据的攻击
+A
+能够向任意位置内存写入任意数据的攻击
+B
+能够向任意位置内存写入任意数据、并能读取任意位置内存数据的攻击
+C
+以上都不对
+D
+38
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+4 - 1
+Ø DWORD SHOOT攻击是指？
+能够读取任意位置内存数据的攻击
+A
+能够向任意位置内存写入任意数据的攻击
+B
+能够向任意位置内存写入任意数据、并能读取任意位置内存数据的攻击
+C
+以上都不对
+D
+38 |
+
+## 第 39 页
+知识点四
+其它溢出漏洞
+
+### 表格 1
+
+|  |
+|---|
+| 知识点四
+其它溢出漏洞 |
+
+## 第 40 页
+（ ） 结构溢出
+1 SEH
+为了保证系统在遇到错误时不至于崩溃，仍
+能够健壮稳定地继续运行下去，Windows会对
+运行在其中的程序提供一次补救的机会来处
+理错误，这种机制就是异常处理机制。
+异常处理结构体SEH是Windows异常处理机制
+所采用的重要数据结构:
+• SEH结构体存放在栈中，栈中的多个SEH通
+过链表指针在栈内由栈顶向栈底串成单向
+链表;
+• 位于链表最顶端的SEH通过线程环境块
+（TEB，Thread Environment Block）0字
+节偏移处的指针标识;
+• 每个SEH包含两个DWORD指针：SEH链表指针
+和异常处理函数句柄，共8个字节。
+40
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 结构溢出
+1 SEH
+为了保证系统在遇到错误时不至于崩溃，仍
+能够健壮稳定地继续运行下去，Windows会对
+运行在其中的程序提供一次补救的机会来处
+理错误，这种机制就是异常处理机制。
+异常处理结构体SEH是Windows异常处理机制
+所采用的重要数据结构:
+• SEH结构体存放在栈中，栈中的多个SEH通
+过链表指针在栈内由栈顶向栈底串成单向
+链表;
+• 位于链表最顶端的SEH通过线程环境块
+（TEB，Thread Environment Block）0字
+节偏移处的指针标识;
+• 每个SEH包含两个DWORD指针：SEH链表指针
+和异常处理函数句柄，共8个字节。
+40 |
+
+## 第 41 页
+（ ） 结构溢出
+1 SEH
+SEH结构用作异常处理，主要包括如下三个方面：
+1. 当线程初始化时，会自动向栈中安装一个SEH，作为线程默
+认的异常处理。如果程序源代码中使用了_try{}_except{}
+或者Assert宏等异常处理机制，编译器将最终通过向当前函
+数栈帧中安装一个SEH来实现异常处理。
+2. 当异常发生时，操作系统会中断程序，并首先从TEB的0字节
+偏移处取出距离栈顶最近的SEH，使用异常处理函数句柄所
+指向的代码来处理异常。当最近的异常处理函数运行失败
+时，将顺着SEH链表依次尝试其他的异常处理函数。
+3. 如果程序安装的所有异常处理函数都不能处理这个异常，系
+统会调用默认的系统处理程序，通常显示一个对话框，你可
+以选择关闭或者最后将其附加到调试器上的调试按钮。如果
+没有调试器能被附加于其上或者调试器也处理不了，系统就
+调用ExitProcess终结程序。
+41
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 结构溢出
+1 SEH
+SEH结构用作异常处理，主要包括如下三个方面：
+1. 当线程初始化时，会自动向栈中安装一个SEH，作为线程默
+认的异常处理。如果程序源代码中使用了_try{}_except{}
+或者Assert宏等异常处理机制，编译器将最终通过向当前函
+数栈帧中安装一个SEH来实现异常处理。
+2. 当异常发生时，操作系统会中断程序，并首先从TEB的0字节
+偏移处取出距离栈顶最近的SEH，使用异常处理函数句柄所
+指向的代码来处理异常。当最近的异常处理函数运行失败
+时，将顺着SEH链表依次尝试其他的异常处理函数。
+3. 如果程序安装的所有异常处理函数都不能处理这个异常，系
+统会调用默认的系统处理程序，通常显示一个对话框，你可
+以选择关闭或者最后将其附加到调试器上的调试按钮。如果
+没有调试器能被附加于其上或者调试器也处理不了，系统就
+调用ExitProcess终结程序。
+41 |
+
+## 第 42 页
+攻击
+SHE
+SEH攻击是指通过栈溢出或者其他漏洞，使用精心构造的数据覆盖SEH链表的入口地址、异常处理函数句柄或
+链表指针等，实现程序执行流程的控制。
+因为发生异常的时候，程序会基于SEH链表转去执行一个预先设定的回调函数，攻击者可以利用这个结构进
+行漏洞利用攻击。
+• 由于SEH存放在栈中，利用缓冲
+区溢出可以覆盖SEH。
+• 如果精心设计溢出数据，则有可
+能把SEH中异常处理函数的入口
+地址更改为恶意程序的入口地
+址，实现进程的控制。
+42
+
+### 表格 1
+
+|  |
+|---|
+| 攻击
+SHE
+SEH攻击是指通过栈溢出或者其他漏洞，使用精心构造的数据覆盖SEH链表的入口地址、异常处理函数句柄或
+链表指针等，实现程序执行流程的控制。
+因为发生异常的时候，程序会基于SEH链表转去执行一个预先设定的回调函数，攻击者可以利用这个结构进
+行漏洞利用攻击。
+• 由于SEH存放在栈中，利用缓冲
+区溢出可以覆盖SEH。
+• 如果精心设计溢出数据，则有可
+能把SEH中异常处理函数的入口
+地址更改为恶意程序的入口地
+址，实现进程的控制。
+42 |
+
+## 第 43 页
+链表在栈区的实际分布
+SEH
+char shellcode[] = "";
+拖入OllyDBG动态调试，选择View下的SEH chain选
+void HackExceptionHandler() {
+printf("got an exception, press Enter to kill proce 项，就能看到当前栈中的SEH表的情况
+ssn");
+getchar();
+ExitProcess(1);
+}
+void test(char* input){
+char buf[200];
+int zero = 0;
+__try {
+从图中能看出，
+strcpy(buf, input);
+zero = 4 / zero; 0012FF18是离栈顶最
+}__except(HackExceptionHandler())
+近的SEH（此时栈顶为
+{ }
+0x0012FFC4）。接着
+}
+我们在调试的栈窗口
+int main() {
+去验证存在的SEH链，
+test(shellcode);
+return 0; 如下图：
+} 43
+
+### 表格 1
+
+|  |
+|---|
+| 链表在栈区的实际分布
+SEH
+char shellcode[] = "";
+拖入OllyDBG动态调试，选择View下的SEH chain选
+void HackExceptionHandler() {
+printf("got an exception, press Enter to kill proce 项，就能看到当前栈中的SEH表的情况
+ssn");
+getchar();
+ExitProcess(1);
+}
+void test(char* input){
+char buf[200];
+int zero = 0;
+__try {
+从图中能看出，
+strcpy(buf, input);
+zero = 4 / zero; 0012FF18是离栈顶最
+}__except(HackExceptionHandler())
+近的SEH（此时栈顶为
+{ }
+0x0012FFC4）。接着
+}
+我们在调试的栈窗口
+int main() {
+去验证存在的SEH链，
+test(shellcode);
+return 0; 如下图：
+} 43 |
+
+## 第 44 页
+（ ）单字节溢出
+2
+单字节溢出是指程序中的缓冲区仅能溢出一个字节。
+void single_func(char *src){
+char buf[256];
+int i;
+for(i = 0;i <= 256;i++)
+buf[i] = src[i];
+}
+缓冲区溢出一般是通过覆盖堆栈中的返回地址，使程序跳转到shellcode或指定程序
+处执行。然而在一定条件下，单字节溢出也是可以利用的，它溢出的一个字节必须
+与栈帧指针紧挨，就是要求必须是函数中首个变量，一般这种情况很难出现。
+44
+https://blog.csdn.net/qq_36779888/article/details/89683171
+
+### 表格 1
+
+|  |
+|---|
+| （ ）单字节溢出
+2
+单字节溢出是指程序中的缓冲区仅能溢出一个字节。
+void single_func(char *src){
+char buf[256];
+int i;
+for(i = 0;i <= 256;i++)
+buf[i] = src[i];
+}
+缓冲区溢出一般是通过覆盖堆栈中的返回地址，使程序跳转到shellcode或指定程序
+处执行。然而在一定条件下，单字节溢出也是可以利用的，它溢出的一个字节必须
+与栈帧指针紧挨，就是要求必须是函数中首个变量，一般这种情况很难出现。
+44
+https://blog.csdn.net/qq_36779888/article/details/89683171 |
+
+## 第 45 页
+课堂练习 （单选题 分）
+5 - 1
+Ø SEH结构存在于？
+堆区
+A
+栈区
+B
+寄存器
+C
+代码区
+D
+45
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+5 - 1
+Ø SEH结构存在于？
+堆区
+A
+栈区
+B
+寄存器
+C
+代码区
+D
+45 |
+
+## 第 46 页
+作业三：堆溢出 模拟实验（附件题 分）
+Dword Shoot - 100
+Ø 题目：以第四章示例4-4代码为准，在VC IDE中进行调试，观察堆管理结构，
+记录Unlink节点时的双向空闲链表的状态变化，了解堆溢出漏洞下的Dword
+Shoot攻击。
+Ø 提示：请使用“实验报告模板.docx”。
+Ø DDL：一周（下周二中午12:00:00）
+Ø 津南实验楼A区204
+46
+
+### 表格 1
+
+|  |
+|---|
+| 作业三：堆溢出 模拟实验（附件题 分）
+Dword Shoot - 100
+Ø 题目：以第四章示例4-4代码为准，在VC IDE中进行调试，观察堆管理结构，
+记录Unlink节点时的双向空闲链表的状态变化，了解堆溢出漏洞下的Dword
+Shoot攻击。
+Ø 提示：请使用“实验报告模板.docx”。
+Ø DDL：一周（下周二中午12:00:00）
+Ø 津南实验楼A区204
+46 |
+
+## 第 47 页
+软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2025学年第二学期
+
+### 表格 1
+
+|  |
+|---|
+| 软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2025学年第二学期 |

@@ -1,0 +1,25 @@
+# 原始：
+set_property PACKAGE_PIN H7 [get_ports led_wen]
+set_property PACKAGE_PIN D5 [get_ports led_waddr]
+set_property PACKAGE_PIN A3 [get_ports led_wdata]
+set_property PACKAGE_PIN A5 [get_ports led_raddr1]
+set_property PACKAGE_PIN A4 [get_ports led_raddr2]
+... 其他引脚绑定 ...
+
+set_property PACKAGE_PIN AC21 [get_ports wen]
+set_property PACKAGE_PIN AD24 [get_ports input_sel[1]]
+set_property PACKAGE_PIN AC22 [get_ports input_sel[0]]
+
+# 改进后（两个拨码开关独立控制高/低写使能）：
+set_property PACKAGE_PIN H7 [get_ports {led_wen[0]}]
+set_property PACKAGE_PIN D5 [get_ports {led_wen[1]}]
+set_property PACKAGE_PIN A3 [get_ports led_waddr]
+set_property PACKAGE_PIN A5 [get_ports led_wdata]
+set_property PACKAGE_PIN A4 [get_ports led_raddr1]
+set_property PACKAGE_PIN F7 [get_ports led_raddr2]
+
+set_property PACKAGE_PIN AC21 [get_ports {wen[0]}]
+set_property PACKAGE_PIN AD24 [get_ports {wen[1]}]
+set_property PACKAGE_PIN AC22 [get_ports input_sel[1]]
+set_property PACKAGE_PIN AC23 [get_ports input_sel[0]]
+...其他...

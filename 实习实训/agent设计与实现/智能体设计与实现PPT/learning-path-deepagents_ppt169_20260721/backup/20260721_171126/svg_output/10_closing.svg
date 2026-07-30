@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="ending" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F7FB"/>
+
+  <g id="closing-field" data-pptx-role="decoration" data-pptx-bounds="760 0 520 430">
+    <circle cx="1128" cy="50" r="290" fill="#E7F0FF"/>
+    <circle cx="1230" cy="356" r="180" fill="#E4F7F5"/>
+  </g>
+
+  <g id="header" data-pptx-bounds="60 52 1160 46">
+    <text x="60" y="84" font-size="15" font-weight="700" fill="#176BFF">FINAL TAKEAWAY</text>
+  </g>
+
+  <g id="closing-statement" data-pptx-bounds="60 130 1090 190">
+    <text x="60" y="184" font-size="42" font-weight="700" fill="#132238">手册要求已经落到</text>
+    <text x="60" y="244" font-size="58" font-weight="700" fill="#176BFF">可运行、可追踪、可续接</text>
+    <text x="60" y="292" font-size="26" font-weight="700" fill="#31435A">的 DeepAgents 学习路径系统里</text>
+  </g>
+
+  <g id="closing-principle" data-pptx-bounds="60 334 1160 82">
+    <line x1="60" y1="344" x2="1220" y2="344" stroke="#B8C9DD" stroke-width="2"/>
+    <text x="60" y="388" font-size="24" font-weight="700" fill="#132238">多智能体不是多几个类，</text>
+    <text x="344" y="388" font-size="24" font-weight="700" fill="#00A9A5">而是可验证的职责、工具和状态边界。</text>
+  </g>
+
+  <g id="three-pillars" data-pptx-bounds="60 438 1160 118">
+    <line x1="404" y1="448" x2="404" y2="546" stroke="#D8E2EE" stroke-width="1"/>
+    <line x1="816" y1="448" x2="816" y2="546" stroke="#D8E2EE" stroke-width="1"/>
+
+    <circle cx="82" cy="472" r="10" fill="#176BFF"/>
+    <text x="106" y="480" font-size="22" font-weight="700" fill="#132238">工具链</text>
+    <text x="106" y="518" font-size="17" fill="#6D7F95">确定性计算与校验</text>
+
+    <circle cx="438" cy="472" r="10" fill="#6C4CF1"/>
+    <text x="462" y="480" font-size="22" font-weight="700" fill="#132238">子智能体</text>
+    <text x="462" y="518" font-size="17" fill="#6D7F95">独立上下文与受限工具</text>
+
+    <circle cx="850" cy="472" r="10" fill="#00A9A5"/>
+    <text x="874" y="480" font-size="22" font-weight="700" fill="#132238">跨会话记忆</text>
+    <text x="874" y="518" font-size="17" fill="#6D7F95">面向学习者的连续服务</text>
+  </g>
+
+  <g id="next-step" data-pptx-bounds="60 584 1160 64">
+    <text x="60" y="608" font-size="14" font-weight="700" fill="#6D7F95">NEXT</text>
+    <text x="60" y="638" font-size="17" fill="#31435A">课程资料检索 · 学习打卡 · 记忆压缩 · 异步子智能体 · LangSmith 评估数据集</text>
+  </g>
+
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="60 684 1160 18">
+    <text x="60" y="698" font-size="14" fill="#6D7F95">Learning Path DeepAgents · 课程答辩</text>
+    <text x="1220" y="698" text-anchor="end" font-size="14" fill="#6D7F95">10</text>
+  </g>
+</svg>

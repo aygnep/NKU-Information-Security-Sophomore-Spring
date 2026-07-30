@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}存储过程更新 - Clash Royale 卡牌管理系统{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>存储过程控制下的更新</h2>
+    <p>调用 <code>sp_upgrade_card(player_id, card_id)</code>，完成卡牌升级、扣除金币和扣除卡牌数量。</p>
+    <form method="post" class="form-grid">
+        <label for="player_id">玩家</label>
+        <select id="player_id" name="player_id" required>
+            {% for player in players %}
+                <option value="{{ player.player_id }}">{{ player.player_id }} - {{ player.nickname }}（金币 {{ player.gold }}）</option>
+            {% endfor %}
+        </select>
+
+        <label for="card_id">卡牌</label>
+        <select id="card_id" name="card_id" required>
+            {% for card in cards %}
+                <option value="{{ card.card_id }}">{{ card.card_id }} - {{ card.card_name }}</option>
+            {% endfor %}
+        </select>
+
+        <div></div>
+        <button type="submit">执行升级</button>
+    </form>
+    <p class="hint">成功后可到“视图查询”页面查看等级、数量变化。</p>
+</section>
+{% endblock %}

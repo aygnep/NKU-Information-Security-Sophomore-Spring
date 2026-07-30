@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第五章_漏洞利用基础_基础卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第五章_漏洞利用基础_基础卷</h1>
+</header>
+<h1 id="第五章-漏洞利用基础---基础卷">第五章 漏洞利用基础 - 基础卷</h1>
+<h2 id="一选择题每题2分共20分">一、选择题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>漏洞利用的目的是（ ） A. 发现漏洞 B. 利用漏洞实现攻击 C. 修复漏洞
+D. 报告漏洞</p></li>
+<li><p>Shellcode是（ ） A. 一段恶意代码 B. 一个漏洞 C. 一个程序 D.
+一个工具</p></li>
+<li><p>NOP Sled的作用是（ ） A. 提高攻击成功率 B. 增加代码长度 C.
+填充内存 D. 以上都是</p></li>
+<li><p>以下哪个是常见的漏洞利用技术？（ ） A. 栈溢出利用 B. 堆溢出利用
+C. 格式化字符串利用 D. 以上都是</p></li>
+<li><p>漏洞利用的基本步骤是（ ） A. 发现漏洞-编写利用代码-执行攻击 B.
+编写代码-测试-部署 C. 分析漏洞-修复漏洞-报告漏洞 D. 以上都不是</p></li>
+<li><p>Shellcode的特点是（ ） A. 体积小 B. 功能强大 C. 可移植性好 D.
+A和B</p></li>
+<li><p>以下哪个是Shellcode的常见功能？（ ） A. 获取Shell B. 添加用户 C.
+下载文件 D. 以上都是</p></li>
+<li><p>漏洞利用的难点是（ ） A. 发现漏洞 B. 编写利用代码 C. 绕过防护 D.
+以上都是</p></li>
+<li><p>以下哪个是漏洞利用的防护技术？（ ） A. DEP B. ASLR C. Stack
+Canary D. 以上都是</p></li>
+<li><p>漏洞利用的合法性是（ ） A. 总是合法的 B. 总是非法的 C.
+取决于使用目的 D. 以上都不是</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>Shellcode是一种恶意软件。（ ）</p></li>
+<li><p>NOP Sled可以提高漏洞利用的成功率。（ ）</p></li>
+<li><p>漏洞利用只能用于攻击，不能用于安全测试。（ ）</p></li>
+<li><p>Shellcode必须是位置无关代码。（ ）</p></li>
+<li><p>漏洞利用可以绕过所有安全防护。（ ）</p></li>
+<li><p>Shellcode需要避免使用空字节。（ ）</p></li>
+<li><p>漏洞利用的编写需要深入了解目标系统。（ ）</p></li>
+<li><p>Shellcode可以使用高级语言编写。（ ）</p></li>
+<li><p>漏洞利用的测试应该在隔离环境中进行。（ ）</p></li>
+<li><p>漏洞利用的代码应该公开分享。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请解释什么是Shellcode，并说明其特点和编写要求。</p></li>
+<li><p>请说明NOP Sled的作用和工作原理。</p></li>
+<li><p>请简述漏洞利用的基本步骤。</p></li>
+</ol>
+<h2 id="四实践题每题15分共30分">四、实践题（每题15分，共30分）</h2>
+<ol type="1">
+<li><p>请描述如何编写一个简单的Shellcode。</p></li>
+<li><p>请说明如何测试一个漏洞利用代码。</p></li>
+</ol>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>B 2. A 3. A 4. D 5. A 6. D 7. D 8. D 9. D 10. C</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>× 2. √ 3. × 4. √ 5. × 6. √ 7. √ 8. × 9. √ 10. ×</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>Shellcode</strong>：
+<ul>
+<li><strong>定义</strong>：一段用于利用漏洞执行的机器代码</li>
+<li><strong>特点</strong>：
+<ul>
+<li>位置无关代码（PIC）</li>
+<li>不包含空字节</li>
+<li>体积小，功能明确</li>
+</ul></li>
+<li><strong>编写要求</strong>：
+<ul>
+<li>使用汇编语言编写</li>
+<li>避免使用绝对地址</li>
+<li>编码以绕过检测</li>
+</ul></li>
+</ul></li>
+<li><strong>NOP Sled</strong>：
+<ul>
+<li><strong>作用</strong>：提高漏洞利用的成功率</li>
+<li><strong>工作原理</strong>：
+<ul>
+<li>由大量NOP指令组成</li>
+<li>覆盖较大的内存区域</li>
+<li>只要跳转到NOP Sled中的任意位置，最终都会执行Shellcode</li>
+</ul></li>
+</ul></li>
+<li><strong>漏洞利用步骤</strong>：
+<ul>
+<li><strong>步骤1</strong>：分析漏洞，确定利用方式</li>
+<li><strong>步骤2</strong>：编写Shellcode</li>
+<li><strong>步骤3</strong>：构造利用载荷</li>
+<li><strong>步骤4</strong>：测试利用代码</li>
+<li><strong>步骤5</strong>：执行攻击</li>
+</ul></li>
+</ol>
+<h3 id="四实践题">四、实践题</h3>
+<ol type="1">
+<li><strong>Shellcode编写</strong>：
+<ul>
+<li>编写汇编代码实现所需功能</li>
+<li>编译并提取机器码</li>
+<li>检查并移除空字节</li>
+<li>测试Shellcode功能</li>
+</ul></li>
+<li><strong>漏洞利用测试</strong>：
+<ul>
+<li>在隔离环境中测试</li>
+<li>使用调试器跟踪执行</li>
+<li>验证Shellcode是否正确执行</li>
+<li>检查是否绕过安全防护</li>
+</ul></li>
+</ol>
+</body>
+</html>

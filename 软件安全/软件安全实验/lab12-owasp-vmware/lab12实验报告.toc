@@ -1,0 +1,23 @@
+\contentsline {section}{\numberline {1}实验要求}{2}{section.1}%
+\contentsline {section}{\numberline {2}实验过程}{2}{section.2}%
+\contentsline {subsection}{\numberline {2.1}实验目标与环境配置}{2}{subsection.2.1}%
+\contentsline {subsubsection}{\numberline {2.1.1}部署 OWASP BWA / DVWA 环境}{2}{subsubsection.2.1.1}%
+\contentsline {subsubsection}{\numberline {2.1.2}进入 DVWA 并设置安全级别}{3}{subsubsection.2.1.2}%
+\contentsline {subsection}{\numberline {2.2}实验中用到的常见 SQL 函数}{4}{subsection.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.1}\texttt {substr()}}{4}{subsubsection.2.2.1}%
+\contentsline {subsubsection}{\numberline {2.2.2}\texttt {length()}}{4}{subsubsection.2.2.2}%
+\contentsline {subsubsection}{\numberline {2.2.3}\texttt {ascii()}}{5}{subsubsection.2.2.3}%
+\contentsline {subsubsection}{\numberline {2.2.4}\texttt {if()}}{5}{subsubsection.2.2.4}%
+\contentsline {subsubsection}{\numberline {2.2.5}\texttt {sleep()}}{5}{subsubsection.2.2.5}%
+\contentsline {subsection}{\numberline {2.3}基于布尔的 SQL 盲注}{5}{subsection.2.3}%
+\contentsline {subsubsection}{\numberline {2.3.1}判断是否存在注入点}{5}{subsubsection.2.3.1}%
+\contentsline {subsubsection}{\numberline {2.3.2}猜解数据库名长度}{6}{subsubsection.2.3.2}%
+\contentsline {subsubsection}{\numberline {2.3.3}猜解数据库名具体字符}{7}{subsubsection.2.3.3}%
+\contentsline {subsection}{\numberline {2.4}猜解数据库中的表名}{8}{subsection.2.4}%
+\contentsline {subsubsection}{\numberline {2.4.1}猜解表数量}{8}{subsubsection.2.4.1}%
+\contentsline {subsubsection}{\numberline {2.4.2}猜解表名}{8}{subsubsection.2.4.2}%
+\contentsline {subsection}{\numberline {2.5}猜解字段名与更多信息}{9}{subsection.2.5}%
+\contentsline {subsection}{\numberline {2.6}基于时间的 SQL 盲注}{10}{subsection.2.6}%
+\contentsline {subsection}{\numberline {2.7}基于报错的注入尝试}{11}{subsection.2.7}%
+\contentsline {section}{\numberline {3}实验总结}{12}{section.3}%
+\contentsline {section}{\numberline {4}心得体会}{12}{section.4}%

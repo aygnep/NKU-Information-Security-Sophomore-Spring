@@ -1,0 +1,245 @@
+\documentclass[10pt,a4paper,fontset=none]{ctexart}
+\usepackage[margin=1.55cm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{fancyhdr}
+
+\setCJKmainfont{Songti SC}
+\setCJKsansfont{PingFang SC}
+\setCJKmonofont{Heiti SC}
+\setlength{\parindent}{2em}
+\setlength{\parskip}{0.15em}
+\linespread{1.04}
+\setlist[enumerate]{leftmargin=2.2em,itemsep=0.15em,topsep=0.15em}
+\setlist[itemize]{leftmargin=2em,itemsep=0.1em,topsep=0.1em}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{0.55em}{0.3em}{\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{0.45em}{0.15em}{\normalsize\bfseries}}
+\makeatother
+
+\pagestyle{fancy}
+\fancyhf{}
+\lhead{计算机组成原理第 6 章作业}
+\rhead{彭亚滨\quad 2413460}
+\cfoot{\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+
+\lstdefinestyle{mips}{
+  basicstyle=\ttfamily\footnotesize,
+  columns=fullflexible,
+  keepspaces=true,
+  frame=single,
+  framerule=0.25pt,
+  rulecolor=\color{black!35},
+  xleftmargin=1em,
+  xrightmargin=1em,
+  aboveskip=0.35em,
+  belowskip=0.35em,
+  showstringspaces=false
+}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries 第 6 章习题 6.4、6.6}\\[-1mm]
+  \vspace{0.25em}
+  姓名：彭亚滨\quad 学号：2413460\quad 学院：密码与网络空间安全学院
+\end{center}
+
+\section*{6.4}
+
+题中循环为
+\[
+  D[j]=D[j-1]+D[j-2],
+\]
+对应的 MIPS 程序每轮读两个相邻的双精度数，做一次浮点加法，再把结果写回当前数组元素。题目给出的延迟为：\texttt{add.d} 为 4 周期，\texttt{l.d} 为 6 周期，\texttt{s.d} 为 1 周期，\texttt{addiu/addi} 为 2 周期。
+
+\subsection*{6.4.1}
+
+不改变指令顺序时，关键停顿在两处：两条 \texttt{l.d} 后要等到操作数可用于 \texttt{add.d}，\texttt{add.d} 后又要等到结果可用于 \texttt{s.d}。按题中延迟插入停顿，可写成：
+
+\begin{lstlisting}[style=mips]
+        li     $s0, 8000
+        add    $s1, $a0, $s0
+        addi   $s2, $a0, 16
+loop:   l.d    $f0, -16($s2)
+        l.d    $f2,  -8($s2)
+        stall
+        stall
+        stall
+        stall
+        stall
+        stall
+        add.d  $f4, $f0, $f2
+        stall
+        stall
+        stall
+        stall
+        s.d    $f4, 0($s2)
+        addi   $s2, $s2, 8
+        bne    $s2, $s1, loop
+\end{lstlisting}
+
+因此循环体每轮为 16 个周期。循环体执行 999 次时，循环部分为
+\[
+  16\times 999=15984.
+\]
+若把循环前 3 条初始化指令也算入，则为 \(15984+3=15987\) 个周期。下面比较优化效果时主要看循环部分。
+
+\subsection*{6.4.2}
+
+可以把地址更新指令提前到 \texttt{add.d} 和 \texttt{s.d} 之间，用这条整数指令填掉一个停顿。因为 \texttt{\$s2} 已经提前加了 8，所以存储偏移也随之改成 \texttt{-8(\$s2)}，这样仍写回原来的 \(D[j]\)。
+
+\begin{lstlisting}[style=mips]
+        li     $s0, 8000
+        add    $s1, $a0, $s0
+        addi   $s2, $a0, 16
+loop:   l.d    $f0, -16($s2)
+        l.d    $f2,  -8($s2)
+        stall
+        stall
+        stall
+        stall
+        stall
+        stall
+        add.d  $f4, $f0, $f2
+        addi   $s2, $s2, 8
+        stall
+        stall
+        stall
+        s.d    $f4, -8($s2)
+        bne    $s2, $s1, loop
+\end{lstlisting}
+
+重排后每轮为 15 个周期，循环部分总周期数为
+\[
+  15\times 999=14985.
+\]
+若把前面的初始化也计入，则为 14988 个周期。
+
+\subsection*{6.4.3}
+
+该循环存在循环相关性。第 \(j\) 次迭代要使用 \(D[j-1]\) 和 \(D[j-2]\)，而 \(D[j-1]\) 是上一轮迭代刚写出的结果，\(D[j-2]\) 也来自更早的一轮。因此相关的程序变量是数组 \(D\)，具体是相邻元素之间的递推关系。
+
+从寄存器看，每轮中的 \texttt{\$f0}、\texttt{\$f2} 分别装入 \(D[j-2]\)、\(D[j-1]\)，\texttt{\$f4} 生成 \(D[j]\)。下一轮的 \texttt{\$f2} 会需要上一轮写回的 \(D[j]\)，所以这是典型的 loop-carried dependence，而不是简单地多开几个处理器就能消掉的相关。
+
+\subsection*{6.4.4}
+
+把迭代之间要用的数据保存在浮点寄存器中，可以避免每轮都从内存重新取 \(D[j-2]\) 和 \(D[j-1]\)。先装入初值，然后每轮用寄存器滚动保存最近两个结果。
+
+\begin{lstlisting}[style=mips]
+        li     $s0, 8000
+        add    $s1, $a0, $s0
+        addi   $s2, $a0, 16
+        l.d    $f0, -16($s2)      # D[0]
+        l.d    $f2,  -8($s2)      # D[1]
+        stall
+        stall
+        stall
+        stall
+        stall
+loop:   add.d  $f4, $f0, $f2      # f4 = D[j]
+        addi   $s2, $s2, 8
+        mov.d  $f0, $f2           # old D[j-1] becomes D[j-2]
+        mov.d  $f2, $f4           # new D[j] becomes D[j-1]
+        stall
+        s.d    $f2, -8($s2)
+        bne    $s2, $s1, loop
+\end{lstlisting}
+
+这里 \texttt{mov.d} 均按 1 周期处理。循环体每轮 7 个周期，循环前共有 10 个周期左右的初始化和装载开销，所以总周期为
+\[
+  7\times 999+10=7003.
+\]
+阻塞主要仍在 \texttt{add.d} 的结果传给后续 \texttt{s.d} 和下一轮加法的地方。
+
+\subsection*{6.4.5}
+
+将循环展开 3 次后，一轮展开循环计算连续的三个新元素。由于递推式本身是串行相关的，三个 \texttt{add.d} 之间不能任意交换，但可以把存储、地址更新等指令插入到等待间隙中。
+
+\begin{lstlisting}[style=mips]
+        add    $s2, $a0, $zero
+        l.d    $f0, 0($s2)
+        l.d    $f2, 8($s2)
+        li     $s0, 8000
+        add    $s1, $a0, $s0
+        addi   $s2, $s2, 16
+        stall
+        stall
+        stall
+loop:   add.d  $f4, $f0, $f2      # next value
+        stall
+        stall
+        stall
+        stall
+        add.d  $f0, $f4, $f2      # second value
+        s.d    $f4, 0($s2)
+        stall
+        stall
+        stall
+        add.d  $f2, $f4, $f0      # third value
+        s.d    $f0, 8($s2)
+        addi   $s2, $s2, 24
+        stall
+        stall
+        s.d    $f2, -8($s2)
+        bne    $s2, $s1, loop
+\end{lstlisting}
+
+展开后一轮处理 3 个原循环迭代，展开循环体约 17 个周期；若总迭代数按 999 计，则展开循环执行 333 轮。加上循环前约 10 个周期：
+\[
+  17\times 333+10=5671.
+\]
+比 6.4.4 进一步减少了分支和部分循环控制开销。
+
+\subsection*{6.4.6}
+
+若编译时不知道总迭代次数，或者总次数不是展开因子 3 的整数倍，不能只生成一个展开 3 次的循环。通常做法是保留两段代码：先用展开循环处理尽可能多的完整三元组，再用普通循环处理剩下的 0、1 或 2 次迭代。
+
+设实际迭代次数为 \(N\)，展开因子为 \(U=3\)，可以理解为：
+\[
+  \text{先执行 } \lfloor N/U\rfloor \text{ 轮展开循环，再执行 } N\bmod U \text{ 轮普通循环。}
+\]
+这样既保留了大部分展开优化收益，也不会越界或漏算尾部元素。
+
+\subsection*{6.4.7}
+
+这个例子不适合用 2 个节点的消息传递系统来加速。原因是递推式 \(D[j]=D[j-1]+D[j-2]\) 的串行相关很强，新的结果必须等前面的结果出来之后才能继续算。即使两个节点分担不同下标，也会频繁等待对方传来刚算出的相邻元素。
+
+更关键的是，本题中能穿插到浮点相关间隙里的工作，基本已经可以由单处理器调度掉；把工作拆到两个节点后还要加入 \texttt{send} 和 \texttt{receive}，并不会产生新的有效并行度。因此即使假设接收延迟为 0，也很难得到实际加速；若接收还需要额外等待，性能只会更差。
+
+\section*{6.6}
+
+矩阵 \(A\) 为 \(m\times n\)，矩阵 \(B\) 为 \(n\times p\)，乘积 \(C=AB\) 为 \(m\times p\)。每个元素
+\[
+  c_{i,j}=\sum_{k=1}^{n}a_{i,k}b_{k,j}.
+\]
+题中矩阵按列主序一类的顺序放在存储器中，例如 \(a_{1,1},a_{2,1},a_{3,1},a_{4,1},\ldots\)。
+
+\subsection*{6.6.1}
+
+计算一个 \(c_{i,j}\) 需要 \(n\) 次乘法和 \(n-1\) 次加法；整个矩阵 \(C\) 共有 \(mp\) 个元素，所以总运算量为
+\[
+  mpn \text{ 次乘法},\qquad mp(n-1) \text{ 次加法}.
+\]
+不同的 \(c_{i,j}\) 之间没有数据相关，属于很容易并行的计算。若忽略存储器和同步开销，四核共享内存系统可以把 \(C\) 的元素大致平均分成四份计算，因此相对单核的预期加速比接近
+\[
+  \boxed{4}.
+\]
+
+\subsection*{6.6.2}
+
+若多个核同时更新的 \(C\) 中元素落在同一 cache line 上，就可能出现伪共享。虽然不同核写的是不同矩阵元素，但缓存一致性协议会把整条 cache line 当作共享对象处理，导致某个核写入后，其它核中对应 cache line 失效，随后又要重新取回。
+
+因此 6.6.1 中接近 4 的理想加速比会下降。下降幅度取决于 cache miss 的代价和伪共享发生的频率；若四个核频繁轮流写同一 cache line，额外失效与重新装入会把很多本来用于乘加的时间变成等待存储层次结构，实际加速比可能明显小于 4。
+
+\subsection*{6.6.3}
+
+消除伪共享的基本思路是让同一条 cache line 中的结果尽量由同一个核连续写完，避免几个核交替写同一块缓存行。结合题目给出的存储顺序，可以按列方向分配任务：让同一个核负责 \(C\) 中相邻、同列的一段元素，例如把 \((i,j)\)、\((i+1,j)\) 这类在存储中相邻的结果交给同一核。
+
+另一种等价说法是按 cache line 或按块划分 \(C\)，每个块只由一个核写。这样不会改变矩阵乘法的结果，但可以避免一致性协议在不同核之间反复转移同一条 cache line，从而把 6.6.1 的并行效率尽量保留下来。
+
+\end{document}

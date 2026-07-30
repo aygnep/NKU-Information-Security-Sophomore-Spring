@@ -1,0 +1,56 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]: DeepAgents · Learning Path Lab
+    - heading "把“想学什么”变成可执行路径" [level=1] [ref=e4]
+    - paragraph [ref=e5]: 协调智能体委派两个专用子智能体，调用时间预算与路径校验工具，并把学习偏好保存为跨会话记忆。页面展示可审计的决策摘要，不暴露模型私有思维链。
+    - generic [ref=e6]:
+      - generic [ref=e7]: 用户输入
+      - generic [ref=e8]: →
+      - generic [ref=e9]: Coordinator
+      - generic [ref=e10]: →
+      - generic [ref=e11]: Profile Analyst
+      - generic [ref=e12]: →
+      - generic [ref=e13]: Path Planner
+      - generic [ref=e14]: →
+      - generic [ref=e15]: Validator
+      - generic [ref=e16]: →
+      - generic [ref=e17]: Long-term Memory
+  - main [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - heading "创建学习任务" [level=2] [ref=e21]
+        - paragraph [ref=e22]: 保持同一 learner ID，切换新 session ID，即可演示跨会话记忆。
+        - generic [ref=e23]:
+          - generic [ref=e24]:
+            - text: 学习目标
+            - textbox "学习目标" [ref=e25]: 8 周入门 Python
+          - generic [ref=e26]:
+            - text: 当前基础
+            - textbox "当前基础" [ref=e27]: 零基础
+          - generic [ref=e28]:
+            - text: 学习偏好
+            - textbox "学习偏好" [ref=e29]: 项目实践
+          - generic [ref=e30]:
+            - text: 每周时间
+            - spinbutton "每周时间" [ref=e31]: "6"
+          - generic [ref=e32]:
+            - text: 计划周数
+            - spinbutton "计划周数" [ref=e33]: "8"
+          - generic [ref=e34]:
+            - text: 学习者 ID
+            - textbox "学习者 ID" [ref=e35]: demo-student
+          - generic [ref=e36]:
+            - text: 会话 ID
+            - textbox "会话 ID" [ref=e37]: session-001
+          - generic [ref=e38]:
+            - checkbox "将本次目标与偏好写入长期记忆" [checked] [ref=e39]
+            - text: 将本次目标与偏好写入长期记忆
+        - generic [ref=e40]:
+          - button "生成路径并查看轨迹" [ref=e41] [cursor=pointer]
+          - button "新会话" [ref=e42] [cursor=pointer]
+        - generic [ref=e43]:
+          - button "用例 1 · Python" [ref=e44] [cursor=pointer]
+          - button "用例 2 · 机器学习" [ref=e45] [cursor=pointer]
+      - generic [ref=e48]:
+        - strong [ref=e49]: 执行轨迹将在这里展开
+        - text: 你会看到记忆读取、子智能体委派、工具输入/输出、路径校验和记忆写入。

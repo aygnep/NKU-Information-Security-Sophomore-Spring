@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F7FB"/>
+
+  <g id="header" data-pptx-bounds="60 44 1160 78">
+    <text x="60" y="82" font-size="36" font-weight="700" fill="#132238">首次会话：48 小时预算生成三阶段 Python 路径</text>
+    <text x="60" y="114" font-size="16" fill="#6D7F95">目标、基础、可用时间和偏好共同决定路径，而不是只看目标名称</text>
+  </g>
+
+  <g id="input-contract" data-pptx-bounds="60 150 286 486">
+    <rect x="60" y="150" width="286" height="486" rx="24" fill="#132238"/>
+    <text x="88" y="190" font-size="14" font-weight="700" fill="#9FC2FF">SESSION 001</text>
+    <text x="88" y="232" font-size="24" font-weight="700" fill="#FFFFFF">输入契约</text>
+
+    <text x="88" y="282" font-size="14" fill="#B8C9DD">学习目标</text>
+    <text x="88" y="310" font-size="18" font-weight="700" fill="#FFFFFF">8 周入门 Python</text>
+    <line x1="88" y1="330" x2="318" y2="330" stroke="#40536B" stroke-width="1"/>
+
+    <text x="88" y="366" font-size="14" fill="#B8C9DD">当前基础</text>
+    <text x="88" y="394" font-size="18" font-weight="700" fill="#FFFFFF">零基础</text>
+    <line x1="88" y1="414" x2="318" y2="414" stroke="#40536B" stroke-width="1"/>
+
+    <text x="88" y="450" font-size="14" fill="#B8C9DD">时间与偏好</text>
+    <text x="88" y="478" font-size="18" font-weight="700" fill="#FFFFFF">6 小时/周 · 8 周</text>
+    <text x="88" y="508" font-size="17" fill="#D8E2EE">项目实践</text>
+
+    <circle cx="126" cy="574" r="38" fill="#176BFF"/>
+    <text x="126" y="582" text-anchor="middle" font-size="25" font-weight="700" fill="#FFFFFF">48h</text>
+    <text x="182" y="566" font-size="16" font-weight="700" fill="#FFFFFF">总时间预算</text>
+    <text x="182" y="594" font-size="14" fill="#B8C9DD">6 × 8，校验上限</text>
+  </g>
+
+  <g id="learning-path" data-pptx-bounds="382 150 838 392">
+    <line x1="430" y1="220" x2="430" y2="478" stroke="#B8C9DD" stroke-width="4"/>
+
+    <rect x="382" y="160" width="838" height="112" rx="20" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1"/>
+    <circle cx="430" cy="216" r="28" fill="#176BFF"/>
+    <text x="430" y="224" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="478" y="202" font-size="22" font-weight="700" fill="#132238">语法与调试基础</text>
+    <text x="478" y="234" font-size="17" fill="#31435A">建立变量、控制流、函数与错误定位的最小闭环</text>
+    <text x="1092" y="218" text-anchor="end" font-size="14" font-weight="700" fill="#176BFF">CHECKPOINT 01</text>
+
+    <rect x="382" y="294" width="838" height="112" rx="20" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1"/>
+    <circle cx="430" cy="350" r="28" fill="#6C4CF1"/>
+    <text x="430" y="358" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="478" y="336" font-size="22" font-weight="700" fill="#132238">数据处理与模块化</text>
+    <text x="478" y="368" font-size="17" fill="#31435A">把语法能力迁移到文件、数据与可复用模块</text>
+    <text x="1092" y="352" text-anchor="end" font-size="14" font-weight="700" fill="#6C4CF1">CHECKPOINT 02</text>
+
+    <rect x="382" y="428" width="838" height="112" rx="20" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1"/>
+    <circle cx="430" cy="484" r="28" fill="#00A9A5"/>
+    <text x="430" y="492" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="478" y="470" font-size="22" font-weight="700" fill="#132238">Python 小项目</text>
+    <text x="478" y="502" font-size="17" fill="#31435A">用一个可展示成果收束学习，并解释未完成项</text>
+    <text x="1092" y="486" text-anchor="end" font-size="14" font-weight="700" fill="#00A9A5">CHECKPOINT 03</text>
+  </g>
+
+  <g id="session-result" data-pptx-bounds="382 568 838 68">
+    <rect x="382" y="568" width="838" height="68" rx="20" fill="#E4F7F5"/>
+    <text x="412" y="597" font-size="15" font-weight="700" fill="#008A87">校验通过</text>
+    <text x="412" y="622" font-size="16" fill="#31435A">恰好三阶段 · 总小时不超过 48h · 写入第 1 条长期记忆</text>
+    <rect x="1080" y="584" width="108" height="36" rx="18" fill="#00A9A5"/>
+    <text x="1134" y="608" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">memory 1</text>
+  </g>
+
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="60 684 1160 18">
+    <text x="60" y="698" font-size="14" fill="#6D7F95">用例一 · Python 零基础首次会话</text>
+    <text x="1220" y="698" text-anchor="end" font-size="14" fill="#6D7F95">07</text>
+  </g>
+</svg>

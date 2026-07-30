@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Clash Royale 卡牌管理系统{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <h1>Clash Royale 卡牌管理系统</h1>
+            <p>数据库工程作业演示程序</p>
+        </div>
+        <nav>
+            <a href="{{ url_for('index') }}">首页</a>
+            <a href="{{ url_for('collection') }}">视图查询</a>
+            <a href="{{ url_for('ownership_add') }}">触发器添加</a>
+            <a href="{{ url_for('upgrade') }}">存储过程更新</a>
+            <a href="{{ url_for('delete_player') }}">事务删除</a>
+            <a href="{{ url_for('statistics') }}">聚合统计</a>
+        </nav>
+    </header>
+
+    <main class="page">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                <section class="messages">
+                    {% for category, message in messages %}
+                        <div class="message {{ category }}">{{ message }}</div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

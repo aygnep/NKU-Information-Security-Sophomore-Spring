@@ -1,0 +1,315 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\begin{document}
+
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\newcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+
+% 封面
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{images/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{密码与网络空间安全学院}}}\\[0.5cm]
+    \textsc{\Large \textbf{《计算机系统基础》实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries PA3\ 异常控制流与操作系统服务}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{学号\ :\ 2413460}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+
+% ============================================================
+\section{实验进度}
+% ============================================================
+
+截至报告撰写时，我完成了 PA3 的以下内容：
+
+\begin{itemize}
+    \item 实现了 Nanos-lite 的 loader，可以从文件系统加载用户程序；
+    \item 在 NEMU 中补全了 \texttt{lidt}、\texttt{int}、\texttt{iret} 和 \texttt{raise\_intr()}；
+    \item 修改了 AM 中的 \texttt{\_RegSet} 和 \texttt{SYSCALL\_ARGx} 宏，使系统调用参数能正确传到 Nanos-lite；
+    \item 实现了 \texttt{open/read/write/lseek/close/brk/exit} 等系统调用；
+    \item 实现了简易文件系统，普通文件走 ramdisk，设备文件走 device 函数；
+    \item 实现了 \texttt{/dev/fb}、\texttt{/dev/events} 和 \texttt{/proc/dispinfo}；
+    \item 将运行目标切换到 \texttt{/bin/pal}，仙剑奇侠传可以进入游戏流程。
+\end{itemize}
+
+PA3 和 PA2 的区别很明显。PA2 主要是在 NEMU 里补指令，问题一般集中在某条指令的译码和执行。PA3 则要把 NEMU、AM、Nanos-lite 和 Navy-apps 接起来。很多错误不是某一行代码单独错了，而是几层之间的约定没有对上，例如系统调用参数放在哪些寄存器、trap frame 里字段顺序是否正确、\texttt{int} 返回地址应该是多少。
+
+
+% ============================================================
+\section{实验环境}
+% ============================================================
+
+\begin{itemize}
+    \item 操作系统：Ubuntu（通过 SSH 连接，运行在 Mac 上的虚拟机中）
+    \item 编译器：gcc，使用 \texttt{-O2 -MMD -Wall -Werror -ggdb} 编译选项
+    \item 项目仓库：ics2017，分支 \texttt{pa3}
+    \item 对比基线：分支 \texttt{pa2}
+    \item 学号：2413460
+\end{itemize}
+
+
+% ============================================================
+\section{必答题：文件读写的具体过程}
+% ============================================================
+
+PA3 流程 PDF 中的必答题是：
+
+\begin{quote}
+文件读写的具体过程：仙剑奇侠传在
+\path{navy-apps/apps/pal/src/global/global.c} 的 \texttt{PAL\_LoadGame()}
+中通过 \texttt{fread()} 读取游戏存档；在
+\path{navy-apps/apps/pal/src/hal/hal.c} 的 \texttt{redraw()}
+中通过 \texttt{NDL\_DrawRect()} 更新屏幕。请结合代码解释仙剑奇侠传、库函数、libos、Nanos-lite、AM、NEMU 是如何相互协助完成这两个过程的。
+\end{quote}
+
+这道题本质上是在问 PA3 的分层。PAL 是用户程序，只调用 \texttt{fread()}、\texttt{NDL\_DrawRect()} 这类接口；真正的文件和设备操作要经过 libc、libos、系统调用、Nanos-lite、AM，最后才到 NEMU 模拟的硬件。
+
+
+\subsection{读存档：\texttt{fread()} 到 ramdisk}
+
+读档代码在 \texttt{PAL\_LoadGame()} 中：
+
+\begin{maccode}[PAL 读取存档]{c}
+fp = fopen(szFileName, "rb");
+if (fp == NULL) {
+  return -1;
+}
+
+fread(&s, sizeof(SAVEDGAME), 1, fp);
+fclose(fp);
+\end{maccode}
+
+这一层只是普通 C 程序的写法。PAL 不知道存档实际在 ramdisk 的哪个偏移，也不直接访问 Nanos-lite 的文件表。
+
+首先，\texttt{fopen()}、\texttt{fread()}、\texttt{fclose()} 由 Navy-apps 的 libc 处理。libc 维护 \texttt{FILE *} 和缓冲区，但最后还是要调用底层的 \texttt{open/read/close}。这些底层接口在 \path{navy-apps/libs/libos/src/nanos.c} 中通过系统调用实现：
+
+\begin{maccode}[libos 中的系统调用包装]{c}
+int _syscall_(int type, uintptr_t a0, uintptr_t a1, uintptr_t a2) {
+  int ret = -1;
+  asm volatile("int $0x80"
+      : "=a"(ret)
+      : "a"(type), "b"(a0), "c"(a1), "d"(a2));
+  return ret;
+}
+
+int _open(const char *path, int flags, mode_t mode) {
+  return _syscall_(SYS_open, (uintptr_t)path, flags, mode);
+}
+
+int _read(int fd, void *buf, size_t count) {
+  return _syscall_(SYS_read, fd, (uintptr_t)buf, count);
+}
+\end{maccode}
+
+这里的约定是：\texttt{eax} 放系统调用号，\texttt{ebx/ecx/edx} 放三个参数，返回值也放回 \texttt{eax}。因此 \texttt{fread()} 最后会变成一次 \texttt{int \$0x80}。
+
+NEMU 执行 \texttt{int} 指令时，会调用 \texttt{raise\_intr()}：
+
+\begin{maccode}[NEMU 的 int 指令]{c}
+make_EHelper(int) {
+  raise_intr(id_dest->val, decoding.seq_eip);
+  print_asm("int %s", id_dest->str);
+}
+\end{maccode}
+
+\texttt{raise\_intr()} 做的是模拟硬件中断：压入 \texttt{EFLAGS}、\texttt{CS} 和返回地址，再通过 IDT 找到入口地址并跳过去。这里返回地址要用 \texttt{decoding.seq\_eip}，否则 \texttt{iret} 回来后会重新执行同一条 \texttt{int}。
+
+之后 AM 接管异常入口。Nanos-lite 初始化时调用 \texttt{\_asye\_init(do\_event)}，AM 会把 \texttt{0x80} 号中断转成 \texttt{\_EVENT\_SYSCALL}。PA3 中我还修改了系统调用参数宏：
+
+\begin{maccode}[AM 中的系统调用参数宏]{c}
+#define SYSCALL_ARG1(r) ((r)->eax)
+#define SYSCALL_ARG2(r) ((r)->ebx)
+#define SYSCALL_ARG3(r) ((r)->ecx)
+#define SYSCALL_ARG4(r) ((r)->edx)
+\end{maccode}
+
+这样 Nanos-lite 才能从 trap frame 中取到正确的系统调用号和参数。
+
+Nanos-lite 在 \texttt{do\_syscall()} 中分发：
+
+\begin{maccode}[Nanos-lite 系统调用分发]{c}
+case SYS_open:
+  r->eax = fs_open((char *)a[1], a[2], a[3]);
+  break;
+
+case SYS_read:
+  r->eax = fs_read(a[1], (void *)a[2], a[3]);
+  break;
+
+case SYS_close:
+  r->eax = fs_close(a[1]);
+  break;
+\end{maccode}
+
+对普通文件来说，\texttt{fs\_open()} 根据文件名查 \texttt{file\_table}，返回文件描述符；\texttt{fs\_read()} 再根据文件大小、磁盘偏移和当前打开偏移从 ramdisk 读数据：
+
+\begin{maccode}[普通文件读取]{c}
+ssize_t fs_read(int fd, void *buf, size_t len) {
+  ssize_t remain = file_table[fd].size - file_table[fd].open_offset;
+  ssize_t read_len = len < remain ? len : remain;
+
+  ramdisk_read(buf,
+      file_table[fd].disk_offset + file_table[fd].open_offset,
+      read_len);
+  file_table[fd].open_offset += read_len;
+  return read_len;
+}
+\end{maccode}
+
+因此读存档的大致过程是：
+
+\begin{maccode}[读存档过程]{text}
+PAL_LoadGame()
+  -> fopen/fread/fclose
+  -> libos 中的 _open/_read/_close
+  -> int $0x80
+  -> NEMU raise_intr
+  -> AM 生成 _EVENT_SYSCALL
+  -> Nanos-lite 分发 SYS_open/SYS_read/SYS_close
+  -> fs_open/fs_read/fs_close
+  -> ramdisk_read 把存档复制到 PAL 的缓冲区
+\end{maccode}
+
+返回时，Nanos-lite 把返回值写入 \texttt{eax}，AM 和 NEMU 通过 \texttt{iret} 回到用户程序，libos 再把 \texttt{eax} 中的结果返回给 libc。
+
+
+\subsection{刷屏：\texttt{NDL\_DrawRect()} 到 framebuffer}
+
+PAL 的刷屏代码在 \texttt{redraw()} 中：
+
+\begin{maccode}[PAL 刷新屏幕]{c}
+static void redraw() {
+  for (int i = 0; i < W; i ++)
+    for (int j = 0; j < H; j ++)
+      fb[i + j * W] = palette[vmem[i + j * W]];
+
+  NDL_DrawRect(fb, 0, 0, W, H);
+  NDL_Render();
+}
+\end{maccode}
+
+\texttt{vmem} 里存的是调色板下标，\texttt{palette} 把它转换成 32 位颜色，最后写到 \texttt{fb}。PAL 调用 \texttt{NDL\_DrawRect()} 时，仍然不知道 \texttt{/dev/fb} 和 NEMU VGA 的存在。
+
+在 libndl 中，DrawRect 先把像素写入用户态 canvas。
+Render 再对 \texttt{/dev/fb} 做文件写入：
+
+\begin{maccode}[NDL 写入 /dev/fb]{c}
+for (int i = 0; i < canvas_h; i ++) {
+  fseek(fbdev, ((i + pad_y) * screen_w + pad_x)
+      * sizeof(uint32_t), SEEK_SET);
+  fwrite(&canvas[i * canvas_w], sizeof(uint32_t), canvas_w, fbdev);
+}
+fflush(fbdev);
+\end{maccode}
+
+\texttt{fbdev} 是用 \texttt{fopen("/dev/fb", "w")} 打开的。也就是说，刷新屏幕在用户程序看来就是“往一个文件里写像素”。
+
+\texttt{fseek()} 和 \texttt{fwrite()} 会继续经过 libc 和 libos，变成 \texttt{SYS\_lseek} 和 \texttt{SYS\_write}。进入 Nanos-lite 后，\texttt{fs\_lseek()} 先设置 \texttt{/dev/fb} 的 \texttt{open\_offset}，然后 \texttt{fs\_write()} 根据 fd 判断这是 framebuffer，不写 ramdisk，而是调用 \texttt{fb\_write()}：
+
+\begin{maccode}[fs write fb]{c}
+case FD_FB: {
+  ssize_t offset = file_table[fd].open_offset;
+  ssize_t write_len = len;
+
+  fb_write(buf, offset, write_len);
+  file_table[fd].open_offset += write_len;
+  return write_len;
+}
+\end{maccode}
+
+\texttt{fb\_write()} 需要把字节偏移转成屏幕坐标。这里容易写错，因为 \texttt{fseek()} 传的是字节偏移，不是像素下标：
+
+\begin{maccode}[fb write offset]{c}
+void fb_write(const void *buf, off_t offset, size_t len) {
+  int index = offset / 4;
+  int x = index % _screen.width;
+  int y = index / _screen.width;
+  int pixels = len / sizeof(uint32_t);
+
+  _draw_rect((uint32_t *)buf, x, y, pixels, 1);
+  _draw_sync();
+}
+\end{maccode}
+
+AM 的 \texttt{\_draw\_rect()} 最后会把像素复制到 \texttt{0x40000} 开始的 framebuffer。这个地址是 AM 和 NEMU 约定好的显存位置：
+
+\begin{maccode}[am framebuffer]{c}
+uint32_t *fb = (uint32_t *)0x40000;
+
+memcpy(&fb[y * _screen.width + x],
+    pixels, w * h * sizeof(uint32_t));
+\end{maccode}
+
+NEMU 的 VGA 设备把这块内存当作显存，再通过 SDL 更新窗口。因此刷屏的大致过程是：
+
+\begin{maccode}[刷屏过程]{text}
+PAL redraw()
+  -> NDL_DrawRect 写 canvas
+  -> NDL_Render 对 /dev/fb 执行 fseek/fwrite
+  -> libos 触发 SYS_lseek/SYS_write
+  -> int $0x80
+  -> NEMU raise_intr
+  -> AM 生成 _EVENT_SYSCALL
+  -> Nanos-lite fs_lseek/fs_write
+  -> fb_write
+  -> AM _draw_rect 写 0x40000 framebuffer
+  -> NEMU VGA/SDL 显示画面
+\end{maccode}
+
+读存档和刷屏走的是同一套系统调用入口。区别在于，普通文件最后访问 ramdisk，framebuffer 文件最后访问设备函数。PA3 的文件系统把这两种情况放在同一组文件接口下，上层代码就不用关心底层到底是磁盘文件还是设备。
+
+
+% ============================================================
+\section{实验中遇到的问题与解决过程}
+% ============================================================
+
+第一个问题是 \texttt{int} 指令的返回地址。一开始如果把当前 \texttt{cpu.eip} 当返回地址压栈，\texttt{iret} 回来后会再次执行 \texttt{int \$0x80}，程序就卡在系统调用里。后来改成 \texttt{decoding.seq\_eip}，也就是下一条指令地址，问题解决。
+
+第二个问题是 trap frame 的寄存器顺序。libos 约定 \texttt{eax} 是系统调用号，\texttt{ebx/ecx/edx} 是参数。如果 \texttt{\_RegSet} 的字段和实际压栈顺序对不上，Nanos-lite 读到的系统调用号和参数都会错。这个问题不像 PA2 的 \texttt{invalid opcode} 那么直接，通常表现为 fd 不对、地址不对或者用户程序莫名崩溃。
+
+\begin{maccode}[系统调用参数检查]{c}
+uintptr_t a[4];
+a[0] = SYSCALL_ARG1(r);  // eax
+a[1] = SYSCALL_ARG2(r);  // ebx
+a[2] = SYSCALL_ARG3(r);  // ecx
+a[3] = SYSCALL_ARG4(r);  // edx
+\end{maccode}
+
+第三个问题是 \texttt{/dev/fb} 的偏移单位。NDL 里 \texttt{fseek()} 传入的是字节偏移，而屏幕坐标需要按像素算，所以 \texttt{fb\_write()} 里必须先除以 4。少了这一步，画面位置会明显错。
+
+第四个问题是 ramdisk 更新。Navy-apps 改完或 fsimg 变化后，如果没有在 Nanos-lite 里执行 \texttt{make update}，程序仍然可能跑旧的 ramdisk。PA3 调试时我后面基本都会检查一下 fsimg 是否重新打包，避免在旧文件上浪费时间。
+
+
+% ============================================================
+\section{实验心得}
+% ============================================================
+
+PA3 做完之后，我对系统调用的理解比 PA2 时清楚很多。以前看 \texttt{read()}、\texttt{write()} 只是库函数调用，现在能看到它们从用户态经过 \texttt{int \$0x80} 进入 Nanos-lite，再由文件系统或设备层完成具体工作。
+
+我觉得 PA3 最关键的是“接口约定”。寄存器约定、trap frame 布局、文件描述符、文件偏移，这些地方只要有一层理解错，后面都会跟着错。调试时按层检查比盲目改代码有效：先看用户态参数，再看 NEMU 是否进中断，再看 AM 事件，最后看 Nanos-lite 的系统调用和文件系统。
+
+另外，\texttt{/dev/fb} 让我更直观地理解了“设备也是文件”。PAL 只是往文件里写像素，底下却能一路变成 framebuffer 更新。这个抽象很简单，但确实把用户程序和硬件细节隔开了。
+
+\end{document}

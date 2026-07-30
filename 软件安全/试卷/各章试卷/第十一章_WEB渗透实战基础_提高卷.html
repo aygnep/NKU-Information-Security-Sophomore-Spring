@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第十一章_WEB渗透实战基础_提高卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第十一章_WEB渗透实战基础_提高卷</h1>
+</header>
+<h1 id="第十一章-web渗透实战基础---提高卷">第十一章 WEB渗透实战基础 -
+提高卷</h1>
+<h2 id="一选择题每题3分共30分">一、选择题（每题3分，共30分）</h2>
+<ol type="1">
+<li><p>以下哪个是高级WEB渗透测试技术？（ ） A. 绕过WAF B. 绕过认证 C.
+逻辑漏洞利用 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的自动化攻击平台？（ ） A. Cobalt Strike B.
+Empire C. Metasploit D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的漏洞利用框架？（ ） A. BeEF B. XSSer C.
+SQLMap D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的常用编码和混淆技术？（ ） A. URL编码 B.
+Base64编码 C. HTML实体编码 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的绕过技术？（ ） A. 绕过输入验证 B.
+绕过输出编码 C. 绕过访问控制 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的漏洞挖掘方法？（ ） A. 代码审计 B.
+模糊测试 C. 逆向工程 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的常用工具链？（ ） A. 信息收集工具链 B.
+漏洞扫描工具链 C. 漏洞利用工具链 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的实战技巧？（ ） A. 绕过安全设备 B.
+隐藏攻击痕迹 C. 持久化访问 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的进阶技术？（ ） A. 反序列化漏洞利用 B.
+SSRF漏洞利用 C. XXE漏洞利用 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的高级报告技术？（ ） A. 风险量化分析 B.
+业务影响分析 C. 修复优先级建议 D. 以上都是</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>绕过WAF是WEB渗透测试的高级技术。（ ）</p></li>
+<li><p>Cobalt Strike只能用于系统渗透测试。（ ）</p></li>
+<li><p>BeEF是浏览器漏洞利用框架。（ ）</p></li>
+<li><p>URL编码可以绕过某些输入验证。（ ）</p></li>
+<li><p>逻辑漏洞通常比技术漏洞更容易利用。（ ）</p></li>
+<li><p>代码审计是WEB漏洞挖掘的重要方法。（ ）</p></li>
+<li><p>模糊测试可以发现未知的WEB漏洞。（ ）</p></li>
+<li><p>绕过安全设备是WEB渗透测试的常见需求。（ ）</p></li>
+<li><p>反序列化漏洞是WEB应用的高危漏洞。（ ）</p></li>
+<li><p>WEB渗透测试报告应该包含业务影响分析。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请解释如何绕过WEB应用防火墙（WAF）的常见技术。</p></li>
+<li><p>请说明SSRF（服务器端请求伪造）漏洞的原理和利用方法。</p></li>
+<li><p>请介绍WEB渗透测试中常用的漏洞利用框架及其特点。</p></li>
+</ol>
+<h2
+id="四综合论述题每题20分共20分">四、综合论述题（每题20分，共20分）</h2>
+<ol type="1">
+<li>请论述WEB渗透测试的进阶技术和发展趋势，包括自动化、智能化和实战化方向。</li>
+</ol>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>D 2. D 3. D 4. D 5. D 6. D 7. D 8. D 9. D 10. D</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>√ 2. × 3. √ 4. √ 5. √ 6. √ 7. √ 8. √ 9. √ 10. √</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>绕过WAF的常见技术</strong>：
+<ul>
+<li><strong>编码绕过</strong>：
+<ul>
+<li>URL编码</li>
+<li>双重URL编码</li>
+<li>Unicode编码</li>
+<li>HTML实体编码</li>
+</ul></li>
+<li><strong>大小写绕过</strong>：
+<ul>
+<li>混合大小写</li>
+<li>双写绕过</li>
+</ul></li>
+<li><strong>注释绕过</strong>：
+<ul>
+<li>SQL注释</li>
+<li>HTML注释</li>
+</ul></li>
+<li><strong>分块传输绕过</strong>：
+<ul>
+<li>分块编码</li>
+<li>畸形请求</li>
+</ul></li>
+</ul></li>
+<li><strong>SSRF漏洞原理和利用方法</strong>：
+<ul>
+<li><strong>原理</strong>：
+<ul>
+<li>服务器端请求伪造</li>
+<li>利用服务器发起请求</li>
+<li>访问内部资源</li>
+</ul></li>
+<li><strong>利用方法</strong>：
+<ul>
+<li>访问内部服务</li>
+<li>端口扫描</li>
+<li>读取本地文件</li>
+<li>攻击内网服务</li>
+</ul></li>
+</ul></li>
+<li><strong>WEB渗透测试常用漏洞利用框架</strong>：
+<ul>
+<li><strong>Metasploit</strong>：
+<ul>
+<li>功能强大</li>
+<li>模块丰富</li>
+<li>社区活跃</li>
+</ul></li>
+<li><strong>Cobalt Strike</strong>：
+<ul>
+<li>企业级渗透测试</li>
+<li>团队协作</li>
+<li>高级攻击技术</li>
+</ul></li>
+<li><strong>Empire</strong>：
+<ul>
+<li>PowerShell后渗透</li>
+<li>无文件攻击</li>
+<li>持久化</li>
+</ul></li>
+</ul></li>
+</ol>
+<h3 id="四综合论述题">四、综合论述题</h3>
+<ol type="1">
+<li><p><strong>WEB渗透测试进阶技术和发展趋势</strong>：</p>
+<p><strong>自动化趋势</strong>：</p>
+<ul>
+<li>自动化漏洞扫描</li>
+<li>自动化漏洞利用</li>
+<li>自动化报告生成</li>
+<li>持续集成和持续测试</li>
+</ul>
+<p><strong>智能化趋势</strong>：</p>
+<ul>
+<li>机器学习辅助漏洞发现</li>
+<li>智能漏洞分析</li>
+<li>自动化漏洞修复建议</li>
+<li>预测性安全分析</li>
+</ul>
+<p><strong>实战化趋势</strong>：</p>
+<ul>
+<li>真实攻击模拟</li>
+<li>红队演练</li>
+<li>持续安全测试</li>
+<li>安全能力评估</li>
+</ul>
+<p><strong>进阶技术</strong>：</p>
+<ul>
+<li>绕过高级安全设备</li>
+<li>利用业务逻辑漏洞</li>
+<li>高级持久化技术</li>
+<li>横向移动技术</li>
+</ul>
+<p><strong>挑战与应对</strong>：</p>
+<ul>
+<li>新型攻击技术的检测</li>
+<li>安全与业务的平衡</li>
+<li>人才短缺</li>
+<li>工具和方法的更新</li>
+</ul></li>
+</ol>
+</body>
+</html>

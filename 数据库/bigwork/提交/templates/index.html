@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - Clash Royale 卡牌管理系统{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>首页</h2>
+    <p>本程序只实现报告演示需要的最小功能：数据库连接、视图查询、触发器添加、存储过程更新、事务删除和聚合统计。</p>
+    <div class="status-row">
+        <span class="status-label">数据库连接状态</span>
+        <span class="status {{ 'ok' if db_status == '连接成功' else 'bad' }}">{{ db_status }}</span>
+    </div>
+    {% if db_error %}
+        <p class="hint error-text">{{ db_error }}</p>
+    {% endif %}
+</section>
+
+<section class="grid">
+    <a class="card-link" href="{{ url_for('collection') }}">
+        <strong>含有视图的查询</strong>
+        <span>查询玩家卡牌收藏详情</span>
+    </a>
+    <a class="card-link" href="{{ url_for('ownership_add') }}">
+        <strong>触发器控制下的添加</strong>
+        <span>添加玩家拥有卡牌记录</span>
+    </a>
+    <a class="card-link" href="{{ url_for('upgrade') }}">
+        <strong>存储过程控制下的更新</strong>
+        <span>升级玩家已拥有卡牌</span>
+    </a>
+    <a class="card-link" href="{{ url_for('delete_player') }}">
+        <strong>含有事务应用的删除</strong>
+        <span>删除玩家及其拥有记录</span>
+    </a>
+    <a class="card-link" href="{{ url_for('statistics') }}">
+        <strong>聚合统计查询</strong>
+        <span>统计玩家卡牌稀有度分布</span>
+    </a>
+</section>
+{% endblock %}

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第十一章_WEB渗透实战基础_基础卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第十一章_WEB渗透实战基础_基础卷</h1>
+</header>
+<h1 id="第十一章-web渗透实战基础---基础卷">第十一章 WEB渗透实战基础 -
+基础卷</h1>
+<h2 id="一选择题每题2分共20分">一、选择题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>以下哪个是WEB渗透测试的第一步？（ ） A. 信息收集 B. 漏洞扫描 C.
+漏洞利用 D. 报告编写</p></li>
+<li><p>以下哪个是常用的信息收集工具？（ ） A. Nmap B. Dirb C. Nikto D.
+以上都是</p></li>
+<li><p>以下哪个是WEB漏洞扫描工具？（ ） A. Burp Suite B. OWASP ZAP C.
+Nikto D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的常用方法？（ ） A. 黑盒测试 B. 白盒测试 C.
+灰盒测试 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的重要阶段？（ ） A. 漏洞分析 B. 漏洞利用 C.
+后渗透 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的常用技术？（ ） A. SQL注入 B. XSS C.
+文件上传 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的注意事项？（ ） A. 获得授权 B. 遵守法律 C.
+保护数据 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试报告的重要内容？（ ） A. 漏洞描述 B.
+风险评估 C. 修复建议 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的常用工具集？（ ） A. Kali Linux B. Parrot
+Security C. BlackArch D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的道德准则？（ ） A. 获得授权 B. 不破坏系统
+C. 保护隐私 D. 以上都是</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>WEB渗透测试可以在未经授权的情况下进行。（ ）</p></li>
+<li><p>信息收集是WEB渗透测试的重要步骤。（ ）</p></li>
+<li><p>漏洞扫描工具可以发现所有漏洞。（ ）</p></li>
+<li><p>漏洞利用是WEB渗透测试的核心步骤。（ ）</p></li>
+<li><p>后渗透阶段可以获取更多敏感信息。（ ）</p></li>
+<li><p>WEB渗透测试报告应该包含所有发现的漏洞。（ ）</p></li>
+<li><p>WEB渗透测试只需要技术技能，不需要沟通能力。（ ）</p></li>
+<li><p>WEB渗透测试应该在生产环境中进行。（ ）</p></li>
+<li><p>WEB渗透测试可以完全替代安全审计。（ ）</p></li>
+<li><p>WEB渗透测试的结果应该保密，不与客户分享。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请简述WEB渗透测试的基本流程和各阶段的主要任务。</p></li>
+<li><p>请解释信息收集在WEB渗透测试中的重要性和常用方法。</p></li>
+<li><p>请说明WEB渗透测试报告应包含的主要内容。</p></li>
+</ol>
+<h2 id="四论述题每题15分共30分">四、论述题（每题15分，共30分）</h2>
+<ol type="1">
+<li><p>请论述WEB渗透测试的道德和法律问题，以及如何确保测试的合法性。</p></li>
+<li><p>请分析WEB渗透测试中常用的漏洞利用技术及其防护措施。</p></li>
+</ol>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>A 2. D 3. D 4. D 5. D 6. D 7. D 8. D 9. D 10. D</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>× 2. √ 3. × 4. √ 5. √ 6. √ 7. × 8. × 9. × 10. ×</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>WEB渗透测试基本流程</strong>：
+<ul>
+<li><strong>准备阶段</strong>：确定测试范围、目标和规则</li>
+<li><strong>信息收集</strong>：收集目标系统的相关信息</li>
+<li><strong>漏洞扫描</strong>：使用工具扫描系统漏洞</li>
+<li><strong>漏洞分析</strong>：分析发现的漏洞</li>
+<li><strong>漏洞利用</strong>：验证和利用漏洞</li>
+<li><strong>后渗透</strong>：获取更多信息和权限</li>
+<li><strong>报告编写</strong>：编写测试报告</li>
+<li><strong>报告提交</strong>：向客户提交报告</li>
+</ul></li>
+<li><strong>信息收集的重要性和方法</strong>：
+<ul>
+<li><strong>重要性</strong>：
+<ul>
+<li>了解目标系统架构</li>
+<li>识别潜在攻击面</li>
+<li>为后续测试提供信息</li>
+</ul></li>
+<li><strong>常用方法</strong>：
+<ul>
+<li>域名和IP收集</li>
+<li>子域名枚举</li>
+<li>端口扫描</li>
+<li>服务识别</li>
+<li>WEB应用指纹识别</li>
+<li>目录和文件枚举</li>
+</ul></li>
+</ul></li>
+<li><strong>WEB渗透测试报告内容</strong>：
+<ul>
+<li>执行摘要</li>
+<li>测试范围和方法</li>
+<li>发现的漏洞列表</li>
+<li>漏洞详细描述</li>
+<li>风险评估</li>
+<li>修复建议</li>
+<li>附录：工具输出、截图等</li>
+</ul></li>
+</ol>
+<h3 id="四论述题">四、论述题</h3>
+<ol type="1">
+<li><p><strong>WEB渗透测试的道德和法律问题</strong>：</p>
+<p><strong>道德准则</strong>：</p>
+<ul>
+<li>获得明确授权</li>
+<li>遵守测试范围</li>
+<li>不破坏系统</li>
+<li>保护敏感数据</li>
+<li>及时报告漏洞</li>
+</ul>
+<p><strong>法律问题</strong>：</p>
+<ul>
+<li>计算机犯罪法</li>
+<li>数据保护法</li>
+<li>合同法</li>
+<li>知识产权法</li>
+</ul>
+<p><strong>确保合法性</strong>：</p>
+<ul>
+<li>签订正式授权协议</li>
+<li>明确测试范围和限制</li>
+<li>遵守相关法律法规</li>
+<li>保留测试记录</li>
+</ul></li>
+<li><p><strong>WEB渗透测试常用漏洞利用技术及防护</strong>：</p>
+<p><strong>常用技术</strong>：</p>
+<ul>
+<li>SQL注入：通过SQL语句注入获取数据</li>
+<li>XSS：注入恶意脚本获取用户信息</li>
+<li>文件上传：上传恶意文件获取权限</li>
+<li>命令注入：注入系统命令执行操作</li>
+<li>目录遍历：访问系统敏感文件</li>
+</ul>
+<p><strong>防护措施</strong>：</p>
+<ul>
+<li>输入验证和输出编码</li>
+<li>参数化查询</li>
+<li>文件类型验证</li>
+<li>最小权限原则</li>
+<li>安全配置</li>
+</ul></li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 年软件安全期末考试模拟题</title>
+  <style>
+:root {
+  color-scheme: light;
+  --ink: #18202a;
+  --muted: #667085;
+  --line: #d8dee7;
+  --soft: #f5f7fb;
+  --panel: #ffffff;
+  --accent: #1f6feb;
+  --accent2: #0f766e;
+  --warn: #a15c00;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+  line-height: 1.72;
+  color: var(--ink);
+  background: #eef2f7;
+}
+main {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 32px 22px 64px;
+  background: var(--panel);
+  min-height: 100vh;
+}
+h1, h2, h3 { line-height: 1.25; }
+h1 {
+  margin: 0 0 12px;
+  font-size: 2rem;
+  letter-spacing: 0;
+}
+h2 {
+  margin-top: 34px;
+  padding-top: 18px;
+  border-top: 2px solid var(--line);
+  font-size: 1.45rem;
+}
+h3 { margin-top: 24px; font-size: 1.14rem; color: #27364a; }
+p { margin: 8px 0; }
+a { color: var(--accent); }
+.meta, .note {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.top {
+  border-bottom: 3px solid var(--accent);
+  padding-bottom: 18px;
+  margin-bottom: 24px;
+}
+.toc, .box, .answer, .source, .exam-info {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+  background: var(--soft);
+  margin: 14px 0;
+}
+.answer {
+  background: #eefaf7;
+  border-left: 5px solid var(--accent2);
+}
+.warn {
+  background: #fff8e8;
+  border-left: 5px solid var(--warn);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+}
+.pill {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #e7f0ff;
+  color: #174ea6;
+  font-size: 0.82rem;
+  margin: 0 4px 4px 0;
+  white-space: nowrap;
+}
+.score-table, table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 12px 0;
+  background: white;
+}
+th, td {
+  border: 1px solid var(--line);
+  padding: 9px 10px;
+  vertical-align: top;
+}
+th { background: #edf3ff; text-align: left; }
+pre {
+  margin: 12px 0;
+  padding: 14px;
+  overflow-x: auto;
+  background: #111827;
+  color: #f8fafc;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+code { font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace; }
+details {
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 14px;
+  background: #fff;
+  margin: 10px 0;
+}
+summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #1f3a5f;
+}
+ol > li, ul > li { margin: 7px 0; }
+.question-list li { margin-bottom: 12px; }
+.small { font-size: 0.92rem; }
+.page-break { break-before: page; }
+@media print {
+  body { background: white; }
+  main { max-width: none; padding: 18mm; }
+  .no-print { display: none; }
+}
+</style>
+</head>
+<body>
+<main>
+
+<section class="top">
+  <h1>2026 年软件安全期末考试模拟题</h1>
+  <p class="meta">依据：2021-2022、2022-2023、2023-2024 往年卷题型优先生成。满分 100 分，建议 120 分钟。</p>
+  <table class="score-table">
+    <tr><th>题型</th><th>分值</th><th>来源权重</th></tr>
+    <tr><td>选择题 15 题</td><td>30 分</td><td>雨课堂/PPT 细节，参考 2021 与 2023 客观题结构</td></tr>
+    <tr><td>判断题 15 题</td><td>15 分</td><td>概念辨析，覆盖漏洞、汇编、Web、符号执行</td></tr>
+    <tr><td>简答题 7 题</td><td>35 分</td><td>严格仿 2021 与 2023 的 7 道大题结构</td></tr>
+    <tr><td>综合题 2 题</td><td>20 分</td><td>仿 2021/2022/2023 的 shellcode、ROP、angr、数据流代码分析</td></tr>
+  </table>
+</section>
+
+<h2>一、选择题（每题 2 分，共 30 分）</h2>
+<ol class="question-list">
+<li>有关 2023-2024 往年卷的命题描述，最符合事实的是（ ）。<br>A. 客观题主要来自雨课堂课后题和 PPT 加粗内容<br>B. 客观题主要考论文阅读<br>C. 客观题只考 Web<br>D. 客观题不考基础概念</li>
+<li>下列哪个不是 shellcode 编码的主要目的？<br>A. 绕过坏字符<br>B. 适配字符集限制<br>C. 绕过特征检测<br>D. 自动绕过返回地址覆盖</li>
+<li>在 x86 cdecl 调用中，函数返回地址最终会影响哪个寄存器的取值？<br>A. EIP<br>B. EAX<br>C. ESP<br>D. EDI</li>
+<li><code>printf(user_input)</code> 中 user_input 可控时，最直接的漏洞类型是（ ）。<br>A. 格式化字符串漏洞<br>B. SQL 注入<br>C. CSRF<br>D. 文件包含</li>
+<li>PinTool 中面向单条指令的插桩粒度是（ ）。<br>A. IMG<br>B. RTN<br>C. TRACE<br>D. INS</li>
+<li>AFL 编译期插桩的关键价值是（ ）。<br>A. 记录覆盖率反馈<br>B. 加密输入<br>C. 关闭 ASLR<br>D. 自动修复漏洞</li>
+<li>ROP 能绕过 DEP 的核心原因是（ ）。<br>A. 复用已有可执行代码片段<br>B. 把 Cookie 存到服务端<br>C. 禁用 JavaScript<br>D. 只使用 GET 请求</li>
+<li>时间盲注中 <code>sleep(5)</code> 的主要作用是（ ）。<br>A. 把条件真假转化为响应延迟差异<br>B. 加密数据库名<br>C. 关闭数据库连接<br>D. 上传 WebShell</li>
+<li>C++ 虚函数攻击通常优先关注对象中的（ ）。<br>A. vptr/vtable<br>B. Cookie expires<br>C. HTTP Referer<br>D. PDF Header</li>
+<li><code>php://input</code> 在文件包含利用链中常用于（ ）。<br>A. 读取 POST 原始请求体<br>B. 读取 PE 导入表<br>C. 生成 ROP gadget<br>D. 清空 Session</li>
+<li>POST 与 GET 的区别，说法正确的是（ ）。<br>A. POST 参数在请求体中但不等于加密<br>B. GET 一定比 POST 安全<br>C. POST 无法提交表单<br>D. GET 不会出现在日志中</li>
+<li>angr 中 <code>claripy.BVS('u', 8)</code> 的作用是（ ）。<br>A. 创建 8 位符号变量<br>B. 创建 8 个线程<br>C. 关闭符号执行<br>D. 输出 win</li>
+<li>DWORD SHOOT 攻击最关键的能力是（ ）。<br>A. 向指定地址写入指定 DWORD<br>B. 只能读取 Cookie<br>C. 只能造成拒绝服务<br>D. 只能修改 HTML</li>
+<li>关于反射式 XSS，说法正确的是（ ）。<br>A. 恶意脚本常附在 URL 参数中并被页面反射<br>B. 脚本必须先写入数据库<br>C. 只影响服务器文件系统<br>D. 与输出编码无关</li>
+<li>源代码漏洞检测中，动态污点分析不属于传统静态源代码检测技术，原因是（ ）。<br>A. 它依赖运行时传播和监测<br>B. 它只能分析图片<br>C. 它只用于排版<br>D. 它不跟踪输入</li>
+</ol>
+
+<h2>二、判断题（每题 1 分，共 15 分）</h2>
+<ol class="question-list">
+<li>软件漏洞在没有被攻击者利用时通常不会直接造成危害，但具备被利用的潜在风险。（ ）</li>
+<li>栈溢出只能覆盖局部变量，不能影响返回地址。（ ）</li>
+<li>GS Stack Protection 的思想之一是在栈帧中加入 cookie 并在返回前检查。（ ）</li>
+<li>静态符号执行完全没有路径爆炸问题。（ ）</li>
+<li>污点分析中的隐式流通常和控制依赖有关。（ ）</li>
+<li>文件上传漏洞只要检查一句话木马字符串就能完全防住。（ ）</li>
+<li>HTTP 是无状态协议，会话管理常借助 Cookie 携带 Session ID。（ ）</li>
+<li>存储式 XSS 一般比反射式 XSS 危害更小。（ ）</li>
+<li>vptr 被覆盖后，虚函数调用可能跳到攻击者伪造的地址。（ ）</li>
+<li>ROP 链中的 gadget 地址通常会按执行顺序布置在栈上。（ ）</li>
+<li>SQL 盲注完全不需要构造条件表达式。（ ）</li>
+<li>Pin 的 IMG、RTN、TRACE、INS 可理解为不同粒度的插桩入口。（ ）</li>
+<li><code>%n</code> 在格式化字符串漏洞中可能造成写内存。（ ）</li>
+<li>GET 参数一定不会暴露在 URL 中。（ ）</li>
+<li>angr 的 <code>explore(find=..., avoid=...)</code> 可用于搜索目标状态并避开失败状态。（ ）</li>
+</ol>
+
+<h2>三、简答题（每题 5 分，共 35 分）</h2>
+<ol class="question-list">
+  <li><strong>栈溢出与返回地址覆盖。</strong>阅读代码并回答：填空应如何写才能输出 <code>why u r here?!</code>？请画出栈帧示意图，并说明为什么会跳转。
+<pre><code>void why_here(void) {
+    printf("why u r here?!\n");
+    exit(0);
+}
+void f() {
+    int guard = 0;
+    int buff;
+    int *p = &buff;
+    ________ = (int)why_here;
+}
+int main() {
+    f();
+    return 0;
+}</code></pre></li>
+  <li><strong>两种破解方法。</strong>针对口令校验程序，分别说明一种静态破解方法和一种动态调试破解方法。</li>
+  <li><strong>格式化字符串漏洞。</strong>解释 <code>printf(str)</code> 的风险，说明 <code>%x</code>、<code>%s</code>、<code>%n</code> 分别可能造成什么后果，并给出两条防护措施。</li>
+  <li><strong>符号执行。</strong>写出符号执行的三个关键步骤，并比较静态符号执行与动态符号执行的优缺点。</li>
+  <li><strong>PinTool 插桩。</strong>说明 PinTool 的基本原理，并写出 IMG、RTN、TRACE、INS 四种插桩粒度各自面向的对象。</li>
+  <li><strong>Web 漏洞综合。</strong>比较反射式 XSS、存储式 XSS 与 SQL 注入的攻击对象、典型利用方式和防护方法。</li>
+  <li><strong>Dword Shoot 与虚函数攻击。</strong>分别说明 Dword Shoot 的任意写思想，以及 C++ 虚函数攻击中 vptr、vtable、虚函数入口和对象内存之间的关系。</li>
+</ol>
+
+<h2>四、综合题（每题 10 分，共 20 分）</h2>
+<ol class="question-list">
+  <li><strong>Shellcode 编码与 ROP。</strong>
+    <p>（1）说明 shellcode 为什么要编码，并写出一种常见编码方式。</p>
+    <p>（2）补全下列 decoder 中的两处空白，并解释 <code>call-pop</code> 的作用。</p>
+<pre><code>int main() {
+  __asm {
+    ________;
+  label:
+    pop eax;
+    add eax, 0x15;
+    xor ecx, ecx;
+  decode_loop:
+    mov bl, [eax + ecx];
+    xor bl, 0x44;
+    mov [eax + ecx], bl;
+    inc ecx;
+    cmp bl, 0x90;
+    ________;
+  }
+  return 0;
+}</code></pre>
+    <p>（3）给定 ROP 链：<code>POP EAX; RET</code> 后跟 <code>ffffffff</code>，再执行 <code>INC EAX; RET</code> 和 <code>XCHG EAX, EDX; RET</code>，求最终 EDX；再给出一种让 EAX 最终为 7 的链。</p>
+  </li>
+  <li><strong>angr 符号执行与数据流分析。</strong>
+    <p>阅读代码片段，回答各语句作用，并说明如何判断找到成功路径。</p>
+<pre><code>p = angr.Project("./issue", load_options={"auto_load_libs": False})
+state = p.factory.entry_state(add_options={angr.options.SYMBOLIC_WRITE_ADDRESSES})
+u = claripy.BVS("u", 8)
+state.memory.store(0x804a021, u)
+sm = p.factory.simulation_manager(state)
+sm.explore(find=correct, avoid=wrong)
+print(sm.found[0].solver.eval_upto(u, 256))</code></pre>
+    <p>同时说明 use-after-free 的数据流检测规则：如何建模分配、释放、别名传播和解引用。</p>
+  </li>
+</ol>
+
+<h1 class="page-break">参考答案与解析</h1>
+<h2>一、选择题</h2>
+<div class="answer"><p>1.A 2.D 3.A 4.A 5.D 6.A 7.A 8.A 9.A 10.A 11.A 12.A 13.A 14.A 15.A</p></div>
+<h2>二、判断题</h2>
+<div class="answer"><p>1.√ 2.× 3.√ 4.× 5.√ 6.× 7.√ 8.× 9.√ 10.√ 11.× 12.√ 13.√ 14.× 15.√</p></div>
+<h2>三、简答题参考答案</h2>
+<div class="answer">
+  <ol>
+    <li>典型填空为 <code>p[2] = (int)why_here</code> 或按实际栈布局调整为覆盖返回地址的偏移。栈图需体现局部变量、保存 EBP、返回地址；函数返回时 ret 取被覆盖的返回地址，EIP 进入 <code>why_here</code>。</li>
+    <li>静态：修改条件跳转、patch <code>strcmp</code> 返回值、替换密码常量。动态：在 OllyDbg/IDA 调试中改 ZF、EAX 或 <code>bFlag</code>，让分支走 passed。</li>
+    <li><code>%x</code> 泄露栈数据，<code>%s</code> 按指针读字符串可能泄露/崩溃，<code>%n</code> 写已输出字符数可能任意写。防护：固定格式串 <code>printf("%s", str)</code>，输入过滤，开启编译器告警和安全审计。</li>
+    <li>符号化输入、收集路径约束、调用求解器生成输入。静态覆盖更广但路径爆炸和环境建模难；动态更贴近真实执行但覆盖受种子和路径限制。</li>
+    <li>Pin 通过动态二进制翻译在运行时插入分析函数。IMG 面向加载镜像，RTN 面向函数/例程，TRACE 面向 trace，INS 面向单条指令。</li>
+    <li>XSS 攻击浏览器和会话，SQL 注入攻击数据库查询。反射式 XSS 脚本在请求中反射，存储式 XSS 脚本被服务端保存。防护：输出编码、白名单、CSP、参数化查询、最小权限。</li>
+    <li>Dword Shoot 是向任意地址写任意 DWORD 的能力。虚函数攻击中对象内 vptr 指向 vtable，vtable 保存函数入口；覆盖 vptr/虚表项并触发虚函数调用即可劫持控制流。</li>
+  </ol>
+</div>
+<h2>四、综合题参考答案</h2>
+<div class="answer">
+  <ol>
+    <li>编码原因：绕过坏字符、字符集和特征检测。常见 XOR 编码。补空：<code>call label</code> 与 <code>jne decode_loop</code>；call 把下一条地址压栈，pop 取出用于定位 shellcode。ROP 中 <code>ffffffff + 1</code> 回绕为 0，交换后 EDX=0。EAX=7 可用 <code>POP EAX; RET</code> 后放 7，或放 6 后接 <code>INC EAX; RET</code>。</li>
+    <li><code>Project</code> 加载程序，<code>entry_state</code> 建初始状态，<code>BVS</code> 建 8 位符号变量，<code>memory.store</code> 把符号值写入目标地址，<code>simulation_manager</code> 管理路径，<code>explore</code> 找成功状态避开失败状态，<code>eval_upto</code> 求解最多 256 个输入。UAF 检测规则：对象分配后标记 alive，<code>free/kfree</code> 后标记 freed，别名赋值传播对象状态，若 freed 状态经任一别名解引用、返回或传给敏感函数即报漏洞。</li>
+  </ol>
+</div>
+
+</main>
+</body>
+</html>

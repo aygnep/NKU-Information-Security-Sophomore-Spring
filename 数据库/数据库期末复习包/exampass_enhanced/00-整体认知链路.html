@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>数据库系统期末复习：整体认知链路</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+/* Modern monospace stack — avoids the ugly Courier New fallback on Windows. */
+:root {
+  --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", "Source Code Pro",
+          Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+}
+code {
+  font-family: var(--mono);
+  background: #eee8d8; color: #8a4b1e;
+  padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+}
+pre {
+  font-family: var(--mono);
+  background: #2d2a26; color: #ece6da;
+  padding: 14px 16px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.6; font-size: 0.9em;
+  border: 1px solid #3d3934; tab-size: 2;
+}
+pre code {
+  background: none; color: inherit; padding: 0; font-size: 1em; border-radius: 0;
+}
+
+/* ── Long display formulas: scroll inside their column, never overflow ── */
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* ── Checkpoint self-test ── */
+.checkpoint {
+  background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius);
+  padding: 10px 16px; margin: 18px 0;
+  font-size: 0.95em;
+}
+.checkpoint::before {
+  content: '🧠 自测：';
+  font-weight: 700; color: #1e40af;
+}
+.checkpoint .cp-answer { margin-top: 10px; border-top: 1px dashed #bfdbfe; padding-top: 8px; }
+.checkpoint .cp-answer summary {
+  cursor: pointer; color: #1e40af; font-weight: 600; user-select: none;
+  list-style: none;
+}
+.checkpoint .cp-answer summary::before { content: '💡 '; }
+.checkpoint .cp-answer summary::-webkit-details-marker { display: none; }
+.checkpoint .cp-answer[open] summary { margin-bottom: 6px; }
+.checkpoint .cp-answer ol, .checkpoint .cp-answer p { font-weight: 400; color: var(--ink); }
+
+/* ── TL;DR summary ── */
+.tldr {
+  background: #fefce8; border-left: 3px solid #eab308;
+  padding: 8px 14px; margin: 10px 0;
+  font-weight: 600; font-size: 0.95em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  body { max-width: 100%; padding: 12px 10px 40px; font-size: 11pt; }
+  h1 { font-size: 1.3em; }
+  h2 { font-size: 1.12em; }
+  table { font-size: 0.85em; }
+  td, th { padding: 4px 6px; }
+  pre { font-size: 0.85em; padding: 6px; }
+}
+@media (max-width: 400px) {
+  body { padding: 8px 6px 32px; font-size: 10.5pt; }
+}
+
+
+</style>
+</head>
+<body>
+
+<header id="exampass-header">
+  <div class="header-left"><span class="header-brand">ExamPass Assistant</span></div>
+  <div class="header-right"><span class="header-url">github.com/WUBING2023/ExamPass-Assistant</span></div>
+</header>
+<hr class="header-divider">
+
+<h1>数据库系统期末复习：整体认知链路</h1>
+<div class="toc">
+<h2>目录</h2>
+<ul>
+<li><a href="#s76072915">0. 这门课到底在考什么</a></li>
+<li><a href="#s86419585">1. 整体认知链路</a></li>
+  <li><a href="#s24000965">链路 A：从现实问题到关系表 必考</a></li>
+  <li><a href="#s81520721">链路 B：从关系表到查询答案 必考</a></li>
+  <li><a href="#s77757931">链路 C：从坏表到好表 必考</a></li>
+  <li><a href="#s37891258">链路 D：从声明式 SQL 到物理执行 重点</a></li>
+  <li><a href="#s76204123">链路 E：从正确执行到故障恢复 必考</a></li>
+  <li><a href="#s42963673">链路 F：从串行正确到并发正确 必考</a></li>
+<li><a href="#s43485939">2. 推荐学习节奏</a></li>
+</ul>
+</div>
+<h2 id="s76072915">0. 这门课到底在考什么</h2>
+<p><span class="kp">数据库系统期末卷不是按课件平均出题，而是围绕一条主线：现实世界如何被建模为关系，关系如何被查询、优化，并在并发和故障下保持正确。</span><span class="exp">用这条线复习，比逐页背 PPT 更稳。近年卷面反复出现 ER/关系模式、SQL/关系代数、范式、并发控制、Undo/Redo 恢复。</span></p>
+<figure style="margin:1.2em 0;padding:1em;border:1px solid #e8decf;border-radius:8px;background:#fffaf1"><img src="assets/DBMS.png" alt="DBMS 在应用、数据模型、存储与事务之间承担中间层" style="max-width:100%;height:auto;display:block;margin:auto"><figcaption style="text-align:center;color:#7a6a55;margin-top:.6em">DBMS 在应用、数据模型、存储与事务之间承担中间层</figcaption></figure>
+<figure style="margin:1.2em 0;padding:1em;border:1px solid #e8decf;border-radius:8px;background:#fffaf1"><img src="assets/DataIndependence01.png" alt="三级模式与数据独立性：外模式、概念模式、内模式" style="max-width:100%;height:auto;display:block;margin:auto"><figcaption style="text-align:center;color:#7a6a55;margin-top:.6em">三级模式与数据独立性：外模式、概念模式、内模式</figcaption></figure>
+
+<h2 id="s86419585">1. 整体认知链路</h2>
+<h3 id="s24000965">链路 A：从现实问题到关系表 <span class="tag tag-must">必考</span></h3>
+<p><span class="kp">现实世界对象 -> ER 图 -> 关系模式 -> 主键/外键/约束。</span><span class="exp">考试会给一个 ER 图，让你列关系表、属性、主键、外键、参照表；还会问插入/删除时参照完整性怎么检查。</span></p>
+<ol>
+  <li>识别实体、属性、联系、ISA、弱实体。</li>
+  <li>根据联系基数决定外键放在哪里。</li>
+  <li>把多对多联系单独成表。</li>
+  <li>用主键、外键、唯一约束把语义固定下来。</li>
+</ol>
+
+<h3 id="s81520721">链路 B：从关系表到查询答案 <span class="tag tag-must">必考</span></h3>
+<p><span class="kp">SQL 查询的逻辑顺序是 FROM -> WHERE -> GROUP BY -> HAVING -> SELECT。</span><span class="exp">连接手算题一定要先列中间表，再分组聚集；SQL 转关系代数时，先写原始表达式，再做选择下推和投影下推。</span></p>
+
+<h3 id="s77757931">链路 C：从坏表到好表 <span class="tag tag-must">必考</span></h3>
+<p><span class="kp">坏设计会产生冗余、更新异常、插入异常、删除异常；范式理论就是用函数依赖把表拆得更合理。</span><span class="exp">闭包、候选键、3NF、BCNF、无损连接、保持依赖，是同一套工具链。</span></p>
+<figure style="margin:1.2em 0;padding:1em;border:1px solid #e8decf;border-radius:8px;background:#fffaf1"><img src="assets/DesignPath.png" alt="模式设计从冗余表走向更合理的关系分解" style="max-width:100%;height:auto;display:block;margin:auto"><figcaption style="text-align:center;color:#7a6a55;margin-top:.6em">模式设计从冗余表走向更合理的关系分解</figcaption></figure>
+
+<h3 id="s37891258">链路 D：从声明式 SQL 到物理执行 <span class="tag tag-key">重点</span></h3>
+<p><span class="kp">SQL 说“要什么”，查询处理器决定“怎么拿”。</span><span class="exp">parse tree -> logical query plan -> improved logical plan -> physical plans -> cost estimation -> chosen plan。优化策略本质是减少中间结果和 I/O。</span></p>
+
+<h3 id="s76204123">链路 E：从正确执行到故障恢复 <span class="tag tag-must">必考</span></h3>
+<p><span class="kp">事务用 ACID 保证正确性；恢复系统用日志保证崩溃后能 Undo 未提交、Redo 已提交。</span><span class="exp">真题喜欢给 Undo/Redo 日志和 checkpoint，让你判断 Redo 集、Undo 集、磁盘可能值、恢复后最终值。</span></p>
+<figure style="margin:1.2em 0;padding:1em;border:1px solid #e8decf;border-radius:8px;background:#fffaf1"><img src="assets/崩溃回复的方法.png" alt="崩溃恢复方法总览" style="max-width:100%;height:auto;display:block;margin:auto"><figcaption style="text-align:center;color:#7a6a55;margin-top:.6em">崩溃恢复方法总览</figcaption></figure>
+
+<h3 id="s42963673">链路 F：从串行正确到并发正确 <span class="tag tag-must">必考</span></h3>
+<p><span class="kp">并发控制的目标是让交错执行的调度等价于某个串行调度。</span><span class="exp">冲突可串行化靠优先图判定；DBMS 常用锁协议强制产生可串行化调度。</span></p>
+
+<h2 id="s43485939">2. 推荐学习节奏</h2>
+<table>
+  <tr><th>顺序</th><th>内容</th><th>产出</th></tr>
+  <tr><td>1</td><td>整体认知链路</td><td>知道每章在解决什么问题</td></tr>
+  <tr><td>2</td><td>ER 与关系模型</td><td>能把 ER 图转表，写主键外键</td></tr>
+  <tr><td>3</td><td>SQL 与关系代数</td><td>能手算连接聚集，写 SQL/代数</td></tr>
+  <tr><td>4</td><td>范式与分解</td><td>能算闭包、键、3NF/BCNF、无损</td></tr>
+  <tr><td>5</td><td>查询处理与优化</td><td>能说明逻辑计划和优化策略</td></tr>
+  <tr><td>6</td><td>崩溃恢复</td><td>能做 Undo/Redo/checkpoint 题</td></tr>
+  <tr><td>7</td><td>并发控制与授权</td><td>能画优先图、补 2PL、判死锁、做授权图</td></tr>
+  <tr><td>8</td><td>模拟期末</td><td>按 100 分卷查漏补缺</td></tr>
+</table>
+
+
+</body>
+</html>

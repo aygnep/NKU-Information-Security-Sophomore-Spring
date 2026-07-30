@@ -1,0 +1,298 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\title{\heiti 平时作业二}
+\author{彭亚滨\\学号：2413460}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{题目一：\texttt{p1 > p2} 为什么生成的是 \texttt{jbe} 指令}
+
+题目中的 C 程序：
+
+\begin{maccode}{c}
+int get_cont(int *p1, int *p2)
+{
+    if (p1 > p2)
+        return *p2;
+    else
+        return *p1;
+}
+\end{maccode}
+
+汇编片段：
+
+\begin{maccode}{asm}
+movl 8(%ebp), %eax       # eax = p1
+movl 12(%ebp), %edx      # edx = p2
+cmpl %edx, %eax          # 比较 p1 和 p2，设置标志位
+jbe .L1                  # p1 <= p2 时跳转到 .L1
+
+movl (%edx), %eax        # p1 > p2，返回 *p2
+jmp .L2
+
+.L1:
+movl (%eax), %eax        # p1 <= p2，返回 *p1
+
+.L2:
+\end{maccode}
+
+C 代码写的是 \texttt{p1 > p2}，汇编却是 \texttt{jbe}（below or equal）。看起来矛盾，其实编译器做了反转：它把条件取反，让一个分支顺序执行，另一个通过跳转进入。
+
+原始逻辑：
+
+\begin{maccode}{c}
+if (p1 > p2)
+    return *p2;
+else
+    return *p1;
+\end{maccode}
+
+等价于：
+
+\begin{maccode}{c}
+if (p1 <= p2)
+    goto else_branch;
+
+return *p2;
+
+else_branch:
+return *p1;
+\end{maccode}
+
+汇编中的 \texttt{jbe .L1} 不是在表达 \texttt{p1 > p2}，而是它的反条件：\texttt{p1 <= p2} 时跳到 \texttt{.L1}，否则继续执行 \texttt{return *p2}。
+
+\texttt{cmpl \%edx, \%eax} 用 AT\&T 语法，源操作数在前，目的在后。它不保存减法结果，只计算：
+
+\begin{maccode}{asm}
+%eax - %edx
+\end{maccode}
+
+即：
+
+\begin{maccode}{c}
+p1 - p2
+\end{maccode}
+
+然后设置 EFLAGS 中的标志位（\texttt{ZF}、\texttt{CF}、\texttt{SF}、\texttt{OF} 等）。后面的跳转指令读这些标志位来决定是否跳转，不重新计算大小关系。
+
+\texttt{jbe} 是无符号比较跳转，完整含义是 jump if below or equal，跳转条件：
+
+\begin{maccode}{c}
+CF = 1 或 ZF = 1
+\end{maccode}
+
+\texttt{ZF = 1} 表示相等；\texttt{CF = 1} 表示无符号减法发生了借位，即左边小于右边。
+
+\begin{maccode}{asm}
+cmpl %edx, %eax
+jbe .L1
+\end{maccode}
+
+可以理解为：
+
+\begin{maccode}{c}
+if ((unsigned)p1 <= (unsigned)p2)
+    goto .L1;
+\end{maccode}
+
+地址意义下：
+
+\begin{maccode}{c}
+if (p1 <= p2)
+    return *p1;
+else
+    return *p2;
+\end{maccode}
+
+和原来的 C 程序完全等价。
+
+用 \texttt{jbe} 而不是 \texttt{jle}，因为 \texttt{p1}、\texttt{p2} 是指针。指针保存的是内存地址，地址本身没有正负之分，按无符号数比较更合适。32 位机器上 \texttt{0xffff0000} 只是一个很高的地址，不应该理解成负数。编译器比较指针地址时用无符号比较指令族。
+
+\begin{center}
+\begin{tabular}{>{\ttfamily}c p{4.2cm} p{4.2cm} p{4.2cm}}
+\toprule
+指令 & 含义 & 适用比较方式 & 判断依据 \\
+\midrule
+jbe & below or equal & 无符号小于等于 & \texttt{CF = 1} 或 \texttt{ZF = 1} \\
+jle & less or equal & 有符号小于等于 & \texttt{ZF = 1} 或 \texttt{SF != OF} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+举个例子，\texttt{p1 = 0x1000}，\texttt{p2 = 0x2000}，执行 \texttt{cmpl \%edx, \%eax} 相当于 \texttt{0x1000 - 0x2000}。无符号意义下 \texttt{p1 < p2}，减法借位，\texttt{CF = 1}，\texttt{jbe .L1} 成立，程序跳到 \texttt{.L1}，返回 \texttt{*p1}。对应 C 代码中 \texttt{p1 > p2} 为假走 \texttt{else} 分支。
+
+反过来 \texttt{p1 = 0x3000}，\texttt{p2 = 0x2000}，\texttt{p1 > p2}，无符号减法不借位，\texttt{CF = 0}、\texttt{ZF = 0}，\texttt{jbe .L1} 不成立，程序继续返回 \texttt{*p2}。和 C 代码中 \texttt{if (p1 > p2)} 成立时一致。
+
+第一题结论：编译器把 \texttt{p1 > p2} 转换成反向条件 \texttt{p1 <= p2} 来跳转到 \texttt{else} 分支；\texttt{p1}、\texttt{p2} 是指针，比较的是地址，地址按无符号数处理，所以用无符号条件跳转 \texttt{jbe}，而不是有符号的 \texttt{jle}。
+
+补充一点：严格按 C 标准，两个不属于同一数组对象的指针做大小比较可能是未定义行为。但本题的 x86 汇编和教学场景中，编译器把指针当地址值比较，按地址的无符号比较理解即可。
+
+\section{题目二：\texttt{/lib/ld-linux.so.2} 中 \texttt{.2} 的含义}
+
+\texttt{/lib/ld-linux.so.2} 中的 \texttt{.2} 是动态链接器共享对象的 ABI 主版本号，不是"第二个文件"，也不是小数点后缀，而是 Linux 共享库命名约定中的 SONAME 版本号。
+
+把路径拆开：
+
+\begin{maccode}{text}
+/lib/      系统库目录
+ld-linux   Linux 动态链接器 / 动态加载器
+.so        shared object，共享对象
+.2         ABI 主版本号
+\end{maccode}
+
+\texttt{ld-linux.so.2} 就是 Linux 动态链接器，共享对象，ABI 版本 2。
+
+\texttt{ld-linux.so.2} 是 Linux/glibc 体系中的运行时动态链接器，也叫 dynamic linker、runtime linker 或 ELF interpreter。它不是程序主动调用的库，而是动态链接程序启动过程中的关键组件。
+
+写一个普通 C 程序：
+
+\begin{maccode}{c}
+#include <stdio.h>
+
+int main() {
+    printf("hello\n");
+    return 0;
+}
+\end{maccode}
+
+动态链接编译后，可执行文件不包含 \texttt{printf}、\texttt{malloc} 等函数代码。运行时需要加载 \texttt{libc.so.6} 等共享库，解析外部符号。完成这件事的是动态链接器。
+
+启动流程：
+
+\begin{maccode}{text}
+用户执行 ./a.out
+        ↓
+内核读取 ELF 文件头
+        ↓
+发现 PT_INTERP 字段
+        ↓
+PT_INTERP 指定解释器路径，如 /lib/ld-linux.so.2
+        ↓
+内核先加载 /lib/ld-linux.so.2
+        ↓
+动态链接器加载 libc.so.6 等共享库
+        ↓
+完成符号解析、重定位、GOT/PLT 初始化
+        ↓
+控制权交给程序入口
+        ↓
+进入 main 函数
+\end{maccode}
+
+查看程序的动态链接器路径：
+
+\begin{maccode}{bash}
+readelf -l ./a.out | grep interpreter
+\end{maccode}
+
+输出：
+
+\begin{maccode}{text}
+[Requesting program interpreter: /lib/ld-linux.so.2]
+\end{maccode}
+
+说明程序运行时要求内核先加载 \texttt{/lib/ld-linux.so.2}。
+
+\texttt{.2} 是 ABI 主版本号。ABI（Application Binary Interface）规定二进制层面的兼容规则：函数调用约定、符号名称、数据结构布局、重定位格式、动态链接接口、程序启动参数传递方式等。ABI 兼容的话，程序在不同时间编译也能在同一运行时环境执行。
+
+Linux 共享库名字也用类似方式：
+
+\begin{maccode}{text}
+libc.so.6
+libm.so.6
+libpthread.so.0
+ld-linux.so.2
+\end{maccode}
+
+末尾数字是 ABI 主版本。\texttt{libc.so.6} 是 C 标准库 ABI 版本 6，\texttt{ld-linux.so.2} 是动态链接器 ABI 版本 2。数字不需要相同，它们是不同的共享对象，各自有 ABI 版本约定。
+
+共享库有三类名字：
+
+\begin{maccode}{text}
+真实文件名     libfoo.so.1.2.3
+SONAME        libfoo.so.1
+链接名         libfoo.so
+\end{maccode}
+
+文件系统中通过符号链接组织：
+
+\begin{maccode}{text}
+libfoo.so -> libfoo.so.1
+libfoo.so.1 -> libfoo.so.1.2.3
+\end{maccode}
+
+编译链接时链接器通过 \texttt{libfoo.so} 找到库；运行时程序依赖 SONAME（\texttt{libfoo.so.1}）。库内部实现升级但 ABI 兼容时可以继续用同一个 SONAME；ABI 不兼容则改变主版本号，避免旧程序被绑定到不兼容的新库。
+
+所以 \texttt{ld-linux.so.2} 的 \texttt{.2} 表示 ABI version 2 的动态链接器接口。glibc 可能是 2.17、2.31、2.35 等不同版本，但 32 位 x86 环境中动态链接器路径可能长期保持：
+
+\begin{maccode}{text}
+/lib/ld-linux.so.2
+\end{maccode}
+
+\texttt{.2} 和 glibc 的软件发行版本号不是一回事。
+
+不同架构的动态链接器路径不同：
+
+\begin{maccode}{text}
+/lib/ld-linux.so.2              32 位 x86
+/lib64/ld-linux-x86-64.so.2     64 位 x86_64
+/lib/ld-linux-armhf.so.3        ARM hard-float
+/lib/ld-linux-aarch64.so.1      AArch64
+\end{maccode}
+
+32 位 x86 ELF 程序中经常看到 \texttt{/lib/ld-linux.so.2}。用 \texttt{file ./program} 查看程序类型：
+
+\begin{maccode}{text}
+ELF 32-bit LSB executable, Intel 80386, dynamically linked,
+interpreter /lib/ld-linux.so.2
+\end{maccode}
+
+说明是 32 位 x86 动态链接程序，ELF 解释器是 \path{/lib/ld-linux.so.2}。
+
+\texttt{ld-linux.so.2} 容易和 \texttt{/usr/bin/ld} 混淆。名字都带 \texttt{ld}，但工作阶段不同：
+
+\begin{center}
+\begin{tabular}{p{4cm} p{3cm} p{7cm}}
+\toprule
+名称 & 工作阶段 & 主要作用 \\
+\midrule
+\texttt{/usr/bin/ld} & 编译链接阶段 & 把目标文件和库链接成可执行文件，写入动态库依赖和 \texttt{PT\_INTERP} \\
+\texttt{/lib/ld-linux.so.2} & 程序运行阶段 & 加载共享库，解析动态符号，执行重定位，初始化 GOT/PLT，进入程序 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+系统缺少 \texttt{/lib/ld-linux.so.2} 时，运行 32 位程序可能报错：
+
+\begin{maccode}{bash}
+bash: ./program: No such file or directory
+\end{maccode}
+
+程序文件本身存在，但内核找不到 ELF 中 \texttt{PT\_INTERP} 指定的动态链接器。用：
+
+\begin{maccode}{bash}
+readelf -l ./program | grep interpreter
+\end{maccode}
+
+检查解释器路径。如果要求 \texttt{/lib/ld-linux.so.2} 而系统没有 32 位运行时支持，就会启动失败。
+
+动态链接器运行时完成的工作：
+
+\begin{maccode}{text}
+1. 读取可执行文件的动态段 .dynamic
+2. 找出 DT_NEEDED 项中记录的共享库依赖
+3. 按搜索路径找到这些共享库
+4. 映射到进程地址空间
+5. 处理重定位项
+6. 初始化 GOT 和 PLT
+7. 执行共享库的初始化函数
+8. 设置程序运行环境
+9. 跳转到程序入口
+\end{maccode}
+
+第二题结论：\texttt{/lib/ld-linux.so.2} 中的 \texttt{.2} 是动态链接器共享对象的 ABI 主版本号。\texttt{ld-linux} 是 Linux 动态链接器，\texttt{.so} 是 shared object，\texttt{.2} 是 ABI version 2。32 位 x86 动态链接 ELF 程序运行时，内核根据 \texttt{PT\_INTERP} 先加载 \texttt{/lib/ld-linux.so.2}，再由它加载 \texttt{libc.so.6} 等共享库，完成符号解析和重定位，最后进入程序执行。
+
+\end{document}

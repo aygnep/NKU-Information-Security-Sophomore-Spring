@@ -1,0 +1,1506 @@
+# week15_CC_part1-3_Handout_2024.pdf
+共 59 页
+
+
+## 第 1 页
+Week15_Course
+WWeeeekk1155__CCoouurrssee
+Database System_Concurrency Control part1
+DDaattaabbaassee SSyysstteemm__CCoonnccuurrrreennccyy CCoonnttrrooll ppaarrtt11
+Schedule
+SScchheedduullee
+《 week15_CC_part1-3_Handout_2024 》 - 1/59⻚ -
+
+## 第 2 页
+Concurrency Control
+CCoonnccuurrrreennccyy CCoonnttrrooll
+SScchheedduullee
+•
+•
+CCoonnflfliicctt SSeerriiaalliizzaabbllee SSchedule
+chedule
+•
+Two phase locking
+Two phase locking
+•
+Warning Protocol
+Warning Protocol
+•
+Validation
+Validation
+《 week15_CC_part1-3_Handout_2024 》 - 2/59⻚ -
+
+## 第 3 页
+Concurrency Control
+CCoonnccuurrrreennccyy CCoonnttrrooll
+T T 1 1 T T 2 2 …… T T n n H H o o w w t t o o p p r r e e v v e e n n t t h h a a r rm m f f u u l l i i n n t t e e r r f f e e r r e e n n c c e e
+between transactions?
+between transactions?
+D DB B = = > > s s c c h h e e d d u u l l i i n n g g t t e e c c h h n n i i q q u u e e s s b b a a s s e e d d o o n n
+(consistency
+(consistency - locks
+- locks
+constraints)
+constraints)
+- timestamps and validation
+- timestamps and validation
+《 week15_CC_part1-3_Handout_2024 》 - 3/59⻚ -
+
+## 第 4 页
+Correctness depends on sscchheedduulliinngg of transactions
+CCoorrrreeccttnneessss ddeeppeennddss oonn sscchheedduulliinngg ooff ttrraannssaaccttiioonnss
+A schedule
+AA sscchheedduullee
+- - - C C Ch h hr r ro o on n no o ol l lo o og g gi i ic c ca a al l l ( ( (p p po o os s ss s si i ib b bl l ly y y i i in n nt t te e er r rl l le e ea a av v vi i in n ng g g) ) )
+order in which actions of transactions
+oorrddeerr iinn wwhhiicchh aaccttiioonnss ooff ttrraannssaaccttiioonnss
+are executed
+aarree eexxeeccuutteedd
+- A correct schedule is equivalent to
+-- AA ccoorrrreecctt sscchheedduullee iiss eeqquuiivvaalleenntt ttoo
+executing transactions one-at-a-time
+eexxeeccuuttiinngg ttrraannssaaccttiioonnss oonnee--aatt--aa--ttiimmee
+in some order
+iinn ssoommee oorrddeerr
+《 week15_CC_part1-3_Handout_2024 》 - 4/59⻚ -
+
+### 表格 1
+
+| Correctness depends on
+CCoorrrreeccttnneessss ddeeppeennddss oonn | sscchheedduulliinngg
+sscchheedduulliinngg | of transactions
+ooff ttrraannssaaccttiioonnss |
+|---|---|---|
+
+### 表格 2
+
+| A
+AA | schedule
+sscchheedduullee |
+|---|---|
+
+## 第 5 页
+EExxaammppllee::
+EExxaammppllee:: Constraint: A=B
+Constraint: A=B
+《 week15_CC_part1-3_Handout_2024 》 - 5/59⻚ -
+
+### 表格 1
+
+| EExxaammppllee::
+EExxaammppllee:: |
+|---|
+|  |
+
+## 第 6 页
+SScchheedduullee AA
+SScchheedduullee AA
+A B
+A B
+25 25
+25 25
+125
+125
+125
+125
+250
+250
+250
+250
+OK
+OK
+250 250
+250 250
+S =r1(A)w1(A) r1(B)w1(B)r2(A)w2(A)r2(B)w2(B)
+S =r1(A)w1(A) r1(B)w1(B)r2(A)w2(A)r2(B)w2(B)
+AA
+《 week15_CC_part1-3_Handout_2024 》 - 6/59⻚ -
+
+## 第 7 页
+SScchheedduullee BB
+SScchheedduullee BB
+A B
+A B
+25 25
+25 25
+50
+50
+50
+50
+150
+150
+150
+150
+OK
+OK
+150 150
+150 150
+《 week15_CC_part1-3_Handout_2024 》 - 7/59⻚ -
+
+## 第 8 页
+SScchheedduullee CC
+SScchheedduullee CC
+A B
+A B
+25 25
+25 25
+125
+125
+2
+2：：5 5
+0
+0
+B：：
+B
+125
+125
+OK
+OK 250
+250
+250 250
+Sc=r1(A)w1(A)r2(A)w2(A)r1(B)w1(B)r2(B)w2(B) 250 250
+SScc==rr11((AA))ww11((AA))rr22((AA))ww22((AA))rr11((BB))ww11((BB))rr22((BB))ww22((BB))
+《 week15_CC_part1-3_Handout_2024 》 - 8/59⻚ -
+
+### 表格 1
+
+| Sc=r1(A)w1(A)r
+SScc==rr11((AA))ww11((AA))rr |  | 2
+22 | (
+( |
+|---|---|---|---|
+
+### 表格 2
+
+|  | 2
+22 | (
+( |
+|---|---|---|
+
+### 表格 3
+
+|  | 2
+22 | (
+( |
+|---|---|---|
+
+### 表格 4
+
+|  | 2
+22 | (
+( |
+|---|---|---|
+
+## 第 9 页
+SScchheedduullee DD
+SScchheedduullee DD
+A B
+A B
+25 25
+25 25
+125
+125
+250
+250
+A：：
+A
+B：：
+B
+50
+50
+150
+150
+Constraint violation!
+Constraint violation!
+250 150
+250 150
+《 week15_CC_part1-3_Handout_2024 》 - 9/59⻚ -
+
+## 第 10 页
+SScchheedduullee EE
+SScchheedduullee EE SSaammee aass SScchheedduullee DD
+bbuutt wwiitthh nneeww TT22’’
+A B
+A B
+25 25
+25 25
+125
+125
+125
+125
+25
+25
+125
+125
+125 125
+125 125
+《 week15_CC_part1-3_Handout_2024 》 - 10/59⻚ -
+
+## 第 11 页
+Want schedules that are “““good”””, regardless of
+•• WWaanntt sscchheedduulleess tthhaatt aarree ggoooodd ,, rreeggaarrddlleessss ooff
+–– initial state (<---> “““good””” in any DB state) and
+iinniittiiaall ssttaattee ((<< >> ggoooodd iinn aannyy DDBB ssttaattee)) aanndd
+–– transaction semantics
+ttrraannssaaccttiioonn sseemmaannttiiccss
+Only look at oorrddeerr of RREEAADDss and WWRRIITTEEss
+•• OOnnllyy llooookk aatt oorrddeerr ooff RREEAADDss aanndd WWRRIITTEEss
+–– Note: transactions see values in buffers, not on disk
+NNoottee:: ttrraannssaaccttiioonnss sseeee vvaalluueess iinn bbuuffffeerrss,, nnoott oonn ddiisskk
+=> this time ignore INPUT/OUTPUTs
+==>> tthhiiss ttiimmee iiggnnoorree IINNPPUUTT//OOUUTTPPUUTTss
+Example: Sa (Schedule a) =
+Example: Sa (Schedule a) =
+r1(A)w1(A)r1(B)w1(B) r2(A)w2(A) r2(B)w2(B)
+r1(A)w1(A)r1(B)w1(B) r2(A)w2(A) r2(B)w2(B)
+T1 T2
+T1 T2
+《 week15_CC_part1-3_Handout_2024 》 - 11/59⻚ -
+
+### 表格 1
+
+| “““ |  |
+|---|---|
+
+### 表格 2
+
+| ””” | , regardless of
+,, rreeggaarrddlleessss ooff |
+|---|---|
+
+### 表格 3
+
+| ““ |  |
+|---|---|
+
+### 表格 4
+
+|  | ”” | in
+iinn |
+|---|---|---|
+
+### 表格 5
+
+|  | DB state) and
+DDBB ssttaattee)) aanndd |
+|---|---|
+| aannyy |  |
+
+### 表格 6
+
+|  | << | - |  |
+|---|---|---|---|
+
+### 表格 7
+
+| Only look at
+OOnnllyy llooookk aatt | oorrddeerr
+oorrddeerr | of
+ooff | RREEAADDss
+RREEAADDss | and
+aanndd |
+|---|---|---|---|---|
+
+## 第 12 页
+Scheduling Transactions: Definitions
+SScchheedduulliinngg TTrraannssaaccttiioonnss:: DDeeffiinniittiioonnss
+Serial schedule: no concurrency
+• Serial schedule: no concurrency
+– D D o o e e s s n n o o t t i i n n t t e e r r l l e e a a v v e e t t h h e e a a c c t t i i o o n n s s o o f f d d i i f f f f e e r r e e n n t t t t r r a a n n s s a a c c t t i i o o n n s s . .
+•
+Equivalent schedules: same result on any DB state
+Equivalent schedules: same result on any DB state
+– F F o o r r a a n n y y d d a a t t a a b b a a s s e e s s t t a a t t e e , , t t h h e e e e f f f f e e c c t t ( ( o o n n t t h h e e s s e e t t o o f f o o b b j j e e c c t t s s i i n n t t h h e e d d a a t t a a b b a a s s e e ) ) o o f f
+executing the first schedule is identical to the effect of executing the
+executing the first schedule is identical to the effect of executing the
+second schedule.
+second schedule.
+•
+Serializable schedule: equivalent to a serial schedule
+Serializable schedule: equivalent to a serial schedule
+– A A s s c c h h e e d d u u l l e e t t h h a a t t i i s s e e q q u u i i v v a a l l e e n n t t t t o o s s o o m m e e s s e e r r i i a a l l e e x x e e c c u u t t i i o o n n o o f f t t h h e e t t r r a a n n s s a a c c t t i i o o n n s s . .
+(Note: If each transaction preserves consistency, every serializable
+(Note: If each transaction preserves consistency, every serializable
+schedule preserves consistency. )
+schedule preserves consistency. )
+《 week15_CC_part1-3_Handout_2024 》 - 12/59⻚ -
+
+## 第 13 页
+Serial Schedule
+SSeerriiaall SScchheedduullee
+A schedule is serial, if actions of transactions are not interleaved
+• A schedule is serial, if actions of transactions are not interleaved
+– e e . . g g . . , , ( ( T T 1 1 , , T T 2 2 ) ) o o r r ( ( T T 2 2 , , T T 1 1 ) )
+– A serial schedule obviously maintains consistency (assuming
+A serial schedule obviously maintains consistency (assuming
+correctness of individual transactions)
+correctness of individual transactions)
+Could we reorder a schedule into an equivalent serial schedule?
+• Could we reorder a schedule into an equivalent serial schedule?
+– A A c c t t i i o o n n s s c c o o n n f f l l i i c c t t , , i i f f s s w w a a p p p p i i n n g g t t h h e e m m m m a a y y c c h h a a n n g g e e t t h h e e m m e e a a n n i i n n g g o o f f a a
+schedule:
+schedule:
+• a a n n y y t t w w o o a a c c t t i i o o n n s s o o f f a a s s i i n n g g l l e e t t r r a a n n s s a a c c t t i i o o n n
+• t t w w o o a a c c t t i i o o n n s s o o n n a a c c o o m m m m o o n n D D B B e e l l e e m m e e n n t t A A , , o o n n e e o o f f w w h h i i c c h h i i s s W W R R I I T T E E ( ( A A ) )
+《 week15_CC_part1-3_Handout_2024 》 - 13/59⻚ -
+
+## 第 14 页
+Example:
+Example: ( ( o o f f s s w wa a p p p p i i n n g g n n o o n n - - c c o o n n f f l l i ic ct t i i n n g g a a c c t t i i o o n n s s ) )
+Sc=r (A)w (A)r (A)w (A)r (B)w (B)r (B)w (B)
+Sc=r (A)w (A)r (A)w (A)r (B)w (B)r (B)w (B)
+11 11 22 22 11 11 22 22
+r (B) w (A)
+r 11(B) w 22(A)
+A: T1→→T2
+A: T1 T2
+r r 11( ( B B) ) r r 22( ( A A) ) w w 11( (B B ) ) w w 22( ( A A) ) B B: : T T 1 1→→ T T 2 2
+Sc’’=r (A)w (A) r (B)w (B)r (A)w (A)r (B)w (B)
+Sc =r (A)w (A) r (B)w (B)r (A)w (A)r (B)w (B)
+11 11 11 11 22 22 22 22
+T T
+T T
+11 22
+《 week15_CC_part1-3_Handout_2024 》 - 14/59⻚ -
+
+## 第 15 页
+However, for Sd:
+However, for Sd:
+Sd=r (A)w (A)r (A)w (A)r (B)w (B)r (B)w (B)
+Sd=r (A)w (A)r (A)w (A)r (B)w (B)r (B)w (B)
+1 1 2 2 2 2 1 1
+1 1 2 2 2 2 1 1
+A: T1→→T2
+A: T1 T2
+B: T2→→T1
+B: T2 T1
+•
+SSdd ccaannnnoott bbee rreeaarrrraannggeedd iinnttoo aa sseerriiaall sscchheedduullee
+SSdd iiss nnoott ““eeqquuiivvaalleenntt”” ttoo
+aannyy sseerriiaall sscchheedduullee
+SSdd iiss ““bbaadd””
+《 week15_CC_part1-3_Handout_2024 》 - 15/59⻚ -
+
+## 第 16 页
+Summary
+SSuummmmaarryy
+• Schedule
+Schedule
+• Serial Schedule
+Serial Schedule
+《 week15_CC_part1-3_Handout_2024 》 - 16/59⻚ -
+
+## 第 17 页
+多选题 1分
+互互动动交交流流⼀⼀——不不定定项项选选择择题题
+以以下下哪哪⼀⼀种种写写法法表表示示的的是是事事务务的的调调度度（（Schedule ））？？
+Schedule
+A T1 = R1(C) R1(A) W1(C) R1(B) W1(D) W1(B) R1(A)
+T1 = R1(C) R1(A) W1(C) R1(B) W1(D) W1(B) R1(A)
+B
+S1= W3(A) R1(B) R2(A) R4(D) W1(B) R4(A) W2(B) W1(D) R4(B)
+S1= W3(A) R1(B) R2(A) R4(D) W1(B) R4(A) W2(B) W1(D) R4(B)
+C
+T2 = R1(C) W1(D) W1(B) T3 = R2(A) W2(D) W2(B)
+T2 = R1(C) W1(D) W1(B) T3 = R2(A) W2(D) W2(B)
+D
+S2= W3(A) R1(B) W1(D) W1(B) R2(A) W2(B)R4(D) R4(A) R4(B)
+S2= W3(A) R1(B) W1(D) W1(B) R2(A) W2(B)R4(D) R4(A) R4(B)
+提交
+《 week15_CC_part1-3_Handout_2024 》 - 17/59⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流⼀⼀——不不定定项项选选择择题题
+以以下下哪哪⼀⼀种种写写法法表表示示的的是是事事务务的的调调度度（（Schedule ））？？
+Schedule
+A T1 = R1(C) R1(A) W1(C) R1(B) W1(D) W1(B) R1(A)
+T1 = R1(C) R1(A) W1(C) R1(B) W1(D) W1(B) R1(A)
+B
+S1= W3(A) R1(B) R2(A) R4(D) W1(B) R4(A) W2(B) W1(D) R4(B)
+S1= W3(A) R1(B) R2(A) R4(D) W1(B) R4(A) W2(B) W1(D) R4(B)
+C
+T2 = R1(C) W1(D) W1(B) T3 = R2(A) W2(D) W2(B)
+T2 = R1(C) W1(D) W1(B) T3 = R2(A) W2(D) W2(B)
+D
+S2= W3(A) R1(B) W1(D) W1(B) R2(A) W2(B)R4(D) R4(A) R4(B)
+S2= W3(A) R1(B) W1(D) W1(B) R2(A) W2(B)R4(D) R4(A) R4(B)
+提交 |  |
+
+## 第 18 页
+多选题 1分
+互互动动交交流流⼆⼆
+以以下下哪哪⼀⼀个个调调度度是是串串⾏⾏调调度度（（Serial Schedule ））？？
+Serial Schedule
+A T1 = R1(C) R1(A) W1(C) R1(B) W1(D) W1(B) R1(A)
+T1 = R1(C) R1(A) W1(C) R1(B) W1(D) W1(B) R1(A)
+B
+S1= W3(A) R1(B) R2(A) R4(D) W1(B) R4(A) W2(B) W1(D) R4(B)
+S1= W3(A) R1(B) R2(A) R4(D) W1(B) R4(A) W2(B) W1(D) R4(B)
+C
+T2 = R1(C) W1(D) W1(B) T23= R2(A) W2(D) W2(B)
+T2 = R1(C) W1(D) W1(B) T23= R2(A) W2(D) W2(B)
+D
+S2= W3(A) R1(B) W1(D) W1(B) R2(A) W2(B) R4(D) R4(A) R4(B)
+S2= W3(A) R1(B) W1(D) W1(B) R2(A) W2(B) R4(D) R4(A) R4(B)
+提交
+《 week15_CC_part1-3_Handout_2024 》 - 18/59⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流⼆⼆
+以以下下哪哪⼀⼀个个调调度度是是串串⾏⾏调调度度（（Serial Schedule ））？？
+Serial Schedule
+A T1 = R1(C) R1(A) W1(C) R1(B) W1(D) W1(B) R1(A)
+T1 = R1(C) R1(A) W1(C) R1(B) W1(D) W1(B) R1(A)
+B
+S1= W3(A) R1(B) R2(A) R4(D) W1(B) R4(A) W2(B) W1(D) R4(B)
+S1= W3(A) R1(B) R2(A) R4(D) W1(B) R4(A) W2(B) W1(D) R4(B)
+C
+T2 = R1(C) W1(D) W1(B) T23= R2(A) W2(D) W2(B)
+T2 = R1(C) W1(D) W1(B) T23= R2(A) W2(D) W2(B)
+D
+S2= W3(A) R1(B) W1(D) W1(B) R2(A) W2(B) R4(D) R4(A) R4(B)
+S2= W3(A) R1(B) W1(D) W1(B) R2(A) W2(B) R4(D) R4(A) R4(B)
+提交 |  |
+
+## 第 19 页
+Concurrency Control
+CCoonnccuurrrreennccyy CCoonnttrrooll
+WWhhyy ddaattaabbaassee ssyysstteemm nneeeeddss ccoonnccuurrrreennccyy ccoonnttrrooll??
+课课
+前前
+预预
+WWhhaatt iiss tthhee ccoorree tteecchhnniiqquuee ooff ccoonnccuurrrreennccyy ccoonnttrrooll??
+习习
+HHooww ttoo rreeaalliizzee ccoonnccuurrrreennccyy ccoonnttrrooll??
+课课堂堂讲讲授授
+《 week15_CC_part1-3_Handout_2024 》 - 19/59⻚ -
+
+## 第 20 页
+WWWhhhyyy dddaaatttaaabbbaaassseee sssyyysssttteeemmm nnneeeeeedddsss cccooonnncccuuurrrrrreeennncccyyy cccooonnntttrrrooolll???
+Constraint: A=B
+Constraint: A=B
+TT11 TT22 …… TTnn
+ccoonnccuurrrreennccyy ccoonnttrrooll
+DB
+DB
+((ccoonnssiisstteennccyy
+ccoonnssttrraaiinnttss))
+DB
+DB
+《 week15_CC_part1-3_Handout_2024 》 - 20/59⻚ -
+
+## 第 21 页
+WWWhhhaaattt iiisss ttthhheee cccooorrreee ttteeeccchhhnnniiiqqquuueee ooofff cccooonnncccuuurrrrrreeennncccyyy cccooonnntttrrrooolll???
+cccooorrreee ttteeeccchhhnnniiiqqquuueee
+S S c c h h e ed d u u l l e e = =? ? S S e e r r i i a a l l S S c c h h e e d d u u l l e e
+《 week15_CC_part1-3_Handout_2024 》 - 21/59⻚ -
+
+## 第 22 页
+Week15_Course
+WWeeeekk1155__CCoouurrssee
+Database System_Concurrency Control part2
+DDaattaabbaassee SSyysstteemm__CCoonnccuurrrreennccyy CCoonnttrrooll ppaarrtt22
+Conflict Serializable Schedule
+CCoonnfflliicctt SSeerriiaalliizzaabbllee SScchheedduullee
+《 week15_CC_part1-3_Handout_2024 》 - 22/59⻚ -
+
+## 第 23 页
+Concurrency Control
+CCoonnccuurrrreennccyy CCoonnttrrooll
+SScchheedduullee
+•
+•
+CCoonnflfliicctt SSeerriiaalliizzaabbllee SSchedule
+chedule
+•
+Two phase locking
+Two phase locking
+•
+Warning Protocol
+Warning Protocol
+•
+Validation
+Validation
+《 week15_CC_part1-3_Handout_2024 》 - 23/59⻚ -
+
+## 第 24 页
+CCoonncceeppttss
+CCoonncceeppttss
+Transaction: sequence of r (x), w (x) actions
+Transaction: sequence of r ii(x), w ii(x) actions
+Conflicting actions: r w w
+Conflicting actions: r hh((AA)) w hh((AA)) w hh((AA))
+w r w
+w kk((AA)) r kk((AA)) w kk((AA))
+If schedule S contains conflicting actions
+If schedule S contains conflicting actions
+…… , , p p
+hh
+( ( A A ) ) , , …… , , q q
+kk
+( ( A A ) ) , , . . . . . . [[ii..ee..,, oonnee ooff pp,, qq iiss ww]],,
+transaction T must precede T in a corresponding
+transaction T must precede T in a corresponding
+hh kk
+serial schedule. Denote this by T →→ T
+serial schedule. Denote this by T T
+hh kk
+《 week15_CC_part1-3_Handout_2024 》 - 24/59⻚ -
+
+## 第 25 页
+Returning to Sc
+RReettuurrnniinngg ttoo SScc
+《 week15_CC_part1-3_Handout_2024 》 - 25/59⻚ -
+
+## 第 26 页
+DDeeffiinniittiioonn
+DDeeffiinniittiioonn
+S1, S2 are conflict equivalent schedules
+S1, S2 are conflict equivalent schedules
+if S1 can be transformed into S2 by a series
+if S1 can be transformed into S2 by a series
+of swaps on non-conflicting actions.
+of swaps on non-conflicting actions.
+(=> effect of both S1 and S2 on the DB is the same)
+(=> effect of both S1 and S2 on the DB is the same)
+A schedule is conflict serializable if it
+A schedule is conflict serializable if it
+is conflict equivalent to some serial
+is conflict equivalent to some serial
+schedule.
+schedule.
+《 week15_CC_part1-3_Handout_2024 》 - 26/59⻚ -
+
+## 第 27 页
+DDeeffiinniittiioonn
+DDeeffiinniittiioonn
+A schedule is conflict serializable if it is
+A schedule is conflict serializable if it is
+conflict equivalent to some serial
+conflict equivalent to some serial
+schedule.
+schedule.
+NB: Conflict serializability is a sufficient (but not
+NB: Conflict serializability is a sufficient (but not
+a necessary) condition for serializability
+a necessary) condition for serializability
+(equivalence to some serial schedule)
+(equivalence to some serial schedule)
+Easier to enforce than serializability, therefore
+Easier to enforce than serializability, therefore
+generally assured by commercial systems
+generally assured by commercial systems
+《 week15_CC_part1-3_Handout_2024 》 - 27/59⻚ -
+
+## 第 28 页
+PPrreecceeddeennccee ggrraapphh P(S) (S )
+PPrreecceeddeennccee ggrraapphh PP((SS)) ((SS
+i
+i
+is
+s
+s s
+s
+sc
+c
+ch
+h
+he
+e
+ed
+d
+du
+u
+ul
+l
+le
+e
+e
+))
+• W Wh h a a t t i is s P P ( ( S S ) ) f f o o r r
+S = w3(A) w2(C) r1(A) w1(B) r1(C) w2(A) r4(A) w4(D)
+S = w3(A) w2(C) r1(A) w1(B) r1(C) w2(A) r4(A) w4(D)
+Is S serializable?
+• Is S serializable?
+《 week15_CC_part1-3_Handout_2024 》 - 28/59⻚ -
+
+### 表格 1
+
+| PPrreecceeddeennccee ggrraapphh
+PPrreecceeddeennccee ggrraapphh | P(S) (S
+PP((SS)) ((SS |
+|---|---|
+
+### 表格 2
+
+| is schedule
+iiss sscchheedduullee |  |
+|---|---|
+
+## 第 29 页
+EExxeerrcciissee::
+EExxeerrcciissee::
+What is P(S) for
+• What is P(S) for
+S = w (A) w (C) r (A) w (B) r (C) w (A) r (A) w (D)
+S = w3(A) w2(C) r1(A) w1(B) r1(C) w2(A) r4(A) w4(D)
+3 2 1 1 1 2 4 4
+• I I s s S S s s e e r r i ia al l i i z za a b b l l e e? ?
+《 week15_CC_part1-3_Handout_2024 》 - 29/59⻚ -
+
+## 第 30 页
+LLeemmmmaa Let S , S be schedules for the
+LLeemmmmaa LLeett SS1 ,, SS2 bbee sscchheedduulleess ffoorr tthhee
+11 22
+same set of transactions
+ssaammee sseett ooff ttrraannssaaccttiioonnss
+《 week15_CC_part1-3_Handout_2024 》 - 30/59⻚ -
+
+### 表格 1
+
+| LLeemmmmaa
+LLeemmmmaa | Let S
+LLeett SS |  |
+|---|---|---|
+|  |  | 1
+11 |
+
+### 表格 2
+
+|  |  | be schedules for the
+bbee sscchheedduulleess ffoorr tthhee |
+|---|---|---|
+|  | 2
+22 |  |
+
+## 第 31 页
+Counter example:
+Counter example:
+S = w (A) r (A) w (B) r (B)
+S = w (A) r (A) w (B) r (B)
+11 11 22 22 11
+S = r (A) w (A) r (B) w (B)
+S = r (A) w (A) r (B) w (B)
+22 22 11 11 22
+《 week15_CC_part1-3_Handout_2024 》 - 31/59⻚ -
+
+## 第 32 页
+Theorem I
+TThheeoorreemm II
+《 week15_CC_part1-3_Handout_2024 》 - 32/59⻚ -
+
+### 表格 1
+
+| Theorem
+TThheeoorreemm | I
+II |
+|---|---|
+
+## 第 33 页
+TThheeoorreemm (cont.)
+TThheeoorreemm ((ccoonntt..))
+T
+T2
+2
+T T 1 1 T T 4 4
+T
+T3
+3
+《 week15_CC_part1-3_Handout_2024 》 - 33/59⻚ -
+
+### 表格 1
+
+| TThheeoorreemm
+TThheeoorreemm | (cont.)
+((ccoonntt..)) |
+|---|---|
+
+## 第 34 页
+Example of Theorem Application
+EExxaammppllee ooff TThheeoorreemm AApppplliiccaattiioonn
+For each of the following schedules, answer the questions below:
+For each of the following schedules, answer the questions below:
+S = W3(A)R1(B)R2(A)R1(D)W1(B)R4(A)W2(B)R4(D)R3(D)R4(B)
+S = W3(A)R1(B)R2(A)R1(D)W1(B)R4(A)W2(B)R4(D)R3(D)R4(B)
+bb
+(
+(
+a
+a
+)
+)
+W
+Wh
+ha
+a
+t
+t
+i
+i
+s
+s
+t
+t
+h
+h
+e
+e
+p
+p
+r
+r
+e
+e
+c
+c
+e
+e
+d
+d
+e
+e
+n
+n
+c
+c
+e
+e
+g
+g
+r
+r
+a
+a
+p
+p
+h
+h
+f
+f
+o
+o
+r
+r
+t
+t
+h
+h
+e
+e
+s
+s
+c
+c
+h
+h
+e
+e
+d
+d
+u
+u
+l
+l
+e
+e
+S
+S
+?
+?
+bb
+(b) Is the schedule conflict serializable? If so, show all equivalent
+(b) Is the schedule conflict serializable? If so, show all equivalent
+serial transaction orders. If not, describe why not.
+serial transaction orders. If not, describe why not.
+《 week15_CC_part1-3_Handout_2024 》 - 34/59⻚ -
+
+## 第 35 页
+Summary
+SSuummmmaarryy
+《 week15_CC_part1-3_Handout_2024 》 - 35/59⻚ -
+
+## 第 36 页
+多选题 1分
+互互动动交交流流⼀⼀——不不定定项项选选择择题题
+以以下下哪哪⼀⼀个个调调度度可可以以保保证证数数据据库库的的⼀⼀致致性性？？
+TT11:: AA==AA++110000,, BB==BB--110000
+A
+TT22:: AA==11..0066**AA,, BB==11..0066**BB
+TT11:: AA==AA++110000,, BB==BB--110000
+B
+TT22:: AA==11..0066**AA,, BB==11..0066**BB
+TT11:: BB==BB--110000 ,,AA==AA++110000
+C
+TT22:: BB==11..0066**BB ,, AA==11..0066**AA,,
+提交
+《 week15_CC_part1-3_Handout_2024 》 - 36/59⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流⼀⼀——不不定定项项选选择择题题
+以以下下哪哪⼀⼀个个调调度度可可以以保保证证数数据据库库的的⼀⼀致致性性？？
+TT11:: AA==AA++110000,, BB==BB--110000
+A
+TT22:: AA==11..0066**AA,, BB==11..0066**BB
+TT11:: AA==AA++110000,, BB==BB--110000
+B
+TT22:: AA==11..0066**AA,, BB==11..0066**BB
+TT11:: BB==BB--110000 ,,AA==AA++110000
+C
+TT22:: BB==11..0066**BB ,, AA==11..0066**AA,,
+提交 |  |
+
+## 第 37 页
+多选题 1分
+互互动动交交流流⼆⼆——不不定定项项选选择择题题
+以以下下调调度度的的哪哪个个部部分分应应该该在在优优先先图图中中出出现现？？
+S= W3(A) R1(B) R2(A) R1(D) R2(B) W4(A) R1(A) R3(D) W4(B)
+S= W3(A) R1(B) R2(A) R1(D) R2(B) W4(A) R1(A) R3(D) W4(B)
+A
+T3 →→ T2 →→ T4 →→ T1
+T3 T2 T4 T1
+B
+T1 →→ T2 →→ T4
+T1 T2 T4
+C
+T1 →→ T3
+T1 T3
+提交
+《 week15_CC_part1-3_Handout_2024 》 - 37/59⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流⼆⼆——不不定定项项选选择择题题
+以以下下调调度度的的哪哪个个部部分分应应该该在在优优先先图图中中出出现现？？
+S= W3(A) R1(B) R2(A) R1(D) R2(B) W4(A) R1(A) R3(D) W4(B)
+S= W3(A) R1(B) R2(A) R1(D) R2(B) W4(A) R1(A) R3(D) W4(B)
+A
+T3 →→ T2 →→ T4 →→ T1
+T3 T2 T4 T1
+B
+T1 →→ T2 →→ T4
+T1 T2 T4
+C
+T1 →→ T3
+T1 T3
+提交 |  |
+
+## 第 38 页
+Week15_Course
+WWeeeekk1155__CCoouurrssee
+Database System
+DDaattaabbaassee SSyysstteemm
+Concurrency Control part3
+CCoonnccuurrrreennccyy CCoonnttrrooll ppaarrtt33
+Two phase locking
+TTwwoo pphhaassee lloocckkiinngg
+《 week15_CC_part1-3_Handout_2024 》 - 38/59⻚ -
+
+## 第 39 页
+Concurrency Control
+CCoonnccuurrrreennccyy CCoonnttrrooll
+SScchheedduullee
+•
+•
+CCoonnflfliicctt SSeerriiaalliizzaabbllee SSchedule
+chedule
+•
+Two phase locking
+Two phase locking
+•
+Warning Protocol
+Warning Protocol
+•
+Validation
+Validation
+《 week15_CC_part1-3_Handout_2024 》 - 39/59⻚ -
+
+## 第 40 页
+HHooww ttoo eennffoorrccee sseerriiaalliizzaabbllee sscchheedduulleess??
+HHooww ttoo eennffoorrccee sseerriiaalliizzaabbllee sscchheedduulleess??
+Option 1: (Optimistic strategy)
+OOppttiioonn 11:: ((OOppttiimmiissttiicc ssttrraatteeggyy))
+Run system, recording P(S); At end of day, cchheecckk P(S)
+RRuunn ssyysstteemm,, rreeccoorrddiinngg PP((SS));; AAtt eenndd ooff ddaayy,, cchheecckk PP((SS))
+for cycles, and declare if execution was good
+ffoorr ccyycclleess,, aanndd ddeeccllaarree iiff eexxeeccuuttiioonn wwaass ggoooodd
+Option 2: (Pessimistic strategy)
+OOppttiioonn 22:: ((PPeessssiimmiissttiicc ssttrraatteeggyy))
+PPrreevveenntt occurrence of cycles in P(S)
+PPrreevveenntt ooccccuurrrreennccee ooff ccyycclleess iinn PP((SS))
+《 week15_CC_part1-3_Handout_2024 》 - 40/59⻚ -
+
+### 表格 1
+
+| At end of day,
+AAtt eenndd ooff ddaayy,, | cchheecckk
+cchheecckk | P(S)
+PP((SS)) |
+|---|---|---|
+
+### 表格 2
+
+| PPrreevveenntt
+PPrreevveenntt | occurrence of cycles in P(S)
+ooccccuurrrreennccee ooff ccyycclleess iinn PP((SS)) |
+|---|---|
+
+## 第 41 页
+HHooww ttoo eennffoorrccee sseerriiaalliizzaabbllee sscchheedduulleess??
+HHooww ttoo eennffoorrccee sseerriiaalliizzaabbllee sscchheedduulleess??
+Option 2: (Pessimistic strategy)
+Option 2: (Pessimistic strategy)
+Prevent occurrence of cycles in P(S)
+Prevent occurrence of cycles in P(S)
+T T …….. T
+T 11 T 22 .. T nn
+Scheduler
+Scheduler
+DB
+DB
+《 week15_CC_part1-3_Handout_2024 》 - 41/59⻚ -
+
+## 第 42 页
+AA lloocckkiinngg pprroottooccooll
+AA lloocckkiinngg pprroottooccooll
+Two new actions:
+Two new actions:
+lock (exclusive): l (A)
+lock (exclusive): l (A)
+j
+j
+unlock: u (A)
+unlock: u (A)
+j
+j
+T T
+Tj Ti
+j i
+lock
+lock
+scheduler
+scheduler
+table
+table
+《 week15_CC_part1-3_Handout_2024 》 - 42/59⻚ -
+
+## 第 43 页
+RRuullee ##11:: Well-formed transactions
+RRuullee ##11:: WWeellll--ffoorrmmeedd ttrraannssaaccttiioonnss
+T : …… l (A) …… p (A) …… u (A) ...
+Ti: li(A) pi(A) ui(A) ...
+i i i i
+Lock elements (A) before accessing them
+• Lock elements (A) before accessing them
+(pi is a read or a write)
+(pi is a read or a write)
+• E Ev v e e n n t t u u a a l l l l y y , , r re el l e e a a s s e e t t h h e e l l o o c c k k s s ( ( u u i i ( ( A A ) ) ) )
+《 week15_CC_part1-3_Handout_2024 》 - 43/59⻚ -
+
+## 第 44 页
+RRuullee ##22 Legal scheduler
+RRuullee ##22 LLeeggaall sscchheedduulleerr
+S = ………….. l (A) ………………... u (A) …………...
+S = .. li(A) ... ui(A) ...
+i i
+• A A t t m mo o s s t t o o n n e e t t r r a a n n s s a a c c t t i i o o n n T T i i c ca a n n h h o o l l d d a a l l o o c c k k o o n n
+any element A
+any element A
+《 week15_CC_part1-3_Handout_2024 》 - 44/59⻚ -
+
+## 第 45 页
+多选题 1分
+EExxeerrcciissee::
+EExxeerrcciissee::
+WWhhaatt ttrraannssaaccttiioonnss aarree wweellll--ffoorrmmeedd??
+A
+S1 =l (A) l (B) r (A) w (B) l (B) u (A) u (B)r (B) w (B) u (B) l (B) r (B) u (B)
+S1 =l 11(A) l 11(B) r 11(A) w 11(B) l 22(B) u 11(A) u 11(B)r 22(B) w 22(B) u 22(B) l 33(B) r 33(B) u 33(B)
+B
+S2 = l (A) r (A) w (B) u (A) u (B) l (B) r (B) w (B) l (B) r (B) u (B)
+S2 = l 11(A) r 11(A) w 11(B) u 11(A) u 11(B) l 22(B) r 22(B) w 22(B) l 33(B) r 33(B) u 33(B)
+C
+S3 =l (A) r (A) u (A) l (B) w (B) u (B) l (B) r (B) w (B) u (B) l (B) r (B) u (B)
+S3 =l 11(A) r 11(A) u 11(A) l 11(B) w 11(B) u 11(B) l 22(B) r 22(B) w 22(B) u 22(B) l 33(B) r 33(B) u 33(B)
+提交
+《 week15_CC_part1-3_Handout_2024 》 - 45/59⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| EExxeerrcciissee::
+EExxeerrcciissee::
+WWhhaatt ttrraannssaaccttiioonnss aarree wweellll--ffoorrmmeedd??
+A
+S1 =l (A) l (B) r (A) w (B) l (B) u (A) u (B)r (B) w (B) u (B) l (B) r (B) u (B)
+S1 =l 11(A) l 11(B) r 11(A) w 11(B) l 22(B) u 11(A) u 11(B)r 22(B) w 22(B) u 22(B) l 33(B) r 33(B) u 33(B)
+B
+S2 = l (A) r (A) w (B) u (A) u (B) l (B) r (B) w (B) l (B) r (B) u (B)
+S2 = l 11(A) r 11(A) w 11(B) u 11(A) u 11(B) l 22(B) r 22(B) w 22(B) l 33(B) r 33(B) u 33(B)
+C
+S3 =l (A) r (A) u (A) l (B) w (B) u (B) l (B) r (B) w (B) u (B) l (B) r (B) u (B)
+S3 =l 11(A) r 11(A) u 11(A) l 11(B) w 11(B) u 11(B) l 22(B) r 22(B) w 22(B) u 22(B) l 33(B) r 33(B) u 33(B)
+提交 |  |
+
+### 表格 2
+
+| l
+l |  | (A) l
+(A) l |  | (B) r
+(B) r |  | (A) w
+(A) w |  | (B)
+(B) | l
+l |  | (B)
+(B) | u
+u |  | (A) u
+(A) u |  | (B)
+(B) | r
+r |  | (B) w
+(B) w |  | (B) u
+(B) u |  | (B)
+(B) | l
+l |  | (B) r
+(B) r |  | (B) u
+(B) u |  | (B)
+(B) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  | 11 |  | 11 |  | 11 |  | 11 |  |  | 22 |  |  | 11 |  | 11 |  |  | 22 |  | 22 |  | 22 |  |  | 33 |  | 33 |  | 33 |  |
+
+### 表格 3
+
+| l
+l |  | (A) r
+(A) r |  | (A) w
+(A) w |  | (B) u
+(B) u |  | (A) u
+(A) u |  | (B) l
+(B) l |  | (B) r
+(B) r |  | (B) w
+(B) w |  | (B) l
+(B) l |  | (B) r
+(B) r |  | (B) u
+(B) u |  | (B)
+(B) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  | 11 |  | 11 |  | 11 |  | 11 |  | 11 |  | 22 |  | 22 |  | 22 |  | 33 |  | 33 |  | 33 |  |
+
+### 表格 4
+
+| l
+l |  | (A) r
+(A) r |  | (A) u
+(A) u |  | (A) l
+(A) l |  | (B) w
+(B) w |  | (B) u
+(B) u |
+|---|---|---|---|---|---|---|---|---|---|---|
+|  | 11 |  | 11 |  | 11 |  | 11 |  | 11 |  |
+
+### 表格 5
+
+| l
+l |  | (B) r
+(B) r |  | (B) w
+(B) w |
+|---|---|---|---|---|
+|  | 22 |  | 22 |  |
+
+### 表格 6
+
+|  | (B)
+(B) |
+|---|---|
+| 22 |  |
+
+### 表格 7
+
+|  | (B)
+(B) |
+|---|---|
+| 33 |  |
+
+## 第 46 页
+多选题 1分
+EExxeerrcciissee::
+EExxeerrcciissee::
+WWhhaatt sscchheedduulleess aarree lleeggaall??
+A
+S1 =l (A) l (B) r (A) w (B) l (B) u (A) u (B) r (B) w (B) u (B) l (B) r (B) u (B)
+S1 =l 11(A) l 11(B) r 11(A) w 11(B) l 22(B) u 11(A) u 11(B) r 22(B) w 22(B) u 22(B) l 33(B) r 33(B) u 33(B)
+B
+S2 = l (A) r (A) w (B) u (A) u (B) l (B) r (B) w (B) l (B) r (B) u (B)
+S2 = l 11(A) r 11(A) w 11(B) u 11(A) u 11(B) l 22(B) r 22(B) w 22(B) l 33(B) r 33(B) u 33(B)
+C
+S3 =l (A) r (A) u (A) l (B) w (B) u (B) l (B) r (B) w (B) u (B) l (B) r (B) u (B)
+S3 =l 11(A) r 11(A) u 11(A) l 11(B) w 11(B) u 11(B) l 22(B) r 22(B) w 22(B) u 22(B) l 33(B) r 33(B) u 33(B)
+提交
+《 week15_CC_part1-3_Handout_2024 》 - 46/59⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| EExxeerrcciissee::
+EExxeerrcciissee::
+WWhhaatt sscchheedduulleess aarree lleeggaall??
+A
+S1 =l (A) l (B) r (A) w (B) l (B) u (A) u (B) r (B) w (B) u (B) l (B) r (B) u (B)
+S1 =l 11(A) l 11(B) r 11(A) w 11(B) l 22(B) u 11(A) u 11(B) r 22(B) w 22(B) u 22(B) l 33(B) r 33(B) u 33(B)
+B
+S2 = l (A) r (A) w (B) u (A) u (B) l (B) r (B) w (B) l (B) r (B) u (B)
+S2 = l 11(A) r 11(A) w 11(B) u 11(A) u 11(B) l 22(B) r 22(B) w 22(B) l 33(B) r 33(B) u 33(B)
+C
+S3 =l (A) r (A) u (A) l (B) w (B) u (B) l (B) r (B) w (B) u (B) l (B) r (B) u (B)
+S3 =l 11(A) r 11(A) u 11(A) l 11(B) w 11(B) u 11(B) l 22(B) r 22(B) w 22(B) u 22(B) l 33(B) r 33(B) u 33(B)
+提交 |  |
+
+### 表格 2
+
+| l
+l |  | (A)
+(A) | l
+l |  | (B)
+(B) | r
+r |  | (A)
+(A) |
+|---|---|---|---|---|---|---|---|---|
+|  | 11 |  |  | 11 |  |  | 11 |  |
+
+### 表格 3
+
+| w
+w |  | (B) l
+(B) l |  | (B)
+(B) | u
+u |  | (A
+(A | ) u
+) u |  | (B) r
+(B) r |  | (B) w
+(B) w |  | (B) u
+(B) u |  | (B) l
+(B) l |  | (B) r
+(B) r | (B) u
+33(B) u |  | (B)
+(B) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  | 11 |  | 22 |  |  | 11 |  |  | 11 |  | 22 |  | 22 |  | 22 |  | 33 |  |  | 33 |  |
+
+### 表格 4
+
+| =
+= | l
+l |  | (A) r
+(A) r |  | (A)
+(A) | w
+w |  | (B)
+(B) | u
+u |  | (A)
+(A) | u
+u |  | (B) l
+(B) l |  | (B) r
+(B) r |  | (B) w
+(B) w |  | (B) l
+(B) l |  | (B) r
+(B) r |  | (B) u
+(B) u |  | (B)
+(B) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  | 11 |  | 11 |  |  | 11 |  |  | 11 |  |  | 11 |  | 22 |  | 22 |  | 22 |  | 33 |  | 33 |  | 33 |  |
+
+### 表格 5
+
+| l
+l |  | (A) r
+(A) r |  | (A) u
+(A) u |  | (A)
+(A) | l
+l |  | (B) w
+(B) w |  | (B) u
+(B) u 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+|  | 11 |  | 11 |  | 11 |  |  | 11 |  | 11 |  |
+
+### 表格 6
+
+|  | (B) r
+(B) r |  | (B) w
+(B) w |  | (B) u
+(B) u |  | (B) l
+(B) l |  | (B) r
+(B) r | (B) u
+33(B) u |  | (B)
+(B) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 22 |  | 22 |  | 22 |  | 22 |  | 33 |  |  | 33 |  |
+
+## 第 47 页
+SScchheedduullee FF (with simple locking)
+SScchheedduullee FF ((wwiitthh ssiimmppllee lloocckkiinngg))
+A B
+A B
+T1 T2
+T1 T2
+2255 2255
+l (A);Read(A)
+l 11(A);Read(A)
+A:=A+100;Write(A);u (A)
+112255
+A:=A+100;Write(A);u 11(A)
+l (A);Read(A)
+l 22(A);Read(A)
+A A : : = = A A x x 2 2 ; ; W W r r i i t t e e ( ( A A ) ) ; ; u u 22( ( A A ) ) 225500
+l (B); Read(B)
+l 22(B); Read(B)
+B B : : = = B B x x 2 2 ; ; W W r r i i t t e e ( ( B B ) ) ; ; u u 22( ( B B ) ) 5500
+l (B); Read(B)
+l 11(B); Read(B)
+B B : : = = B B + + 1 1 0 0 0 0 ; ; W W r r i i t t e e ( ( B B ) ) ; ; u u 11( ( B B ) ) 115500
+Constraint violation!
+225500 115500
+Constraint violation!
+《 week15_CC_part1-3_Handout_2024 》 - 47/59⻚ -
+
+## 第 48 页
+Simple-minded locking nnoott ssuuffffiicciieenntt to
+SSiimmppllee--mmiinnddeedd lloocckkiinngg nnoott ssuuffffiicciieenntt ttoo
+ensure serializability (i.e., correctness)!
+eennssuurree sseerriiaalliizzaabbiilliittyy ((ii..ee..,, ccoorrrreeccttnneessss))!!
+--> More advanced protocol known as
+> More advanced protocol known as
+"two phase locking"
+"two phase locking"
+《 week15_CC_part1-3_Handout_2024 》 - 48/59⻚ -
+
+### 表格 1
+
+| Simple-minded locking
+SSiimmppllee--mmiinnddeedd lloocckkiinngg |
+|---|
+| ensure serializability (i.e., correctness)!
+eennssuurree sseerriiaalliizzaabbiilliittyy ((ii..ee..,, ccoorrrreeccttnneessss))!! |
+
+### 表格 2
+
+| nnoott ssuuffffiicciieenntt
+nnoott ssuuffffiicciieenntt | to
+ttoo |
+|---|---|
+
+## 第 49 页
+RRuullee ##33 Two phase locking (2PL)
+RRuullee ##33 TTwwoo pphhaassee lloocckkiinngg ((22PPLL))
+for transactions
+ffoorr ttrraannssaaccttiioonnss
+T = …………. l (A) ………………... u (A) …………...
+Ti = . li(A) ... ui(A) ...
+i i i
+no unlocks no locks
+no unlocks no locks
+All lock requests of a transaction have to
+• All lock requests of a transaction have to
+precede its unlock requests
+precede its unlock requests
+《 week15_CC_part1-3_Handout_2024 》 - 49/59⻚ -
+
+## 第 50 页
+## lloocckkss
+hheelldd bbyy
+TTii
+TTiimmee
+GGrroowwiinngg SShhrriinnkkiinngg
+PPhhaassee PPhhaassee
+《 week15_CC_part1-3_Handout_2024 》 - 50/59⻚ -
+
+## 第 51 页
+SScchheedduullee FF (with simple locking)
+SScchheedduullee FF ((wwiitthh ssiimmppllee lloocckkiinngg))
+A B
+A B
+T1 T2
+T1 T2
+2255 2255
+l (A);Read(A)
+l 11(A);Read(A)
+A:=A+100;Write(A);u (A)
+112255
+A:=A+100;Write(A);u 11(A)
+l (A);Read(A)
+l 22(A);Read(A)
+A A : : = = A A x x 2 2 ; ; W W r r i i t t e e ( ( A A ) ) ; ; u u 22( ( A A ) ) 225500
+l (B); Read(B)
+l 22(B); Read(B)
+B B : : = = B B x x 2 2 ; ; W W r r i i t t e e ( ( B B ) ) ; ; u u 22( ( B B ) ) 5500
+l (B); Read(B)
+l 11(B); Read(B)
+B B : : = = B B + + 1 1 0 0 0 0 ; ; W W r r i i t t e e ( ( B B ) ) ; ; u u 11( ( B B ) ) 115500
+Constraint violation!
+225500 115500
+Constraint violation!
+《 week15_CC_part1-3_Handout_2024 》 - 51/59⻚ -
+
+## 第 52 页
+SScchheedduullee GG (with 2PL)
+SScchheedduullee GG ((wwiitthh 22PPLL))
+T1 T2
+T1 T2
+l (A); Read(A)
+l 11(A); Read(A)
+A:=A+100;Write(A)
+A:=A+100;Write(A)
+l (B); u (A);
+l 11(B); u 11(A);
+l (A); Read(A) ddeellaayyeedd
+l 22(A); Read(A)
+A A : : = = A A x x 2 2 ; ; W W r r i i t t e e ( ( A A ) ) ; ;ll l 222 (( (BB B)) )
+Read(B);B:=B+100
+Read(B);B:=B+100
+Write(B); u (B);
+Write(B); u 11(B);
+l
+l
+22(
+(
+B
+B)
+)
+;
+; u
+u
+22(
+(
+A
+A)
+)
+;
+;R
+R
+e
+ea
+ad
+d(
+(
+B
+B
+)
+)
+B:=Bx2;Write(B); u (B);
+B:=Bx2;Write(B); u 22(B);
+《 week15_CC_part1-3_Handout_2024 》 - 52/59⻚ -
+
+## 第 53 页
+NNeexxtt sstteepp::
+NNeexxtt sstteepp::
+《 week15_CC_part1-3_Handout_2024 》 - 53/59⻚ -
+
+### 表格 1
+
+| NNeexxtt sstteepp::
+NNeexxtt sstteepp:: |
+|---|
+|  |
+
+## 第 54 页
+To help in proof:
+To help in proof:
+Definition Shrink(Ti) = SH(Ti) =first unlock action of Ti
+Definition Shrink(Ti) = SH(Ti) =first unlock action of Ti
+# locks
+# locks
+held by
+held by
+Ti
+Ti
+T2
+T2
+T1
+T1
+Time
+Time
+S SH H ( (T T2 2 ) ) S SH H ( (T T1 1 ) )
+《 week15_CC_part1-3_Handout_2024 》 - 54/59⻚ -
+
+## 第 55 页
+By rule 3: SH(Ti) SH(Tj)
+By rule 3: SH(Ti) SH(Tj)
+So, SH(Ti) < SH(Tj)
+So, SH(Ti) < SH(Tj)
+S
+S
+《 week15_CC_part1-3_Handout_2024 》 - 55/59⻚ -
+
+## 第 56 页
+《 week15_CC_part1-3_Handout_2024 》 - 56/59⻚ -
+
+## 第 57 页
+SScchheedduullee HH (T reversed)
+SScchheedduullee HH ((TT2 rreevveerrsseedd))
+22
+T1 T2
+T1 T2
+l (A); Read(A) l (B); Read(B)
+l 11(A); Read(A) l 22(B); Read(B)
+A A+100;Write(A) B Bx2;Write(B)
+A A+100;Write(A) B Bx2;Write(B)
+ll l
+111
+(( (BB B)) ) ll l
+222
+(( (AA A)) )
+ddeellaayyeedd
+ddeellaayyeedd
+Neither proceeds: a deadlock
+• Neither proceeds: a deadlock
+– SSyysstteemm mmuusstt rroollllbbaacckk ((== aabboorrtt && rreessttaarrtt)) aatt lleeaasstt oonnee ooff TT11,, TT22
+《 week15_CC_part1-3_Handout_2024 》 - 57/59⻚ -
+
+### 表格 1
+
+|  | 2
+22 |
+|---|---|
+
+## 第 58 页
+死死死锁锁锁的的的预预预防防防
+⼀⼀次次封封锁锁法法
+•
+– 要要求求每每个个事事务务必必须须⼀⼀次次将将所所有有要要使使⽤⽤的的数数据据全全
+部部加加锁锁，，否否则则就就不不能能继继续续执执⾏⾏
+– 存存在在的的问问题题::降降低低系系统统并并发发度度 、、难难于于事事先先精精确确
+确确定定封封锁锁对对象象
+顺顺序序封封锁锁法法
+•
+– 顺顺序序封封锁锁法法是是预预先先对对数数据据对对象象规规定定⼀⼀个个封封锁锁顺顺
+序序，，所所有有事事务务都都按按这这个个顺顺序序实实⾏⾏封封锁锁。。
+– 顺顺序序封封锁锁法法存存在在的的问问题题::维维护护成成本本⾼⾼、、难难以以实实现现
+《 week15_CC_part1-3_Handout_2024 》 - 58/59⻚ -
+
+## 第 59 页
+Summary-Two phase locking
+SSuummmmaarryy--TTwwoo pphhaassee lloocckkiinngg
+能能够够判判断断⼀⼀个个事事务务是是否否是是Well-formed transactions
+• Well-formed transactions
+•
+能能够够判判断断⼀⼀个个调调度度是是否否是是Legal scheduler
+Legal scheduler
+•
+能能够够判判断断⼀⼀个个事事务务是是否否满满⾜⾜two phase locking
+two phase locking
+•
+可可以以在在⼀⼀个个事事务务中中添添加加加加锁锁和和解解锁锁动动作作，，使使其其满满⾜⾜规规则则
+1和和规规则则3
+1 3
+•
+对对满满⾜⾜规规则则1和和规规则则3的的事事务务可可以以⽣⽣成成可可串串⾏⾏化化的的调调度度
+1 3
+《 week15_CC_part1-3_Handout_2024 》 - 59/59⻚ -

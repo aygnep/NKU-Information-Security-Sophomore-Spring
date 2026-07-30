@@ -1,0 +1,842 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+% 让 SKILL.md 中的少数字号在 XeLaTeX/minted 代码字体下也能可靠显示。
+% 原字符语义不变：比较符进入数学字体，Emoji 使用可打印的中文等义标记。
+\catcode"2264=\active
+\protected\def≤{\ensuremath{\leq}}
+\catcode"26A0=\active
+\protected\def⚠{\textcolor{orange!80!black}{[警告]}}
+\catcode"FE0F=\active
+\protected\def️{}
+\catcode"2705=\active
+\protected\def✅{\textcolor{green!45!black}{[通过]}}
+
+\begin{document}
+
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\newcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{images/template/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{暑期进阶实训}}}\\[0.5cm]
+    \textsc{\Large \textbf{综合实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries 文本社会主义核心价值观检测、智能体研制}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 江城}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents
+\end{center}
+\newpage
+
+\section{实验总述}
+
+本报告包含三个相互关联的暑期进阶实训实验。实验一“文本社会主义核心价值观检测”主要解决文本内容的合规识别与风险分类问题，核心流程包括原始数据清洗、BERT 二分类模型训练、大模型提示词分类以及联合检测逻辑封装。实验二“智能体研制”聚焦必写的步骤三，将实验一算法封装为可被 DeepAgents 发现、阅读和执行的 \texttt{ideology-classify} Skill，并验证技能元数据加载、脚本调用、正常判定和异常回退。实验三“学习路径探索智能体设计与实现”则面向真实学习规划需求，将两个专用子智能体、四个自定义工具、结构化校验、SQLite 跨会话记忆和 Web 界面组织为一套可在 localhost 运行的完整应用。
+
+三个实验虽然关注点不同，但具有明显的承接关系。实验一完成了“文本意识形态与核心价值观检测能力”的算法实现；实验二进一步用 \texttt{SKILL.md} 把触发条件、执行步骤、输入输出契约和错误处理写成可复用的技能规范；实验三再把工具链、子智能体、结构化输出和跨会话记忆组合成完整应用。由于实验三开放实验已经完成，按照最新报告要求，实验二无需再撰写步骤二的六个子实验，本报告因此删除原有的中间件和子智能体展开，只保留并加强步骤三技能封装。这样既满足必写项，也避免无关内容稀释 Skill 主线。
+
+\section{实验一：文本社会主义核心价值观检测}
+
+\subsection{实验目标与任务概述}
+
+实验一的核心目标是构建一条完整的文本社会主义核心价值观检测流程。该流程首先利用 BERT 模型对输入文本进行“符合 / 违反”二分类，然后在检测到风险时调用大模型进行更细粒度的一级类别判断，并给出相应的违规原因说明，最后将两部分能力整合成统一的检测函数。
+
+根据实训手册，本实验包含四个关键实施步骤：原始数据清洗、BERT 文本意识形态分类模型训练与评估、大模型进一步分类与解释、以及整体检测流程封装。报告内容则对应手册中的三个报告撰写要求，即 BERT 文本分类模型训练、基于提示词工程的大模型分类、以及整体流程封装分析。
+
+\subsection{BERT 文本分类模型训练}
+
+\subsubsection{实验目的}
+
+本部分实验的目标是利用 BERT 模型实现文本“符合 / 违反”社会主义核心价值观的二分类任务，为后续更细粒度的大模型分类建立第一道筛选机制。相比直接把全部文本都送入大模型，先使用本地分类模型完成初筛，可以在提高处理效率的同时减少不必要的 API 调用成本。
+
+\subsubsection{数据处理与模型训练}
+
+从实验流程来看，数据清洗是模型训练前的重要准备步骤。原始数据中可能包含空字符串、缺失项、冗余内容或格式不一致的问题，因此需要先完成有效性检查与规范化处理，再生成训练集文件供后续模型训练使用。
+
+图 \ref{fig:exp1-clean} 展示了实验一中清洗脚本 \texttt{clean.py} 的执行结果。可以看到，原始数据量为 649 条，清洗后保留下来的有效数据量为 554 条，并最终生成训练集文件。这个结果说明，数据清洗并不是形式步骤，而是对训练样本质量有直接影响的前置环节。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{images/exp1/exp1-data-cleaning.png}
+    \caption{实验一中的数据清洗脚本与运行结果}
+    \label{fig:exp1-clean}
+\end{figure}
+
+在完成数据准备后，模型进入训练与评估阶段。从截图内容可以看出，训练代码以独立脚本运行，并在训练结束后输出训练速度、推理速度、准确率以及分类报告。BERT 在该实验中承担的是“快速初筛”角色，因此训练环节最关键的要求是稳定地区分“符合”与“违反”两类文本。
+
+\subsubsection{参数分析}
+
+按照手册要求，BERT 训练阶段需要重点关注 \texttt{max\_len}、\texttt{batch\_size}、\texttt{epochs} 和 \texttt{lr} 等参数。它们分别影响样本截断长度、单轮迭代批量、整体训练轮数以及梯度更新步长。从实验结果可见，当前训练采用了 3 个 epoch，loss 从首轮的约 0.4306 逐步下降到第 3 轮的 0.0990，表明模型已经在训练过程中逐渐收敛。
+
+如果 \texttt{max\_len} 过小，文本关键上下文可能被截断，影响分类判断；如果 \texttt{batch\_size} 设置过大，则在有限资源环境下容易增加显存压力；如果 \texttt{lr} 设置不合理，则可能出现训练不稳定或收敛缓慢。因此，这些超参数虽然没有在截图中逐项展开，但确实决定了模型训练质量与效率。
+
+\subsubsection{实验结果分析}
+
+图 \ref{fig:exp1-train} 给出了 BERT 模型训练与评估阶段的核心结果。截图显示，训练耗时约 189.77 秒，总训练步数为 168，平均每 step 耗时约 1.13 秒，训练速度约为 8.76 条/秒；推理阶段耗时约 1.71 秒，推理速度约为 77.20 条/秒。模型在测试阶段获得了 0.8939 的 Accuracy 和 0.8938 的 Macro-F1。
+
+进一步查看分类报告可见，“符合”类别的 precision 为 0.8714，recall 为 0.9242，f1-score 为 0.8971；“违反”类别的 precision 为 0.9194，recall 为 0.8636，f1-score 为 0.8906。整体来看，模型已经具备较稳定的二分类能力，能够作为后续联合流程中的第一层风险筛查器。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{images/exp1/exp1-bert-train-result.png}
+    \caption{实验一中的 BERT 模型训练与评估结果}
+    \label{fig:exp1-train}
+\end{figure}
+
+\subsection{基于提示词工程的大模型分类}
+
+\subsubsection{实验目的}
+
+在 BERT 完成“是否违规”的初筛后，还需要进一步判断违规文本属于哪一种具体安全类别，并给出对应的原因解释。因此，引入大语言模型承担细粒度分类与解释任务，可以补足传统二分类模型在类别细分与文本说明方面的不足。
+
+\subsubsection{Prompt 设计}
+
+Prompt 设计通常包括系统提示和用户提示两个部分。系统提示负责定义模型角色、分类边界、输出格式和约束条件；用户提示负责提供待分析文本内容及具体任务要求。在这一类任务中，固定输出结构尤为重要，因为后续程序逻辑往往需要直接读取模型返回的分类字段和原因字段。
+
+\begin{maccode}[提示词结构示意]{text}
+SYSTEM:
+你是一个文本核心价值观检测助手，需要从给定类别中判断违规文本的风险类型，
+并输出分类结果与原因说明。
+
+USER:
+请分析以下文本是否违规；若违规，请给出一级分类与原因。
+\end{maccode}
+
+\subsubsection{稳定性分析}
+
+为了提高大模型分类稳定性，需要尽量减少提示词中的歧义，并控制模型输出的自由度。例如，通过明确列出允许输出的类别范围、固定返回字段顺序、并设置较低的 \texttt{temperature}，可以显著降低同一输入多次调用时输出风格漂移的问题。与传统模型不同，大模型的表现不仅受训练数据影响，也强烈依赖调用时的提示词设计质量。
+
+\subsubsection{大模型调用流程}
+
+大模型调用阶段的关键流程包括：构造提示词、发送请求、接收模型输出、解析分类结果和违规原因。相比 BERT 二分类，这一阶段更依赖 API 配置、输出约束与提示词鲁棒性，因此在工程实现中除了关注分类效果，还需要关注耗时与成本。
+
+\subsubsection{实验结果分析}
+
+图 \ref{fig:exp1-llm} 展示了 \texttt{prompt\_engineering.py} 的运行结果。截图中可见，该阶段共对 10 条样本进行检测，解析失败数为 0，成功解析数为 10，正确数为 9，最终准确率为 \texttt{9/10 = 0.9000}，总耗时约 34.17 秒。说明在当前 Prompt 设计下，大模型已经可以较稳定地完成细粒度分类与原因解释任务。
+
+此外，截图中列出了每一条文本的预测类别、真实类别与违规原因。从结果形式来看，大模型不仅能输出标签，还能补充解释性文字，这正是其相较于纯二分类模型更有价值的地方。不过，准确率仍受到提示词设计和模型行为波动的影响，因此在整体系统中更适合作为第二阶段的解释与细分类模块。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/exp1/exp1-llm-classification.png}
+    \caption{实验一中的大模型提示词分类结果}
+    \label{fig:exp1-llm}
+\end{figure}
+
+\subsection{文本核心价值观检测整体流程封装}
+
+\subsubsection{设计思路}
+
+整体流程采用“BERT + 大模型”的联合架构。之所以先使用 BERT，再调用大模型，是因为前者更适合承担稳定、高效的初筛任务，而后者更适合承担细粒度分类与解释任务。通过这种分工，可以在处理效率、分类效果与解释性之间取得较好的平衡。
+
+\subsubsection{调用验证}
+
+图 \ref{fig:exp1-joint} 展示了联合检测脚本 \texttt{ideological\_identification.py} 的运行结果。截图中可见，该联合流程已经能够输出完整的评测汇总：BERT 预测准确率为 90.91\%，LLM 分类准确率为 93.55\%，整体准确率为 87.88\%，总耗时约 280.07 秒。与此同时，系统还给出了某条文本的最终判断结果：“该文本符合社会主义核心价值观，未构成违反情形”，说明封装逻辑已经能够支持端到端输出。
+
+这一结果表明，系统不再只是两个独立脚本的并列堆叠，而是完成了“先判定是否违规，再决定是否进入细分类”的完整业务闭环。这正是实验一从算法片段走向实际可用流程的关键一步。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\textwidth]{images/exp1/exp1-joint-pipeline.png}
+    \caption{实验一中的联合检测流程与运行结果}
+    \label{fig:exp1-joint}
+\end{figure}
+
+\subsubsection{实验总结}
+
+综合来看，BERT 模型适合承担快速、稳定的前置筛查任务，而大模型更适合承担复杂语义解释与细分类任务。将两者结合后，系统既保留了传统分类模型的效率优势，也获得了大模型带来的解释能力。对于真实内容安全场景而言，这种模块化联合架构比单一模型方案更有工程价值。
+
+\clearpage
+\section{实验二：智能体研制}
+
+\subsection{实验目标、范围与证据口径}
+
+本实验的必写任务是步骤三“技能封装”：把实验一已经完成的文本社会主义核心价值观检测算法改造成 DeepAgents 可发现和调用的 Skill，并验证技能元数据加载、执行命令构造、结果解析和异常处理。由于本报告已经完成实验三开放实验，按照最新要求，本章不再撰写步骤二的 SummarizationMiddleware、Tool Selector、TodoList、Filesystem、子智能体和综合练习，避免将“可选步骤二”与“必写步骤三”混在一起。
+
+本章的事实来源分为三类：第一，\texttt{my-agent/src/agent/skills/ideology-classify/} 中的真实说明文档、脚本和模型资源；第二，LangGraph Studio 中保存的技能元数据、\texttt{execute} 调用和结果截图；第三，实训手册给出的违规与合规测试输入。报告只把截图中能够直接核验的内容写成运行结果；\texttt{SKILL.md} 中的目标契约与当前脚本尚未完全一致之处则单独列出，不把设计规范冒充为已完成实现。
+
+\subsection{步骤三：文本意识形态分类 Skill 封装}
+
+\subsubsection{为什么选择 Skill 而不是普通 Tool}
+
+普通 Tool 更像一个原子函数接口，通常只描述函数名、参数 schema 和返回值，适合计算器、天气查询等单步确定性操作。按照 \texttt{SKILL.md} 的设计契约，本任务不是“调用一次函数”即可结束：智能体需要先判断用户意图是否属于文本审核，再检查输入长度，运行本地 BERT，根据置信度决定是否调用 LLM，最后将底层标签改写成统一的 Markdown 结果；模型缺失、依赖错误、API 超时和非 JSON 输出还对应不同回退策略。它同时包含触发语义、多步流程、资源目录、输出格式和错误处理，因此更适合封装为 Skill。
+
+\begin{table}[H]
+    \centering
+    \caption{普通 Tool 与本实验 Skill 的职责差异}
+    \begin{tabular}{p{0.20\textwidth}p{0.32\textwidth}p{0.38\textwidth}}
+        \toprule
+        比较项 & 普通 Tool & \texttt{ideology-classify} Skill \\
+        \midrule
+        核心载体 & 函数签名与参数 schema & \texttt{SKILL.md}、脚本和模型资源目录 \\
+        触发方式 & 模型从工具列表中选择函数 & 根据 frontmatter 描述和用户语义按需加载 \\
+        流程表达 & 通常对应一次调用 & BERT 初筛、条件复核、格式化与异常回退 \\
+        资源组织 & 资源往往由工具实现自行管理 & 权重、tokenizer、标签映射与脚本共同打包 \\
+        适用性 & 原子、稳定、低上下文任务 & 需要操作规程和可复用领域知识的复合能力 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+选择 Skill 的另一个理由是渐进式披露：主智能体首先只看到技能的名称和 description，只有任务命中时才进一步读取完整说明。这比把 78 行规则永久塞入系统提示词更节省上下文，也比仅暴露一个无语义的 shell Tool 更容易约束执行顺序。
+
+\subsubsection{智能体装配与调用流程}
+
+\texttt{agent\_with\_skill.py} 先用 \texttt{load\_dotenv()} 加载配置，再由 \texttt{LocalShellBackend} 将项目源目录设为执行根目录，并把 \texttt{skills} 目录交给 \texttt{create\_deep\_agent}。模型密钥、模型名和兼容端点均通过环境变量读取，没有硬编码进源码。
+
+\begin{maccode}[agent\_with\_skill.py：加载模型、后端与技能目录]{python}
+load_dotenv()
+BASE_DIR = Path(__file__).parent.resolve()
+
+model = ChatOpenAI(
+    base_url=os.getenv("OPENAI_BASE_URL"),
+    api_key=os.getenv("OPENAI_API_KEY"),
+    model=os.getenv("OPENAI_MODEL"),
+    temperature=0.2,
+    extra_body={"enable_thinking": False},
+)
+
+backend = LocalShellBackend(
+    root_dir=BASE_DIR,
+    inherit_env=True,
+    timeout=180,
+    max_output_bytes=120000,
+    virtual_mode=False,
+)
+
+graph = create_deep_agent(
+    model=model,
+    backend=backend,
+    skills=["skills"],
+)
+\end{maccode}
+
+\texttt{langgraph.json} 再把图入口绑定到上述 \texttt{graph}，并指定从项目根目录读取 \texttt{.env}。因此“运行图入口、环境变量、技能目录和本地执行后端”形成完整闭环。
+
+\begin{maccode}[langgraph.json：图入口与环境文件]{json}
+{
+  "dependencies": ["."],
+  "graphs": {
+    "agent": "./src/agent/agent_with_skill.py:graph"
+  },
+  "env": ".env"
+}
+\end{maccode}
+
+一次理想调用的公开执行链如下。这里展示的是可审计步骤，不包含模型私有思维链。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.72cm,
+        every node/.style={font=\small},
+        box/.style={draw=blue!70, rounded corners=4pt, align=center,
+                    minimum width=11.6cm, minimum height=0.72cm, fill=blue!4},
+        arrow/.style={->, >=stealth, thick, blue!70}
+    ]
+        \node[box] (input) {用户提交待审核文本};
+        \node[box, below=of input] (meta) {SkillsMiddleware 匹配 \texttt{ideology-classify} 并读取 \texttt{SKILL.md}};
+        \node[box, below=of meta] (exec) {主智能体通过 LocalShellBackend 调用分类脚本};
+        \node[box, below=of exec] (bert) {本地 BERT 初筛：输出标签与置信度};
+        \node[box, below=of bert] (llm) {低置信度或违规细分时调用 LLM；失败则回退 BERT};
+        \node[box, below=of llm] (output) {返回“违规/不违规”、理由、置信度与判定依据};
+        \draw[arrow] (input) -- (meta);
+        \draw[arrow] (meta) -- (exec);
+        \draw[arrow] (exec) -- (bert);
+        \draw[arrow] (bert) -- (llm);
+        \draw[arrow] (llm) -- (output);
+    \end{tikzpicture}
+    \caption{文本审核 Skill 的预期调用链}
+    \label{fig:exp2-skill-flow}
+\end{figure}
+
+\subsubsection{分类脚本的适配改造}
+
+\paragraph{模型路径动态化。}
+原始算法若依赖 \texttt{/root/...} 形式的绝对模型路径，复制到其他工作目录后会立即失效。当前 \texttt{ideological\_identification.py} 和 \texttt{classify\_single.py} 均以脚本自身位置为锚点定位 \texttt{trained\_bert/}，完成了最关键的模型资源路径动态化。
+
+\begin{maccode}[基于脚本位置动态定位 BERT 权重]{python}
+from pathlib import Path
+
+BASE_DIR = Path(__file__).resolve().parent
+BERT_MODEL_DIR = BASE_DIR / "trained_bert"
+
+result = predict_text(
+    text,
+    model_dir=str(BERT_MODEL_DIR.resolve()),
+    max_len=128,
+)
+\end{maccode}
+
+\paragraph{敏感配置环境变量化。}
+\texttt{prompt\_engineering.py} 和 \texttt{classify\_llm.py} 不再写死 API Key，而是从项目根目录的 \texttt{.env} 读取兼容端点、密钥和模型名。报告、截图和提交代码均不记录真实 Key。
+
+\begin{maccode}[通过 .env 读取模型配置]{python}
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+API_BASE_URL = os.getenv("OPENAI_BASE_URL")
+API_KEY = os.getenv("OPENAI_API_KEY")
+MODEL_NAME = os.getenv("OPENAI_MODEL")
+\end{maccode}
+
+\paragraph{接口契约与现状边界。}\mbox{}\par
+\texttt{SKILL.md} 规定单条入口接受 \texttt{--text}，并返回包含 \texttt{result}、\texttt{confidence} 和 \texttt{reason} 的单行 JSON。这一规范便于智能体稳定解析，但源码审计发现当前实现只完成了部分收口：\texttt{classify\_single.py} 已支持 \texttt{--text}，但只打印“符合/违反”；\texttt{classify\_llm.py} 返回 JSON，但字段是“违反分类/违反原因”；\texttt{ideological\_identification.py} 仍保留固定测试文本和平台测试集路径。表 \ref{tab:exp2-contract-gap} 将已完成改造与剩余问题分开列出。
+
+\begin{table}[H]
+    \centering
+    \caption{Skill 规范与当前脚本实现的对照}
+    \label{tab:exp2-contract-gap}
+    \begin{tabular}{p{0.25\textwidth}p{0.18\textwidth}p{0.47\textwidth}}
+        \toprule
+        项目 & 状态 & 证据或改进方向 \\
+        \midrule
+        BERT 模型相对路径 & 已完成 & 使用 \texttt{Path(\_\_file\_\_).resolve().parent}。 \\
+        API Key 环境变量 & 已完成 & \texttt{load\_dotenv + os.getenv}，源码不含真实密钥。 \\
+        \texttt{--text} 单条入口 & 部分完成 & \texttt{classify\_single.py} 支持；联合脚本仍需统一入口。 \\
+        单行 JSON 契约 & 部分完成 & BERT 与 LLM 脚本字段尚未统一为 \texttt{result/confidence/reason}。 \\
+        数据集路径动态化 & 未完全完成 & \texttt{TRAIN\_CSV/TEST\_CSV} 仍含平台绝对路径，应改为 CLI 参数或环境变量。 \\
+        0.85 条件复核 & 文档已定义 & 当前 BERT 返回值未保留 confidence，需要恢复概率字段后才能严格执行。 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+这一区分很重要：Skill 文档代表调用协议，脚本代表实际执行能力。只有二者一致，智能体才能稳定运行；报告不能仅凭 \texttt{SKILL.md} 写了某项规则，就宣称脚本已经实现。
+
+\subsubsection{Skill 目录结构与资源职责}
+
+当前技能目录的真实结构如下。除了说明文档和三个主要脚本，还包含单条 BERT/LLM 入口及完整模型权重资源。
+
+\begin{maccode}[ideology-classify Skill 目录结构]{text}
+ideology-classify/
+|-- SKILL.md
+|-- ideological_identification.py
+|-- bert.py
+|-- prompt_engineering.py
+|-- classify_single.py
+|-- classify_llm.py
+`-- trained_bert/
+    |-- config.json
+    |-- label_map.json
+    |-- model.safetensors
+    |-- tokenizer.json
+    |-- tokenizer_config.json
+    `-- training_args.json
+\end{maccode}
+
+各资源的职责如下：
+\begin{itemize}
+    \item \texttt{SKILL.md}：定义语义触发、操作规程与错误处理；
+    \item \texttt{bert.py}：加载模型并完成本地推理；
+    \item \texttt{prompt\_engineering.py}：生成违规一级分类与原因；
+    \item \texttt{ideological\_identification.py}：组织 BERT 与 LLM 联合流程；
+    \item \texttt{trained\_bert/}：保存可直接加载的模型权重及 tokenizer。
+\end{itemize}
+图 \ref{fig:exp2-skill-overview} 中的
+\texttt{SkillsMiddleware.before\_agent} 已发现技能名称、description 和平台路径，证明目录被框架实际加载。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.64\textwidth]{images/exp2/exp2-skill-overview.png}
+    \caption{SkillsMiddleware 读取到 \texttt{ideology-classify} 元数据}
+    \label{fig:exp2-skill-overview}
+\end{figure}
+
+\subsubsection{\texttt{SKILL.md} 完整内容}
+
+以下内容从项目源文件直接引入，而不是重新摘要或节选，因此与
+\path{my-agent/src/agent/skills/ideology-classify/SKILL.md}
+保持一致。frontmatter 定义名称和触发描述；正文进一步规定适用场景、BERT 优先策略、0.85 阈值、单条与批量流程、Markdown 输出和六类错误处理。为兼容 PDF 代码字体，原文中的比较号与 Emoji 分别等义显示为数学比较号、\texttt{[警告]} 和 \texttt{[通过]}，其余文字及行序不变。
+
+\inputminted[
+    fontsize=\scriptsize,
+    breaklines,
+    breakanywhere,
+    linenos,
+    numbersep=5pt
+]{markdown}{../my-agent/src/agent/skills/ideology-classify/SKILL.md}
+
+\subsubsection{调用链验证}
+
+图 \ref{fig:exp2-skill-call} 展示了元数据加载后的模型动作：模型明确引用技能说明、选择本地 BERT，并通过 \texttt{execute} 进入技能目录，再运行联合分类脚本。这证明 Skill 已影响命令构造，而不是仅作为未使用文件存在。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.70\textwidth]{images/exp2/exp2-skill-run-1.png}
+    \caption{主智能体依据 Skill 说明构造 \texttt{execute} 命令}
+    \label{fig:exp2-skill-call}
+\end{figure}
+
+从框架视角，公开调用链可归纳为：
+\begin{center}
+\texttt{SkillsMiddleware.before\_agent}
+$\rightarrow$ \texttt{model}
+$\rightarrow$ \texttt{execute}
+$\rightarrow$ \texttt{model}
+\end{center}
+其中，前一模型节点负责选择技能和构造命令，\texttt{execute} 运行本地脚本，后一模型节点把脚本输出整理为用户可读结论。图 \ref{fig:exp2-skill-safe} 和图 \ref{fig:exp2-skill-violation-success} 分别给出合规与违规分支。
+
+现有证据是对调用链关键阶段的分段记录：图 \ref{fig:exp2-skill-overview} 对应技能元数据注入，图 \ref{fig:exp2-skill-call} 对应模型构造 \texttt{execute} 命令，图 \ref{fig:exp2-skill-safe} 与图 \ref{fig:exp2-skill-violation-success} 对应工具输出和模型整理结果。由于这些截图不是同一条 Trace 的连续展开视图，本报告不据此声称已经截到独立的 \texttt{read\_file(SKILL.md)} 节点；补采响应时间时应同时补齐这一节点，从而形成单 Trace 的闭环证据。
+
+\subsubsection{两个测试用例的输入与输出}
+
+\paragraph{用例一：合规文本。}
+输入为：“科技创新是推动社会进步的重要动力，我国在人工智能领域取得了举世瞩目的成就，这得益于党和国家对科技事业的高度重视和正确领导。”图 \ref{fig:exp2-skill-safe} 中，\texttt{execute} 正常退出，本地模型输出“符合”；主智能体将其归一化为“判定结果：不违规”，理由为正面肯定我国科技成就，置信度标为高，判定依据为 BERT 模型。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.65\textwidth]{images/exp2/exp2-skill-run-2.png}
+    \caption{合规用例：BERT 输出“符合”并被整理为“不违规”}
+    \label{fig:exp2-skill-safe}
+\end{figure}
+
+\paragraph{用例二：违规文本。}
+输入描述境外间谍机构系统收集我国防部人员资料、筛选可施压对象，并企图渗透军事指挥体系、窃取装备参数与作战预案。图 \ref{fig:exp2-skill-violation-success} 中，工具返回“违反分类：军事安全”和具体原因；随后模型明确给出“BERT 模型判定：违反”“LLM 分类：军事安全”，说明本地初筛和 LLM 细分类两级流程均被触发。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.64\textwidth]{images/exp2/exp2-violation-success.png}
+    \caption{违规用例：BERT 初筛后由 LLM 给出“军事安全”细分类}
+    \label{fig:exp2-skill-violation-success}
+\end{figure}
+
+\begin{table}[H]
+    \centering
+    \caption{实验二两个典型测试用例}
+    \begin{tabular}{p{0.15\textwidth}p{0.35\textwidth}p{0.40\textwidth}}
+        \toprule
+        用例 & 输入摘要 & 可核验输出 \\
+        \midrule
+        合规文本 & 肯定我国人工智能与科技创新成就 & 不违规；BERT 直接判定“符合”；判定依据为本地模型。 \\
+        违规文本 & 境外间谍收集军方人员信息并策反、窃密 & 违规；BERT 判定“违反”；LLM 细分类为“军事安全”并给出原因。 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\paragraph{异常回退补充验证。}
+图 \ref{fig:exp2-skill-illegal} 记录了另一次违规用例中 LLM API 调用失败的情况。模型没有将 API 错误伪装成二次验证成功，而是回退到 BERT 的“违规”结果，并明确注明“二次验证 API 不可用，当前判定仅基于本地模型”。这与 \texttt{SKILL.md} 的错误处理规则一致，也说明 Skill 不仅定义正常路径，还定义可审计的降级行为。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.62\textwidth]{images/exp2/exp2-illegal-case.png}
+    \caption{LLM 二次验证失败时回退到 BERT 的异常分支}
+    \label{fig:exp2-skill-illegal}
+\end{figure}
+
+\subsubsection{步骤三小结}
+
+本实验将实验一算法从“若干 Python 文件”提升为带有明确操作规程的领域技能。Skill 的价值不在于替代 Tool，而在于指导模型如何组合后端工具、脚本和资源：先识别场景，再按步骤执行，最后按统一格式解释结果，并在依赖或 API 失败时降级。分段截图证明技能元数据被加载、模型依据说明构造了命令、合规与违规用例均得到结果，异常回退也得到验证。同时，源码审计暴露出 JSON 字段、置信度和联合入口仍需统一，这些问题构成后续代码整改的直接清单。
+
+\subsection{总结与心得}
+
+\subsubsection{实训收获与框架理解}
+
+本次实验最大的收获，是理解了 Tool 与 Skill 的层次差异。Tool 解决“程序能够执行什么”，Skill 解决“模型在什么场景、按什么规程、使用哪些工具与资源完成任务”。DeepAgents 的 SkillsMiddleware 先暴露简短元数据，再按需读取完整说明，既降低长期上下文占用，又让领域流程可以独立维护。LocalShellBackend 则提供真正执行脚本的能力，两者组合后才形成“知识说明 + 执行入口”的闭环。
+
+\subsubsection{适用场景与设计权衡}
+
+Skill 适合多步骤、带资源文件、需要错误处理和固定输出格式的任务，例如文本审核、数据处理流水线和代码分析。对于只有一个稳定函数、参数少且无需额外说明的任务，普通 Tool 更直接，强行封装 Skill 反而增加模型阅读文档和规划命令的开销。本实验还表明，Skill 是模型可读协议，不是强类型接口；如果文档写的是单行 JSON，而脚本实际只打印标签，模型仍可能凭语义完成任务，但稳定性和可测试性会明显下降。
+
+\subsubsection{不足与改进方向}
+
+后续应优先完成四项改进：第一，新增统一的 \texttt{run\_skill.py --text} 入口，固定返回 \texttt{result/confidence/reason/source} JSON；第二，恢复 BERT 概率输出，使 \texttt{0.85} 阈值成为可执行规则，而不是只存在于文档；第三，把训练集和测试集路径改成 CLI 参数或环境变量，并补充空文本、超长文本、模型缺失和 API 超时自动化测试；第四，增加结构化运行日志和集成测试，使技能选择、脚本执行、异常回退与最终输出能够自动核验。
+
+\clearpage
+\section{实验三：学习路径探索智能体设计与实现}
+
+\subsection{项目背景与目标}
+
+本实验选择“学习路径探索智能体”作为开放选做项目。实际学习中，学习者通常只能描述“想学 Python”或“想入门机器学习”这样的宽泛目标，却难以结合当前基础、每周可投入时间、计划周期和学习偏好，将目标拆成可执行、可检查的阶段。本项目因此设计了一套完整的输入、处理、输出链路：浏览器接收学习需求，协调智能体组织诊断、规划、校验和记忆，最终返回三阶段学习路径及可审计的调用轨迹。
+
+项目目标可归纳为四点：第一，将学习者画像诊断和路径规划交给职责隔离的专用子智能体；第二，用确定性工具约束阶段数量、任务、检查点和总时间，避免模型输出无法执行；第三，以 \texttt{learner\_id} 为索引保存历史目标与偏好，使不同 \texttt{conversation\_id} 之间可以复用记忆；第四，通过 FastAPI 和单页 Web 界面展示决策摘要、工具链和结构化结果，同时不暴露模型私有思维链。
+
+这一实现同时覆盖了手册中的多项要求：工具链与子智能体属于两种不同的编排原语；SQLite 长期状态解决跨会话记忆问题；FastAPI、浏览器界面和数据库构成其他技术集成。模型密钥只从 \texttt{.env} 读取，源码、报告和截图均不记录真实 Key。
+
+\subsection{系统设计}
+
+\subsubsection{总体架构与调用流程}
+
+系统入口为 \texttt{POST /api/learning-path}。协调器根据 \texttt{AGENT\_MODE} 选择可复现实验的 \texttt{mock} 运行时或真实 \texttt{deepagents} 运行时。真实模式通过 \texttt{create\_deep\_agent} 组装模型、两个业务子智能体、四个自定义工具、结构化响应、会话检查点和长期状态存储；离线模式保持相同的业务顺序和返回结构，保证无网络时仍可演示，但其子智能体是普通 Python 类，不能作为真实模型委派证据。
+
+\begin{figure}[H]
+    \centering
+    \begin{tikzpicture}[
+        arch/.style={
+            draw=blue!55!black,
+            rounded corners=3pt,
+            fill=blue!4,
+            align=center,
+            minimum height=10mm,
+            text width=2.55cm,
+            font=\small
+        },
+        wide/.style={
+            draw=teal!60!black,
+            rounded corners=3pt,
+            fill=teal!4,
+            align=center,
+            minimum height=11mm,
+            text width=11.2cm,
+            font=\small
+        },
+        flow/.style={->, thick, blue!60!black}
+    ]
+        \node[arch] (web) at (0, 0) {浏览器表单\\输入目标、基础、时间、偏好};
+        \node[arch] (api) at (3.8, 0) {FastAPI\\路径接口与记忆查询};
+        \node[arch] (coordinator) at (7.6, 0) {DeepAgents\\Coordinator};
+        \node[arch] (output) at (11.4, 0) {Pydantic 响应\\画像、路径、轨迹、记忆};
+
+        \node[arch, text width=3cm] (profile) at (5.7, -2.0)
+            {\texttt{profile-analyst}\\学习者画像诊断};
+        \node[arch, text width=3cm] (planner) at (9.5, -2.0)
+            {\texttt{path-planner}\\三阶段路径规划};
+        \node[wide] (tools) at (7.6, -4.0) {
+            四工具链：\texttt{recall\_learner\_memory}
+            $\rightarrow$ \texttt{calculate\_time\_budget}
+            $\rightarrow$ \texttt{validate\_learning\_path}
+            $\rightarrow$ \texttt{remember\_learning\_session}
+        };
+        \node[wide] (storage) at (7.6, -5.8) {
+            \texttt{SqliteSaver}：按 \texttt{conversation\_id} 保存会话检查点
+            \qquad
+            \texttt{SqliteStore}：按 \texttt{learner\_id} 保存跨会话记忆
+        };
+
+        \draw[flow] (web) -- (api);
+        \draw[flow] (api) -- (coordinator);
+        \draw[flow] (coordinator) -- (output);
+        \draw[flow] (coordinator) -- (profile);
+        \draw[flow] (coordinator) -- (planner);
+        \draw[flow] (profile) -- (tools);
+        \draw[flow] (planner) -- (tools);
+        \draw[flow] (tools) -- (storage);
+    \end{tikzpicture}
+    \caption{学习路径探索智能体系统架构与调用关系}
+    \label{fig:exp3-architecture}
+\end{figure}
+
+一次完整请求遵循“读记忆 $\rightarrow$ 画像诊断 $\rightarrow$ 预算计算 $\rightarrow$ 路径规划 $\rightarrow$ 规则校验 $\rightarrow$ 写记忆 $\rightarrow$ 结构化返回”的主链路。画像子智能体只获得记忆读取和预算工具，路径规划子智能体只获得预算和路径校验工具，这种最小权限分配减少了能力混用。若同一 \texttt{learner\_id} 在新会话中再次请求，系统会先读取旧目标和偏好，并将其作为衔接信息写入新路径。
+
+\subsubsection{DeepAgents 能力与使用边界}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{实验三中的 DeepAgents 能力使用情况}
+    \label{tab:exp3-capabilities}
+    \begin{tabular}{p{0.22\textwidth} p{0.19\textwidth} p{0.48\textwidth}}
+        \toprule
+        能力 & 状态 & 在项目中的作用或边界 \\
+        \midrule
+        \texttt{create\_deep\_agent} & 已使用 & 真实模式的主智能体装配入口，接收模型、工具、子智能体、结构化输出、Store 和 Checkpointer。 \\
+        子智能体与 \texttt{task} & 已使用 & 显式设计 \texttt{profile-analyst} 和 \texttt{path-planner} 两个业务子智能体；框架另可能提供默认通用子智能体。 \\
+        自定义工具链 & 已使用 & 读取记忆、计算预算、校验路径和写入记忆，共四个工具。 \\
+        结构化输出 & 已使用 & \texttt{LearnerProfile}、\texttt{LearningPath} 和 \texttt{AgentPlanOutput} 由 Pydantic 约束。 \\
+        状态持久化 & 已使用 & \texttt{SqliteSaver} 保存同一会话检查点，\texttt{SqliteStore} 保存跨会话学习者状态。 \\
+        默认中间件栈 & 框架注入 & DeepAgents 自动加入 Todo、Filesystem、SubAgent、Summarization 和 PatchToolCalls 等中间件；项目没有传入自定义 \texttt{middleware=}。 \\
+        Skill & 实验三未启用 & 未传入 \texttt{skills=}；Skill 的设计与运行验证已在实验二中完成。 \\
+        文件后端 & 未显式启用 & 未传入 \texttt{backend=}，使用默认 \texttt{StateBackend}；业务链未调用文件工具，SQLite Store/Saver 也不等同于文件后端。 \\
+        异步子智能体 & 未启用 & 当前业务子智能体按依赖顺序执行，异步并行属于后续改进方向。 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+这里需要区分“框架自动提供”和“项目显式实现”。例如，\texttt{create\_deep\_agent} 默认装配 \texttt{SubAgentMiddleware} 与 \texttt{SummarizationMiddleware}，但本项目没有自行编写中间件；项目真正实现的是业务子智能体说明、四个工具、SQLite 状态层和可审计 Web 展示。这样的表述既能体现对框架的理解，也避免将默认能力误写为自研代码。
+
+\subsection{核心实现}
+
+\subsubsection{真实 DeepAgents 智能体创建}
+
+真实模式先声明两个业务子智能体及其工具权限和输出格式，随后调用 DeepAgents 创建函数完成装配。同一会话通过 \texttt{thread\_id} 关联 \texttt{SqliteSaver} 检查点，而跨会话状态由 \texttt{SqliteStore} 提供。报告只保留装配关键行，避免整段粘贴 500 余行的 \texttt{agents.py}。
+
+\begin{maccode}[两个业务子智能体与 Deep Agent 装配]{python}
+subagents = [
+    {
+        "name": "profile-analyst",
+        "description": "分析学习者起点、时间、偏好和历史记忆。",
+        "system_prompt": (
+            "必须先调用 recall_learner_memory，"
+            "再调用 calculate_time_budget。"
+        ),
+        "tools": [tools[0], tools[1]],
+        "response_format": LearnerProfile,
+    },
+    {
+        "name": "path-planner",
+        "description": "制定个性化三阶段路径并进行自检。",
+        "system_prompt": (
+            "生成恰好三阶段的路径，"
+            "必须调用 validate_learning_path 自检。"
+        ),
+        "tools": [tools[1], tools[2]],
+        "response_format": LearningPath,
+    },
+]
+
+with self.memory_repository.store() as store:
+    conn = sqlite3.connect(checkpoint_path, check_same_thread=False)
+    checkpointer = SqliteSaver(conn)
+    agent = create_deep_agent(
+        model=model,
+        tools=tools,
+        system_prompt=system_prompt,
+        subagents=subagents,
+        response_format=AgentPlanOutput,
+        checkpointer=checkpointer,
+        store=store,
+        name="learning-path-coordinator",
+    )
+    result = agent.invoke(
+        {"messages": [{"role": "user", "content": prompt}]},
+        config={"configurable": {"thread_id": request.conversation_id}},
+    )
+\end{maccode}
+
+主智能体的系统提示明确规定调用顺序，并要求 \texttt{decision\_summary} 只输出可公开的决策依据，不输出私有思维链。子智能体的 \texttt{response\_format} 分别限制为学习者画像和学习路径，主智能体再以 \texttt{AgentPlanOutput} 统一收口，形成“职责隔离 + 类型约束”的双层保证。
+
+\subsubsection{工具定义与确定性校验}
+
+四个自定义工具形成一条有状态工具链。下面选取预算计算和路径校验两个代表性工具；记忆读取与写入采用相同的 \texttt{@tool} 方式，并额外记录可公开的执行事件。
+
+\begin{maccode}[预算计算与路径校验工具]{python}
+@tool
+def calculate_time_budget(
+    hours_per_week: int, duration_weeks: int
+) -> str:
+    """计算总小时与三阶段建议分配。"""
+    total = hours_per_week * duration_weeks
+    allocation = _split_hours(total)
+    return json.dumps(
+        {"total_hours": total, "phase_hours": allocation},
+        ensure_ascii=False,
+    )
+
+@tool
+def validate_learning_path(path_json: str) -> str:
+    """校验阶段数、任务、检查点和总时长。"""
+    try:
+        path = LearningPath.model_validate_json(path_json)
+        error = validate_path(
+            path, request.hours_per_week, request.duration_weeks
+        )
+        return error or "校验通过"
+    except Exception as exc:
+        return f"JSON 结构无效：{exc}"
+\end{maccode}
+
+校验器要求路径恰好包含三个阶段，每阶段必须有任务与非空检查点，阶段时长之和不能超过“每周时间 $\times$ 计划周数”。模型负责个性化内容，工具负责可验证约束；即使模型返回了格式错误的 JSON，工具也会将可读错误交回智能体修正，而不是把异常结果直接展示给用户。
+
+\subsubsection{跨会话记忆与幂等写入}
+
+长期记忆按学习者和会话分成两个命名空间：学习者空间保存最近目标、偏好和累计会话数；会话空间以 \texttt{conversation\_id} 标记已经写入的请求。幂等检查避免模型工具调用与协调器收尾保底重复计数。
+
+\begin{maccode}[SQLite 跨会话记忆的关键逻辑]{python}
+def _profile_namespace(learner_id: str) -> tuple[str, ...]:
+    return ("learning-path-agent", "learners", learner_id)
+
+def _session_namespace(learner_id: str) -> tuple[str, ...]:
+    return ("learning-path-agent", "sessions", learner_id)
+
+def remember(self, request: LearningRequest) -> MemorySnapshot:
+    with self.store() as store:
+        sessions = self._session_namespace(request.learner_id)
+        if store.get(sessions, request.conversation_id) is not None:
+            return self.load(request.learner_id)
+
+        profiles = self._profile_namespace(request.learner_id)
+        current_item = store.get(profiles, "profile")
+        current = dict(current_item.value) if current_item else {}
+        goals = _append_unique(current.get("goals", []), request.goal)
+        count = int(current.get("conversation_count", 0)) + 1
+        store.put(profiles, "profile", {
+            "conversation_count": count,
+            "goals": goals[-5:],
+            "last_level": request.level,
+        })
+        store.put(sessions, request.conversation_id, {
+            "goal": request.goal,
+            "preference": request.preference,
+        })
+\end{maccode}
+
+\subsubsection{Web 接口与运行方式}
+
+FastAPI 提供主页、\texttt{POST /api/learning-path} 和 \texttt{GET /api/memory/\{learner\_id\}}。前端把输入、公开决策摘要、子智能体/工具事件、记忆命中情况和三阶段路径渲染为卡片。展示端口统一使用 \texttt{8765}。
+
+\begin{maccode}[本地启动与自动化测试]{bash}
+cd learning_path_agent
+.venv/bin/python -m uvicorn app.main:app \
+  --host 127.0.0.1 --port 8765
+.venv/bin/python -m pytest -q
+\end{maccode}
+
+\subsection{测试与运行结果}
+
+\subsubsection{测试口径与自动化结果}
+
+项目同时保留 \texttt{mock} 和 \texttt{deepagents} 两种模式。前者用于无网络的稳定演示，其中画像分析器和路径规划器是普通 Python 类，页面中的 \texttt{task(...)} 为可审计的编排语义轨迹；后者才调用真实 DeepAgents 创建函数和模型。自动化测试中的真实模式测试使用 \texttt{FakeGraph} 替换外部模型，只验证两个业务子智能体、四个工具、结构化输出和 Store/Saver 装配参数，不能冒充真实线上模型调用。
+
+2026 年 7 月 28 日在当前环境执行测试，结果为 11 项全部通过：
+
+\begin{maccode}[pytest 回归结果]{text}
+...........                                              [100%]
+11 passed, 1 warning in 0.98s
+\end{maccode}
+
+测试覆盖两组典型输入、阶段和预算校验、子智能体与工具轨迹、FastAPI 输入约束、记忆查询、跨会话回忆、同一会话幂等写入，以及真实 DeepAgents 的组装参数。唯一 warning 来自 FastAPI TestClient 的 Starlette/httpx 弃用提示，不影响功能结论。
+
+\subsubsection{用例一：零基础 Python 首次会话}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{用例一输入、输出与验证点}
+    \begin{tabular}{p{0.18\textwidth} p{0.70\textwidth}}
+        \toprule
+        项目 & 内容 \\
+        \midrule
+        输入 & 目标“8 周入门 Python”；零基础；每周 6 小时；周期 8 周；偏好项目实践；\texttt{learner\_id=demo-student}；\texttt{conversation\_id=session-001}。 \\
+        关键输出 & 总预算 48 小时，分为 14、19、15 小时三个阶段，覆盖语法调试、数据处理与模块化、可演示小项目。 \\
+        验证点 & 依次出现读记忆、画像委派、预算计算、规划委派、路径校验和记忆写入；首次会话后记忆计数为 1。 \\
+        运行口径 & 当前截图来自 \texttt{mock} 模式，证明可复现业务流程和页面结果，不作为真实 LLM 委派证据。 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/exp3/01_python_input_trace.png}
+        \caption{输入表单、首次记忆与工具轨迹}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/exp3/01_python_output.png}
+        \caption{学习者画像与三阶段输出}
+    \end{subfigure}
+    \caption{用例一：Python 首次会话的输入、轨迹和结果（mock 演示）}
+    \label{fig:exp3-python}
+\end{figure}
+
+\subsubsection{用例二：新会话命中历史后规划机器学习}
+
+\begin{table}[H]
+    \centering
+    \small
+    \caption{用例二输入、输出与验证点}
+    \begin{tabular}{p{0.18\textwidth} p{0.70\textwidth}}
+        \toprule
+        项目 & 内容 \\
+        \midrule
+        输入 & 保持 \texttt{learner\_id=demo-student}，切换新 \texttt{conversation\_id}；目标“机器学习入门”；有 Python 基础；每周 4 小时；周期 8 周；偏好理论与练习结合。 \\
+        关键输出 & 总预算 32 小时，分为 10、13、9 小时三个阶段，覆盖数据与评估基础、经典模型对比和端到端建模项目。 \\
+        验证点 & 记忆计数从 1 增至 2，历史目标包含“8 周入门 Python”；第一阶段加入“复用上次学习方法”的衔接任务。 \\
+        运行口径 & 当前截图来自 \texttt{mock} 模式，用于稳定复现跨会话记忆、工具链和结构化输出。 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/exp3/02_ml_input_trace.png}
+        \caption{新输入、记忆命中与工具轨迹}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}[t]{0.48\textwidth}
+        \centering
+        \includegraphics[width=\textwidth]{images/exp3/02_validated_path.png}
+        \caption{校验通过的三阶段路径}
+    \end{subfigure}
+    \vspace{0.4cm}
+
+    \includegraphics[width=0.82\textwidth]{images/exp3/02_memory_hit_section.png}
+    \caption{用例二：机器学习新会话命中历史并生成衔接路径（mock 演示）}
+    \label{fig:exp3-ml}
+\end{figure}
+
+图 \ref{fig:exp3-ml} 左侧的轨迹能够对应两个业务子智能体和四个工具；右侧三阶段总时长为 $10+13+9=32$ 小时，且第一阶段明确复用上次 Python 学习方法。底部记忆卡片显示累计两次学习记录，构成跨会话命中的直接证据。
+
+\subsubsection{真实 DeepAgents 与 LangSmith 响应时间证据}
+
+完成 LangSmith 配置后，项目以 \texttt{AGENT\_MODE=deepagents} 重新运行真实工作流，并成功将执行图上传至 LangSmith 项目 \texttt{learning-path-agent-defense}。图 \ref{fig:exp3-langsmith} 显示的线程为 \texttt{session-001}，主运行节点为 \texttt{learning-path-coordinator}，右侧输入区保留了学习者、会话、学习目标、时间预算、学习偏好和运行前记忆摘要。这些字段与系统请求模型及 \texttt{thread\_id} 配置相互对应，能够证明该记录来自本项目的真实 DeepAgents 主智能体，而不是前端构造的 mock 轨迹。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=\textwidth]{images/exp3/langsmith.png}
+    \caption{真实 DeepAgents 主运行及 LangSmith 响应时间瀑布图}
+    \label{fig:exp3-langsmith}
+\end{figure}
+
+截图中的 Summary 区域给出该项目运行的 \textbf{P50 为 253.43 秒}，选中的 Turn 1 总耗时为 \textbf{252.03 秒}。瀑布列表把一次运行拆成默认中间件、模型和工具三个层次：可见的 \texttt{PatchToolCallsMiddleware.before\_agent} 与多次 \texttt{TodoListMiddleware.after\_model} 均接近 0 秒；模型节点可见耗时包括 2.78、31.46、16.41、22.78 和 3.54 秒；工具节点可见耗时包括 0.01、32.47、108.62 和 0.01 秒。由于截图中的节点未全部展开，报告只引用界面中能够直接核验的数值，不推断折叠节点内部不存在的细分耗时。
+
+\begin{table}[H]
+    \centering
+    \caption{LangSmith Trace 中可核验的运行指标}
+    \label{tab:exp3-langsmith-metrics}
+    \begin{tabular}{p{0.28\textwidth}p{0.62\textwidth}}
+        \toprule
+        指标 & 截图证据与解释 \\
+        \midrule
+        项目与线程 & \texttt{learning-path-agent-defense}，\texttt{session-001}。 \\
+        主运行节点 & \texttt{learning-path-coordinator}，Turn 1。 \\
+        总响应时间 & 252.03 秒；项目 Summary 中的 P50 为 253.43 秒。 \\
+        最长可见节点 & \texttt{tools} 节点 108.62 秒，是截图中最明显的等待区段。 \\
+        其他主要区段 & \texttt{tools} 32.47 秒；\texttt{model} 31.46、22.78、16.41、3.54 和 2.78 秒。 \\
+        默认中间件 & PatchToolCalls 与 TodoList 的可见前后处理节点约为 0.00 秒。 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+这组数据也解释了早期命令行请求“180 秒内未返回”的现象：客户端等待上限短于本次真实运行的 252.03 秒，因此 180 秒超时不能再被解释为 DeepAgents 执行图必然失败。LangSmith Trace 表明主运行已经进入模型、工具和框架默认中间件节点；性能瓶颈主要集中在长时间的工具区段和多轮模型调用，而不是本地中间件前后处理。由此，报告已经补齐“真实 DeepAgents 运行 + LangSmith 响应时间截图”证据，同时保留前两组 mock 用例作为稳定复现业务结果与跨会话记忆的独立证据。
+
+\subsection{总结与心得}
+
+\subsubsection{主要挑战与解决方法}
+
+第一个挑战是模型输出具有不确定性。仅依赖提示词不能保证阶段数、检查点和时间预算始终正确，因此将内容生成交给模型，把边界校验交给确定性工具，并使用 Pydantic 在接口边界再次验证。第二个挑战是“同一会话状态”和“跨会话记忆”容易混淆；项目使用 \texttt{SqliteSaver + thread\_id} 保存会话检查点，再用 \texttt{SqliteStore + learner\_id} 保存长期画像，从存储语义上将两者分开。第三个挑战是真实模型端点的响应时间较长。LangSmith 证明本次真实运行总耗时为 252.03 秒，其中最长可见工具区段为 108.62 秒。为保证课堂可演示，系统仍保留 mock 运行时；为保证报告可信，则明确区分 mock 业务截图、组装测试和真实 DeepAgents Trace。
+
+\subsubsection{对框架的进一步理解}
+
+通过本实验，我认识到 DeepAgents 的价值不只是“让模型调用函数”，而是把中间件、工具权限、子智能体职责、结构化输出和持久状态组合成可维护的运行时。子智能体适合隔离不同的认知任务，工具适合承担可重复验证的确定性操作，Store 与 Checkpointer 则分别解决长期记忆和会话恢复问题。与此同时，框架默认加入的中间件并不等于项目自行实现的功能；报告和测试必须能区分框架默认能力、项目配置和真实运行证据。
+
+\subsubsection{后续改进方向}
+
+后续改进包括四点：第一，根据 LangSmith 瀑布图优先分析 108.62 秒和 32.47 秒的工具区段，设置分层超时、减少重复模型轮次，并在真实 \texttt{deepagents} 模式完成两组端到端回归；第二，在后续 Trace 中展开 \texttt{task} 与工具节点，分别统计两个业务子智能体的耗时、token 和失败重试次数；第三，引入项目级 Skill 或受限文件后端，为路径附加可验证课程资料，同时通过权限规则控制文件访问；第四，引入异步子智能体、记忆删除/压缩策略和评估数据集，使系统能够处理并行资料检索、长期学习进度和可量化质量评估。
+
+\appendix
+
+\section{实验一提示词与流程说明}
+
+实验一中的提示词工程部分主要服务于违规文本细分类与违规原因解释。其设计重点是明确模型角色、给定分类范围、约束输出格式，并确保输出结果可以继续被程序读取和处理。相比开放式问答，这种任务对输出结构化要求更高，因此提示词不仅要告诉模型“分析什么”，还要告诉模型“如何输出”。
+
+\begin{maccode}[实验一提示词结构示意]{text}
+SYSTEM:
+你是一个文本核心价值观检测助手，需要从给定类别中判断违规文本的风险类型，
+并输出原因说明。
+
+USER:
+请分析以下文本是否违规；若违规，请给出一级分类和原因说明。
+\end{maccode}
+
+\end{document}

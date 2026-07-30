@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第八章_漏洞挖掘进阶_进阶卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第八章_漏洞挖掘进阶_进阶卷</h1>
+</header>
+<h1 id="第八章-漏洞挖掘进阶---进阶卷">第八章 漏洞挖掘进阶 - 进阶卷</h1>
+<h2 id="一选择题每题3分共30分">一、选择题（每题3分，共30分）</h2>
+<ol type="1">
+<li><p>AFL（American Fuzzy Lop）使用的技术是（ ） A. 基于变异的模糊测试
+B. 基于生成的模糊测试 C. 覆盖引导的模糊测试 D.
+基于符号执行的模糊测试</p></li>
+<li><p>以下哪个是AFL的主要优化技术？（ ） A. 代码覆盖率反馈 B.
+测试用例剪枝 C. 并行测试 D. 以上都是</p></li>
+<li><p>LibFuzzer的主要特点是（ ） A. 进程内模糊测试 B. 覆盖引导 C.
+与LLVM集成 D. 以上都是</p></li>
+<li><p>以下哪个是符号执行的路径选择策略？（ ） A. 深度优先搜索 B.
+广度优先搜索 C. 随机选择 D. 以上都是</p></li>
+<li><p>KLEE的主要特点是（ ） A. 基于LLVM B. 支持符号执行 C.
+自动生成测试用例 D. 以上都是</p></li>
+<li><p>以下哪个是污点分析的传播规则？（ ） A. 赋值传播 B. 控制流传播 C.
+数据流传播 D. 以上都是</p></li>
+<li><p>Valgrind的主要功能是（ ） A. 内存错误检测 B. 性能分析 C. 程序分析
+D. 以上都是</p></li>
+<li><p>以下哪个是Pin的主要特点？（ ） A. 动态二进制插桩 B. 跨平台 C.
+高性能 D. 以上都是</p></li>
+<li><p>DynamoRIO的主要应用是（ ） A. 程序分析 B. 漏洞挖掘 C.
+恶意软件分析 D. 以上都是</p></li>
+<li><p>以下哪个是高级模糊测试技术？（ ） A. 基于语法的模糊测试 B.
+基于状态的模糊测试 C. 基于协议的模糊测试 D. 以上都是</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>AFL使用遗传算法优化测试用例。（ ）</p></li>
+<li><p>LibFuzzer是进程外模糊测试工具。（ ）</p></li>
+<li><p>符号执行可以完全替代模糊测试。（ ）</p></li>
+<li><p>KLEE可以自动生成高覆盖率的测试用例。（ ）</p></li>
+<li><p>污点分析的精度取决于传播规则的设计。（ ）</p></li>
+<li><p>Valgrind只能检测内存错误，不能检测其他类型错误。（ ）</p></li>
+<li><p>Pin可以用于程序分析和漏洞挖掘。（ ）</p></li>
+<li><p>DynamoRIO是开源的动态二进制插桩框架。（ ）</p></li>
+<li><p>基于语法的模糊测试可以提高测试效率。（ ）</p></li>
+<li><p>模糊测试和符号执行可以结合使用以提高漏洞挖掘效率。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请说明AFL（American Fuzzy
+Lop）的工作原理和主要优化技术。</p></li>
+<li><p>请解释KLEE符号执行引擎的基本架构和工作流程。</p></li>
+<li><p>请介绍Valgrind的内存错误检测原理和主要功能。</p></li>
+</ol>
+<h2
+id="四综合应用题每题20分共20分">四、综合应用题（每题20分，共20分）</h2>
+<ol type="1">
+<li>请设计一个结合模糊测试和符号执行的漏洞挖掘方案，说明其工作流程和优势。</li>
+</ol>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>C 2. D 3. D 4. D 5. D 6. D 7. D 8. D 9. D 10. D</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>√ 2. × 3. × 4. √ 5. √ 6. × 7. √ 8. √ 9. √ 10. √</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>AFL工作原理和优化技术</strong>：
+<ul>
+<li><strong>工作原理</strong>：
+<ul>
+<li>使用覆盖引导技术跟踪代码覆盖率</li>
+<li>根据覆盖率变化调整测试用例</li>
+<li>使用遗传算法优化测试用例</li>
+</ul></li>
+<li><strong>主要优化技术</strong>：
+<ul>
+<li>代码覆盖率反馈</li>
+<li>测试用例剪枝</li>
+<li>并行测试</li>
+<li>内存模糊测试</li>
+</ul></li>
+</ul></li>
+<li><strong>KLEE基本架构和工作流程</strong>：
+<ul>
+<li><strong>基本架构</strong>：
+<ul>
+<li>基于LLVM的符号执行引擎</li>
+<li>约束求解器（STP/Z3）</li>
+<li>测试用例生成器</li>
+</ul></li>
+<li><strong>工作流程</strong>：
+<ul>
+<li>将程序编译为LLVM位码</li>
+<li>使用符号值执行程序</li>
+<li>收集路径约束</li>
+<li>生成测试用例</li>
+</ul></li>
+</ul></li>
+<li><strong>Valgrind内存错误检测</strong>：
+<ul>
+<li><strong>检测原理</strong>：
+<ul>
+<li>使用动态二进制插桩</li>
+<li>跟踪内存访问操作</li>
+<li>检测非法内存访问</li>
+</ul></li>
+<li><strong>主要功能</strong>：
+<ul>
+<li>内存泄漏检测</li>
+<li>非法内存访问检测</li>
+<li>未初始化内存使用检测</li>
+<li>性能分析</li>
+</ul></li>
+</ul></li>
+</ol>
+<h3 id="四综合应用题">四、综合应用题</h3>
+<ol type="1">
+<li><p><strong>结合模糊测试和符号执行的漏洞挖掘方案</strong>：</p>
+<p><strong>工作流程</strong>：</p>
+<ol type="1">
+<li><strong>初始阶段</strong>：
+<ul>
+<li>使用模糊测试生成初始测试用例</li>
+<li>收集代码覆盖率信息</li>
+<li>识别未覆盖的代码区域</li>
+</ul></li>
+<li><strong>符号执行阶段</strong>：
+<ul>
+<li>对未覆盖的代码区域进行符号执行</li>
+<li>生成到达这些区域的测试用例</li>
+<li>将新测试用例加入模糊测试队列</li>
+</ul></li>
+<li><strong>模糊测试阶段</strong>：
+<ul>
+<li>使用新测试用例进行模糊测试</li>
+<li>持续监控代码覆盖率</li>
+<li>发现新的未覆盖区域</li>
+</ul></li>
+<li><strong>循环优化</strong>：
+<ul>
+<li>重复上述过程</li>
+<li>不断优化测试用例</li>
+<li>提高漏洞发现效率</li>
+</ul></li>
+</ol>
+<p><strong>优势</strong>：</p>
+<ul>
+<li>结合两者优点：模糊测试的高效性和符号执行的精确性</li>
+<li>提高代码覆盖率</li>
+<li>减少路径爆炸问题</li>
+<li>提高漏洞发现率</li>
+</ul></li>
+</ol>
+</body>
+</html>

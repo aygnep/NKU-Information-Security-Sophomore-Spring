@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第十一章_WEB渗透实战基础_进阶卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第十一章_WEB渗透实战基础_进阶卷</h1>
+</header>
+<h1 id="第十一章-web渗透实战基础---进阶卷">第十一章 WEB渗透实战基础 -
+进阶卷</h1>
+<h2 id="一选择题每题3分共30分">一、选择题（每题3分，共30分）</h2>
+<ol type="1">
+<li><p>以下哪个是高级信息收集技术？（ ） A. 被动信息收集 B. 主动信息收集
+C. 社会工程学 D. 以上都是</p></li>
+<li><p>以下哪个是WEB应用指纹识别工具？（ ） A. WhatWeb B. Wappalyzer C.
+BuiltWith D. 以上都是</p></li>
+<li><p>以下哪个是高级漏洞扫描技术？（ ） A. 主动扫描 B. 被动扫描 C.
+交互式扫描 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的自动化框架？（ ） A. Metasploit B. Cobalt
+Strike C. Empire D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的常用代理工具？（ ） A. Burp Suite B. OWASP
+ZAP C. Charles D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的漏洞利用平台？（ ） A. ExploitDB B. CVE C.
+SecurityFocus D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的常用脚本语言？（ ） A. Python B. Ruby C.
+JavaScript D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的漏洞验证方法？（ ） A. 手动验证 B.
+自动验证 C. 概念验证（PoC） D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的风险评估方法？（ ） A. CVSS B. DREAD C.
+STRIDE D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透测试的报告模板？（ ） A. OWASP测试指南 B. PTES
+C. NIST D. 以上都是</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>被动信息收集不会与目标系统直接交互。（ ）</p></li>
+<li><p>WEB应用指纹识别可以识别使用的技术栈。（ ）</p></li>
+<li><p>主动扫描比被动扫描更准确，但风险更高。（ ）</p></li>
+<li><p>Metasploit框架只用于系统渗透测试。（ ）</p></li>
+<li><p>Burp Suite是WEB渗透测试的必备工具。（ ）</p></li>
+<li><p>漏洞利用代码可以在ExploitDB上找到。（ ）</p></li>
+<li><p>Python是WEB渗透测试中最常用的脚本语言。（ ）</p></li>
+<li><p>概念验证（PoC）可以证明漏洞的可利用性。（ ）</p></li>
+<li><p>CVSS是通用漏洞评分系统，用于评估漏洞风险。（ ）</p></li>
+<li><p>WEB渗透测试报告应该使用技术术语，便于技术人员理解。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请说明Burp Suite的主要功能和使用方法。</p></li>
+<li><p>请解释WEB应用指纹识别的原理和常用技术。</p></li>
+<li><p>请介绍WEB渗透测试中常用的Python库和工具。</p></li>
+</ol>
+<h2
+id="四综合应用题每题20分共20分">四、综合应用题（每题20分，共20分）</h2>
+<ol type="1">
+<li>请设计一个完整的WEB渗透测试方案，包括信息收集、漏洞扫描、漏洞利用和报告编写的详细步骤。</li>
+</ol>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>D 2. D 3. D 4. D 5. D 6. D 7. D 8. D 9. D 10. D</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>√ 2. √ 3. √ 4. × 5. √ 6. √ 7. √ 8. √ 9. √ 10. ×</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>Burp Suite主要功能和使用方法</strong>：
+<ul>
+<li><strong>主要功能</strong>：
+<ul>
+<li>代理：拦截和修改HTTP/HTTPS流量</li>
+<li>扫描器：自动扫描WEB漏洞</li>
+<li>入侵者：自动化攻击工具</li>
+<li>中继器：手动测试请求</li>
+<li>解码器：编码和解码数据</li>
+<li>比较器：比较数据差异</li>
+</ul></li>
+<li><strong>使用方法</strong>：
+<ul>
+<li>配置浏览器代理</li>
+<li>拦截和修改请求</li>
+<li>扫描WEB应用</li>
+<li>执行自动化攻击</li>
+</ul></li>
+</ul></li>
+<li><strong>WEB应用指纹识别原理和技术</strong>：
+<ul>
+<li><strong>原理</strong>：
+<ul>
+<li>分析HTTP响应头</li>
+<li>识别特定文件和目录</li>
+<li>检测特定错误页面</li>
+<li>分析HTML源代码</li>
+</ul></li>
+<li><strong>常用技术</strong>：
+<ul>
+<li>HTTP头部分析</li>
+<li>Meta标签分析</li>
+<li>Cookie分析</li>
+<li>特定文件检测</li>
+<li>错误页面分析</li>
+</ul></li>
+</ul></li>
+<li><strong>WEB渗透测试常用Python库和工具</strong>：
+<ul>
+<li><strong>常用库</strong>：
+<ul>
+<li>Requests：HTTP请求库</li>
+<li>BeautifulSoup：HTML解析库</li>
+<li>Scrapy：网络爬虫框架</li>
+<li>Paramiko：SSH连接库</li>
+<li>Impacket：Windows协议库</li>
+</ul></li>
+<li><strong>常用工具</strong>：
+<ul>
+<li>SQLMap：SQL注入工具</li>
+<li>Dirb：目录枚举工具</li>
+<li>Nikto：WEB漏洞扫描器</li>
+<li>Wfuzz：WEB应用模糊测试工具</li>
+</ul></li>
+</ul></li>
+</ol>
+<h3 id="四综合应用题">四、综合应用题</h3>
+<ol type="1">
+<li><p><strong>WEB渗透测试方案</strong>：</p>
+<p><strong>阶段1：信息收集</strong></p>
+<ul>
+<li>域名和IP收集：使用WHOIS、DNS查询</li>
+<li>子域名枚举：使用Sublist3r、Amass</li>
+<li>端口扫描：使用Nmap</li>
+<li>服务识别：识别WEB服务器、框架</li>
+<li>WEB应用指纹：使用WhatWeb、Wappalyzer</li>
+<li>目录枚举：使用Dirb、Gobuster</li>
+</ul>
+<p><strong>阶段2：漏洞扫描</strong></p>
+<ul>
+<li>使用Burp Suite主动扫描</li>
+<li>使用OWASP ZAP被动扫描</li>
+<li>使用Nikto扫描已知漏洞</li>
+<li>手动检查常见漏洞</li>
+</ul>
+<p><strong>阶段3：漏洞利用</strong></p>
+<ul>
+<li>SQL注入：使用SQLMap</li>
+<li>XSS：手动验证和利用</li>
+<li>文件上传：上传webshell</li>
+<li>命令注入：执行系统命令</li>
+<li>权限提升：获取更高权限</li>
+</ul>
+<p><strong>阶段4：后渗透</strong></p>
+<ul>
+<li>内网穿透</li>
+<li>横向移动</li>
+<li>数据提取</li>
+<li>持久化</li>
+</ul>
+<p><strong>阶段5：报告编写</strong></p>
+<ul>
+<li>执行摘要</li>
+<li>测试范围和方法</li>
+<li>漏洞详细描述</li>
+<li>风险评估</li>
+<li>修复建议</li>
+</ul></li>
+</ol>
+</body>
+</html>

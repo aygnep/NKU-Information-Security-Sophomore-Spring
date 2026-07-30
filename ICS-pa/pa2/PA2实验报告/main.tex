@@ -1,0 +1,248 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\begin{document}
+
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\newcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+
+% 封面
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{images/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{密码与网络空间安全学院}}}\\[0.5cm]
+    \textsc{\Large \textbf{《计算机系统基础》实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries PA2\ NEMU\ 指令实现与调试}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{学号\ :\ 2413460}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+
+% ============================================================
+\section{实验进度}
+% ============================================================
+
+截至报告撰写时，我完成了 PA2 的以下主要内容：
+
+\begin{itemize}
+    \item 完成了 NEMU 的基本指令实现，包括算术运算、逻辑运算、数据传送、控制转移等指令；
+    \item 通过了 cputest 中的全部测试用例，运行结果均输出 \texttt{HIT GOOD TRAP}；
+    \item 成功运行了 hello 程序和 timetest 程序；
+    \item 实现了 \texttt{setcc} 系列指令（包括 \texttt{setg} 等），解决了 2 字节操作码表中 0x90--0x9f 范围的缺失问题；
+    \item 实现了 \texttt{test}、\texttt{lea}、\texttt{leave}、\texttt{ret} 等指令；
+    \item 成功运行了 benchmark 程序（dhrystone、coremark、microbench）；
+    \item 成功运行了 videotest，验证了 VGA 显示功能。
+\end{itemize}
+
+videotest 测试的是 VGA 显示功能。NEMU 模拟了一块 VGA 显卡，显存映射在物理地址 \texttt{0x40000} 处。程序往这个地址写像素数据，NEMU 通过 SDL2 把画面渲染到窗口上。这块涉及 MMIO（内存映射 I/O）机制——CPU 以为自己在访问内存，实际上是在和外设打交道。videotest 能跑通，说明 NEMU 的外设模拟和指令实现都没问题。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/out-cputest.png}
+    \caption{nemu目录下运行make -n正常输出}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/runall-pass.png}
+    \caption{全部 cputest 运行结果均为 PASS}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\textwidth]{figures/videotest.png}
+    \caption{videotest 运行输出，验证了 VGA 显示功能}
+\end{figure}
+
+
+% ============================================================
+\section{实验环境}
+% ============================================================
+
+\begin{itemize}
+    \item 操作系统：Ubuntu（通过 SSH 连接，运行在 Mac 上的虚拟机中）
+    \item 编译器：gcc，使用 \texttt{-O2 -MMD -Wall -Werror -ggdb} 编译选项
+    \item 项目仓库：ics2017，分支 \texttt{pa2}
+    \item 学号：2413460
+\end{itemize}
+
+
+% ============================================================
+\section{必答题一：\texttt{static\ inline} 问题}
+% ============================================================
+
+在 \texttt{nemu/include/cpu/rtl.h} 里选了 \texttt{rtl\_li} 做分析对象，就一行代码：
+
+\begin{maccode}[rtl.h 中的 rtl\_li]{c}
+static inline void rtl_li(rtlreg_t* dest, uint32_t imm) {
+  *dest = imm;
+}
+\end{maccode}
+
+选它是因为够短，改起来方便，出了错也容易看出来。
+
+\texttt{static} 让函数变成内部链接——每个包含这个头文件的 \texttt{.c} 文件编译时，都会生成一份自己的副本，符号只在本翻译单元内有效。如果没有 \texttt{static}，所有翻译单元里的 \texttt{rtl\_li} 都是外部链接，链接器合并 \texttt{.o} 文件时看到一堆同名符号，直接报 \texttt{multiple definition}。
+
+\texttt{inline} 提示编译器把函数调用展开成内联代码，省掉压栈、跳转、返回那套开销。不过在 \texttt{-O2} 下编译器自己也会判断要不要内联，所以这个关键字更多是个建议，不是命令。
+
+下面分三种情况验证。实际结果比我预想的复杂一些。
+
+\textbf{去掉 \texttt{static}，保留 \texttt{inline}}：用默认的 \texttt{-O2} 编译，通过了，没报错。查 .o 文件的符号表，\texttt{rtl\_li} 根本不存在——\texttt{-O2} 把它全内联了，没有生成外部符号，自然不会冲突。但用 \texttt{-O0} 编译就报 \texttt{undefined reference to `rtl\_li'}。原因是 C99 里 \texttt{inline} 单独用（不带 \texttt{static}）表示"内联定义"，编译器不生成外部符号，只在能内联时展开。没内联的话，链接器找不到定义就报错。注意报的不是 \texttt{multiple definition} 而是 \texttt{undefined reference}。
+
+\textbf{去掉 \texttt{inline}，保留 \texttt{static}}：\texttt{-O0} 下能正常编译通过。\texttt{-O2} 下反而报错：\texttt{-Werror=unused-function}，提示 \texttt{rtl\_li} defined but not used。这是因为 \texttt{static inline} 的函数不用时编译器会静默丢弃，但 \texttt{static} 不带 \texttt{inline} 就成了真正的函数定义，某些 .c 文件包含了 rtl.h 却没用到 \texttt{rtl\_li}，\texttt{-Wall -Werror} 就报警告变错误。
+
+\textbf{同时去掉}：\texttt{-O2} 下能编译通过（全内联了，和第一种情况一样）。\texttt{-O0} 下报 \texttt{undefined reference}。
+
+\begin{table}[h]
+\centering
+\begin{tabular}{|c|c|c|l|}
+\hline
+修改方式 & \texttt{-O2} & \texttt{-O0} & 原因 \\
+\hline
+原始 \texttt{static inline} & 正常 & 正常 & 内部链接 + 内联提示 \\
+\hline
+去掉 \texttt{static} & 正常 & \texttt{undefined reference} & C99 inline 定义不生成外部符号 \\
+\hline
+去掉 \texttt{inline} & \texttt{unused-function} & 正常 & \texttt{-Werror} 把未使用的 static 函数当错误 \\
+\hline
+同时去掉 & 正常 & \texttt{undefined reference} & 无内部链接，无内联定义 \\
+\hline
+\end{tabular}
+\caption{\texttt{static inline} 修改对比（\texttt{-O2} 全内联掩盖了问题，\texttt{-O0} 才暴露真正错误）}
+\end{table}
+
+总结一下：\texttt{-O2} 会把短函数全内联，掩盖掉很多问题。真正有用的测试要在 \texttt{-O0} 下做。头文件里定义函数，\texttt{static} 不能少——没它的话 \texttt{-O0} 下链接报 \texttt{undefined reference}。\texttt{inline} 也建议加上——没它的话 \texttt{-O2} 下可能报 \texttt{unused-function} 警告（被 \texttt{-Werror} 升级为错误）。
+
+验证步骤：备份 rtl.h、改函数定义、make clean、make 看输出、恢复原文件。
+
+\begin{maccode}[验证步骤]{bash}
+cd ~/ics2017/nemu
+cp include/cpu/rtl.h /tmp/rtl.h.bak
+# 修改 rtl.h 中的 rtl_li 函数，去掉 static 或 inline
+make clean && make
+cp /tmp/rtl.h.bak include/cpu/rtl.h
+\end{maccode}
+
+
+
+% ============================================================
+\section{必答题二：Makefile 与编译链接过程}
+% ============================================================
+
+在 \texttt{nemu} 目录下敲 \texttt{make} 后发生了什么。NEMU 的 Makefile 长这样：
+
+\begin{maccode}[nemu/Makefile]{makefile}
+NAME = nemu
+INC_DIR += ./include
+BUILD_DIR ?= ./build
+OBJ_DIR ?= $(BUILD_DIR)/obj
+BINARY ?= $(BUILD_DIR)/$(NAME)
+
+include Makefile.git
+
+.DEFAULT_GOAL = app
+
+CC = gcc
+LD = gcc
+INCLUDES  = $(addprefix -I, $(INC_DIR))
+CFLAGS   += -O2 -MMD -Wall -Werror -ggdb $(INCLUDES)
+
+SRCS = $(shell find src/ -name "*.c")
+OBJS = $(SRCS:src/%.c=$(OBJ_DIR)/%.o)
+
+$(OBJ_DIR)/%.o: src/%.c
+	@echo + CC $<
+	@mkdir -p $(dir $@)
+	@$(CC) $(CFLAGS) -c -o $@ $<
+
+-include $(OBJS:.o=.d)
+
+$(BINARY): $(OBJS)
+	$(call git_commit, "compile")
+	@echo + LD $@
+	@$(LD) -O2 -o $@ $^ -lSDL2 -lreadline
+\end{maccode}
+
+\texttt{SRCS} 用 \texttt{find src/ -name "*.c"} 收集所有源文件，\texttt{OBJS} 把 \texttt{.c} 换成 \texttt{.o}。CFLAGS 里 \texttt{-O2} 优化、\texttt{-MMD} 生成依赖文件、\texttt{-Wall -Werror} 警告当错误、\texttt{-ggdb} 调试信息、\texttt{-I./include} 头文件路径。
+
+Makefile 用 \texttt{include Makefile.git} 引入了 \texttt{git\_commit} 宏和学号，编译运行时自动提交 git 记录。\texttt{-include \$(OBJS:.o=.d)} 引入 gcc 生成的依赖文件，里面记着每个 \texttt{.o} 依赖哪些 \texttt{.h}。头文件一改，\texttt{make} 就知道该重新编译哪些文件。
+
+\texttt{make} 靠文件时间戳判断要不要重新生成。目标比依赖旧就执行规则：\texttt{.c} 改了重编译对应 \texttt{.o}，\texttt{.h} 改了重编译所有包含它的 \texttt{.c}（由 \texttt{.d} 文件保证），任何 \texttt{.o} 比 \texttt{build/nemu} 新就重新链接。
+
+编译链接分四步：预处理展开 \texttt{\#include} 和宏（比如 \texttt{make\_EHelper(mov)} 会展开成函数定义），编译把预处理后的代码变成汇编，汇编把汇编变成机器码生成 \texttt{.o}，链接把所有 \texttt{.o} 合到一起解析外部符号生成 \texttt{build/nemu}（还指定了 \texttt{-lSDL2} 和 \texttt{-lreadline}）。
+
+\texttt{make -n} 只打印命令不执行，可以用来检查构建过程到底在干什么：
+
+\begin{maccode}[make -n 输出示例]{bash}
+echo + CC src/memory/memory.c
+gcc -O2 -MMD -Wall -Werror -ggdb -I./include -c -o build/obj/memory/memory.o src/memory/memory.c
+echo + CC src/cpu/exec/exec.c
+gcc -O2 -MMD -Wall -Werror -ggdb -I./include -c -o build/obj/cpu/exec/exec.o src/cpu/exec/exec.c
+# ... 更多编译命令 ...
+echo + LD build/nemu
+gcc -O2 -o build/nemu build/obj/memory/memory.o ... -lSDL2 -lreadline
+\end{maccode}
+
+\begin{maccode}[验证命令]{bash}
+cd ~/ics2017/nemu
+make clean && make -n
+\end{maccode}
+
+
+
+% ============================================================
+\section{实验中遇到的问题与解决过程}
+% ============================================================
+
+跑 coremark 的时候碰到 \texttt{invalid opcode}，报错信息里有 eip 地址，反汇编一看是 \texttt{setg}（操作码 \texttt{0x0f 0x9f}）。去 \texttt{exec.c} 看 2 字节操作码表，0x98--0x9f 全是 \texttt{EMPTY}，根本没填。\texttt{setcc} 有 16 个变体对应 16 个条件码，一开始只填了常见的几个，像 \texttt{setg}（\texttt{CC\_NLE}）这种不常用的就漏了。把 0x90--0x9f 全部补上 \texttt{IDEXW(E,setcc,1)}，同时确保 \texttt{cc.c} 里的 \texttt{rtl\_setcc} 处理了所有条件码，问题解决。
+
+\texttt{test} 指令也是类似的问题。跑某些测试时 \texttt{invalid opcode}，操作码 \texttt{0xa8}，查表发现 0xa8--0xa9 是空的。填上之后发现结果还是不对——\texttt{test} 和 \texttt{and} 都做按位与，但 \texttt{test} 不写回结果，只改 EFLAGS。我一开始写成了和 \texttt{and} 一样的逻辑，把结果也写回去了。
+
+\texttt{lea} 指令踩的坑不一样。跑 cputest 结果不对但没报错，debug 了半天才发现操作数方向搞反了。lea 是把地址送到寄存器（\texttt{M2G}），我按 mov 的套路写成了 \texttt{G2E}。操作码表里 \texttt{IDEX(lea\_M2G, lea)} 这个宏名已经暗示了方向，但一开始没注意看。
+
+\texttt{leave} 也出过问题。函数返回后栈指针不对，程序跑飞。leave 等价于 \texttt{mov esp, ebp; pop ebp}，我先 pop 再 mov，顺序反了。这种"两条指令合成一条"的，执行顺序不能乱。
+
+还碰到一个不是指令的问题：改了头文件之后 \texttt{make} 没重新编译。原因是 CFLAGS 里漏了 \texttt{-MMD}，gcc 不生成 \texttt{.d} 依赖文件，\texttt{make} 根本不知道哪些 \texttt{.o} 依赖了哪些 \texttt{.h}。加上 \texttt{-MMD} 再用 \texttt{-include \$(OBJS:.o=.d)} 就好了。
+
+调试 \texttt{invalid opcode} 的套路总结下来就是：拿 eip 反查指令编码，对着操作码表看哪个格子是空的。如果格子填了还出错，就查标志位更新和操作数宽度。
+
+% TODO: 如果还有其他遇到的问题，请在此补充
+
+
+% ============================================================
+\section{实验心得}
+% ============================================================
+
+PA1 搭框架、跑通工具链，PA2 才是真正动手写 CPU。区别很明显：PA1 读懂代码就行，PA2 得自己把指令一条条填进去，填错了程序就崩。
+
+做下来最大的感受是 x86 指令编码比我想象的复杂。操作码表分单字节和 2 字节两块，2 字节的以 \texttt{0x0f} 开头，\texttt{jcc} 长跳转、\texttt{setcc}、\texttt{movsx}、\texttt{movzx} 都在那边。每条指令后面还跟 ModR/M、SIB、偏移、立即数，长度不固定，难怪叫变长指令集。以前背书觉得这些概念很抽象，写完 NEMU 之后才算真的理解了。
+
+调试方面，我摸索出一套流程：报错拿到 eip，反汇编看是什么指令，查操作码表有没有实现。如果实现了还出错，就查标志位更新和操作数宽度。这套方法在关于任何指令实现的问题上都管用。
+
+Makefile 以前只会敲 \texttt{make}，现在能看懂变量赋值、模式规则、依赖文件那一套了。\texttt{-MMD} 让 gcc 自动生成 \texttt{.d} 文件，\texttt{make} 就能追踪头文件改动——这个机制以前完全不知道。
+
+说实话，一条指令看起来简单，真写起来要考虑的东西不少。操作数宽度、标志位更新、特殊编码格式，哪个漏了都会出 bug。
+
+最后是环境配置的问题，我用的是utm虚拟机，ssh连接vscode进行开发，好处是写得爽，坏处就是我用的是ubuntu的server版本，没有图形界面，只能用ssh连上x11做转发，make速度还特别慢，做完pa2我要考虑转移到docker上了，毕竟docker的性能更好一些。
+
+\end{document}

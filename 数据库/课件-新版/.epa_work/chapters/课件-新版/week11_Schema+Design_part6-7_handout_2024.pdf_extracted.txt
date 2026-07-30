@@ -1,0 +1,923 @@
+# week11_Schema+Design_part6-7_handout_2024.pdf
+共 46 页
+
+
+## 第 1 页
+Week11_Handout
+WWeeeekk1111__HHaannddoouutt
+Database System-Schema+Design part6
+DDaattaabbaassee SSyysstteemm--SScchheemmaa++DDeessiiggnn ppaarrtt66
+《 week11_Schema+Design_part6-7_handout_2024 》 - 1/46⻚ -
+
+## 第 2 页
+Schema Design and Refinement
+SScchheemmaa DDeessiiggnn aanndd RReeffiinneemmeenntt
+How do we obtain a good design?
+• How do we obtain a good design?
+Functional dependencies & keys
+• Functional dependencies & keys
+Desirable properties of schema refinement
+• Desirable properties of schema refinement
+Boyce Codd Normal Form (BCNF)
+• Boyce Codd Normal Form (BCNF)
+Third Normal Form (3NF) and 3NF Decomposition
+• Third Normal Form (3NF) and 3NF Decomposition
+Fourth Normal Form (4NF)
+• Fourth Normal Form (4NF)
+《 week11_Schema+Design_part6-7_handout_2024 》 - 2/46⻚ -
+
+## 第 3 页
+Third Normal Form - Motivation
+TThhiirrdd NNoorrmmaall FFoorrmm -- MMoottiivvaattiioonn
+• There is one structure of FD’’s that causes trouble when we
+There is one structure of FD s that causes trouble when we
+decompose.
+decompose.
+A A B B →→ C C a a n n d d C C →→ B B ( ( E E x x a a m m p p l l e e : : A A = = s s t t r r e e e e t t a a d d d d r r e e s s s s , , B B = = c c i i t t y y , , C C = = z z i i p p . . ) )
+•
+T Th h e e r re e a a r r e e t t w w o o k k e e y y s s , , { { A A , , B B } } a a n n d d { { A A , , C C } } . .
+C →→B is a BCNF violation, so we must decompose into AC, BC.
+C B is a BCNF violation, so we must decompose into AC, BC.
+•
+T Th h e e p p r r o o b b l le em m i i s s t t h h a a t t i i f f w w e e u u s s e e A A C C a a n n d d B B C C a a s s o o u u r r d d a a t t a a b b a a s s e e
+schema, we cannot enforce the FD AB →→C by checking FD’’s in
+schema, we cannot enforce the FD AB C by checking FD s in
+these decomposed relations.
+these decomposed relations.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 3/46⻚ -
+
+## 第 4 页
+An Unenforceable FD
+AAnn UUnneennffoorrcceeaabbllee FFDD
+s s t t r r e e e e t t z z i i p p c ci i t t y y z zi i p p
+5 5 4 4 5 5 T T e e c c h h S S q q . . 0 0 2 2 1 1 3 3 8 8 C Ca a m mb b r r i i d d g g e e 0 0 2 2 1 1 3 3 8 8
+5 5 4 4 5 5 T T e e c c h h S S q q . . 0 0 2 2 1 1 3 3 9 9 C Ca a m mb b r r i i d d g g e e 0 0 2 2 1 1 3 3 9 9
+Join tuples with equal zip codes.
+Join tuples with equal zip codes.
+street city zip
+street city zip
+545 Tech Sq. Cambridge 02138
+545 Tech Sq. Cambridge 02138
+545 Tech Sq. Cambridge 02139
+545 Tech Sq. Cambridge 02139
+Although no FD’’s were violated in the decomposed relations,
+Although no FD s were violated in the decomposed relations,
+FD street city →→ zip is violated by the database as a whole.
+FD street city zip is violated by the database as a whole.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 4/46⻚ -
+
+## 第 5 页
+3NF Let’’’s Us Avoid This Problem
+33NNFF LLeett ss UUss AAvvooiidd TThhiiss PPrroobblleemm
+• 3 3r r d d N No or r m ma al l F Fo o r rm m ( ( 3 3 N N F F ) ) m m o o d d i i f f i i e e s s t t h h e e B BC C N N F F c c o o n nd d i i t t i i o o n n s s o o
+we do not have to decompose in this problem situation.
+we do not have to decompose in this problem situation.
+•
+An attribute is prime if it is a member of any key.
+An attribute is prime if it is a member of any key.
+•
+X →→ A violates 3NF if and only if X is not a superkey,
+X A violates 3NF if and only if X is not a superkey,
+and also A is not prime.
+and also A is not prime.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 5/46⻚ -
+
+### 表格 1
+
+|  | ’’’ |
+|---|---|
+| 3NF Let
+33NNFF LLeett |  |
+
+## 第 6 页
+Example
+EExxaammppllee
+• In our problem situation with FD’’s
+In our problem situation with FD s
+AB →→ C and C →→ B, we have keys AB and AC.
+AB C and C B, we have keys AB and AC.
+•
+Thus A, B, and C are each prime.
+Thus A, B, and C are each prime.
+•
+Although C →→ B violates BCNF, it does not violate 3NF.
+Although C B violates BCNF, it does not violate 3NF.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 6/46⻚ -
+
+## 第 7 页
+What 3NF and BCNF Give You
+WWhhaatt 33NNFF aanndd BBCCNNFF GGiivvee YYoouu
+• There are two important properties of a decomposition:
+There are two important properties of a decomposition:
+1.
+Recovery : it should be possible to project the original relations onto the
+Recovery : it should be possible to project the original relations onto the
+decomposed schema, and then reconstruct the original.
+decomposed schema, and then reconstruct the original.
+2.
+Dependency Preservation : it should be possible to check in the
+Dependency Preservation : it should be possible to check in the
+projected relations whether all the given FD’’s are satisfied.
+projected relations whether all the given FD s are satisfied.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 7/46⻚ -
+
+## 第 8 页
+3NF and BCNF, Continued
+33NNFF aanndd BBCCNNFF,, CCoonnttiinnuueedd
+• We can get (1) with a BCNF decomposition.
+We can get (1) with a BCNF decomposition.
+–
+Explanation needs to wait for relational algebra.
+Explanation needs to wait for relational algebra.
+• We can get both (1) and (2) with a 3NF decomposition.
+We can get both (1) and (2) with a 3NF decomposition.
+• But we can’’t always get (1) and (2) with a BCNF
+But we can t always get (1) and (2) with a BCNF
+decomposition.
+decomposition.
+–
+street-city-zip is an example.
+street-city-zip is an example.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 8/46⻚ -
+
+## 第 9 页
+保保保持持持函函函数数数依依依赖赖赖和和和⽆⽆⽆损损损连连连接接接的的的3NF模模模式式式分分分解解解算算算法法法
+33NNFF
+《 week11_Schema+Design_part6-7_handout_2024 》 - 9/46⻚ -
+
+### 表格 1
+
+| 保保保持持持函函函数数数依依依赖赖赖和和和⽆⽆⽆损损损连连连接接接的的的 |  |  | 模模模式式式分分分解解解算算算法法法 |
+|---|---|---|---|
+|  |  | 3NF
+33NNFF |  |
+
+## 第 10 页
+最最最⼩⼩⼩函函函数数数依依依赖赖赖集集集
+《 week11_Schema+Design_part6-7_handout_2024 》 - 10/46⻚ -
+
+## 第 11 页
+举举举例例例
+《 week11_Schema+Design_part6-7_handout_2024 》 - 11/46⻚ -
+
+## 第 12 页
+判判判断断断⽆⽆⽆损损损连连连接接接分分分解解解的的的算算算法法法
+《 week11_Schema+Design_part6-7_handout_2024 》 - 12/46⻚ -
+
+## 第 13 页
+《 week11_Schema+Design_part6-7_handout_2024 》 - 13/46⻚ -
+
+## 第 14 页
+Review
+RReevviieeww
+• Third Normal Form (3NF)
+Third Normal Form (3NF)
+• 任任何何关关系系模模式式都都可可以以保保持持函函数数依依赖赖和和⽆⽆损损连连接接分分解解到到3NF
+3NF
+• 保保持持函函数数依依赖赖和和⽆⽆损损连连接接的的3NF模模式式分分解解算算法法
+3NF
+• 判判断断⽆⽆损损连连接接分分解解的的算算法法
+《 week11_Schema+Design_part6-7_handout_2024 》 - 14/46⻚ -
+
+## 第 15 页
+单选题 1分
+互互互动动动交交交流流流⼀⼀⼀
+关关系系模模式式RR((AABBCCDD)),, FF=={{BB→→DD,,AABB→→CC}}，，RR最最⾼⾼属属于于第第⼏⼏范范式式？？
+A
+RR属属于于33NNFF
+B
+RR属属于于BBCCNNFF
+C
+RR属属于于11NNFF
+D
+以以上上答答案案都都不不正正确确
+提交
+《 week11_Schema+Design_part6-7_handout_2024 》 - 15/46⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀
+关关系系模模式式RR((AABBCCDD)),, FF=={{BB→→DD,,AABB→→CC}}，，RR最最⾼⾼属属于于第第⼏⼏范范式式？？
+A
+RR属属于于33NNFF
+B
+RR属属于于BBCCNNFF
+C
+RR属属于于11NNFF
+D
+以以上上答答案案都都不不正正确确
+提交 |  |
+
+## 第 16 页
+单选题 1分
+互互互动动动交交交流流流⼆⼆⼆
+关关系系模模式式RR((AABBCCDD)),, FF=={{BB→→DD,,DD→→BB,,AABB→→CC}}，，RR最最⾼⾼属属于于第第⼏⼏范范式式？？
+A
+RR属属于于33NNFF
+B
+RR属属于于BBCCNNFF
+C
+RR属属于于11NNFF
+D
+以以上上答答案案都都不不正正确确
+提交
+《 week11_Schema+Design_part6-7_handout_2024 》 - 16/46⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆
+关关系系模模式式RR((AABBCCDD)),, FF=={{BB→→DD,,DD→→BB,,AABB→→CC}}，，RR最最⾼⾼属属于于第第⼏⼏范范式式？？
+A
+RR属属于于33NNFF
+B
+RR属属于于BBCCNNFF
+C
+RR属属于于11NNFF
+D
+以以上上答答案案都都不不正正确确
+提交 |  |
+
+## 第 17 页
+单选题 1分
+互互互动动动交交交流流流三三三
+关关系系模模式式RR((AABBCC)),,FF=={{AA→→BB,,BB→→AA,,AA→→CC}}，，RR最最⾼⾼属属于于第第⼏⼏范范式式？？
+A
+RR属属于于33NNFF
+B
+RR属属于于BBCCNNFF
+C
+RR属属于于11NNFF
+D
+以以上上答答案案都都不不正正确确
+提交
+《 week11_Schema+Design_part6-7_handout_2024 》 - 17/46⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流三三三
+关关系系模模式式RR((AABBCC)),,FF=={{AA→→BB,,BB→→AA,,AA→→CC}}，，RR最最⾼⾼属属于于第第⼏⼏范范式式？？
+A
+RR属属于于33NNFF
+B
+RR属属于于BBCCNNFF
+C
+RR属属于于11NNFF
+D
+以以上上答答案案都都不不正正确确
+提交 |  |
+
+## 第 18 页
+单选题 1分
+互互互动动动交交交流流流四四四
+关关系系模模式式RR((AABBCCDD)),, FF=={{BB→→DD,,AABB→→CC}}，，在在保保证证⽆⽆损损连连接接和和函函数数依依赖赖
+的的前前提提下下，，将将它它分分解解为为⼀⼀组组33NNFF关关系系模模式式，，应应为为如如下下哪哪种种分分解解？？
+A
+RR11((AA,,BB)),, RR22((BB,,CC)),, RR22((BB,,DD))
+B
+RR11((AA,,BB)),, RR22((BB,,CC)),, RR22((CC,,DD))
+C
+RR11((AA,,BB,,DD)),, RR22((CC,,DD))
+D 提交
+RR11((AA,,BB,,CC)),, RR22((BB,,DD))
+《 week11_Schema+Design_part6-7_handout_2024 》 - 18/46⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流四四四
+关关系系模模式式RR((AABBCCDD)),, FF=={{BB→→DD,,AABB→→CC}}，，在在保保证证⽆⽆损损连连接接和和函函数数依依赖赖
+的的前前提提下下，，将将它它分分解解为为⼀⼀组组33NNFF关关系系模模式式，，应应为为如如下下哪哪种种分分解解？？
+A
+RR11((AA,,BB)),, RR22((BB,,CC)),, RR22((BB,,DD))
+B
+RR11((AA,,BB)),, RR22((BB,,CC)),, RR22((CC,,DD))
+C
+RR11((AA,,BB,,DD)),, RR22((CC,,DD))
+D 提交
+RR11((AA,,BB,,CC)),, RR22((BB,,DD)) |  |
+
+## 第 19 页
+单选题 1分
+互互互动动动交交交流流流五五五
+关关系系模模式式RR((AABBCCDDEE)),, FF=={{BB→→DD,,AABB→→CC}}，，在在保保证证⽆⽆损损连连接接和和函函数数依依赖赖
+的的前前提提下下，，将将它它分分解解为为⼀⼀组组33NNFF关关系系模模式式，，应应为为如如下下哪哪种种分分解解？？
+A
+RR11((AA,,BB,,CC)),, RR22((BB,,DD))
+B
+RR11((AA,,BB,,CC)),, RR22((BB,,DD)),, RR33((BB,,EE））
+C
+RR11((AA,,BB,,CC)),, RR22((BB,,DD)),, RR33((AA,,BB,,EE))
+D 提交
+RR11((AA,,BB,,CC)),, RR22((BB,,DD)),, RR33((AA,,EE））
+《 week11_Schema+Design_part6-7_handout_2024 》 - 19/46⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流五五五
+关关系系模模式式RR((AABBCCDDEE)),, FF=={{BB→→DD,,AABB→→CC}}，，在在保保证证⽆⽆损损连连接接和和函函数数依依赖赖
+的的前前提提下下，，将将它它分分解解为为⼀⼀组组33NNFF关关系系模模式式，，应应为为如如下下哪哪种种分分解解？？
+A
+RR11((AA,,BB,,CC)),, RR22((BB,,DD))
+B
+RR11((AA,,BB,,CC)),, RR22((BB,,DD)),, RR33((BB,,EE））
+C
+RR11((AA,,BB,,CC)),, RR22((BB,,DD)),, RR33((AA,,BB,,EE))
+D 提交
+RR11((AA,,BB,,CC)),, RR22((BB,,DD)),, RR33((AA,,EE）） |  |
+
+## 第 20 页
+主观题 10分
+互互互动动动交交交流流流六六六
+某某学学校校设设计计了了关关系系模模式式：：
+学学⽣⽣（（身身份份证证号号，，学学号号，，姓姓名名，，籍籍贯贯，，家家庭庭住住址址））
+这这个个关关系系模模式式是是BCNF的的吗吗？？它它是是否否存存在在插插⼊⼊、、删删除除和和更更新新
+BCNF
+异异常常等等问问题题？？
+提交
+《 week11_Schema+Design_part6-7_handout_2024 》 - 20/46⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互互动动动交交交流流流六六六
+某某学学校校设设计计了了关关系系模模式式：：
+学学⽣⽣（（身身份份证证号号，，学学号号，，姓姓名名，，籍籍贯贯，，家家庭庭住住址址））
+这这个个关关系系模模式式是是BCNF的的吗吗？？它它是是否否存存在在插插⼊⼊、、删删除除和和更更新新
+BCNF
+异异常常等等问问题题？？
+提交 |  |
+
+### 表格 2
+
+|  |
+|---|
+| 互互互动动动交交交流流流六六六 |
+
+## 第 21 页
+主观题 10分
+互互互动动动交交交流流流七七七
+某某学学校校设设计计了了关关系系模模式式：：
+学学⽣⽣（（学学号号、、课课号号、、课课程程名名称称、、成成绩绩））
+这这个个关关系系模模式式是是BCNF的的吗吗？？如如果果不不是是，，可可否否在在保保
+BCNF
+证证⽆⽆损损连连接接和和函函数数依依赖赖的的前前提提下下，，将将它它分分解解为为⼀⼀
+组组BBCCNNFF的的关关系系模模式式。。
+提交
+《 week11_Schema+Design_part6-7_handout_2024 》 - 21/46⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互互动动动交交交流流流七七七
+某某学学校校设设计计了了关关系系模模式式：：
+学学⽣⽣（（学学号号、、课课号号、、课课程程名名称称、、成成绩绩））
+这这个个关关系系模模式式是是BCNF的的吗吗？？如如果果不不是是，，可可否否在在保保
+BCNF
+证证⽆⽆损损连连接接和和函函数数依依赖赖的的前前提提下下，，将将它它分分解解为为⼀⼀
+组组BBCCNNFF的的关关系系模模式式。。
+提交 |  |
+
+### 表格 2
+
+|  |
+|---|
+| 互互互动动动交交交流流流七七七 |
+
+## 第 22 页
+Week11_Handout
+WWeeeekk1111__HHaannddoouutt
+Database System-Schema+Design part7
+DDaattaabbaassee SSyysstteemm--SScchheemmaa++DDeessiiggnn ppaarrtt77
+《 week11_Schema+Design_part6-7_handout_2024 》 - 22/46⻚ -
+
+## 第 23 页
+Schema Design and Refinement
+SScchheemmaa DDeessiiggnn aanndd RReeffiinneemmeenntt
+How do we obtain a good design?
+• How do we obtain a good design?
+Functional dependencies & keys
+• Functional dependencies & keys
+Desirable properties of schema refinement
+• Desirable properties of schema refinement
+Boyce Codd Normal Form (BCNF)
+• Boyce Codd Normal Form (BCNF)
+Third Normal Form (3NF) and 3NF Decomposition
+• Third Normal Form (3NF) and 3NF Decomposition
+Fourth Normal Form (4NF)
+• Fourth Normal Form (4NF)
+《 week11_Schema+Design_part6-7_handout_2024 》 - 23/46⻚ -
+
+## 第 24 页
+Multivalued Dependencies
+MMuullttiivvaalluueedd DDeeppeennddeenncciieess
+Fourth Normal Form
+Fourth Normal Form
+《 week11_Schema+Design_part6-7_handout_2024 》 - 24/46⻚ -
+
+## 第 25 页
+A New Form of Redundancy
+AA NNeeww FFoorrmm ooff RReedduunnddaannccyy
+Multivalued dependencies (MVD’’s)
+• Multivalued dependencies (MVD s)
+express a condition among tuples of
+express a condition among tuples of
+a relation that exists when the
+a relation that exists when the
+relation is trying to represent more
+relation is trying to represent more
+than one many-many relationship.
+than one many-many relationship.
+•
+Certain attributes are independent of
+Certain attributes are independent of
+one another, and their values must
+one another, and their values must
+appear in all combinations.
+appear in all combinations.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 25/46⻚ -
+
+## 第 26 页
+Example-Tuples Implied by Independence
+EExxaammppllee--TTuupplleess IImmpplliieedd bbyy IInnddeeppeennddeennccee
+Drinkers(name, addr, phones, beersLiked)
+Drinkers(name, addr, phones, beersLiked)
+•
+A drinker’’s phones are independent of
+A drinker s phones are independent of IIff wwee hhaavvee ttuupplleess::
+the beers they like.
+the beers they like.
+NNaammee aaddddrr pphhoonneess bbeeeerrssLLiikkeedd
+•
+T
+T
+h
+h
+u
+u
+s
+s
+,
+,
+e
+e
+a
+a
+c
+c
+h
+h
+o
+o
+f
+f
+a
+a
+d
+d
+r
+r
+i
+i
+n
+n
+k
+k
+e
+e
+r
+r’’
+s
+s
+p
+p
+h
+h
+o
+o
+n
+n
+e
+e
+s
+s ssuuee aa pp11 bb11
+appears with each of the beers they like
+ssuuee aa pp22 bb22
+appears with each of the beers they like
+ssuuee aa pp22 bb11
+i in n a a l l l l c c o o m m b b i i n n a a t t i i o o n n s s . . ssuuee aa pp11 bb22
+•
+This repetition is unlike FD redundancy.
+This repetition is unlike FD redundancy.
+TThheenn tthheessee ttuupplleess mmuusstt aallssoo
+– bbee iinn tthhee rreellaattiioonn..
+Name →→ addr is the only FD.
+Name addr is the only FD.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 26/46⻚ -
+
+## 第 27 页
+Definition of MVD
+DDeeffiinniittiioonn ooff MMVVDD
+• A multivalued dependency (MVD) X →→→→ Y is an
+A multivalued dependency (MVD) X Y is an
+assertion that if two tuples of a relation agree on all the
+assertion that if two tuples of a relation agree on all the
+attributes of X, then their components in the set of
+attributes of X, then their components in the set of
+attributes Y may be swapped, and the result will be two
+attributes Y may be swapped, and the result will be two
+tuples that are also in the relation.
+tuples that are also in the relation.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 27/46⻚ -
+
+## 第 28 页
+Example
+EExxaammppllee
+Drinkers(name, addr, phones, beersLiked)
+Drinkers(name, addr, phones, beersLiked)
+MVD
+• MVD
+name →→→→ phones
+name phones
+and the MVD
+and the MVD
+name →→→→ beersLiked.
+name beersLiked.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 28/46⻚ -
+
+## 第 29 页
+Picture of MVD X →→→→→→Y
+PPiiccttuurree ooff MMVVDD XX YY
+X Y others
+X Y others
+equal
+equal
+exchange
+exchange
+《 week11_Schema+Design_part6-7_handout_2024 》 - 29/46⻚ -
+
+### 表格 1
+
+| Picture of MVD
+PPiiccttuurree ooff MMVVDD | X
+XX | →→→→→→ | Y
+YY |
+|---|---|---|---|
+
+## 第 30 页
+MVD Rules
+MMVVDD RRuulleess
+• Every FD is an MVD (promotion ).
+Every FD is an MVD (promotion ).
+–
+If X →→Y, then swapping Y ’’s between two tuples that agree on X
+If X Y, then swapping Y s between two tuples that agree on X
+doesn’’t change the tuples.
+doesn t change the tuples.
+–
+Therefore, the ““new”” tuples are surely in the relation, and we know
+Therefore, the new tuples are surely in the relation, and we know
+X →→→→Y.
+X Y.
+• Complementation : If X →→→→Y, and Z is all the other
+Complementation : If X Y, and Z is all the other
+attributes, then X →→→→ Z.
+attributes, then X Z.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 30/46⻚ -
+
+## 第 31 页
+Splitting Doesn’’’t Hold
+SSpplliittttiinngg DDooeessnn tt HHoolldd
+Like FD’’s, we cannot generally split the left side of an
+• Like FD s, we cannot generally split the left side of an
+MVD.
+MVD.
+But unlike FD’’s, we cannot split the right side either ---
+• But unlike FD s, we cannot split the right side either ---
+sometimes you have to leave several attributes on the
+sometimes you have to leave several attributes on the
+right side.
+right side.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 31/46⻚ -
+
+### 表格 1
+
+|  | ’’’ |
+|---|---|
+| Splitting Doesn
+SSpplliittttiinngg DDooeessnn |  |
+
+## 第 32 页
+Example
+EExxaammppllee
+Drinkers(name, areaCode, phone, beersLiked, manf)
+Drinkers(name, areaCode, phone, beersLiked, manf)
+•
+A drinker can have several phones, with the number
+A drinker can have several phones, with the number
+divided between areaCode and phone (last 7 digits).
+divided between areaCode and phone (last 7 digits).
+•
+A drinker can like several beers, each with its own
+A drinker can like several beers, each with its own
+manufacturer.
+manufacturer.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 32/46⻚ -
+
+## 第 33 页
+Example, Continued
+EExxaammppllee,, CCoonnttiinnuueedd
+• Since the areaCode-phone combinations for a drinker
+Since the areaCode-phone combinations for a drinker
+are independent of the beersLiked-manf combinations,
+are independent of the beersLiked-manf combinations,
+we expect that the following MVD’’s hold:
+we expect that the following MVD s hold:
+name →→→→ areaCode phone
+name areaCode phone
+name →→→→ beersLiked manf
+name beersLiked manf
+《 week11_Schema+Design_part6-7_handout_2024 》 - 33/46⻚ -
+
+## 第 34 页
+Example Data
+EExxaammppllee DDaattaa
+Here is possible data satisfying these MVD’’s:
+Here is possible data satisfying these MVD s:
+name areaCode phone beersLiked manf
+name areaCode phone beersLiked manf
+Sue 650 555-1111 Bud A.B.
+Sue 650 555-1111 Bud A.B.
+Sue 650 555-1111 WickedAle Pete’’s
+Sue 650 555-1111 WickedAle Pete s
+Sue 415 555-9999 Bud A.B.
+Sue 415 555-9999 Bud A.B.
+Sue 415 555-9999 WickedAle Pete’’s
+Sue 415 555-9999 WickedAle Pete s
+But we cannot swap area codes or phones by themselves.
+But we cannot swap area codes or phones by themselves.
+That is, neither name →→→→ areaCode nor name →→→→ phone
+That is, neither name areaCode nor name phone
+holds for this relation.
+holds for this relation.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 34/46⻚ -
+
+## 第 35 页
+Fourth Normal Form
+FFoouurrtthh NNoorrmmaall FFoorrmm
+The redundancy that comes from MVD’’s is not
+• The redundancy that comes from MVD s is not
+removable by putting the database schema in BCNF.
+removable by putting the database schema in BCNF.
+There is a stronger normal form, called 4NF, that
+• There is a stronger normal form, called 4NF, that
+(intuitively) treats MVD’’s as FD’’s when it comes to
+(intuitively) treats MVD s as FD s when it comes to
+decomposition, but not when determining keys of the
+decomposition, but not when determining keys of the
+relation.
+relation.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 35/46⻚ -
+
+## 第 36 页
+4NF Definition
+44NNFF DDeeffiinniittiioonn
+A relation R is in 4NF if whenever X →→→→Y is a
+• A relation R is in 4NF if whenever X Y is a
+nontrivial MVD, then X is a superkey.
+nontrivial MVD, then X is a superkey.
+–
+Nontrivial means that:
+Nontrivial means that:
+1.
+Y is not a subset of X, and
+Y is not a subset of X, and
+2.
+X and Y are not, together, all the attributes.
+X and Y are not, together, all the attributes.
+–
+Note that the definition of ““superkey”” still depends on FD’’s only.
+Note that the definition of superkey still depends on FD s only.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 36/46⻚ -
+
+## 第 37 页
+Example
+EExxaammppllee
+Drinkers(name, addr, phones, beersLiked)
+Drinkers(name, addr, phones, beersLiked)
+FD: name -> addr
+FD: name -> addr
+MVD’’s: name →→→→ phones
+MVD s: name phones
+name →→→→ beersLiked
+name beersLiked
+Key is {name, phones, beersLiked}.
+• Key is {name, phones, beersLiked}.
+All dependencies violate 4NF.
+• All dependencies violate 4NF.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 37/46⻚ -
+
+## 第 38 页
+Example, Continued
+EExxaammppllee,, CCoonnttiinnuueedd
+Decompose using name →→ addr:
+• Decompose using name addr:
+1. Drinkers1(name, addr)
+Drinkers1(name, addr)
+u
+In 4NF; only dependency is name →→ addr.
+In 4NF; only dependency is name addr.
+2. Drinkers2(name, phones, beersLiked)
+Drinkers2(name, phones, beersLiked)
+u
+Not in 4NF. MVD’’s name →→→→ phones and name →→→→ beersLiked
+Not in 4NF. MVD s name phones and name beersLiked
+apply. No FD’’s, so all three attributes form the key.
+apply. No FD s, so all three attributes form the key.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 38/46⻚ -
+
+## 第 39 页
+Example: Decompose Drinkers2
+EExxaammppllee:: DDeeccoommppoossee DDrriinnkkeerrss22
+• Either MVD name →→→→ phones or name →→→→ beersLiked
+Either MVD name phones or name beersLiked
+tells us to decompose to:
+tells us to decompose to:
+–
+Drinkers3(name, phones)
+Drinkers3(name, phones)
+–
+Drinkers4(name, beersLiked)
+Drinkers4(name, beersLiked)
+《 week11_Schema+Design_part6-7_handout_2024 》 - 39/46⻚ -
+
+## 第 40 页
+Decomposition and 4NF
+DDeeccoommppoossiittiioonn aanndd 44NNFF
+• If X →→→→Y is a 4NF violation for relation R, we can
+If X Y is a 4NF violation for relation R, we can
+decompose R using the same technique as for
+decompose R using the same technique as for
+BCNF.
+BCNF.
+1.
+XY is one of the decomposed relations.
+XY is one of the decomposed relations.
+2.
+All but Y –– X is the other.
+All but Y X is the other.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 40/46⻚ -
+
+## 第 41 页
+BCNF Versus 4NF
+BBCCNNFF VVeerrssuuss 44NNFF
+Remember that every FD X →→Y is also an
+• Remember that every FD X Y is also an
+MVD, X →→→→Y.
+MVD, X Y.
+•
+Thus, if R is in 4NF, it is certainly in BCNF.
+Thus, if R is in 4NF, it is certainly in BCNF.
+– Because any BCNF violation is a 4NF violation.
+Because any BCNF violation is a 4NF violation.
+•
+But R could be in BCNF and not 4NF, because
+But R could be in BCNF and not 4NF, because
+MVD’’s are ““invisible”” to BCNF.
+MVD s are invisible to BCNF.
+《 week11_Schema+Design_part6-7_handout_2024 》 - 41/46⻚ -
+
+## 第 42 页
+本本本章章章主主主要要要知知知识识识点点点
+Functional dependencies
+• Functional dependencies
+– 函函数数依依赖赖：：属属性性之之间间的的约约束束，，应应⽤⽤背背景景领领域域信信息息，，通通过过⽤⽤户户得得到到
+Keys
+• Keys
+– 键键或或候候选选码码：：可可以以通通过过函函数数依依赖赖求求出出。。⼀⼀个个关关系系模模式式可可以以有有多多个个键键，，在在⼯⼯程程设设计计时时⼀⼀个个
+关关系系模模式式只只能能指指定定⼀⼀个个键键为为主主键键，，主主键键不不能能为为空空值值，，也也不不能能出出现现重重复复值值（（实实体体完完整整性性））
+Various normal forms
+• Various normal forms
+– BBCCNNFF,, 33rrdd nnoorrmmaall ffoorrmm,, 44tthh nnoorrmmaall ffoorrmm.. 关关系系模模式式如如果果不不能能达达到到33NNFF以以上上，，会会出出现现冗冗余余
+和和各各种种异异常常（（AAnnoommaalliieess））
+schema refinement
+• schema refinement
+– LLoosssslleessss DDeeccoommppoossiittiioonnss ⽆⽆损损分分解解，， ““lloosssslleessss”” jjooiinnss ⽆⽆损损连连接接
+– DDeeppeennddeennccyy PPrreesseerrvviinngg 保保持持函函数数依依赖赖
+《 week11_Schema+Design_part6-7_handout_2024 》 - 42/46⻚ -
+
+## 第 43 页
+单选题 1分
+互互互动动动交交交流流流⼀⼀⼀
+A
+(0; 1; 4)
+(0; 1; 4)
+B (0; 3; 2)
+(0; 3; 2)
+C (0; 5; 2)
+(0; 5; 2)
+D None of the above
+None of the above
+提交
+《 week11_Schema+Design_part6-7_handout_2024 》 - 43/46⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀
+A
+(0; 1; 4)
+(0; 1; 4)
+B (0; 3; 2)
+(0; 3; 2)
+C (0; 5; 2)
+(0; 5; 2)
+D None of the above
+None of the above
+提交 |  |
+
+## 第 44 页
+多选题 1分
+互互互动动动交交交流流流⼆⼆⼆
+⼀⼀个个关关系系模模式式：：学学⽣⽣（（学学号号，，社社团团，，课课程程）），，这这个个关关系系模模式式是是否否
+存存在在多多值值函函数数依依赖赖？？
+A 存存在在社社团团对对学学号号的的多多值值函函数数依依赖赖
+B 存存在在社社团团对对课课程程的的多多值值函函数数依依赖赖
+C
+存存在在课课程程对对学学号号的的多多值值函函数数依依赖赖
+D 存存在在学学号号对对课课程程的的多多值值函函数数依依赖赖 提交
+《 week11_Schema+Design_part6-7_handout_2024 》 - 44/46⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆
+⼀⼀个个关关系系模模式式：：学学⽣⽣（（学学号号，，社社团团，，课课程程）），，这这个个关关系系模模式式是是否否
+存存在在多多值值函函数数依依赖赖？？
+A 存存在在社社团团对对学学号号的的多多值值函函数数依依赖赖
+B 存存在在社社团团对对课课程程的的多多值值函函数数依依赖赖
+C
+存存在在课课程程对对学学号号的的多多值值函函数数依依赖赖
+D 存存在在学学号号对对课课程程的的多多值值函函数数依依赖赖 提交 |  |
+
+## 第 45 页
+单选题 1分
+互互互动动动交交交流流流三三三
+⼀⼀个个关关系系模模式式：：学学⽣⽣（（学学号号，，社社团团，，课课程程）），，它它是是否否为为BBCCNNFF？？
+它它是是否否为为44NNFF？？
+A 它它是是BBCCNNFF？？它它也也是是44NNFF？？
+B 它它是是BBCCNNFF？？它它不不是是44NNFF？？
+C
+它它不不是是BBCCNNFF？？它它也也不不是是44NNFF？？
+D 它它不不是是BBCCNNFF？？但但它它是是44NNFF？？ 提交
+《 week11_Schema+Design_part6-7_handout_2024 》 - 45/46⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流三三三
+⼀⼀个个关关系系模模式式：：学学⽣⽣（（学学号号，，社社团团，，课课程程）），，它它是是否否为为BBCCNNFF？？
+它它是是否否为为44NNFF？？
+A 它它是是BBCCNNFF？？它它也也是是44NNFF？？
+B 它它是是BBCCNNFF？？它它不不是是44NNFF？？
+C
+它它不不是是BBCCNNFF？？它它也也不不是是44NNFF？？
+D 它它不不是是BBCCNNFF？？但但它它是是44NNFF？？ 提交 |  |
+
+## 第 46 页
+主观题 10分
+互互互动动动交交交流流流四四四
+⼀⼀个个关关系系模模式式：：学学⽣⽣（（学学号号，，社社团团，，课课程程）），，如如果果这这个个
+关关系系模模式式存存在在多多值值函函数数依依赖赖，，请请对对模模式式求求精精，，去去除除这这种种
+多多值值函函数数依依赖赖。。求求精精后后的的模模式式由由哪哪些些关关系系模模式式组组成成？？
+提交
+《 week11_Schema+Design_part6-7_handout_2024 》 - 46/46⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互互动动动交交交流流流四四四
+⼀⼀个个关关系系模模式式：：学学⽣⽣（（学学号号，，社社团团，，课课程程）），，如如果果这这个个
+关关系系模模式式存存在在多多值值函函数数依依赖赖，，请请对对模模式式求求精精，，去去除除这这种种
+多多值值函函数数依依赖赖。。求求精精后后的的模模式式由由哪哪些些关关系系模模式式组组成成？？
+提交 |  |
+
+### 表格 2
+
+|  |
+|---|
+| 互互互动动动交交交流流流四四四 |

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}视图查询 - Clash Royale 卡牌管理系统{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>含有视图的查询</h2>
+    <p>数据来源：<code>v_player_card_collection</code></p>
+    <form method="post" class="form-inline">
+        <label for="player_id">玩家</label>
+        <select id="player_id" name="player_id">
+            <option value="">全部玩家</option>
+            {% for player in players %}
+                <option value="{{ player.player_id }}" {% if player_id == player.player_id|string %}selected{% endif %}>
+                    {{ player.player_id }} - {{ player.nickname }}
+                </option>
+            {% endfor %}
+        </select>
+        <button type="submit">查询</button>
+    </form>
+</section>
+
+<section class="panel">
+    <h3>查询结果</h3>
+    {% if rows %}
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>玩家ID</th>
+                        <th>昵称</th>
+                        <th>卡牌ID</th>
+                        <th>卡牌名称</th>
+                        <th>稀有度</th>
+                        <th>等级</th>
+                        <th>数量</th>
+                        <th>圣水</th>
+                        <th>解锁竞技场</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for row in rows %}
+                        <tr>
+                            <td>{{ row.player_id }}</td>
+                            <td>{{ row.player_nickname }}</td>
+                            <td>{{ row.card_id }}</td>
+                            <td>{{ row.card_name }}</td>
+                            <td>{{ row.rarity_name }}</td>
+                            <td>{{ row.current_level }}</td>
+                            <td>{{ row.quantity }}</td>
+                            <td>{{ row.elixir_cost }}</td>
+                            <td>{{ row.unlock_arena }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="hint">暂无查询结果。</p>
+    {% endif %}
+</section>
+{% endblock %}

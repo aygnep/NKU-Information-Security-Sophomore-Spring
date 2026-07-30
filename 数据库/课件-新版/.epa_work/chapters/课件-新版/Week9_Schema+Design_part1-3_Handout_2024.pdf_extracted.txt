@@ -1,0 +1,1841 @@
+# Week9_Schema+Design_part1-3_Handout_2024.pdf
+共 56 页
+
+
+## 第 1 页
+Week9_Course
+WWeeeekk99__CCoouurrssee
+Schema+Design part1 课课课前前前预预预习习习回回回顾顾顾
+SScchheemmaa++DDeessiiggnn ppaarrtt11
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 1/56⻚ -
+
+## 第 2 页
+Schema Design and Refinement
+SScchheemmaa DDeessiiggnn aanndd RReeffiinneemmeenntt
+How do we obtain a good design?
+• How do we obtain a good design?
+Functional dependencies & keys
+• Functional dependencies & keys
+Desirable properties of schema refinement
+• Desirable properties of schema refinement
+Boyce Codd Normal Form (BCNF)
+• Boyce Codd Normal Form (BCNF)
+Third Normal Form (3NF) and 3NF Decomposition
+• Third Normal Form (3NF) and 3NF Decomposition
+Fourth Normal Form (4NF)
+• Fourth Normal Form (4NF)
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 2/56⻚ -
+
+## 第 3 页
+Steps in Building a DB Application
+SStteeppss iinn BBuuiillddiinngg aa DDBB AApppplliiccaattiioonn
+信信息息世世界界 概概念念模模型型 机机器器世世界界
+现现实实世世界界 领领域域信信息息系系统统
+（（不不依依赖赖ccoommppuutteerr）） DDBBMMSS⽀⽀持持的的数数据据模模型型
+EERR ddiiaaggrraamm
+RR == sseett ooff RR11,, RR22,, ......
+wweellll--ddeessiiggnneedd？？
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 3/56⻚ -
+
+## 第 4 页
+Schema Design and Refinement
+SScchheemmaa DDeessiiggnn aanndd RReeffiinneemmeenntt
+We do the following (ER Model to Relation Model)
+• We do the following (ER Model to Relation Model)
+–
+specify all relevant constraints over R
+specify all relevant constraints over R
+–
+implement R in SQL
+implement R in SQL
+–
+start using it, making sure the constraints always remain
+start using it, making sure the constraints always remain
+valid
+valid
+• However, R may not be well-designed, thus causing
+However, R may not be well-designed, thus causing
+us a lot of problems
+us a lot of problems
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 4/56⻚ -
+
+## 第 5 页
+Example of Bad Design
+EExxaammppllee ooff BBaadd DDeessiiggnn
+Persons with several phones:
+Persons with several phones:
+NNaammee SSSSNN PPhhoonnee
+FFrreedd 112233--332211--9999 ((220011)) 555555--11223344
+FFrreedd 112233--332211--9999 ((220066)) 557722--44331122
+JJooee 990099--443388--4444 ((990088)) 446644--00002288
+JJooee 990099--443388--4444 ((221122)) 555555--44000000
+Problems (also called ““Anomalies”” ):
+Problems (also called Anomalies 异异常常):
+Redundancy = repetition of data
+Redundancy = repetition of data
+update anomalies = update one item and forget others
+update anomalies = update one item and forget others
+= inconsistencies
+= inconsistencies
+deletion anomalies = delete many items,
+deletion anomalies = delete many items,
+delete one item, loose other information
+delete one item, loose other information
+insertion anomalies = can't insert one item without inserting others
+insertion anomalies = can't insert one item without inserting others
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 5/56⻚ -
+
+## 第 6 页
+Better Designs Exist
+BBeetttteerr DDeessiiggnnss EExxiisstt
+Break the relation into two:
+Break the relation into two:
+SSN Name
+SSN Name
+Persons with several phones:
+Persons with several phones:
+123-321-99 Fred
+123-321-99 Fred
+NNaammee SSSSNN PPhhoonnee 9 9 0 0 9 9 - - 4 4 3 3 8 8 - - 4 4 4 4 J J o o e e
+FFrreedd 112233--332211--9999 ((220011)) 555555--11223344
+FFrreedd 112233--332211--9999 ((220066)) 557722--44331122
+JJooee 990099--443388--4444 ((990088)) 446644--00002288
+S
+S
+S
+S
+N
+N
+P
+P
+h
+h
+o
+o
+n
+n
+e
+e
+JJooee 990099--443388--4444 ((221122)) 555555--44000000
+123-321-99 (201) 555-1234
+123-321-99 (201) 555-1234
+123-321-99 (206) 572-4312
+123-321-99 (206) 572-4312
+909-438-44 (908) 464-0028
+909-438-44 (908) 464-0028
+909-438-44 (212) 555-4000
+909-438-44 (212) 555-4000
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 6/56⻚ -
+
+## 第 7 页
+模模模式式式设设设计计计的的的重重重要要要性性性
+建建⽴⽴⼀⼀个个描描述述学学⽣⽣情情况况的的数数据据库库，，已已
+知知对对象象有有：：
+S S N N O O C CN N A A M M E E
+学学⽣⽣（（⽤⽤学学号号SNO描描述述））
+SNO
+系系（（⽤⽤系系名名SDEPT描描述述））
+SDEPT
+S S D D E E P P T T M MN N
+系系负负责责⼈⼈（（⽤⽤其其姓姓名名MN描描述述））
+MN
+课课程程（（⽤⽤课课程程名名CNAME描描述述））
+CNAME
+G
+G
+成成绩绩（（G））
+G
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 7/56⻚ -
+
+## 第 8 页
+模模模式式式设设设计计计的的的重重重要要要性性性
+1. S(SNO, SEDPT, MN, CNAME, G)
+S(SNO, SEDPT, MN, CNAME, G)
+S S N N O O C CN N A A M M E E
+2. S(SNO, CNAME, G) D(DEPT, MN)
+S(SNO, CNAME, G) D(DEPT, MN)
+3. S(SNO, CNAME, G) SD(SNO, SDEPT, MN)
+S(SNO, CNAME, G) SD(SNO, SDEPT, MN)
+S S D D E E P P T T M MN N
+4. S(SNO, CNAME, G) SD(SNO, SDEPT) SM(SNO, MN)
+S(SNO, CNAME, G) SD(SNO, SDEPT) SM(SNO, MN)
+G
+G
+5. S(SNO, CNAME, G) SD(SNO, SDEPT) DM(SDEPT, MN)
+S(SNO, CNAME, G) SD(SNO, SDEPT) DM(SDEPT, MN)
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 8/56⻚ -
+
+## 第 9 页
+How do We Obtain a Good Design?
+HHooww ddoo WWee OObbttaaiinn aa GGoooodd DDeessiiggnn??
+• S St t a ar r t t w w i i t t h h t t h h e e o o r r i i g g i i n n a a l l d d b b s s c c h h e e m m a a R R
+•
+Transform it until we get a good design R*
+1. SS((SSNNOO,, SSEEDDPPTT,, MMNN,, CCNNAAMMEE,, GG))
+Transform it until we get a good design R*
+•
+2. SS((SSNNOO,, CCNNAAMMEE,, GG)) DD((DDEEPPTT,, MMNN))
+Desirable properties for R*
+Desirable properties for R*
+3. SS((SSNNOO,, CCNNAAMMEE,, GG)) SSDD((SSNNOO,, SSDDEEPPTT,, MMNN))
+–
+mmuusstt pprreesseerrvvee tthhee iinnffoorrmmaattiioonn ooff RR
+4. SS((SSNNOO,, CCNNAAMMEE,, GG)) SSDD((SSNNOO,, SSDDEEPPTT))
+–
+mmuusstt hhaavvee mmiinniimmaall aammoouunntt ooff rreedduunnddaannccyy
+SSMM((SSNNOO,, MMNN))
+–
+mmuusstt bbee ddeeppeennddeennccyy--pprreesseerrvviinngg
+5. SS((SSNNOO,, CCNNAAMMEE,, GG)) SSDD((SSNNOO,, SSDDEEPPTT))
+•
+iiff RR iiss aassssoocciiaatteedd wwiitthh aa sseett ooff ccoonnssttrraaiinnttss CC,, tthheenn iitt
+DDMM((SSDDEEPPTT,, MMNN))
+sshhoouulldd bbee eeaassyy ttoo aallssoo cchheecckk CC oovveerr RR**
+–
+((mmuusstt aallssoo ggiivvee ggoooodd qquueerryy ppeerrffoorrmmaannccee))
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 9/56⻚ -
+
+## 第 10 页
+Normal Forms(范范范式式式)
+NNoorrmmaall FFoorrmmss(( ))
+DB gurus have developed many normal forms
+• DB gurus have developed many normal forms
+•
+Most important ones
+Most important ones
+–
+BBooyyccee--CCoodddd,, 33rrdd,, aanndd 44tthh nnoorrmmaall ffoorrmmss
+•
+If R* is in one of these forms, then R* is guaranteed to achieve
+If R* is in one of these forms, then R* is guaranteed to achieve
+certain good properties
+certain good properties
+–
+ee..gg..,, iiff RR** iiss iinn BBooyyccee--CCoodddd NNFF,, iitt iiss gguuaarraanntteeeedd ttoo nnoott hhaavvee cceerrttaaiinn ttyyppeess ooff
+rreedduunnddaannccyy
+•
+DB gurus have also developed algorithms to transform R into
+DB gurus have also developed algorithms to transform R into
+R* that is in some of these normal forms
+R* that is in some of these normal forms
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 10/56⻚ -
+
+### 表格 1
+
+|  | 范范范式式式 |  |
+|---|---|---|
+| Normal Forms(
+NNoorrmmaall FFoorrmmss(( |  |  |
+
+## 第 11 页
+Normal Forms (cont.)
+NNoorrmmaall FFoorrmmss ((ccoonntt..))
+DB gurus have also discussed trade-offs among
+• DB gurus have also discussed trade-offs among
+normal forms
+normal forms
+Thus, all we have to do is
+• Thus, all we have to do is
+– learn these forms
+learn these forms
+– transform R into R* in one of these forms
+transform R into R* in one of these forms
+– carefully evaluate the trade-offs
+carefully evaluate the trade-offs
+Many of these normal forms are defined based on
+• Many of these normal forms are defined based on
+various constraints
+various constraints
+– functional dependencies and keys
+functional dependencies and keys
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 11/56⻚ -
+
+## 第 12 页
+Schema Design Motivation：：：Summary
+SScchheemmaa DDeessiiggnn MMoottiivvaattiioonn SSuummmmaarryy
+
+RReedduunnddaannccyy
+iinnccoonnssiisstteenncciieess
+
+uuppddaattee aannoommaalliieess
+
+ddeelleettiioonn aannoommaalliieess
+
+iinnsseerrttiioonn aannoommaalliieess
+
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 12/56⻚ -
+
+### 表格 1
+
+| Schema Design Motivation
+SScchheemmaa DDeessiiggnn MMoottiivvaattiioonn |  |
+|---|---|
+
+## 第 13 页
+多选题 1分
+互互互动动动交交交流流流⼀⼀⼀——不不定定项项选选择择
+根根据据南南开开⼤⼤学学的的教教学学教教务务应应⽤⽤场场景景，，你你觉觉得得关关系系模模式式
+学学⽣⽣（（学学号号、、课课号号、、课课程程名名称称、、成成绩绩））是是否否有有冗冗余余？？
+A
+没没有有冗冗余余
+B
+有有冗冗余余，，课课号号冗冗余余
+C
+有有冗冗余余，，课课程程名名称称冗冗余余
+D
+有有冗冗余余，，成成绩绩冗冗余余
+提交
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 13/56⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀——不不定定项项选选择择
+根根据据南南开开⼤⼤学学的的教教学学教教务务应应⽤⽤场场景景，，你你觉觉得得关关系系模模式式
+学学⽣⽣（（学学号号、、课课号号、、课课程程名名称称、、成成绩绩））是是否否有有冗冗余余？？
+A
+没没有有冗冗余余
+B
+有有冗冗余余，，课课号号冗冗余余
+C
+有有冗冗余余，，课课程程名名称称冗冗余余
+D
+有有冗冗余余，，成成绩绩冗冗余余
+提交 |  |
+
+## 第 14 页
+多选题 1分
+互互互动动动交交交流流流⼆⼆⼆——不不定定项项选选择择
+根根据据南南开开⼤⼤学学的的教教学学教教务务应应⽤⽤场场景景，，你你觉觉得得关关系系模模式式
+学学⽣⽣（（学学号号、、课课号号、、课课程程名名称称、、成成绩绩））存存在在哪哪些些异异常常((Anomalie)？？
+Anomalie)
+A
+插插⼊⼊异异常常
+B
+删删除除异异常常
+C
+更更新新异异常常
+D
+⽆⽆异异常常 提交
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 14/56⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆——不不定定项项选选择择
+根根据据南南开开⼤⼤学学的的教教学学教教务务应应⽤⽤场场景景，，你你觉觉得得关关系系模模式式
+学学⽣⽣（（学学号号、、课课号号、、课课程程名名称称、、成成绩绩））存存在在哪哪些些异异常常((Anomalie)？？
+Anomalie)
+A
+插插⼊⼊异异常常
+B
+删删除除异异常常
+C
+更更新新异异常常
+D
+⽆⽆异异常常 提交 |  |
+
+## 第 15 页
+多选题 1分
+互互互动动动交交交流流流三三三——不不定定项项选选择择
+根根据据南南开开⼤⼤学学的的教教学学教教务务应应⽤⽤场场景景设设计计的的关关系系模模式式为为：：
+学学⽣⽣（（学学号号、、课课号号、、课课程程名名称称、、成成绩绩）），，如如果果你你觉觉得得这这个个设设计计不不好好，，应应该该采采
+⽤⽤如如下下哪哪种种设设计计？？
+A
+学学⽣⽣（（学学号号，，课课程程名名称称，，成成绩绩））；；课课程程（（课课号号，，课课程程名名程程））
+B
+学学⽣⽣（（学学号号，，课课号号，，成成绩绩））；；课课程程（（课课号号，，课课程程名名程程））
+C
+学学⽣⽣（（学学号号，，课课号号））；；课课程程（（课课号号，，课课程程名名程程，，成成绩绩））
+D 提交
+学学⽣⽣（（学学号号，，成成绩绩））；；课课程程（（课课号号，，课课程程名名程程））
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 15/56⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流三三三——不不定定项项选选择择
+根根据据南南开开⼤⼤学学的的教教学学教教务务应应⽤⽤场场景景设设计计的的关关系系模模式式为为：：
+学学⽣⽣（（学学号号、、课课号号、、课课程程名名称称、、成成绩绩）），，如如果果你你觉觉得得这这个个设设计计不不好好，，应应该该采采
+⽤⽤如如下下哪哪种种设设计计？？
+A
+学学⽣⽣（（学学号号，，课课程程名名称称，，成成绩绩））；；课课程程（（课课号号，，课课程程名名程程））
+B
+学学⽣⽣（（学学号号，，课课号号，，成成绩绩））；；课课程程（（课课号号，，课课程程名名程程））
+C
+学学⽣⽣（（学学号号，，课课号号））；；课课程程（（课课号号，，课课程程名名程程，，成成绩绩））
+D 提交
+学学⽣⽣（（学学号号，，成成绩绩））；；课课程程（（课课号号，，课课程程名名程程）） |  |
+
+## 第 16 页
+单选题 1分
+预预习习效效果果考考察察⼀⼀
+根根据据南南开开⼤⼤学学的的教教学学教教务务应应⽤⽤场场景景，，你你觉觉得得关关系系模模式式
+学学⽣⽣（（学学号号、、课课号号、、课课程程名名称称、、成成绩绩））是是不不是是⼀⼀个个好好的的设设计计？？
+如如果果不不是是好好的的设设计计，，请请⽤⽤弹弹幕幕写写明明为为什什么么不不是是好好的的设设计计。。
+A
+是是好好的的设设计计
+B
+不不是是好好的的设设计计
+提交
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 16/56⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 预预习习效效果果考考察察⼀⼀
+根根据据南南开开⼤⼤学学的的教教学学教教务务应应⽤⽤场场景景，，你你觉觉得得关关系系模模式式
+学学⽣⽣（（学学号号、、课课号号、、课课程程名名称称、、成成绩绩））是是不不是是⼀⼀个个好好的的设设计计？？
+如如果果不不是是好好的的设设计计，，请请⽤⽤弹弹幕幕写写明明为为什什么么不不是是好好的的设设计计。。
+A
+是是好好的的设设计计
+B
+不不是是好好的的设设计计
+提交 |  |
+
+## 第 17 页
+单选题 1分
+预预习习效效果果考考察察⼆⼆
+某某学学校校设设计计了了如如下下表表，，你你认认为为这这样样设设计计合合理理吗吗？？为为什什么么？？（（弹弹幕幕回回答答））
+学学⽣⽣（（身身份份证证号号，，学学号号，，姓姓名名，，籍籍贯贯，，家家庭庭住住址址））
+A
+合合理理
+B
+不不合合理理
+提交
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 17/56⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 预预习习效效果果考考察察⼆⼆
+某某学学校校设设计计了了如如下下表表，，你你认认为为这这样样设设计计合合理理吗吗？？为为什什么么？？（（弹弹幕幕回回答答））
+学学⽣⽣（（身身份份证证号号，，学学号号，，姓姓名名，，籍籍贯贯，，家家庭庭住住址址））
+A
+合合理理
+B
+不不合合理理
+提交 |  |
+
+## 第 18 页
+Week9_Course
+WWeeeekk99__CCoouurrssee
+Database System-Schema+Design part2
+DDaattaabbaassee SSyysstteemm--SScchheemmaa++DDeessiiggnn ppaarrtt22
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 18/56⻚ -
+
+## 第 19 页
+Schema Design and Refinement
+SScchheemmaa DDeessiiggnn aanndd RReeffiinneemmeenntt
+Why to design and refine DB schema?
+Why to design and refine DB schema?
+预预习习视视频频
+What is the key points of schema design ?
+What is the key points of schema design ?
+How to design DB schema?
+How to design DB schema? 课课堂堂讲讲授授
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 19/56⻚ -
+
+## 第 20 页
+Why to design and refine DB schema?
+WWhhyy ttoo ddeessiiggnn aanndd rreeffiinnee DDBB sscchheemmaa??
+P P e e r r s so o n n s s w w i i t t h h s s e e v v e e r r a a l l p p h h o o n n e e s s : :  RRReeeddduuunnndddaaannncccyyy
+
+iiinnncccooonnnsssiiisssttteeennnccciiieeesss
+NNaammee SSSSNN PPhhoonnee
+FFrreedd 112233--332211--9999 ((220011)) 555555--11223344 
+uuupppdddaaattteee aaannnooommmaaallliiieeesss
+FFrreedd 112233--332211--9999 ((220066)) 557722--44331122
+
+dddeeellleeetttiiiooonnn aaannnooommmaaallliiieeesss
+JJooee 990099--443388--4444 ((990088)) 446644--00002288
+JJooee 990099--443388--4444 ((221122)) 555555--44000000
+
+iiinnnssseeerrrtttiiiooonnn aaannnooommmaaallliiieeesss
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 20/56⻚ -
+
+## 第 21 页
+What is the key points of schema design?
+WWhhaatt iiss tthhee kkeeyy ppooiinnttss ooff sscchheemmaa ddeessiiggnn??
+1. S(SNO, SEDPT, MN, CNAME, G)
+S(SNO, SEDPT, MN, CNAME, G)
+S S N N O O C CN N A A M M E E 2. S(SNO, CNAME, G) D(DEPT, MN)
+S(SNO, CNAME, G) D(DEPT, MN)
+3. S(SNO, CNAME, G) SD(SNO, SDEPT, MN)
+S(SNO, CNAME, G) SD(SNO, SDEPT, MN)
+S S D D E E P P T T M MN N
+4. S(SNO, CNAME, G) SD(SNO, SDEPT) SM(SNO, MN)
+S(SNO, CNAME, G) SD(SNO, SDEPT) SM(SNO, MN)
+G
+G 5. S(SNO, CNAME, G) SD(SNO, SDEPT) DM(SDEPT, MN)
+S(SNO, CNAME, G) SD(SNO, SDEPT) DM(SDEPT, MN)
+AAttttaacckk PPllaann:: FFuunnccttiioonnaall ddeeppeennddeenncciieess kkeeyyss nnoorrmmaall ffoorrmmss
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 21/56⻚ -
+
+## 第 22 页
+How to design DB schema?
+HHooww ttoo ddeessiiggnn DDBB sscchheemmaa??
+• M Mo ot t i i v v a a t t i i o o n n 课课前前预预习习视视频频
+• Functional dependencies & keys
+Functional dependencies & keys
+三三
+• Reasoning with FDs and keys
+Reasoning with FDs and keys
+周周
+• Desirable properties of schema refinement
+Desirable properties of schema refinement 课课
+程程
+• Various normal forms and the trade-offs
+Various normal forms and the trade-offs
+讲讲
+–
+BBCCNNFF,, 33rrdd nnoorrmmaall ffoorrmm,, 44tthh nnoorrmmaall ffoorrmm,, eettcc.. 授授
+• Putting all together: how to design DB schema
+Putting all together: how to design DB schema
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 22/56⻚ -
+
+## 第 23 页
+Schema Design and Refinement
+SScchheemmaa DDeessiiggnn aanndd RReeffiinneemmeenntt
+How do we obtain a good design?
+How do we obtain a good design?
+• SSNNOO CCNNAAMMEE
+• Functional dependencies & keys
+Functional dependencies & keys
+SSDDEEPPTT MMNN
+• Desirable properties of schema refinement
+Desirable properties of schema refinement
+GG
+• Boyce Codd Normal Form (BCNF)
+Boyce Codd Normal Form (BCNF)
+• Third Normal Form (3NF) and 3NF Decomposition
+Third Normal Form (3NF) and 3NF Decomposition
+SS((SSNNOO,, CCNNAAMMEE,, GG))
+• Fourth Normal Form (4NF)
+Fourth Normal Form (4NF)
+DD((DDEEPPTT,, MMNN))
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 23/56⻚ -
+
+## 第 24 页
+Functional Dependencies
+FFuunnccttiioonnaall DDeeppeennddeenncciieess
+A form of constraint (hence, part of the schema)
+• A form of constraint (hence, part of the schema)
+Finding them is part of the database design
+• Finding them is part of the database design
+Used heavily in schema refinement
+• Used heavily in schema refinement
+DDeefifinniittiioonn::
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 24/56⻚ -
+
+## 第 25 页
+Example of functional dependencies
+EExxaammppllee ooff ffuunnccttiioonnaall ddeeppeennddeenncciieess
+S
+S
+(
+(
+S
+S
+N
+N
+O
+O
+,
+,
+S
+S
+D
+D
+E
+E
+P
+P
+T
+T
+,
+,
+M
+M
+N
+N
+,
+,
+C
+C
+N
+N
+A
+A
+M
+M
+E
+E
+,
+,
+G
+G
+)
+)
+FDs:
+FDs:
+SNO→→SDEPT; (SNO,CNAME)→→G; (SNO,SDEPT)→→ MN;
+SNO SDEPT; (SNO,CNAME) G; (SNO,SDEPT) MN;
+SDEPT→→ MN; (SNO, SDEPT, MN, CNAME) →→G; …………
+SDEPT MN; (SNO, SDEPT, MN, CNAME) G;
+注注 注意意 意：： ：在在 在数数 数据据 据库库 库开开 开发发 发过过 过程程 程中中 中，， ，函函 函数数 数依依 依赖赖 赖（（ （FF FDD Dss s）） ）⼀⼀ ⼀般般 般是是 是用用 用户户 户给给
+给
+出出 出的的 的应应 应用用 用场场 场景景 景数数 数据据 据之之 之间间 间的的 的约约 约束束 束描描 描述述 述。。 。如如 如果果 果从从 从已已 已有有 有数数 数据据 据中中 中找找 找寻寻 寻FF FDD Dss s，，
+，
+属属 属于于 于知知 知识识 识发发 发现现 现或或 或数数 数据据 据挖挖 挖掘掘 掘。。
+。
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 25/56⻚ -
+
+## 第 26 页
+Examples
+EExxaammpplleess
+EmpID Name Phone Position
+EmpID Name Phone Position
+E0045 Smith 1234 Clerk
+E0045 Smith 1234 Clerk
+E1847 John 9876 Salesrep
+E1847 John 9876 Salesrep
+E1111 Smith 9876 Salesrep
+E1111 Smith 9876 Salesrep
+E9999 Mary 1234 lawyer
+E9999 Mary 1234 lawyer
+• E E m m p p I I D D N Na a m m e e , , P Ph h o o n n e e , , P P o o s s i i t t i i o o n n
+• P P o o s s i i t t i i o o n n P P h h o o n n e e
+• b b u u t t P P h h o o n n e e P P o o s s i i t t i i o o n n
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 26/56⻚ -
+
+## 第 27 页
+In General
+IInn GGeenneerraall
+To check A B, erase all other columns
+• To check A B, erase all other columns
+check if the remaining relation is many-one (called functional
+• check if the remaining relation is many-one (called functional
+in mathematics)
+in mathematics)
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 27/56⻚ -
+
+## 第 28 页
+Relation Keys
+RReellaattiioonn KKeeyyss
+• After defining FDs, we can now define keys
+After defining FDs, we can now define keys
+• Key of a relation R is a set of attributes that
+Key of a relation R is a set of attributes that
+–
+ffuunnccttiioonnaallllyy ddeetteerrmmiinneess aallll aattttrriibbuutteess ooff RR
+–
+nnoonnee ooff iittss ssuubbsseettss ddeetteerrmmiinneess aallll aattttrriibbuutteess ooff RR
+• Superkey
+Superkey
+–
+aa sseett ooff aattttrriibbuutteess tthhaatt ccoonnttaaiinnss aa kkeeyy
+• We will need to know the keys of the relations in a DB schema, so
+We will need to know the keys of the relations in a DB schema, so
+that we can refine the schema
+that we can refine the schema
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 28/56⻚ -
+
+## 第 29 页
+Example of keys
+EExxaammppllee ooff kkeeyyss
+S
+S
+(
+(
+S
+S
+N
+N
+O
+O
+,
+,
+S
+S
+D
+D
+E
+E
+P
+P
+T
+T
+,
+,
+M
+M
+N
+N
+,
+,
+C
+C
+N
+N
+A
+A
+M
+M
+E
+E
+,
+,
+G
+G
+)
+)
+FDs: SNO→→SDEPT; (SNO,CNAME)→→G; SDEPT→→ MN
+FDs: SNO SDEPT; (SNO,CNAME) G; SDEPT MN
+求求Keys: SNO →→ (SNO, SDEPT, MN, CNAME, G)?
+Keys: SNO (SNO, SDEPT, MN, CNAME, G)?
+(SNO, MN) →→ (SNO, SEDPT, MN, CNAME, G)?
+(SNO, MN) (SNO, SEDPT, MN, CNAME, G)?
+(SNO,CNAME) →→ (SNO, SDEPT, MN, CNAME, G)?
+(SNO,CNAME) (SNO, SDEPT, MN, CNAME, G)?
+(SDEPT, CNAME) →→ (SNO, SDEPT, MN, CNAME, G)?
+(SDEPT, CNAME) (SNO, SDEPT, MN, CNAME, G)?
+Superkeys：： (SNO,CNAME) , (SNO,CNAME,SDEPT) , …………
+Superkeys (SNO,CNAME) , (SNO,CNAME,SDEPT) ,
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 29/56⻚ -
+
+## 第 30 页
+Finding the Keys of a Relation
+FFiinnddiinngg tthhee KKeeyyss ooff aa RReellaattiioonn
+Given a relation constructed from an E/R diagram, what is its key?
+Given a relation constructed from an E/R diagram, what is its key?
+Rules:
+Rules:
+1. If the relation comes from an entity set, the key of the relation is
+1. If the relation comes from an entity set, the key of the relation is
+the set of attributes which is the key of the entity set.
+the set of attributes which is the key of the entity set.
+P P e e r r s so o n n P P e e r rs s o o n n ( (a ad d d d r r e e s s s s , , n n a a m m e e , , s ss s n n) )
+a ad d d d r r e e s s s s n n a am me e s ss s n n
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 30/56⻚ -
+
+## 第 31 页
+Finding the Keys
+FFiinnddiinngg tthhee KKeeyyss
+Rules:
+Rules:
+2. If the relation comes from a many-many relationship, the key of the
+2. If the relation comes from a many-many relationship, the key of the
+relation is the set of all attribute keys in the relations corresponding to
+relation is the set of all attribute keys in the relations corresponding to
+the entity sets
+the entity sets
+name
+name
+Product b b u u y y s s P P e e r r s so o n n
+Product
+price name ssn
+price name ssn
+date
+date
+buys(name, ssn, date)
+buys(name, ssn, date)
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 31/56⻚ -
+
+## 第 32 页
+Finding the Keys
+FFiinnddiinngg tthhee KKeeyyss
+But: if there is an arrow from the relationship to E, then
+But: if there is an arrow from the relationship to E, then
+we don’’t need the key of E as part of the relation key.
+we don t need the key of E as part of the relation key.
+PPrroodduucctt
+ssnnaammee
+nnaammee
+PPuurrcchhaassee SSttoorree
+ccaarrdd--nnoo
+PPaayymmeenntt MMeetthhoodd PPeerrssoonn ssssnn
+Purchase(name , sname, ssn, card-no)
+Purchase(name , sname, ssn, card-no)
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 32/56⻚ -
+
+## 第 33 页
+Finding the Keys
+FFiinnddiinngg tthhee KKeeyyss
+More rules:
+More rules:
+Many-one, one-many, one-one relationships
+• Many-one, one-many, one-one relationships
+Multi-way relationships
+• Multi-way relationships
+Weak entity sets
+• Weak entity sets
+(Try to find them yourself, check book)
+(Try to find them yourself, check book)
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 33/56⻚ -
+
+## 第 34 页
+Definition of FDs & keys：：：Summary
+DDeeffiinniittiioonn ooff FFDDss && kkeeyyss SSuummmmaarryy
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 34/56⻚ -
+
+### 表格 1
+
+| Definition of FDs & keys
+DDeeffiinniittiioonn ooff FFDDss && kkeeyyss |  |
+|---|---|
+
+## 第 35 页
+多选题 1分
+互互互动动动交交交流流流⼀⼀⼀ ——不不定定项项选选择择
+在在南南开开⼤⼤学学学学⽣⽣管管理理应应⽤⽤背背景景下下，，关关系系表表
+学学⽣⽣((学学号号,, 学学院院，，辅辅导导员员，，年年级级））是是否否存存在在以以下下函函数数依依赖赖？？
+A
+学学号号 →→ 年年级级
+B
+辅辅导导员员 →→ 学学号号
+C
+学学院院 →→ 辅辅导导员员
+D
+辅辅导导员员 →→ 学学院院
+E
+（（学学号号，，年年级级）） →→ 辅辅导导员员 提交
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 35/56⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀ ——不不定定项项选选择择
+在在南南开开⼤⼤学学学学⽣⽣管管理理应应⽤⽤背背景景下下，，关关系系表表
+学学⽣⽣((学学号号,, 学学院院，，辅辅导导员员，，年年级级））是是否否存存在在以以下下函函数数依依赖赖？？
+A
+学学号号 →→ 年年级级
+B
+辅辅导导员员 →→ 学学号号
+C
+学学院院 →→ 辅辅导导员员
+D
+辅辅导导员员 →→ 学学院院
+E
+（（学学号号，，年年级级）） →→ 辅辅导导员员 提交 |  |
+
+## 第 36 页
+互互互动动动交交交流流流⼆⼆⼆
+请请同同学学们们⽤⽤弹弹幕幕回回答答
+If AB→→C then A→→C，，B→→ C ？？
+• If AB C then A C B C
+• If A→→BC then A→→B，，A→→C ？？
+If A BC then A B A C
+• If A→→B and B→→C then A→→C ？？
+If A B and B C then A C
+IIff ((学学号号、、课课号号))→→成成绩绩 tthheenn 学学号号→→成成绩绩，，课课号号→→成成绩绩 ??
+IIff 学学号号→→系系 aanndd 系系→→系系主主任任 tthheenn 学学号号→→系系主主任任 ??
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 36/56⻚ -
+
+## 第 37 页
+单选题 1分
+互互互动动动交交交流流流三三三
+what is its key?
+what is its key?
+name category
+name category
+seproduct (platform, age-group, name )
+seproduct (platform, age-group, name )
+price
+price
+Product
+A Product
+ppllaattffoorrmm
+B aaggee--ggrroouupp i i s sa a i i s sa a
+C
+nnaammee SSooffttwwaarree PPrroodduucctt EEdduuccaattiioonnaall PPrroodduucctt
+D platforms
+((nnaammee,, ppllaattffoorrmmss)) platforms aaggee GGrroouupp
+提交
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 37/56⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流三三三
+what is its key?
+what is its key?
+name category
+name category
+seproduct (platform, age-group, name )
+seproduct (platform, age-group, name )
+price
+price
+Product
+A Product
+ppllaattffoorrmm
+B aaggee--ggrroouupp i i s sa a i i s sa a
+C
+nnaammee SSooffttwwaarree PPrroodduucctt EEdduuccaattiioonnaall PPrroodduucctt
+D platforms
+((nnaammee,, ppllaattffoorrmmss)) platforms aaggee GGrroouupp
+提交 |  |
+
+## 第 38 页
+互互互动动动交交交流流流四四四
+某某学学校校设设计计了了如如下下表表，，你你觉觉得得哪哪些些属属性性集集合合可可以以作作为为Keys？？
+Keys
+学学⽣⽣（（身身份份证证号号，，学学号号，，姓姓名名，，籍籍贯贯，，家家庭庭住住址址））
+（（请请⽤⽤弹弹幕幕进进⾏⾏回回答答））
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 38/56⻚ -
+
+## 第 39 页
+Week9_Course
+WWeeeekk99__CCoouurrssee
+Database System-Schema+Design part3
+DDaattaabbaassee SSyysstteemm--SScchheemmaa++DDeessiiggnn ppaarrtt33
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 39/56⻚ -
+
+## 第 40 页
+Functional dependencies & keys(cont)
+Functional dependencies & keys(cont)
+Reasoning with FDs
+RReeaassoonniinngg wwiitthh FFDDss
+1) closure of FD sets
+11)) cclloossuurree ooff FFDD sseettss
+2) closure of Attribute sets
+22)) cclloossuurree ooff AAttttrriibbuuttee sseettss
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 40/56⻚ -
+
+## 第 41 页
+Closure of FD sets
+CClloossuurree ooff FFDD sseettss
+（（（函函函数数数依依依赖赖赖集集集合合合的的的闭闭闭包包包）））
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 41/56⻚ -
+
+## 第 42 页
+Armstrong's Axioms
+AArrmmssttrroonngg''ss AAxxiioommss
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 42/56⻚ -
+
+## 第 43 页
+Additional Rules
+AAddddiittiioonnaall RRuulleess
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 43/56⻚ -
+
+## 第 44 页
+Inferring S+ using Armstrong's Axioms
+IInnffeerrrriinngg SS++ uussiinngg AArrmmssttrroonngg''ss AAxxiioommss
+• S S+ + = = S S
+Loop
+• Loop
+– foreach f in S, apply reflexivity and augment. rules
+foreach f in S, apply reflexivity and augment. rules
+– + +
+add the new FDs to S
+add the new FDs to S
+– foreach pair of FDs in S, apply the transitivity rule
+foreach pair of FDs in S, apply the transitivity rule
+– + +
+add the new FD to S
+add the new FD to S
+•
+U
+Un
+nt
+t
+i
+i
+l
+l
+S
+S+ +
+d
+do
+oe
+e
+s
+s
+n
+n
+o
+o
+t
+t
+c
+c
+h
+h
+a
+a
+n
+n
+g
+g
+e
+e
+a
+a
+n
+n
+y
+y
+f
+f
+u
+u
+r
+r
+t
+t
+h
+h
+e
+e
+r
+r
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 44/56⻚ -
+
+## 第 45 页
+Closure of a Set of Attributes
+CClloossuurree ooff aa SSeett ooff AAttttrriibbuutteess
+Given a set of attributes {A , ……, A } and a set of dependencies S.
+Given a set of attributes {A , , A } and a set of dependencies S.
+11 nn
+Problem: find all attributes B such that:
+Problem: find all attributes B such that:
+any relation which satisfies S also satisfies: A , ……, A →→B
+any relation which satisfies S also satisfies: A , , A B
+11 nn
+T
+T
+h
+h
+e
+e
+c
+cl
+l
+o
+o
+s
+s
+u
+u
+r
+re
+e
+o
+o
+f
+f
+{
+{
+A
+A
+,
+, ……
+,
+,
+A
+A
+}
+}
+,
+,
+d
+de
+e
+n
+n
+o
+o
+t
+t
+e
+e
+d
+d {
+{
+A
+A
+,
+, ……
+,
+,
+A
+A
+}
+} ++
+,
+,
+11 nn 11 nn
+is the set of all such attributes B
+is the set of all such attributes B
+We will discuss the motivations for attribute closures soon
+We will discuss the motivations for attribute closures soon
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 45/56⻚ -
+
+## 第 46 页
+Algorithm to Compute Closure
+AAllggoorriitthhmm ttoo CCoommppuuttee CClloossuurree
+S S S t tt a aar r rt t t w w wi i it t th h h X X X= = ={ { {A A A1 1 1, , , ………, , , A A A n nn} } } . .. R R R ( ((A A A , ,, B BB , ,, C CC , ,, D DD , ,, E EE , ,, F FF ）））
+F
+F
+FD
+D
+Ds
+s
+s
+：：：{ {
+{
+A
+AA B
+B
+B
+→→→
+C
+C
+C
+R
+R
+R
+e
+eep
+p
+pe
+e
+ea
+a
+at
+t
+t u
+u
+un
+n
+nt
+t
+ti
+i
+il
+l
+l X
+X
+X d
+d
+do
+o
+oe
+e
+es
+s
+sn
+n
+n
+’’’t t
+t c
+c
+ch
+h
+ha
+a
+an
+n
+ng
+g
+ge
+e
+e d
+d
+do
+o
+o:
+:
+:
+A
+A
+A D
+D
+D
+→→→
+E
+E
+E
+B
+B
+B
+→→→
+D
+D
+D
+i
+i
+if
+f
+f B
+B
+B 11 1 ,
+,
+,B
+B
+B 22 2 ,
+,
+,
+………, ,
+, B
+B
+B nn n
+→→→
+C
+C
+C i
+i
+is
+s
+s i
+i
+in
+n
+n S
+S
+S,
+,
+, a
+a
+an
+n
+nd
+d
+d A A A F F F →→→ B B B } }}
+B
+B
+B ,
+,
+,B
+B
+B ,
+,
+,
+………, ,
+, B
+B
+B a
+a
+a
+r
+rr
+e
+ee a
+a
+al
+l
+ll
+l
+l i
+i
+in
+n
+n X
+X
+X,
+,
+, a
+a
+an
+n
+nd
+d
+d
+11
+1
+22
+2
+nn
+n
+C C C i i is s s n n no o ot t t i i in n n X X X C C C l ll o oo s ss u uu r rr e ee o oo f ff { {{ A AA , ,, B BB } }} : ::
+X = {A, B, C, D, E}
+XX == {{AA,, BB,, CC,, DD,, EE}}
+then
+tthheenn
+Closure of {A, F}:
+CClloossuurree ooff {{AA,, FF}}::
+X = {A, F, B, D, C, E}
+add C to X. XX == {{AA,, FF,, BB,, DD,, CC,, EE}}
+aadddd CC ttoo XX..
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 46/56⻚ -
+
+### 表格 1
+
+| R(A,B,C,D,E,F
+RR((AA,,BB,,CC,,DD,,EE,,FF | ）） |
+|---|---|
+
+### 表格 2
+
+|  |  |
+|---|---|
+
+### 表格 3
+
+| FDs
+FFDDss | ：：： |
+|---|---|
+
+### 表格 4
+
+| {A B
+{{AA BB |  | →→→ | C
+CC |
+|---|---|---|---|
+|  | A D
+AA DD | →→→ | E
+EE |
+
+### 表格 5
+
+| Repeat until
+RReeppeeaatt uunnttiill | X doesn
+XX ddooeessnn | ’’’t |
+|---|---|---|
+
+### 表格 6
+
+| B
+BB | →→→ | D
+DD |
+|---|---|---|
+
+### 表格 7
+
+|  | ,B
+,,BB
+22
+2 |  |  |  | , B
+,, BB |  |
+|---|---|---|---|---|---|---|
+| 11
+1 |  | 22
+2 | ,, |  |  | nn
+n |
+
+### 表格 8
+
+| A F
+AA FF | →→→ | B}
+BB}} |
+|---|---|---|
+
+### 表格 9
+
+| 22
+2 | , |  |  |
+|---|---|---|---|
+
+## 第 47 页
+How to find key?
+HHooww ttoo ffiinndd kkeeyy??
+Key of a relation R is a set of attributes that
+Key of a relation R is a set of attributes that
+•
+ffuunnccttiioonnaallllyy ddeetteerrmmiinneess aallll aattttrriibbuutteess ooff RR
+•
+nnoonnee ooff iittss ssuubbsseettss ddeetteerrmmiinneess aallll aattttrriibbuutteess ooff RR
+求求求键键键的的的启启启发发发式式式算算算法法法：：：①①①不不不在在在任任任何何何函函函数数数依依依赖赖赖右右右边边边出出出现现现的的的属属属性性性必必必是是是键键键的的的⼀⼀⼀部部部分分分；；；
+②②②不不不在在在函函函数数数依依依赖赖赖左左左部部部出出出现现现的的的属属属性性性不不不是是是键键键的的的⼀⼀⼀部部部分分分。。。
+（（（⼀⼀⼀定定定要要要先先先使使使⽤⽤⽤①①① 后后后再再再使使使⽤⽤⽤②②② ）））
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 47/56⻚ -
+
+### 表格 1
+
+| 求求求键键键的的的启启启发发发式式式算算算法法法：：：①①① |  | 不不不在在在任任任何何何函函函数数数依依依赖赖赖右右右边边边出出出现现现的的的属属属性性性必必必是是是键键键的的的⼀⼀⼀部部部分分分；；； |
+|---|---|---|
+
+### 表格 2
+
+| ②②② |  | 不不不在在在函函函数数数依依依赖赖赖左左左部部部出出出现现现的的的属属属性性性不不不是是是键键键的的的⼀⼀⼀部部部分分分。。。 |
+|---|---|---|
+
+## 第 48 页
+启启启发发发式式式算算算法法法举举举例例例
+R
+R
+R
+(
+((A
+A
+A
+,
+,,
+B
+BB
+,
+,,
+C
+CC
+,
+,,
+D
+DD
+,
+,,
+E
+EE
+,
+,,
+F
+FF
+）））
+F
+F
+FD
+D
+Ds
+s
+s
+：：：{ {
+{
+A
+AA
+B
+BB
+→→→C C
+C
+，，，
+A
+A
+A
+D
+DD
+→→→E E
+E
+，，，B B
+B
+→→→D D
+D
+，，，A A
+A
+F
+FF
+→→→B B
+B
+}
+}}
+①①① AA
+A
+、、、FF
+F
+属属属性性性没没没有有有在在在函函函数数数依依依赖赖赖的的的右右右边边边出出出现现现，，，它它它必必必是是是键键键的的的⼀⼀⼀部部部分分分，，，先先先计计计算算算(( (AA A,, ,FF F))
+)
+++
++，，，如如如果果果它它它不不不是是是
+kk kee eyy y,,
+,
+再再再继继继续续续计计计算算算(( (AA A,, ,FF F,,
+,
+………))
+)
+++
++
+R
+R
+R
+(
+((A
+A
+A
+,
+,,
+B
+BB
+,
+,,
+C
+CC
+,
+,,
+D
+DD
+,
+,,
+E
+EE
+）））
+F
+F
+FD
+D
+Ds
+s
+s
+：：：{ {
+{
+A
+AA
+B
+BB
+→→→C C
+C
+E
+EE
+，，，
+E
+E
+E
+→→→A A
+A
+B
+BB
+，，，C C
+C
+→→→D D
+D
+}
+}}
+①①①所所所有有有属属属性性性都都都在在在函函函数数数依依依赖赖赖的的的右右右边边边出出出现现现了了了，，， ②②②左左左边边边只只只出出出现现现了了了AA
+A
+、、、BB
+B
+、、、CC
+C
+和和和EE
+E
+，，，则则则不不不需需需要要要计计计算算算
+(( (DD D,,
+,
+………))
+)
+++
++ ,,
+,
+DD
+D
+肯肯肯定定定不不不在在在kk kee eyy yss
+s
+中中中出出出现现现
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 48/56⻚ -
+
+### 表格 1
+
+| R(A,B,C,D,E,
+RR((AA,,BB,,CC,,DD,,EE,, | F
+FF | ）） |
+|---|---|---|
+
+### 表格 2
+
+| →→→ | C
+CC |  |  |
+|---|---|---|---|
+|  |  |  |  |
+
+### 表格 3
+
+| AD
+AADD | →→→ | E
+EE |  |  |
+|---|---|---|---|---|
+|  |  |  |  |  |
+
+### 表格 4
+
+| B
+BB |  | →→→ |  | D
+DD |  |
+|---|---|---|---|---|---|
+|  |  |  |  |  |  |
+
+### 表格 5
+
+| AF
+AAFF |  | →→→ |  | B}
+BB}} |
+|---|---|---|---|---|
+
+### 表格 6
+
+| ①①① |  | AA
+A |
+|---|---|---|
+
+### 表格 7
+
+| 属属属性性性没没没有有有在在在函函函数数数依依依赖赖赖的的的右右右边边边出出出现现现，，，它它它必必必是是是键键键的的的⼀⼀⼀部部部分分分，，，先先先计计计算算算 | (( | ++
+(AA A,, ,FF F)) +
+) | ++
++ |  |
+|---|---|---|---|---|
+
+### 表格 8
+
+| kk kee eyy y,, 再再
+, | 再继继继续续续计计计算算算 | (( (AA A,, ,FF F,,
+, |  |  | )) | ++
++ |
+|---|---|---|---|---|---|---|
+|  |  |  | , |  |  | ) |
+
+### 表格 9
+
+| R(A,B,C,D,E
+RR((AA,,BB,,CC,,DD,,EE | ）） |
+|---|---|
+
+### 表格 10
+
+| →→→ | CE
+CCEE |  |  |
+|---|---|---|---|
+|  |  |  |  |
+
+### 表格 11
+
+| E
+EE | →→→ | AB
+AABB |  |  |
+|---|---|---|---|---|
+|  |  |  |  |  |
+
+### 表格 12
+
+| C
+CC |  | →→→ |  | D}
+DD}} |
+|---|---|---|---|---|
+
+### 表格 13
+
+| ①①① |  | 所所所有有有属属属性性性都都都在在在函函函数数数依依依赖赖赖的的的右右右边边边出出出现现现了了了 |
+|---|---|---|
+
+### 表格 14
+
+| ②②② |  | 左左左边边边只只只出出出现现现了了了 |  | AA
+A |  |  | BB
+B |  |  | CC
+C |  | 和和和 |  | EE
+E |  | ，，，则则则不不不需需需要要要计计计算算算 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+|  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |  |
+
+### 表格 15
+
+| (( (DD D,,
+, |  |  |
+|---|---|---|
+|  | , | ) |
+
+### 表格 16
+
+|  | 肯肯肯定定定不不不在在在 | kk | kee eyy yss
+s | 中中 | 中出出出现现现 |
+|---|---|---|---|---|---|
+
+## 第 49 页
+启启启发发发式式式算算算法法法举举举例例例
+SS((SSNNOO,, SSDDEEPPTT,, MMNN,, CCNNAAMMEE,, GG))
+FFDDss:: SSNNOO→→SSDDEEPPTT;; ((SSNNOO,,CCNNAAMMEE))→→GG;; SSDDEEPPTT→→ MMNN
+KKeeyyss：： ((SSNNOO,,CCNNAAMMEE))
+AAddddrreessss（（ssttrreeeett，，cciittyy，，zziipp））
+FFDDss:: （（ssttrreeeett，，cciittyy ））→→zziipp;; zziipp →→ cciittyy;;
+KKeeyyss:: （（ssttrreeeett，，cciittyy ））和和（（ssttrreeeett，，zziipp ））
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 49/56⻚ -
+
+## 第 50 页
+Usage for Attribute Closure
+UUssaaggee ffoorr AAttttrriibbuuttee CClloossuurree
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 50/56⻚ -
+
+## 第 51 页
+How to find keys：：：Summary
+HHooww ttoo ffiinndd kkeeyyss SSuummmmaarryy
+ cclloossuurree ooff FFDD sseettss SS++:: aallll FFDDss llooggiiccaallllyy iimmpplliieedd bbyy SS
+
+cclloossuurree ooff aattttrriibbuutteess sseettss ((AA11,, ……,, AAnn))++ :: AAllll BB {{AA11,, ……,, AAnn→→ BB}}
+aallggoorriitthhmm ttoo fifinndd kkeeyyss 启启发发式式算算法法
+
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 51/56⻚ -
+
+### 表格 1
+
+| How to find keys
+HHooww ttoo ffiinndd kkeeyyss |  |
+|---|---|
+
+## 第 52 页
+多选题 1分
+互互互动动动交交交流流流⼀⼀⼀———不不不定定定项项项选选选择择择
+Two sets of functional dependencies(FD’’s) F and F’’are equivalent if all FD’’s in F’’
+Two sets of functional dependencies(FD s) F and F are equivalent if all FD s in F
+follow from the ones in F, and all FD’’s in F follow from the ones in F’’. Consider
+follow from the ones in F, and all FD s in F follow from the ones in F . Consider
+the following three sets of functional dependencies over a relation R(A,B,C,D):
+the following three sets of functional dependencies over a relation R(A,B,C,D):
+F ={ A →→B, B →→C }
+F ={ A B, B C }
+11
+F ={ A →→B, A →→C }
+F ={ A B, A C }
+22
+F ={ A →→B, AB →→C }
+F ={ A B, AB C }
+33
+A B
+( ( a a ) ) A A r r e e s s e e t t s s F F a an n d d F F e eq q u ui i v v a a l l e e n n t t ? ? YYEESS NNOO
+11 22
+C D
+( ( b b ) ) A A r r e e s s e e t t s s F F a an n d d F F e eq q u ui i v v a a l l e e n n t t ? ? YYEESS NNOO
+22 33
+E F
+(c) Are sets F and F equivalent?
+(c) Are sets F 11 and F 33 equivalent? YYEESS NNOO 提交
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 52/56⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀———不不不定定定项项项选选选择择择
+Two sets of functional dependencies(FD’’s) F and F’’are equivalent if all FD’’s in F’’
+Two sets of functional dependencies(FD s) F and F are equivalent if all FD s in F
+follow from the ones in F, and all FD’’s in F follow from the ones in F’’. Consider
+follow from the ones in F, and all FD s in F follow from the ones in F . Consider
+the following three sets of functional dependencies over a relation R(A,B,C,D):
+the following three sets of functional dependencies over a relation R(A,B,C,D):
+F ={ A →→B, B →→C }
+F ={ A B, B C }
+11
+F ={ A →→B, A →→C }
+F ={ A B, A C }
+22
+F ={ A →→B, AB →→C }
+F ={ A B, AB C }
+33
+A B
+( ( a a ) ) A A r r e e s s e e t t s s F F a an n d d F F e eq q u ui i v v a a l l e e n n t t ? ? YYEESS NNOO
+11 22
+C D
+( ( b b ) ) A A r r e e s s e e t t s s F F a an n d d F F e eq q u ui i v v a a l l e e n n t t ? ? YYEESS NNOO
+22 33
+E F
+(c) Are sets F and F equivalent?
+(c) Are sets F 11 and F 33 equivalent? YYEESS NNOO 提交 |  |
+
+## 第 53 页
+单选题 1分
+互互互动动动交交交流流流⼆⼆⼆
+A B
+C D
+提交
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 53/56⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆
+A B
+C D
+提交 |  |
+
+## 第 54 页
+单选题 1分
+互互互动动动交交交流流流三三三
+A B
+22
+11
+C D 1111
+88
+提交
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 54/56⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流三三三
+A B
+22
+11
+C D 1111
+88
+提交 |  |
+
+## 第 55 页
+填空题 6分
+互互互动动动交交交流流流四四四
+R(ABCD), FD={B→→D,AB→→C}，， Keys: [填填空空1]
+R(ABCD), FD={B D,AB C} Keys: [ 1]
+R(ABCDE),FD={AB→→CE,E→→AB,C→→D} keys: [填填空空2]
+R(ABCDE),FD={AB CE,E AB,C D} keys: [ 2]
+R(ABCD),F={B→→D,D→→B,AB→→C} } keys: [填填空空3]
+R(ABCD),F={B D,D B,AB C} } keys: [ 3]
+R(ABC),F={A→→B,B→→A,A→→C} } keys: [填填空空4]
+R(ABC),F={A B,B A,A C} } keys: [ 4]
+R(ABC),F={A→→B,B→→A,C→→A} } keys: [填填空空5]
+R(ABC),F={A B,B A,C A} } keys: [ 5]
+R(ABCD),F={A→→C,CD→→B} } keys: [填填空空6]
+R(ABCD),F={A C,CD B} } keys: [ 6]
+提交
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 55/56⻚ -
+
+### 表格 1
+
+|  | 填空题 6分 |
+|---|---|
+| 互互互动动动交交交流流流四四四
+R(ABCD), FD={B→→D,AB→→C}，， Keys: [填填空空1]
+R(ABCD), FD={B D,AB C} Keys: [ 1]
+R(ABCDE),FD={AB→→CE,E→→AB,C→→D} keys: [填填空空2]
+R(ABCDE),FD={AB CE,E AB,C D} keys: [ 2]
+R(ABCD),F={B→→D,D→→B,AB→→C} } keys: [填填空空3]
+R(ABCD),F={B D,D B,AB C} } keys: [ 3]
+R(ABC),F={A→→B,B→→A,A→→C} } keys: [填填空空4]
+R(ABC),F={A B,B A,A C} } keys: [ 4]
+R(ABC),F={A→→B,B→→A,C→→A} } keys: [填填空空5]
+R(ABC),F={A B,B A,C A} } keys: [ 5]
+R(ABCD),F={A→→C,CD→→B} } keys: [填填空空6]
+R(ABCD),F={A C,CD B} } keys: [ 6]
+提交 |  |
+
+## 第 56 页
+主观题 10分
+往往往年年年的的的期期期末末末考考考题题题
+Consider a relation R = (A, B, C, D, E) with
+Consider a relation R = (A, B, C, D, E) with
+FD’’s A→→C, CD→→B, B→→E and E→→D
+FD s A C, CD B, B E and E D
+(a) What is the attribute closure of CD?
+(a) What is the attribute closure of CD?
+(b) Of the following FDs, circle the ones that are implied by the functional
+(b) Of the following FDs, circle the ones that are implied by the functional
+dependencies given above:
+dependencies given above:
+i. AB→→D ii. CD→→A iii. B→→D iv. AD→→C
+i. AB D ii. CD A iii. B D iv. AD C
+(c) List all keys for R.
+(c) List all keys for R.
+提交
+《 Week9_Schema+Design_part1-3_Handout_2024 》 - 56/56⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 往往往年年年的的的期期期末末末考考考题题题
+Consider a relation R = (A, B, C, D, E) with
+Consider a relation R = (A, B, C, D, E) with
+FD’’s A→→C, CD→→B, B→→E and E→→D
+FD s A C, CD B, B E and E D
+(a) What is the attribute closure of CD?
+(a) What is the attribute closure of CD?
+(b) Of the following FDs, circle the ones that are implied by the functional
+(b) Of the following FDs, circle the ones that are implied by the functional
+dependencies given above:
+dependencies given above:
+i. AB→→D ii. CD→→A iii. B→→D iv. AD→→C
+i. AB D ii. CD A iii. B D iv. AD C
+(c) List all keys for R.
+(c) List all keys for R.
+提交 |  |

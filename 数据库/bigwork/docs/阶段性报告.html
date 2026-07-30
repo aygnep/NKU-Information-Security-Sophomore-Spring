@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clash Royale 卡牌管理系统 - 阶段性报告</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', 'SimHei', Arial, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            text-align: center;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 15px;
+        }
+        h2 {
+            color: #34495e;
+            border-left: 5px solid #3498db;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #7f8c8d;
+            margin-top: 25px;
+        }
+        .phase {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid #2ecc71;
+        }
+        .phase-title {
+            font-size: 18px;
+            font-weight: bold;
+            color: #27ae60;
+            margin-bottom: 15px;
+        }
+        .task-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        .task-list li {
+            padding: 8px 0;
+            border-bottom: 1px dashed #bdc3c7;
+        }
+        .task-list li:before {
+            content: "✓ ";
+            color: #27ae60;
+            font-weight: bold;
+        }
+        .task-list li.pending:before {
+            content: "○ ";
+            color: #95a5a6;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            background-color: white;
+        }
+        th, td {
+            border: 1px solid #bdc3c7;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+            font-weight: bold;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        code {
+            background-color: #f8f9fa;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            color: #e74c3c;
+        }
+        .sql-block {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 5px;
+            font-family: 'Consolas', 'Monaco', monospace;
+            overflow-x: auto;
+            margin: 10px 0;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 10px;
+            border-left: 4px solid #ffc107;
+            margin: 10px 0;
+        }
+        .success {
+            background-color: #d4edda;
+            padding: 10px;
+            border-left: 4px solid #28a745;
+            margin: 10px 0;
+        }
+        .info-box {
+            background-color: #d1ecf1;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #17a2b8;
+            margin: 15px 0;
+        }
+        .toc {
+            background-color: #f8f9fa;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 20px;
+        }
+        .toc a {
+            text-decoration: none;
+            color: #3498db;
+        }
+        .toc a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Clash Royale 卡牌管理系统<br><small>数据库工程作业 - 阶段性报告</small></h1>
+
+        <div class="info-box">
+            <strong>项目信息：</strong><br>
+            项目主题：Clash Royale 卡牌管理系统<br>
+            DBMS：MySQL 5.0<br>
+            开发语言：Python + Flask<br>
+            报告生成时间：2026-05-10
+        </div>
+
+        <div class="toc">
+            <h3>目录</h3>
+            <ul>
+                <li><a href="#phase1">阶段 1：作业要求确认 / 项目检查清单整理</a></li>
+                <li><a href="#phase2">阶段 2：检查当前 ER/CDM 和 PDM 设计</a></li>
+                <li><a href="#phase3">阶段 3：修正 PDM 和 SQL 表结构</a></li>
+                <li><a href="#phase4">阶段 4：准备基础测试数据</a></li>
+                <li><a href="#summary">阶段总结与下一步计划</a></li>
+            </ul>
+        </div>
+
+        <!-- 阶段 1 -->
+        <h2 id="phase1">阶段 1：作业要求确认 / 项目检查清单整理</h2>
+
+        <div class="phase">
+            <div class="phase-title">阶段目标</div>
+            <p>阅读作业要求，明确项目范围，建立可执行的检查清单，确定工作路线。</p>
+        </div>
+
+        <h3>1.1 已完成工作</h3>
+        <ul class="task-list">
+            <li>阅读作业要求文档：<code>docs/数据库工程作业.doc</code></li>
+            <li>确认作业核心要求</li>
+            <li>查看现有项目材料（CDM、PDM、SQL）</li>
+            <li>建立项目检查清单文档</li>
+        </ul>
+
+        <h3>1.2 作业核心要求</h3>
+        <table>
+            <tr>
+                <th>要求项</th>
+                <th>具体内容</th>
+            </tr>
+            <tr>
+                <td>系统规模</td>
+                <td>完成一个小型数据库信息管理系统，或部分系统功能</td>
+            </tr>
+            <tr>
+                <td>提交物</td>
+                <td>工程作业报告 + 程序</td>
+            </tr>
+            <tr>
+                <td>DBMS</td>
+                <td>必须使用大型 DBMS（SQL Server、Oracle、MySQL 等）</td>
+            </tr>
+            <tr>
+                <td>开发模式</td>
+                <td>开发模式和高级语言任选</td>
+            </tr>
+            <tr>
+                <td>报告要求</td>
+                <td>四种数据库操作每种举一个例子即可</td>
+            </tr>
+            <tr>
+                <td>程序要求</td>
+                <td>只需要实现报告中涉及的部分</td>
+            </tr>
+            <tr>
+                <td>演示要求</td>
+                <td>需要联系助教进行系统说明和演示</td>
+            </tr>
+        </table>
+
+        <h3>1.3 技术选型确认</h3>
+        <table>
+            <tr>
+                <th>技术项</th>
+                <th>选择</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>DBMS</td>
+                <td>MySQL 5.0</td>
+                <td>课程要求使用大型 DBMS</td>
+            </tr>
+            <tr>
+                <td>后端语言</td>
+                <td>Python</td>
+                <td>简单易学，适合课程项目</td>
+            </tr>
+            <tr>
+                <td>Web 框架</td>
+                <td>Flask</td>
+                <td>轻量级，适合小型项目</td>
+            </tr>
+            <tr>
+                <td>建模工具</td>
+                <td>PowerDesigner</td>
+                <td>仅做参考，后续不维护</td>
+            </tr>
+        </table>
+
+        <h3>1.4 项目范围定义</h3>
+        <div class="highlight">
+            <strong>系统重点：</strong><br>
+            1. 卡牌基础信息管理<br>
+            2. 玩家拥有卡牌管理<br>
+            3. 玩家卡牌升级<br>
+            4. 玩家卡牌收藏查询
+        </div>
+
+        <h3>1.5 五类数据库操作暂定方向</h3>
+        <table>
+            <tr>
+                <th>操作类型</th>
+                <th>暂定功能</th>
+                <th>涉及表</th>
+            </tr>
+            <tr>
+                <td>事务删除</td>
+                <td>删除某个玩家及其拥有卡牌记录</td>
+                <td>player, ownership</td>
+            </tr>
+            <tr>
+                <td>触发器添加</td>
+                <td>添加玩家拥有卡牌记录时检查数据合法性</td>
+                <td>ownership</td>
+            </tr>
+            <tr>
+                <td>存储过程更新</td>
+                <td>玩家升级某张已拥有卡牌</td>
+                <td>ownership, player, upgrade_rule</td>
+            </tr>
+            <tr>
+                <td>视图查询</td>
+                <td>查询玩家卡牌收藏详情</td>
+                <td>player, card, ownership, card_rarity</td>
+            </tr>
+            <tr>
+                <td>聚合查询</td>
+                <td>统计卡牌稀有度分布或玩家拥有卡牌数量</td>
+                <td>card, ownership, card_rarity</td>
+            </tr>
+        </table>
+
+        <h3>1.6 生成的文档</h3>
+        <ul>
+            <li><code>docs/项目检查清单.md</code> - 项目检查清单</li>
+            <li><code>docs/阶段记录.md</code> - 阶段进度记录</li>
+        </ul>
+
+        <!-- 阶段 2 -->
+        <h2 id="phase2">阶段 2：检查当前 ER/CDM 和 PDM 设计</h2>
+
+        <div class="phase">
+            <div class="phase-title">阶段目标</div>
+            <p>检查 PowerDesigner 生成的 SQL 存在的问题，判断是否需要修改。</p>
+        </div>
+
+        <h3>2.1 已完成工作</h3>
+        <ul class="task-list">
+            <li>分析 PowerDesigner 生成的 SQL 文件</li>
+            <li>识别继承关系转换导致的问题</li>
+            <li>确认修改方案</li>
+        </ul>
+
+        <h3>2.2 发现的问题</h3>
+
+        <div class="highlight">
+            <strong>问题 1：ownership 表被拆分</strong><br>
+            PowerDesigner 将继承关系转换为三张独立表：<br>
+            - <code>ownership</code>（对应 spell）<br>
+            - <code>ownership2</code>（对应 troop）<br>
+            - <code>ownership3</code>（对应 building）<br>
+            <br>
+            <strong>问题：</strong>后续 SQL 操作需要判断卡牌类型再查不同表，增加复杂度。
+        </div>
+
+        <div class="highlight">
+            <strong>问题 2：chest_drop 表被拆分</strong><br>
+            同样被拆成三张表：<br>
+            - <code>chest_drop</code>（对应 spell）<br>
+            - <code>chest_drop2</code>（对应 troop）<br>
+            - <code>chest_drop3</code>（对应 building）<br>
+            <br>
+            <strong>问题：</strong>与 ownership 相同，增加查询复杂度。
+        </div>
+
+        <div class="highlight">
+            <strong>问题 3：字段重复</strong><br>
+            每张表都有重复字段：<br>
+            - <code>car_card_id</code> 和 <code>card_id</code><br>
+            - <code>pla_player_id</code> 和 <code>player_id</code><br>
+            <br>
+            <strong>问题：</strong>外键引用不清晰，报告中难以解释。
+        </div>
+
+        <div class="highlight">
+            <strong>问题 4：upgrade_rule 主键设计</strong><br>
+            主键只有 <code>level_number</code>，但实际应该是 <code>(level_number, rarity_id)</code> 组合。<br>
+            <br>
+            <strong>问题：</strong>不同稀有度的同一等级需要的卡牌数量和金币是不同的。
+        </div>
+
+        <h3>2.3 修改方案</h3>
+        <table>
+            <tr>
+                <th>问题</th>
+                <th>解决方案</th>
+            </tr>
+            <tr>
+                <td>ownership 表拆分</td>
+                <td>合并成一张表，新增 card 父表统一外键引用</td>
+            </tr>
+            <tr>
+                <td>chest_drop 表拆分</td>
+                <td>合并成一张表，外键引用 card 父表</td>
+            </tr>
+            <tr>
+                <td>字段重复</td>
+                <td>去掉重复字段，使用统一的 card_id 和 player_id</td>
+            </tr>
+            <tr>
+                <td>upgrade_rule 主键</td>
+                <td>修正为 (level_number, rarity_id) 组合主键</td>
+            </tr>
+        </table>
+
+        <!-- 阶段 3 -->
+        <h2 id="phase3">阶段 3：修正 PDM 和 SQL 表结构</h2>
+
+        <div class="phase">
+            <div class="phase-title">阶段目标</div>
+            <p>基于 PowerDesigner 生成的 SQL，手动修正表结构，生成最终可用的 SQL 文件。</p>
+        </div>
+
+        <h3>3.1 已完成工作</h3>
+        <ul class="task-list">
+            <li>新增 card 父表</li>
+            <li>合并 ownership 三张表为一张</li>
+            <li>合并 chest_drop 三张表为一张</li>
+            <li>修正 upgrade_rule 主键</li>
+            <li>修正 spell.duration 和 building.lifetime 字段类型</li>
+            <li>添加字符集设置</li>
+            <li>给 chest 表添加 chest_name 字段</li>
+        </ul>
+
+        <h3>3.2 最终表结构（10 张表）</h3>
+
+        <h4>3.2.1 player - 玩家表</h4>
+        <table>
+            <tr>
+                <th>字段名</th>
+                <th>类型</th>
+                <th>约束</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>player_id</td>
+                <td>int</td>
+                <td>PK, auto_increment</td>
+                <td>玩家 ID</td>
+            </tr>
+            <tr>
+                <td>nickname</td>
+                <td>varchar(64)</td>
+                <td>NOT NULL</td>
+                <td>昵称</td>
+            </tr>
+            <tr>
+                <td>trophies</td>
+                <td>int</td>
+                <td>default 0</td>
+                <td>奖杯数</td>
+            </tr>
+            <tr>
+                <td>arena</td>
+                <td>int</td>
+                <td>default 0</td>
+                <td>竞技场等级</td>
+            </tr>
+            <tr>
+                <td>gold</td>
+                <td>int</td>
+                <td>default 1000</td>
+                <td>金币</td>
+            </tr>
+            <tr>
+                <td>gems</td>
+                <td>int</td>
+                <td>default 100</td>
+                <td>宝石</td>
+            </tr>
+            <tr>
+                <td>last_login</td>
+                <td>datetime</td>
+                <td></td>
+                <td>最后登录时间</td>
+            </tr>
+        </table>
+
+        <h4>3.2.2 card_rarity - 卡牌稀有度表</h4>
+        <table>
+            <tr>
+                <th>字段名</th>
+                <th>类型</th>
+                <th>约束</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>rarity_id</td>
+                <td>varchar(64)</td>
+                <td>PK</td>
+                <td>稀有度 ID（common/rare/epic/legendary）</td>
+            </tr>
+            <tr>
+                <td>rarity_name</td>
+                <td>varchar(64)</td>
+                <td>NOT NULL</td>
+                <td>稀有度名称</td>
+            </tr>
+        </table>
+
+        <h4>3.2.3 card - 卡牌父表（新增）</h4>
+        <table>
+            <tr>
+                <th>字段名</th>
+                <th>类型</th>
+                <th>约束</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>card_id</td>
+                <td>int</td>
+                <td>PK, auto_increment</td>
+                <td>卡牌 ID</td>
+            </tr>
+            <tr>
+                <td>rarity_id</td>
+                <td>varchar(64)</td>
+                <td>FK → card_rarity</td>
+                <td>稀有度</td>
+            </tr>
+            <tr>
+                <td>card_name</td>
+                <td>varchar(64)</td>
+                <td>NOT NULL</td>
+                <td>卡牌名称</td>
+            </tr>
+            <tr>
+                <td>elixir_cost</td>
+                <td>int</td>
+                <td>NOT NULL</td>
+                <td>圣水消耗</td>
+            </tr>
+            <tr>
+                <td>unlock_arena</td>
+                <td>int</td>
+                <td>NOT NULL</td>
+                <td>解锁竞技场</td>
+            </tr>
+            <tr>
+                <td>card_type</td>
+                <td>enum</td>
+                <td>NOT NULL</td>
+                <td>卡牌类型（troop/spell/building）</td>
+            </tr>
+        </table>
+
+        <h4>3.2.4 troop - 部队卡牌子表</h4>
+        <table>
+            <tr>
+                <th>字段名</th>
+                <th>类型</th>
+                <th>约束</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>card_id</td>
+                <td>int</td>
+                <td>PK, FK → card</td>
+                <td>卡牌 ID</td>
+            </tr>
+            <tr>
+                <td>hit_points</td>
+                <td>int</td>
+                <td>NOT NULL</td>
+                <td>生命值</td>
+            </tr>
+            <tr>
+                <td>damage</td>
+                <td>int</td>
+                <td>NOT NULL</td>
+                <td>伤害</td>
+            </tr>
+            <tr>
+                <td>attack_speed</td>
+                <td>float</td>
+                <td>NOT NULL</td>
+                <td>攻击速度</td>
+            </tr>
+            <tr>
+                <td>targets_air</td>
+                <td>bool</td>
+                <td>default 0</td>
+                <td>是否攻击空中单位</td>
+            </tr>
+        </table>
+
+        <h4>3.2.5 spell - 法术卡牌子表</h4>
+        <table>
+            <tr>
+                <th>字段名</th>
+                <th>类型</th>
+                <th>约束</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>card_id</td>
+                <td>int</td>
+                <td>PK, FK → card</td>
+                <td>卡牌 ID</td>
+            </tr>
+            <tr>
+                <td>radius</td>
+                <td>float</td>
+                <td>NOT NULL</td>
+                <td>作用半径</td>
+            </tr>
+            <tr>
+                <td>duration</td>
+                <td>decimal(5,2)</td>
+                <td>NOT NULL</td>
+                <td>持续时间（秒）</td>
+            </tr>
+            <tr>
+                <td>damage</td>
+                <td>int</td>
+                <td>NOT NULL</td>
+                <td>伤害</td>
+            </tr>
+        </table>
+
+        <h4>3.2.6 building - 建筑卡牌子表</h4>
+        <table>
+            <tr>
+                <th>字段名</th>
+                <th>类型</th>
+                <th>约束</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>card_id</td>
+                <td>int</td>
+                <td>PK, FK → card</td>
+                <td>卡牌 ID</td>
+            </tr>
+            <tr>
+                <td>lifetime</td>
+                <td>decimal(5,2)</td>
+                <td>NOT NULL</td>
+                <td>存在时间（秒）</td>
+            </tr>
+            <tr>
+                <td>hit_points</td>
+                <td>int</td>
+                <td>NOT NULL</td>
+                <td>生命值</td>
+            </tr>
+            <tr>
+                <td>producible</td>
+                <td>bool</td>
+                <td>default 0</td>
+                <td>是否可生产单位</td>
+            </tr>
+        </table>
+
+        <h4>3.2.7 chest - 宝箱表</h4>
+        <table>
+            <tr>
+                <th>字段名</th>
+                <th>类型</th>
+                <th>约束</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>chest_level</td>
+                <td>int</td>
+                <td>PK</td>
+                <td>宝箱等级</td>
+            </tr>
+            <tr>
+                <td>chest_name</td>
+                <td>varchar(64)</td>
+                <td>NOT NULL</td>
+                <td>宝箱名称</td>
+            </tr>
+            <tr>
+                <td>upgrade_rate</td>
+                <td>float</td>
+                <td>NOT NULL</td>
+                <td>升级倍率</td>
+            </tr>
+        </table>
+
+        <h4>3.2.8 upgrade_rule - 升级规则表</h4>
+        <table>
+            <tr>
+                <th>字段名</th>
+                <th>类型</th>
+                <th>约束</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>level_number</td>
+                <td>int</td>
+                <td>PK</td>
+                <td>等级编号</td>
+            </tr>
+            <tr>
+                <td>rarity_id</td>
+                <td>varchar(64)</td>
+                <td>PK, FK → card_rarity</td>
+                <td>稀有度</td>
+            </tr>
+            <tr>
+                <td>required_count</td>
+                <td>int</td>
+                <td>NOT NULL</td>
+                <td>所需卡牌数量</td>
+            </tr>
+            <tr>
+                <td>gold_required</td>
+                <td>int</td>
+                <td>NOT NULL</td>
+                <td>所需金币</td>
+            </tr>
+        </table>
+
+        <h4>3.2.9 ownership - 玩家拥有卡牌表（合并）</h4>
+        <table>
+            <tr>
+                <th>字段名</th>
+                <th>类型</th>
+                <th>约束</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>card_id</td>
+                <td>int</td>
+                <td>PK, FK → card</td>
+                <td>卡牌 ID</td>
+            </tr>
+            <tr>
+                <td>player_id</td>
+                <td>int</td>
+                <td>PK, FK → player</td>
+                <td>玩家 ID</td>
+            </tr>
+            <tr>
+                <td>current_level</td>
+                <td>int</td>
+                <td>NOT NULL, default 1</td>
+                <td>当前等级</td>
+            </tr>
+            <tr>
+                <td>quantity</td>
+                <td>int</td>
+                <td>NOT NULL, default 1</td>
+                <td>拥有数量</td>
+            </tr>
+        </table>
+
+        <h4>3.2.10 chest_drop - 宝箱掉落表（合并）</h4>
+        <table>
+            <tr>
+                <th>字段名</th>
+                <th>类型</th>
+                <th>约束</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>card_id</td>
+                <td>int</td>
+                <td>PK, FK → card</td>
+                <td>卡牌 ID</td>
+            </tr>
+            <tr>
+                <td>chest_level</td>
+                <td>int</td>
+                <td>PK, FK → chest</td>
+                <td>宝箱等级</td>
+            </tr>
+            <tr>
+                <td>quantity</td>
+                <td>int</td>
+                <td>default 1</td>
+                <td>掉落数量</td>
+            </tr>
+        </table>
+
+        <h3>3.3 修改对比</h3>
+        <table>
+            <tr>
+                <th>修改项</th>
+                <th>修改前</th>
+                <th>修改后</th>
+            </tr>
+            <tr>
+                <td>ownership 表</td>
+                <td>3 张表（ownership, ownership2, ownership3）</td>
+                <td>1 张表（ownership）</td>
+            </tr>
+            <tr>
+                <td>chest_drop 表</td>
+                <td>3 张表（chest_drop, chest_drop2, chest_drop3）</td>
+                <td>1 张表（chest_drop）</td>
+            </tr>
+            <tr>
+                <td>card 父表</td>
+                <td>无</td>
+                <td>新增 card 表，统一外键引用</td>
+            </tr>
+            <tr>
+                <td>upgrade_rule 主键</td>
+                <td>level_number</td>
+                <td>(level_number, rarity_id)</td>
+            </tr>
+            <tr>
+                <td>spell.duration</td>
+                <td>decimal(3,3)</td>
+                <td>decimal(5,2)</td>
+            </tr>
+            <tr>
+                <td>building.lifetime</td>
+                <td>decimal(3,3)</td>
+                <td>decimal(5,2)</td>
+            </tr>
+            <tr>
+                <td>chest 表</td>
+                <td>无 chest_name 字段</td>
+                <td>添加 chest_name 字段</td>
+            </tr>
+            <tr>
+                <td>字符集</td>
+                <td>未指定</td>
+                <td>utf8mb4</td>
+            </tr>
+        </table>
+
+        <h3>3.4 生成的 SQL 文件</h3>
+        <ul>
+            <li><code>docs/clash-royale.sql</code> - 建表 SQL（已修正）</li>
+        </ul>
+
+        <!-- 阶段 4 -->
+        <h2 id="phase4">阶段 4：准备基础测试数据</h2>
+
+        <div class="phase">
+            <div class="phase-title">阶段目标</div>
+            <p>准备测试数据，覆盖所有核心表，支撑后续 5 类 SQL 查询操作。</p>
+        </div>
+
+        <h3>4.1 已完成工作</h3>
+        <ul class="task-list">
+            <li>准备卡牌稀有度数据</li>
+            <li>准备玩家数据</li>
+            <li>准备宝箱数据</li>
+            <li>准备卡牌数据（父表 + 子表）</li>
+            <li>准备升级规则数据</li>
+            <li>准备玩家拥有卡牌数据</li>
+            <li>准备宝箱掉落规则数据</li>
+        </ul>
+
+        <h3>4.2 测试数据设计原则</h3>
+        <table>
+            <tr>
+                <th>原则</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>外键约束</td>
+                <td>插入顺序正确，满足外键依赖</td>
+            </tr>
+            <tr>
+                <td>覆盖完整性</td>
+                <td>覆盖所有核心表</td>
+            </tr>
+            <tr>
+                <td>一致性</td>
+                <td>card 与 troop/spell/building 子类保持一致</td>
+            </tr>
+            <tr>
+                <td>查询支撑</td>
+                <td>能支撑 5 类 SQL 查询</td>
+            </tr>
+            <tr>
+                <td>真实性</td>
+                <td>卡牌名称、类型、稀有度、圣水费用参考真实 Clash Royale</td>
+            </tr>
+            <tr>
+                <td>逻辑性</td>
+                <td>升级规则和宝箱掉落遵循真实游戏逻辑，允许简化</td>
+            </tr>
+            <tr>
+                <td>规模控制</td>
+                <td>数据规模控制在样例级别，不追求完整复刻</td>
+            </tr>
+        </table>
+
+        <h3>4.3 测试数据统计</h3>
+        <table>
+            <tr>
+                <th>表名</th>
+                <th>记录数</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td>card_rarity</td>
+                <td>4</td>
+                <td>普通、稀有、史诗、传奇</td>
+            </tr>
+            <tr>
+                <td>player</td>
+                <td>3</td>
+                <td>高级玩家、中级玩家、新手玩家</td>
+            </tr>
+            <tr>
+                <td>chest</td>
+                <td>4</td>
+                <td>银宝箱、金宝箱、巨型宝箱、超级魔法宝箱</td>
+            </tr>
+            <tr>
+                <td>card</td>
+                <td>14</td>
+                <td>7 部队 + 4 法术 + 3 建筑</td>
+            </tr>
+            <tr>
+                <td>troop</td>
+                <td>7</td>
+                <td>骑士、弓箭手、巨人、火枪手、王子、女巫、小皮卡</td>
+            </tr>
+            <tr>
+                <td>spell</td>
+                <td>4</td>
+                <td>箭雨、电击、火球、闪电</td>
+            </tr>
+            <tr>
+                <td>building</td>
+                <td>3</td>
+                <td>加农炮、地狱塔、哥布林小屋</td>
+            </tr>
+            <tr>
+                <td>upgrade_rule</td>
+                <td>32</td>
+                <td>4 种稀有度 × 8 个等级</td>
+            </tr>
+            <tr>
+                <td>ownership</td>
+                <td>22</td>
+                <td>覆盖不同等级和数量</td>
+            </tr>
+            <tr>
+                <td>chest_drop</td>
+                <td>42</td>
+                <td>4 种宝箱 × 多种卡牌</td>
+            </tr>
+        </table>
+
+        <h3>4.4 卡牌数据详情</h3>
+
+        <h4>部队卡牌（Troop）</h4>
+        <table>
+            <tr>
+                <th>card_id</th>
+                <th>card_name</th>
+                <th>rarity_id</th>
+                <th>elixir_cost</th>
+                <th>hit_points</th>
+                <th>damage</th>
+                <th>attack_speed</th>
+                <th>targets_air</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>骑士</td>
+                <td>common</td>
+                <td>3</td>
+                <td>600</td>
+                <td>75</td>
+                <td>1.1</td>
+                <td>否</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>弓箭手</td>
+                <td>common</td>
+                <td>3</td>
+                <td>250</td>
+                <td>50</td>
+                <td>1.2</td>
+                <td>是</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>巨人</td>
+                <td>rare</td>
+                <td>5</td>
+                <td>2000</td>
+                <td>150</td>
+                <td>1.5</td>
+                <td>否</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>火枪手</td>
+                <td>rare</td>
+                <td>4</td>
+                <td>340</td>
+                <td>100</td>
+                <td>1.0</td>
+                <td>是</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>王子</td>
+                <td>epic</td>
+                <td>5</td>
+                <td>1100</td>
+                <td>200</td>
+                <td>1.5</td>
+                <td>否</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>女巫</td>
+                <td>epic</td>
+                <td>5</td>
+                <td>500</td>
+                <td>85</td>
+                <td>1.0</td>
+                <td>是</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>小皮卡</td>
+                <td>rare</td>
+                <td>4</td>
+                <td>600</td>
+                <td>250</td>
+                <td>1.8</td>
+                <td>否</td>
+            </tr>
+        </table>
+
+        <h4>法术卡牌（Spell）</h4>
+        <table>
+            <tr>
+                <th>card_id</th>
+                <th>card_name</th>
+                <th>rarity_id</th>
+                <th>elixir_cost</th>
+                <th>radius</th>
+                <th>duration</th>
+                <th>damage</th>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>箭雨</td>
+                <td>common</td>
+                <td>3</td>
+                <td>4.0</td>
+                <td>0.00</td>
+                <td>300</td>
+            </tr>
+            <tr>
+                <td>9</td>
+                <td>电击</td>
+                <td>common</td>
+                <td>2</td>
+                <td>2.5</td>
+                <td>0.00</td>
+                <td>150</td>
+            </tr>
+            <tr>
+                <td>10</td>
+                <td>火球</td>
+                <td>rare</td>
+                <td>4</td>
+                <td>2.5</td>
+                <td>0.00</td>
+                <td>400</td>
+            </tr>
+            <tr>
+                <td>11</td>
+                <td>闪电</td>
+                <td>epic</td>
+                <td>6</td>
+                <td>3.5</td>
+                <td>0.00</td>
+                <td>600</td>
+            </tr>
+        </table>
+
+        <h4>建筑卡牌（Building）</h4>
+        <table>
+            <tr>
+                <th>card_id</th>
+                <th>card_name</th>
+                <th>rarity_id</th>
+                <th>elixir_cost</th>
+                <th>lifetime</th>
+                <th>hit_points</th>
+                <th>producible</th>
+            </tr>
+            <tr>
+                <td>12</td>
+                <td>加农炮</td>
+                <td>common</td>
+                <td>3</td>
+                <td>30.00</td>
+                <td>600</td>
+                <td>否</td>
+            </tr>
+            <tr>
+                <td>13</td>
+                <td>地狱塔</td>
+                <td>rare</td>
+                <td>5</td>
+                <td>30.00</td>
+                <td>800</td>
+                <td>否</td>
+            </tr>
+            <tr>
+                <td>14</td>
+                <td>哥布林小屋</td>
+                <td>rare</td>
+                <td>5</td>
+                <td>60.00</td>
+                <td>500</td>
+                <td>是</td>
+            </tr>
+        </table>
+
+        <h3>4.5 升级规则数据</h3>
+        <table>
+            <tr>
+                <th>level_number</th>
+                <th>common (required/gold)</th>
+                <th>rare (required/gold)</th>
+                <th>epic (required/gold)</th>
+                <th>legendary (required/gold)</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>2 / 5</td>
+                <td>2 / 50</td>
+                <td>2 / 400</td>
+                <td>2 / 5000</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>4 / 20</td>
+                <td>4 / 150</td>
+                <td>4 / 2000</td>
+                <td>4 / 20000</td>
+            </tr>
+            <tr>
+                <td>3</td>
+                <td>10 / 50</td>
+                <td>10 / 400</td>
+                <td>10 / 4000</td>
+                <td>10 / 40000</td>
+            </tr>
+            <tr>
+                <td>4</td>
+                <td>20 / 150</td>
+                <td>20 / 1000</td>
+                <td>20 / 8000</td>
+                <td>20 / 80000</td>
+            </tr>
+            <tr>
+                <td>5</td>
+                <td>50 / 400</td>
+                <td>50 / 2000</td>
+                <td>50 / 16000</td>
+                <td>50 / 160000</td>
+            </tr>
+            <tr>
+                <td>6</td>
+                <td>100 / 1000</td>
+                <td>100 / 4000</td>
+                <td>100 / 32000</td>
+                <td>100 / 320000</td>
+            </tr>
+            <tr>
+                <td>7</td>
+                <td>200 / 2000</td>
+                <td>200 / 8000</td>
+                <td>200 / 64000</td>
+                <td>200 / 640000</td>
+            </tr>
+            <tr>
+                <td>8</td>
+                <td>400 / 4000</td>
+                <td>400 / 16000</td>
+                <td>400 / 128000</td>
+                <td>400 / 1280000</td>
+            </tr>
+        </table>
+
+        <h3>4.6 生成的测试数据文件</h3>
+        <ul>
+            <li><code>docs/test-data.sql</code> - 测试数据 SQL</li>
+        </ul>
+
+        <!-- 阶段总结 -->
+        <h2 id="summary">阶段总结与下一步计划</h2>
+
+        <h3>已完成阶段</h3>
+        <table>
+            <tr>
+                <th>阶段</th>
+                <th>名称</th>
+                <th>状态</th>
+                <th>主要成果</th>
+            </tr>
+            <tr>
+                <td>阶段 1</td>
+                <td>作业要求确认 / 项目检查清单整理</td>
+                <td>✓ 完成</td>
+                <td>确认技术选型，建立检查清单</td>
+            </tr>
+            <tr>
+                <td>阶段 2</td>
+                <td>检查当前 ER/CDM 和 PDM 设计</td>
+                <td>✓ 完成</td>
+                <td>识别 4 个主要问题，确定修改方案</td>
+            </tr>
+            <tr>
+                <td>阶段 3</td>
+                <td>修正 PDM 和 SQL 表结构</td>
+                <td>✓ 完成</td>
+                <td>生成修正后的建表 SQL</td>
+            </tr>
+            <tr>
+                <td>阶段 4</td>
+                <td>准备基础测试数据</td>
+                <td>✓ 完成</td>
+                <td>生成覆盖所有表的测试数据</td>
+            </tr>
+        </table>
+
+        <h3>生成的文件</h3>
+        <table>
+            <tr>
+                <th>文件</th>
+                <th>说明</th>
+            </tr>
+            <tr>
+                <td><code>docs/clash-royale.sql</code></td>
+                <td>建表 SQL（已修正）</td>
+            </tr>
+            <tr>
+                <td><code>docs/test-data.sql</code></td>
+                <td>测试数据 SQL</td>
+            </tr>
+            <tr>
+                <td><code>docs/项目检查清单.md</code></td>
+                <td>项目检查清单</td>
+            </tr>
+            <tr>
+                <td><code>docs/阶段记录.md</code></td>
+                <td>阶段进度记录</td>
+            </tr>
+            <tr>
+                <td><code>docs/阶段性报告.html</code></td>
+                <td>本报告</td>
+            </tr>
+        </table>
+
+        <h3>下一步计划</h3>
+        <div class="info-box">
+            <strong>阶段 5：设计五个数据库操作</strong><br><br>
+            <strong>5.1 事务删除</strong><br>
+            功能：删除某个玩家及其拥有卡牌记录<br>
+            涉及表：player, ownership<br>
+            示例：删除玩家 ID 为 3 的新手玩家及其所有卡牌<br><br>
+
+            <strong>5.2 触发器控制下的添加</strong><br>
+            功能：添加玩家拥有卡牌记录时检查数据合法性<br>
+            检查规则：<br>
+            - quantity 必须大于 0<br>
+            - current_level 必须大于等于 1<br>
+            - 同一玩家不能重复添加同一张卡牌<br><br>
+
+            <strong>5.3 存储过程控制下的更新</strong><br>
+            功能：玩家升级某张已拥有卡牌<br>
+            涉及表：ownership, player, upgrade_rule<br>
+            更新内容：<br>
+            - 提升卡牌等级<br>
+            - 扣除玩家金币<br>
+            - 扣除所需卡牌数量<br><br>
+
+            <strong>5.4 含有视图的查询</strong><br>
+            功能：查询玩家卡牌收藏详情<br>
+            视图包含：<br>
+            - 玩家昵称、卡牌名称、卡牌稀有度<br>
+            - 当前等级、拥有数量、圣水消耗、解锁竞技场<br><br>
+
+            <strong>5.5 聚合查询</strong><br>
+            功能：统计卡牌稀有度分布或玩家拥有卡牌数量<br>
+            示例：统计每个玩家拥有各稀有度卡牌的数量
+        </div>
+
+        <h3>复现指南</h3>
+        <div class="success">
+            <strong>手动复现步骤：</strong><br><br>
+            <strong>步骤 1：创建数据库</strong><br>
+            <code>CREATE DATABASE clash_royale CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;</code><br><br>
+
+            <strong>步骤 2：执行建表 SQL</strong><br>
+            <code>mysql -u root -p clash_royale &lt; docs/clash-royale.sql</code><br><br>
+
+            <strong>步骤 3：执行测试数据</strong><br>
+            <code>mysql -u root -p clash_royale &lt; docs/test-data.sql</code><br><br>
+
+            <strong>步骤 4：验证数据</strong><br>
+            <code>SELECT * FROM card;</code><br>
+            <code>SELECT * FROM ownership;</code><br>
+            <code>SELECT * FROM chest_drop;</code>
+        </div>
+
+        <hr>
+        <p style="text-align: center; color: #7f8c8d; font-size: 14px;">
+            报告生成时间：2026-05-10 | 项目：Clash Royale 卡牌管理系统 | 阶段：1-4 完成
+        </p>
+    </div>
+</body>
+</html>

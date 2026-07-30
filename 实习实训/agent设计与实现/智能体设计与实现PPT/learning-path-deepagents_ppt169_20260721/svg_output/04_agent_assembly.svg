@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F7FB"/>
+
+  <g id="header" data-pptx-bounds="60 44 1160 78">
+    <text x="60" y="82" font-size="36" font-weight="700" fill="#132238">create_deep_agent 把角色、工具与状态组装成一个运行图</text>
+    <text x="60" y="114" font-size="16" fill="#6D7F95">关键不是类名，而是独立上下文、最小工具权限和稳定输出契约</text>
+  </g>
+
+  <g id="code-block" data-pptx-bounds="60 150 674 478">
+    <rect x="60" y="150" width="674" height="478" rx="22" fill="#132238"/>
+    <rect x="60" y="150" width="674" height="52" rx="22" fill="#20334D"/>
+    <circle cx="90" cy="176" r="6" fill="#E67A19"/>
+    <circle cx="110" cy="176" r="6" fill="#F2C94C"/>
+    <circle cx="130" cy="176" r="6" fill="#00A9A5"/>
+    <text x="164" y="182" font-family="Menlo, Consolas, monospace" font-size="14" fill="#B8C9DD">app/agents.py</text>
+
+    <text x="88" y="238" font-family="Menlo, Consolas, monospace" font-size="16" fill="#FFFFFF">agent = <tspan fill="#6AB0FF">create_deep_agent</tspan>(</text>
+    <text x="112" y="274" font-family="Menlo, Consolas, monospace" font-size="16" fill="#D8E2EE"><tspan fill="#8AD9D5">model</tspan>=model,</text>
+    <text x="112" y="310" font-family="Menlo, Consolas, monospace" font-size="16" fill="#D8E2EE"><tspan fill="#8AD9D5">tools</tspan>=tools,</text>
+    <text x="112" y="346" font-family="Menlo, Consolas, monospace" font-size="16" fill="#D8E2EE"><tspan fill="#8AD9D5">system_prompt</tspan>=system_prompt,</text>
+    <text x="112" y="382" font-family="Menlo, Consolas, monospace" font-size="16" fill="#D8E2EE"><tspan fill="#F2C94C">subagents</tspan>=[profile_analyst, path_planner],</text>
+    <text x="112" y="418" font-family="Menlo, Consolas, monospace" font-size="16" fill="#D8E2EE"><tspan fill="#F2C94C">response_format</tspan>=AgentPlanOutput,</text>
+    <text x="112" y="454" font-family="Menlo, Consolas, monospace" font-size="16" fill="#D8E2EE"><tspan fill="#CBBFFF">checkpointer</tspan>=checkpointer,</text>
+    <text x="112" y="490" font-family="Menlo, Consolas, monospace" font-size="16" fill="#D8E2EE"><tspan fill="#CBBFFF">store</tspan>=store,</text>
+    <text x="88" y="526" font-family="Menlo, Consolas, monospace" font-size="16" fill="#FFFFFF">)</text>
+
+    <line x1="88" y1="554" x2="706" y2="554" stroke="#40536B" stroke-width="1"/>
+    <text x="88" y="586" font-family="Menlo, Consolas, monospace" font-size="14" fill="#8AD9D5"># 角色 + 工具 + 输出 + 状态，一次完成组装</text>
+  </g>
+
+  <g id="boundary-profile" data-pptx-bounds="770 168 450 126">
+    <circle cx="804" cy="207" r="24" fill="#6C4CF1"/>
+    <text x="804" y="214" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">01</text>
+    <text x="844" y="199" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#132238">profile-analyst</text>
+    <text x="844" y="230" font-size="17" fill="#31435A">只读历史记忆并计算时间预算</text>
+    <text x="844" y="258" font-size="15" fill="#6D7F95">输出 LearnerProfile，隔离画像细节</text>
+    <line x1="770" y1="286" x2="1220" y2="286" stroke="#D8E2EE" stroke-width="1"/>
+  </g>
+
+  <g id="boundary-planner" data-pptx-bounds="770 316 450 126">
+    <circle cx="804" cy="355" r="24" fill="#6C4CF1"/>
+    <text x="804" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">02</text>
+    <text x="844" y="347" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#132238">path-planner</text>
+    <text x="844" y="378" font-size="17" fill="#31435A">只做预算分配与三阶段路径校验</text>
+    <text x="844" y="406" font-size="15" fill="#6D7F95">输出 LearningPath，不触碰长期写入</text>
+    <line x1="770" y1="434" x2="1220" y2="434" stroke="#D8E2EE" stroke-width="1"/>
+  </g>
+
+  <g id="boundary-coordinator" data-pptx-bounds="770 464 450 126">
+    <circle cx="804" cy="503" r="24" fill="#176BFF"/>
+    <text x="804" y="510" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">03</text>
+    <text x="844" y="495" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#132238">Coordinator</text>
+    <text x="844" y="526" font-size="17" fill="#31435A">掌握顺序、整合结果并写回记忆</text>
+    <text x="844" y="554" font-size="15" fill="#6D7F95">最终契约：AgentPlanOutput</text>
+  </g>
+
+  <g id="takeaway" data-pptx-bounds="770 604 450 48">
+    <rect x="770" y="604" width="450" height="48" rx="16" fill="#E4F7F5"/>
+    <text x="794" y="635" font-size="17" font-weight="700" fill="#008A87">最小权限让每个角色只处理自己擅长的部分</text>
+  </g>
+
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="60 684 1160 18">
+    <text x="60" y="698" font-size="14" fill="#6D7F95">真实组装路径 · create_deep_agent</text>
+    <text x="1220" y="698" text-anchor="end" font-size="14" fill="#6D7F95">04</text>
+  </g>
+</svg>

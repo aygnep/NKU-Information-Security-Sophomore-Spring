@@ -1,0 +1,4032 @@
+commit f9ff3b19b07d74c4cbc181ffbd5552adf7d45653
+Author: pengyabin <2413460@mail.nankai.edu.cn>
+Date:   Sun May 31 16:56:05 2026 +0000
+
+    pa3 done!
+
+commit e41f05844e703fdfbda0fa763e0e89af9d23f4c8
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun May 31 16:48:39 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 984da4e42cc7 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:48:38 up  1:50,  0 users,  load average: 2.02, 1.59, 1.45
+    3e5d19c59c153ad86db865f8ceac2336323f0310
+
+ nanos-lite/src/fs.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 1cf313550d550f10dee459471d383d2460702ca7
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun May 31 16:40:15 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 984da4e42cc7 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:40:15 up  1:42,  0 users,  load average: 1.67, 1.32, 1.38
+    180db385230e05bcaa96de0320b958d5f51aad2a
+
+ nanos-lite/src/device.c | 18 ++++++++++++------
+ nanos-lite/src/fs.c     |  4 ++--
+ 2 files changed, 14 insertions(+), 8 deletions(-)
+
+commit a516fb647d24f583330ea48e0ac6427e2997d742
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun May 31 15:59:34 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 984da4e42cc7 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     15:59:34 up  1:01,  0 users,  load average: 1.61, 1.66, 1.63
+    d08768a0b893bce6ef53dd2c4dd005fff6f8d216
+
+ nanos-lite/src/device.c | 14 +++++++-------
+ nanos-lite/src/fs.c     | 14 +++++++-------
+ 2 files changed, 14 insertions(+), 14 deletions(-)
+
+commit cd34c45db8e6f5b3eb52541de5c4b99d1c4e389f
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun May 31 15:53:04 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 984da4e42cc7 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     15:53:04 up 54 min,  0 users,  load average: 2.06, 1.99, 1.69
+    bbb6c8a9adb46ef926748007145241578dd5a357
+
+ nanos-lite/src/main.c                     |   2 +-
+ navy-apps/fsimg/share/games/pal/1.rpg     | Bin 0 -> 188864 bytes
+ navy-apps/fsimg/share/games/pal/2.rpg     | Bin 0 -> 188864 bytes
+ navy-apps/fsimg/share/games/pal/3.rpg     | Bin 0 -> 188864 bytes
+ navy-apps/fsimg/share/games/pal/4.rpg     | Bin 0 -> 188864 bytes
+ navy-apps/fsimg/share/games/pal/5.rpg     | Bin 0 -> 188864 bytes
+ navy-apps/fsimg/share/games/pal/abc.mkf   | Bin 0 -> 1022564 bytes
+ navy-apps/fsimg/share/games/pal/ball.mkf  | Bin 0 -> 134704 bytes
+ navy-apps/fsimg/share/games/pal/data.mkf  | Bin 0 -> 66418 bytes
+ navy-apps/fsimg/share/games/pal/desc.dat  | 301 ++++++++++++++++++++++++++++++
+ navy-apps/fsimg/share/games/pal/f.mkf     | Bin 0 -> 186966 bytes
+ navy-apps/fsimg/share/games/pal/fbp.mkf   | Bin 0 -> 1128064 bytes
+ navy-apps/fsimg/share/games/pal/fire.mkf  | Bin 0 -> 834728 bytes
+ navy-apps/fsimg/share/games/pal/gop.mkf   | Bin 0 -> 11530322 bytes
+ navy-apps/fsimg/share/games/pal/m.msg     |   1 +
+ navy-apps/fsimg/share/games/pal/map.mkf   | Bin 0 -> 1496578 bytes
+ navy-apps/fsimg/share/games/pal/mgo.mkf   | Bin 0 -> 1577442 bytes
+ navy-apps/fsimg/share/games/pal/mus.mkf   | Bin 0 -> 331284 bytes
+ navy-apps/fsimg/share/games/pal/pat.mkf   | Bin 0 -> 8488 bytes
+ navy-apps/fsimg/share/games/pal/rgm.mkf   | Bin 0 -> 453202 bytes
+ navy-apps/fsimg/share/games/pal/rng.mkf   | Bin 0 -> 4546074 bytes
+ navy-apps/fsimg/share/games/pal/sss.mkf   | Bin 0 -> 557004 bytes
+ navy-apps/fsimg/share/games/pal/voc.mkf   | Bin 0 -> 1997044 bytes
+ navy-apps/fsimg/share/games/pal/wor16.asc |   1 +
+ navy-apps/fsimg/share/games/pal/wor16.fon | Bin 0 -> 82306 bytes
+ navy-apps/fsimg/share/games/pal/word.dat  | Bin 0 -> 5650 bytes
+ 26 files changed, 304 insertions(+), 1 deletion(-)
+
+commit 406a59d88ff9eec4cebf9af4b3946e1509da8852
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun May 31 15:41:35 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 984da4e42cc7 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     15:41:35 up 43 min,  0 users,  load average: 2.72, 1.75, 1.40
+    5e1fb6803e303bb3f9cb916423b9f9bb9aa7de7f
+
+ nanos-lite/src/device.c | 10 ++++++++--
+ nanos-lite/src/fs.c     |  4 ++++
+ nanos-lite/src/main.c   |  2 +-
+ 3 files changed, 13 insertions(+), 3 deletions(-)
+
+commit 7d91efb6f3dbb5e8fb79ddb4a955975c91306706
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun May 31 15:35:31 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 984da4e42cc7 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     15:35:31 up 37 min,  0 users,  load average: 1.27, 1.31, 1.20
+    f883b4f05d3817277d27a1855a213838ffd78524
+
+ nanos-lite/src/device.c | 13 ++++++++++++-
+ nanos-lite/src/fs.c     | 42 ++++++++++++++++++++++++------------------
+ 2 files changed, 36 insertions(+), 19 deletions(-)
+
+commit b803147c687d5ce7ff009310f9d03fffe07ae56c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun May 31 15:21:18 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 984da4e42cc7 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     15:21:18 up 23 min,  0 users,  load average: 1.16, 1.28, 1.03
+    e6e7d17a35a44bbf8704d27f4f270f2a6e7055f
+
+ nanos-lite/src/device.c |  8 +++++++-
+ nanos-lite/src/fs.c     | 20 ++++++++++++++++++++
+ nanos-lite/src/main.c   |  2 +-
+ 3 files changed, 28 insertions(+), 2 deletions(-)
+
+commit 73b005dc59161d57e74f38cbcb78a30010e6a6c2
+Author: pengyabin <2413460@mail.nankai.edu.cn>
+Date:   Fri May 29 18:19:42 2026 +0000
+
+    state 3-2 done,text PASSmake ARCH=x86-nemu run!
+
+commit 1ac8bd83a95acedfeaf58ad20f0aa9314d0de04d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 18:18:19 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     18:18:19 up  4:03,  0 users,  load average: 1.56, 1.40, 1.38
+    99b750deb0b9b884d663fe85e66d6fa0f91c7ea0
+
+commit e18547c3fe0d1faa75f8b5e8d33c51cd4e868eaf
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 18:16:39 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     18:16:39 up  4:02,  0 users,  load average: 1.51, 1.34, 1.37
+    f4aa84c089ca1fb2a1e0f6b5d22e5a509753c5ea
+
+ nanos-lite/src/main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit e08fc9da23ffd78a9b61ece7bb139b6ce9dbed0c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 18:15:11 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     18:15:11 up  4:00,  0 users,  load average: 1.66, 1.35, 1.37
+    934feeff85bc30dacc1d786a79175df0d30df0b2
+
+commit a2260c9b298c784c2314b57d6f958b677dcb1254
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 18:14:52 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     18:14:52 up  4:00,  0 users,  load average: 1.67, 1.34, 1.37
+    a1deca3b26c88d3473366c6311d91540f4c52daa
+
+commit 849c65a1099e6ec9722e192f1da3b58bf9b3edf1
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 18:14:21 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     18:14:21 up  3:59,  0 users,  load average: 1.50, 1.27, 1.35
+    24bad9d922d4bbe3d191000f401e1eb041e22e8d
+
+ nanos-lite/src/fs.c   | 6 ++++++
+ nanos-lite/src/main.c | 2 +-
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+
+commit f99c6c3c9e9644bb7e7747aede3b20051b2e2d3f
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 18:06:02 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     18:06:02 up  3:51,  0 users,  load average: 1.46, 1.33, 1.43
+    b7604d54cbe766792799455b9bd89bcd21c06035
+
+commit 39d6be42042dab6f53b4513954c5db3cba89795a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 17:42:53 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     17:42:53 up  3:28,  0 users,  load average: 2.31, 1.75, 1.85
+    faa5f097dc7276918042ab68b2f37516edab4400
+
+ nanos-lite/src/main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 1a74b1b2d6b9859f13919a45ece5690c7f6ef3f9
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 17:42:00 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     17:42:00 up  3:27,  0 users,  load average: 2.14, 1.60, 1.81
+    2ef88bf753178208536e2b541088a6c5db446ff3
+
+ nanos-lite/src/main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 8b827b68ae156d613ef13f561735eb4ada2b43ae
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 17:40:12 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     17:40:12 up  3:25,  0 users,  load average: 1.29, 1.42, 1.79
+    975c581e947ea9609eaccc492f080dad7afd02bf
+
+ nanos-lite/src/main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 5ac9edcd3108b43044bf698c3d503901f3ecc2bb
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 17:38:55 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     17:38:55 up  3:24,  0 users,  load average: 1.38, 1.48, 1.84
+    e376c4de6a0ea0fc2a63a34cb0caebddb4a4186c
+
+commit db11d57d55ab71c4dd5d1ea7cebb2c4eafcff28f
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 17:37:59 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     17:37:59 up  3:23,  0 users,  load average: 1.24, 1.48, 1.86
+    27c42089cf249944d69b622a07c4c35b9f75594
+
+ nanos-lite/src/main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 4c94ea46de15b9b82f447f8820c4e38effe1c209
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 17:34:32 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     17:34:32 up  3:19,  0 users,  load average: 1.83, 1.65, 2.00
+    21642b7fd469cf536df01eeccdf41ba640ab6cb1
+
+commit 4bc917c3ca41a9301867239ba98092a7a8bacd84
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 17:33:32 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     17:33:32 up  3:18,  0 users,  load average: 1.46, 1.55, 1.99
+    ef9288ea61ab87d537c5af258389f44c3f2f3b5b
+
+commit 9398119b14b1cf54835716d6d2e4acaaa2e21e56
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri May 29 17:27:06 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux f79d50466e2a 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     17:27:06 up  3:12,  0 users,  load average: 1.51, 1.70, 2.25
+    1cc9621ffd99046f2b5e30e1385f5638be345a
+
+ nanos-lite/Makefile              |  2 +-
+ nanos-lite/include/fs.h          |  9 +++++-
+ nanos-lite/src/fs.c              | 67 ++++++++++++++++++++++++++++++++++++++--
+ nanos-lite/src/loader.c          |  9 +++---
+ nanos-lite/src/main.c            |  2 +-
+ nanos-lite/src/syscall.c         | 35 +++++++++++++++------
+ navy-apps/libs/libos/src/nanos.c | 16 +++++++---
+ 7 files changed, 118 insertions(+), 22 deletions(-)
+
+commit 1fa9d6e2667cdbe7261eac0bfef2a2b30aeb33f6
+Author: pengyabin <2413460@mail.nankai.edu.cn>
+Date:   Thu May 28 17:56:05 2026 +0000
+
+    write  helloworld done
+
+commit 6f8e236d64c1198b3fac3bf9e3297cd9ce344fb7
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 28 17:50:46 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 6e624416faf6 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     17:50:46 up 13:51,  0 users,  load average: 1.21, 1.23, 1.26
+    86c2665de3ac2f78accb34c7fa730a35bcc6141b
+
+ nanos-lite/src/syscall.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+commit 6237907786b10613a15c5bbdc5874b7478d938e0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 28 17:47:15 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 6e624416faf6 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     17:47:15 up 13:47,  0 users,  load average: 1.09, 1.23, 1.26
+    8ca8436dd820c88104d850a568d5587b4a57668
+
+ navy-apps/libs/libos/src/nanos.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+commit 286786c2c1d49ab45c33c870c69dca6f04ee59c2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 28 17:42:11 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 6e624416faf6 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     17:42:11 up 13:42,  0 users,  load average: 1.61, 1.36, 1.31
+    39c13f50496fe5d33545399a6f1658a4454e6eb
+
+commit 9f858a36e65cca9e63ceaf7a97df000536b8fb8d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 28 17:42:04 2026 +0000
+
+    >  compile
+    2413460
+    ics
+    Linux 6e624416faf6 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     17:42:04 up 13:42,  0 users,  load average: 1.63, 1.35, 1.31
+    714e8fe988fda06ebb0e05982b0be87abaeef79
+
+ nanos-lite/Makefile              |  2 +-
+ nanos-lite/src/irq.c             |  1 -
+ nanos-lite/src/syscall.c         | 16 ++++++++++++----
+ navy-apps/libs/libos/src/nanos.c |  3 ++-
+ 4 files changed, 15 insertions(+), 7 deletions(-)
+
+commit 747e447685c1773d964997faede0b1c2245378a2
+Author: pengyabin <2413460@mail.nankai.edu.cn>
+Date:   Thu May 28 14:37:15 2026 +0000
+
+    state 3-1 finished,GOOD TRAP!
+
+commit b4ac47a7ef7367a7675d16ad9ac3bea8726f45f4
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 28 14:36:31 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 6e624416faf6 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     14:36:31 up 10:37,  0 users,  load average: 1.64, 1.48, 1.42
+    285cfb2e85bbe47f8c50e15ef5b28c5ca4014ce9
+
+commit 4b4ff48debeb635f8c5bb9bca118d977b00cc758
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 28 14:36:23 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 6e624416faf6 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     14:36:23 up 10:36,  0 users,  load average: 1.48, 1.44, 1.41
+    330892663070f3f81a793e84cdd070d0892588fd
+
+ nanos-lite/src/syscall.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+commit ab495803df37530c4f6bf024158cd58a9fad3a49
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 28 14:33:30 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 6e624416faf6 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     14:33:30 up 10:33,  0 users,  load average: 1.51, 1.43, 1.40
+    c347a35c78022ee0dddbd4e1513e0af8972b9a0e
+
+ nanos-lite/src/syscall.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 4cb4bce133f4bfbfb2afea9c63566aa87ddd4e16
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 28 14:33:20 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 6e624416faf6 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     14:33:20 up 10:33,  0 users,  load average: 1.41, 1.42, 1.39
+    3043d184c0fdf8635c3d533276ff6f8111f14243
+
+ nanos-lite/src/syscall.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit ffef76f368766dbe954b630134760068b30b9cef
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 28 14:32:53 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 6e624416faf6 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     14:32:53 up 10:33,  0 users,  load average: 1.27, 1.39, 1.38
+    1aac23be74becc9bd9597eede1272f315d24270a
+
+ nanos-lite/src/syscall.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+commit 5f4652d096456772eb018c22c0b583557f03cd2e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 28 14:26:54 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 6e624416faf6 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     14:26:54 up 10:27,  0 users,  load average: 1.81, 1.48, 1.41
+    4f8f57313660edd250fba2a23ab7b6f54aeb66d9
+
+commit 1908a8e1f6b489a61f648b262f423e2b180759c2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 28 14:26:50 2026 +0000
+
+    >  compile
+    2413460
+    ics
+    Linux 6e624416faf6 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     14:26:50 up 10:27,  0 users,  load average: 1.89, 1.49, 1.41
+    8c30b69e2ed0414e8edf1bb18950afefb5bc577
+
+ nanos-lite/src/irq.c          |  5 ++-
+ nanos-lite/src/syscall.c      |  4 +++
+ nemu/src/cpu/exec/all-instr.h |  3 +-
+ nemu/src/cpu/exec/exec.c      |  2 +-
+ nemu/src/cpu/exec/system.c    |  5 ++-
+ nexus-am/SPEC.md              | 71 -------------------------------------------
+ 6 files changed, 14 insertions(+), 76 deletions(-)
+
+commit 1387094c5abbefe7a5974d1895a9d1dbc905c8fd
+Author: pengyabin <2413460@mail.nankai.edu.cn>
+Date:   Thu May 28 12:11:22 2026 +0000
+
+    contrue bad trap
+
+commit ec052e357f71be3a59b5130c291ffe82e25d9e47
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 28 12:10:07 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 6e624416faf6 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     12:10:07 up  8:10,  0 users,  load average: 1.66, 1.95, 2.04
+    c00bbe0a295672618f8d11458c7e19365f428c2
+
+commit 2d369827e2cfc23f231b944ffea54a70b82bddc6
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 28 12:10:03 2026 +0000
+
+    >  compile
+    2413460
+    ics
+    Linux 6e624416faf6 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     12:10:03 up  8:10,  0 users,  load average: 1.54, 1.93, 2.04
+    becaa1c1cff336aec7e4ae1cb79ef43143147b86
+
+ nexus-am/am/arch/x86-nemu/include/arch.h | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
+
+commit b3ce6a753e220ec38b8831106232920f86cac34e
+Author: pengyabin <2413460@mail.nankai.edu.cn>
+Date:   Thu May 28 11:46:03 2026 +0000
+
+    pa3-1 not done
+
+ nemu/src/cpu/exec/data-mov.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit d67643f47558a42a40f442df343eb9e5797b7118
+Author: pengyabin <2413460@mail.nankai.edu.cn>
+Date:   Wed May 27 16:43:39 2026 +0000
+
+    state 1 done
+
+commit 5ee74db2103b1dc08e6a2c3793ab4a9a9470a358
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 16:41:07 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:41:07 up  9:31,  0 users,  load average: 1.74, 1.36, 1.33
+    ca44d306365736984fa1e8182ef4e07e336c5217
+
+commit e992b9b7581830e1ac64c8e69b79b171c93f82f9
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 16:41:04 2026 +0000
+
+    >  compile
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:41:04 up  9:31,  0 users,  load average: 1.80, 1.37, 1.33
+    e6558676b5707a67879489009a57f6782e6601f9
+
+ nemu/src/cpu/exec/exec.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 7329da8d37eb7be639084e7597c9dac0c2d7a55c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 16:38:58 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:38:58 up  9:29,  0 users,  load average: 0.99, 1.22, 1.30
+    5ca1a3f1c8cfdf89f18f729d4ecbc3f9e7f7533c
+
+ nanos-lite/src/main.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 9fa3109829895543f444f2891c7522db5fe759bc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 16:35:18 2026 +0000
+
+    >  compile
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:35:18 up  9:25,  0 users,  load average: 1.29, 1.29, 1.34
+    8299fd52f3f9857549ef968c4b2c1fee8527211f
+
+ nemu/src/cpu/exec/exec.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit c2b0d7ccce6d6d972deeb5a03e38c40749810768
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 16:32:29 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:32:29 up  9:23,  0 users,  load average: 1.35, 1.35, 1.36
+    f99866b664d206dbf17736d5480c8f087e48dd7
+
+commit 0fa651e4223f83ff10fa0e5c66d463785971d756
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 16:31:25 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:31:25 up  9:21,  0 users,  load average: 1.47, 1.36, 1.36
+    43dd1cd2310c5f0c559602ac6377e09ee8c508d
+
+commit ea03b918f5309c96e209bc75a98dc106c84708b2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 16:31:16 2026 +0000
+
+    >  compile
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:31:16 up  9:21,  0 users,  load average: 1.51, 1.37, 1.37
+    2474812c30fe7470543830d5c25ef61dbef90b73
+
+ nemu/src/cpu/exec/exec.c   | 2 +-
+ nemu/src/cpu/exec/system.c | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit d307f74b11fa8268a56b8f572bb558d1516fab72
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 16:29:35 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:29:35 up  9:20,  0 users,  load average: 1.49, 1.33, 1.36
+    c39362c95ebe871d2feee1bac11066d675338104
+
+commit 922b447cacaff4c53d37f716b9a5282956304495
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 16:28:10 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:28:10 up  9:18,  0 users,  load average: 1.25, 1.28, 1.34
+    492cbd1d114143ca8f00797118278eede910fd
+
+commit aed175ef13f74844ee9f4abbffc9e158cc6eeb4d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 16:28:05 2026 +0000
+
+    >  compile
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:28:05 up  9:18,  0 users,  load average: 1.12, 1.25, 1.34
+    5002b5b17898b7e81f6e7343dcfd0c0171c065d3
+
+ nemu/src/cpu/exec/all-instr.h | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+commit 9651644e388eb7f8bdacbbd0b2315b4f82895538
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 16:26:05 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:26:05 up  9:16,  0 users,  load average: 1.36, 1.31, 1.36
+    8d237d32a848ce369b574228c87b9fc1a23237
+
+commit 9bb4ba9078ea460a380af5e268bc39b0fcf554c6
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 16:25:58 2026 +0000
+
+    >  compile
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:25:58 up  9:16,  0 users,  load average: 1.30, 1.29, 1.36
+    4c0726e99395e72780a97900e00bb2289387fd36
+
+ nemu/include/cpu/reg.h     |  5 +++++
+ nemu/src/cpu/exec/system.c |  6 ++++--
+ nemu/src/cpu/intr.c        | 14 +++++++++++++-
+ nemu/src/monitor/monitor.c |  1 +
+ 4 files changed, 23 insertions(+), 3 deletions(-)
+
+commit 0e6c107e032ca962dda0f4dfd46e3876ec393673
+Author: aygnep <aygnep@gmail.com>
+Date:   Wed May 27 21:14:34 2026 +0800
+
+    expand-pa3-implementation-guidance
+
+ docs/pa3-detailed-guide.html | 437 ++++++++++++++++++++++-
+ docs/pa3-detailed-guide.md   | 830 +++++++++++++++++++++++++++++++++++++++++++
+ 2 files changed, 1265 insertions(+), 2 deletions(-)
+
+commit 216f503238483ae70f716271e658ca35203ecaa0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 12:56:39 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     12:56:39 up  5:47,  0 users,  load average: 1.26, 1.29, 1.34
+    eb3f721bc2aaa19bc7f607d02599f2b3fa5e89
+
+commit 764a6fb3981a4b5c7b403edb8a9522be5e1111e4
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 27 12:56:20 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux a0d59f3be1bf 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     12:56:20 up  5:46,  0 users,  load average: 1.25, 1.29, 1.34
+    9d4ad3f0cb2160c355ab8aa3dc17722eaf91cb47
+
+commit afe47a522bd7fb746daf327c766643359443854b
+Author: aygnep <aygnep@gmail.com>
+Date:   Wed May 27 20:19:54 2026 +0800
+
+    add-interactive-pa3-html-guide
+
+ docs/pa3-detailed-guide.html | 1217 ++++++++++++++++++++++++++++++++++++++++++
+ scripts/build-pa3-html.mjs   |  823 ++++++++++++++++++++++++++++
+ 2 files changed, 2040 insertions(+)
+
+commit 93202dd1d6749f158bcc8b4c56c594904d662a80
+Author: aygnep <aygnep@gmail.com>
+Date:   Wed May 27 20:08:18 2026 +0800
+
+    add-pa3-detailed-guide
+
+ docs/pa3-detailed-guide.md | 1078 ++++++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 1078 insertions(+)
+
+commit 22db9f7574b41fe7decc06b66453d897f8df90c2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue May 26 00:59:33 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 8a7dfa6685ac 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     00:59:33 up 45 min,  0 users,  load average: 0.43, 0.26, 0.25
+    7e76fe45bf93c1b8aa9733e76f945338b0970f85
+
+commit 239cc0dde85ff39b99fd8e10a9cce61269bc0ba6
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue May 26 00:59:31 2026 +0000
+
+    >  compile
+    2413460
+    ics
+    Linux 8a7dfa6685ac 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     00:59:31 up 45 min,  0 users,  load average: 0.43, 0.26, 0.25
+    20cabf9352657775c8a622a5b03fdceab304d094
+
+commit 096f7cbcdc65b14a13832fcafc002ce3b4065bfc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue May 26 00:59:18 2026 +0000
+
+    >  run
+    2413460
+    ics
+    Linux 8a7dfa6685ac 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     00:59:18 up 45 min,  0 users,  load average: 0.17, 0.20, 0.23
+    3b16ce7b9fe472d67105f0e0b7cc38fe53110b26
+
+ nanos-lite/src/loader.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit cc152d814008bcf54c11296857b32a80e6d43aef
+Author: pengyabin <2413460@mail.nankai.edu.cn>
+Date:   Tue May 26 00:59:07 2026 +0000
+
+    from now on,use normal user ics to do experiment,instead of root
+
+commit 811d378d2e5d0bd6755f995d27957841cb2c9abd
+Author: pengyabin <2413460@mail.nankai.edu.cn>
+Date:   Tue May 26 00:33:55 2026 +0000
+
+    begin to use docker,has some error,for example user name and mail,and can not use chinese to commit
+
+commit ac761b315982cf523fb0a16ea582b914aec76d0e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue May 26 00:23:57 2026 +0000
+
+    >  run
+    2413460
+    root
+    Linux ba7eeea5b852 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     00:23:57 up 10 min,  1 user,  load average: 0.60, 0.56, 0.29
+    37a7ca80738a6d74356d0de2c2b82fa3bc21c780
+
+commit e4977b9b6477040556e60549c0bc1865f152dbb0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue May 26 00:23:45 2026 +0000
+
+    >  compile
+    2413460
+    root
+    Linux ba7eeea5b852 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     00:23:45 up 9 min,  1 user,  load average: 0.71, 0.58, 0.29
+    e05e84372447d23f8fdcc5df3ee563537b1c7839
+
+ nanos-lite/src/loader.c  | 5 +++++
+ navy-apps/Makefile.check | 2 +-
+ 2 files changed, 6 insertions(+), 1 deletion(-)
+
+commit 4d182cf4f693944beeed302bbd2182a9f99d4991
+Author: pengyabin <2413460@mail.nankai.edu.cn>
+Date:   Sat May 23 17:09:44 2026 +0000
+
+    before starting pa3
+
+commit e254cb29d98f1d9f9d6393720e01d7cf535a6f04
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 23 16:43:27 2026 +0000
+
+    >  compile
+    2413460
+    root
+    Linux 6258c27091aa 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:43:27 up 12:26,  1 user,  load average: 0.36, 0.30, 0.94
+    2696142e16a9beae7f224f7955381e52e3407172
+
+commit d645c8c5f168348f52a6cbea8e5d2379c0981ee8
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 23 16:41:43 2026 +0000
+
+    >  compile
+    2413460
+    root
+    Linux 6258c27091aa 6.12.76-linuxkit #1 SMP Sun Mar  8 14:41:59 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+     16:41:43 up 12:25,  1 user,  load average: 0.31, 0.33, 1.02
+    1b4cf23aac2ec67a2a01dd29ba17e3d925c22545
+
+commit 98316ad46b0b72edcd4ef74a0d509ea0b084fa73
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Thu May 14 00:41:07 2026 +0800
+
+    pa2报告完成
+
+ nemu/include/cpu/rtl.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 82f4186f6c5e685c190c1c837873ead6faecf745
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 14 00:06:48 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     00:06:48 up 1 day,  1:46,  4 users,  load average: 2.74, 2.59, 2.45
+    746d7251aa9f2c325e4ef2fc57e2f5eb2669520
+
+ nemu/include/cpu/rtl.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit b4b7d47ac034e958d1008535746e5cf43e987310
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 14 00:03:06 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     00:03:06 up 1 day,  1:42,  4 users,  load average: 2.65, 2.44, 2.36
+    802169593e4acf81c82551b1959ad81ec5beb91
+
+ nemu/include/cpu/rtl.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 10d05835d8fbe71fd0b29d36bf097dde4a87639c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Thu May 14 00:00:47 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     00:00:47 up 1 day,  1:40,  4 users,  load average: 2.60, 2.41, 2.35
+    3aa44c51f4010235746e8d24ec4d7caab569690
+
+commit 87ecb0cf1611525995379f90f53919f2652c8222
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:59:07 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:59:07 up 1 day,  1:38,  4 users,  load average: 2.65, 2.39, 2.33
+    3c33e4e3c9f534f294dcfd5c5827235948c1a7a
+
+ nemu/include/cpu/rtl.h | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit 58b54a894c110bc2cc960aa158dd0840f27c910b
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:56:28 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:56:28 up 1 day,  1:35,  4 users,  load average: 2.38, 2.35, 2.32
+    e6e1ead3cab04c88fe1832d66ca89fabbfbb480d
+
+commit e294aca5e6df9c31c30eaed85e55e2354aa2ed2a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:55:42 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:55:42 up 1 day,  1:35,  4 users,  load average: 2.26, 2.34, 2.32
+    9d2621dd88ddb85b7e0211a127edbf9ca0e1f7
+
+commit 315a7d481b2cb2cbfcaadf4a85c5987250ee5aa5
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:54:47 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:54:47 up 1 day,  1:34,  4 users,  load average: 2.45, 2.39, 2.33
+    d8bb745c46461167ab920aed8d40a4625c3cf5cb
+
+commit 5303856932f2202db7f49afb9df71f1ee426f7fc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:54:33 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:54:33 up 1 day,  1:33,  4 users,  load average: 2.39, 2.38, 2.33
+    92422621487bacc331a9deec5e56fb08f2793dcc
+
+commit 412bbbb7d0a61efc9ea7e726c5a812bc25de16e7
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:52:26 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:52:26 up 1 day,  1:31,  3 users,  load average: 2.55, 2.44, 2.34
+    2a0fc5deea3beb7c343f31f46b9e6638965ab74d
+
+commit 8cea227b79c159ff8efb4d38c5f6a8a612c210e2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:50:35 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:50:35 up 1 day,  1:29,  3 users,  load average: 2.74, 2.46, 2.34
+    f5f1249993945aee7dba7ac67c1622b9bd449dde
+
+commit 4b8f46c7f95c30d5949df83f835409807ba1d787
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:47:31 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:47:31 up 1 day,  1:26,  3 users,  load average: 2.69, 2.45, 2.32
+    255c355cdbe119f08a8703d7134f5de7e1abdc8f
+
+commit 85b49823be461ca85d0f7182842d9b5fc79ec3a7
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:46:33 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:46:33 up 1 day,  1:25,  3 users,  load average: 2.41, 2.37, 2.29
+    64909b6795d6448593de1eb0d6308cb81ad587a1
+
+ nemu/include/cpu/rtl.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+commit 5eab58d13311ec1b2baeddf423a3098bd0f517ec
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:42:44 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:42:44 up 1 day,  1:22,  3 users,  load average: 2.53, 2.43, 2.29
+    c316dfc155bf8880226340c317e1526ec2b2e986
+
+ nemu/include/cpu/rtl.h | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+commit 2d938af7e9e6cb9eb51e1a4012c0903c92ab7f88
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:38:28 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:38:28 up 1 day,  1:17,  3 users,  load average: 3.12, 2.49, 2.27
+    975d6147fa777833eeb6a8d8e719ff56c2651ea4
+
+ nemu/include/cpu/rtl.h | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+commit a49b92289058903a91ee1ac2923497f460fae835
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:22:49 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:22:49 up 1 day,  1:02,  3 users,  load average: 2.66, 2.38, 2.17
+    6f35ff14c63baab46d11e7b95fe8ee34af233828
+
+commit 198677e6d246dee24405888b16b953d61f145f7f
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:16:49 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:16:49 up 1 day, 56 min,  3 users,  load average: 2.09, 2.12, 2.05
+    57157a96e2cc37f63fad0fb2ee430228e2e8ce49
+
+commit 0357e2a3da6833150652ed688e6d1ec5bae90810
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:16:36 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:16:36 up 1 day, 55 min,  3 users,  load average: 2.12, 2.12, 2.05
+    17c32aeccc70ca619f6ebe13f40f31dc70c1dd6e
+
+commit e7415a7d7bac75002804b9275d80446073894a10
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:16:30 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:16:30 up 1 day, 55 min,  3 users,  load average: 2.13, 2.12, 2.05
+    4e41a8ea97d0d9054746b5267cbc9dfc2d84e32b
+
+commit 0afeadba06967a9939eeccc970d44ebf381eed15
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 23:14:53 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     23:14:53 up 1 day, 54 min,  3 users,  load average: 2.57, 2.16, 2.05
+    e38e9b4e7b9e36a85f2ca41c840fa15fd873a483
+
+commit 411b00d34b45bd891b60bd858c93ee30b6e8ff12
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 21:46:35 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:46:34 up 23:25,  3 users,  load average: 2.30, 2.09, 2.02
+    b59f68b2d3cbc02d71256eb11d176a941905ebb3
+
+ nemu/src/cpu/exec/exec.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit aad594eb07920333096c37b205f31392bcb1c890
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 19:57:42 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     19:57:42 up 21:37,  5 users,  load average: 0.34, 0.38, 0.79
+    f21b9193d9c91223e848e390769ac905c89b08bc
+
+commit 10fbdda59f41456ec7842a9053b1dfce1c5eb8da
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 19:46:28 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     19:46:27 up 21:25,  5 users,  load average: 2.95, 2.39, 1.46
+    5e808480cceabc68a8cf825ca924418de0d5293d
+
+ nemu/src/device/device.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 892cf567840342b99625b92eb6785c629aa2495e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 19:38:57 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     19:38:57 up 21:18,  5 users,  load average: 1.61, 1.27, 0.70
+    fdb7c49abfb14795f161f87e3b9fb59c1ea93d78
+
+ nemu/src/device/device.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 7120091f0af1c0d5f4b91b08659c6218ee6e9b88
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Wed May 13 19:31:11 2026 +0800
+
+    运行速度过慢，尝试换docker
+
+ nemu/src/cpu/exec/exec.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit fbeafefd1b3a918a11cdccb56542472e6a2f6714
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 19:28:55 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     19:28:55 up 21:08,  5 users,  load average: 0.14, 0.04, 0.01
+    124e82f1c694df873a2719515cca217b5331b60
+
+ nemu/src/cpu/exec/exec.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit e9c0716e71429df6d77ca437d47df6d6bafb00ad
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 18:38:12 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     18:38:12 up 20:17,  6 users,  load average: 0.08, 0.02, 0.00
+    6f735374b72de0f1687266ca960245ac882fd6c0
+
+commit b1a1d564b8cc2fbf3c7b0a478e10bc4a70b4ad87
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 14:14:07 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     14:14:07 up 20:16,  5 users,  load average: 0.03, 0.01, 0.00
+    36438a21a0538e914e9182d7bc6f4fba93255715
+
+ nemu/Makefile | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit d9ca3f53ad7c87404a4362605b81afe28a1c77e0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 13:59:12 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     13:59:12 up 20:01,  4 users,  load average: 0.11, 0.04, 0.01
+    a9c289465f4c3c4e5fa6c071b7315e79a56bf6d7
+
+commit ef1d2671a891191036e392d64a638484077a92b6
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 12:47:33 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     12:47:33 up 18:49,  4 users,  load average: 0.02, 0.07, 0.02
+    5582206270982f97a70e2294e41a6e0f779edeb4
+
+commit f26af3436bbe8f295ef0d7359ff7303fe1e3cae7
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 12:46:45 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     12:46:45 up 18:48,  4 users,  load average: 0.04, 0.08, 0.03
+    e9bad1a89c3e93fd3d6d4dc7beafaeab50709bb5
+
+commit 79b3d94c59f4f72e03b6c846ba74847136a8e7f2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 12:35:02 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     12:35:02 up 18:37,  4 users,  load average: 0.08, 0.05, 0.01
+    2e9c4a7e15939fe3caff174b435d26697316f6c0
+
+commit a3c22f5e1b95230faee4b9538e3fd3eb4b62d5fd
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 12:34:04 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     12:34:04 up 18:36,  4 users,  load average: 0.13, 0.04, 0.01
+    bbfa0717639b228cd0f8cdb7a921e4a4ac36cbd
+
+commit acc2836ab1078f829b0516f6d8d1a0b5a0ab53fa
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 12:33:18 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     12:33:18 up 18:35,  4 users,  load average: 0.15, 0.03, 0.01
+    cdedd3de44765f3fe6298f6dd0b747a3934a6c8c
+
+commit 876aeba19ffa0f98cc9feb140380efa4d5273482
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 12:32:05 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     12:32:05 up 18:34,  4 users,  load average: 0.00, 0.00, 0.00
+    1b57e1b936f639ba6ece0ada2c3a45061e9447b0
+
+commit 0bf657f5d12bbf5e14da6b7b9e16bf41c3e15b61
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:45:43 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:45:43 up 10:47,  3 users,  load average: 0.33, 0.21, 0.11
+    36dda3d8aae0619fa7071726d5be611a1bf61d4d
+
+commit 7467287622e6eb85eb8a9ea5948b1eef14225d6c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:45:33 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:45:33 up 10:47,  3 users,  load average: 0.13, 0.17, 0.10
+    62e25393c07036683b7923518b4eac596c773ae2
+
+commit df0e4f98f51f0974e8614a3ab1a6a3fbf75e7369
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:45:23 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:45:22 up 10:47,  3 users,  load average: 0.15, 0.17, 0.10
+    f47b49a0dda64cde52b1a7a1fe3559f9a81809d8
+
+commit 72d759884f29b570ec9297602baa11db348a6315
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:44:13 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:44:13 up 10:46,  3 users,  load average: 0.31, 0.19, 0.10
+    fdf56a4c7d84a81ed80df67cdae689563fa4ab3
+
+commit e5dc9c7df667e5be2ed6056432dca53a6d2cd0c5
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:44:12 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:44:12 up 10:46,  3 users,  load average: 0.31, 0.19, 0.10
+    8c20c8696d0ccb53ec24f817ec2a45efa988cc09
+
+ nemu/src/cpu/exec/all-instr.h       | 4 +++-
+ nexus-am/am/arch/x86-nemu/src/ioe.c | 2 +-
+ 2 files changed, 4 insertions(+), 2 deletions(-)
+
+commit 37b9982f4ecc95b88bdc36f743f8c8ea17e33170
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:41:40 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:41:40 up 10:43,  3 users,  load average: 0.11, 0.15, 0.08
+    eb4c0bec649db61c205938133b5e95392d712a03
+
+commit 7301331ac0eef3bdd4ac276bbd868825c4fcb076
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:41:40 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:41:40 up 10:43,  3 users,  load average: 0.11, 0.15, 0.08
+    6e8c243d80311b1f16680d3274833a20c89915a0
+
+ nemu/src/cpu/exec/exec.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 4fcbc1b6bca0c8d0492cfe655e5228074b9487d0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:31:28 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:31:28 up 10:33,  3 users,  load average: 0.12, 0.08, 0.01
+    83a48f5ac9d837c81d625c7e8b182d65ac03505f
+
+commit c7210010e2dbf3a3a96e07505f3ce0365d7e3052
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:31:08 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:31:08 up 10:33,  3 users,  load average: 0.16, 0.08, 0.01
+    7f837578e5aa10603c020cf6c8fdfcd7ce8fc2c
+
+commit 6d5343c10a60df482390046f0741adc4244b7daf
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:30:09 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:30:09 up 10:32,  3 users,  load average: 0.05, 0.05, 0.00
+    4da67a51b246633fa9ceab4d4757df2ea29fe4f
+
+commit 04f845bc03316d7bf1e429dbf93bc5d802415b4d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:28:58 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:28:58 up 10:30,  3 users,  load average: 0.16, 0.06, 0.01
+    88193110219ccb4c29651c55c2cb4ee876ec3d83
+
+commit b97c11f11fc479e7b67f624410593fa75d4a5983
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 04:28:57 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:28:57 up 10:30,  3 users,  load average: 0.16, 0.06, 0.01
+    cf49dc1fad87e017ba1657e6d2684c26dbf732f1
+
+ nemu/include/common.h               |  4 ++--
+ nemu/src/cpu/exec/all-instr.h       |  4 ++++
+ nemu/src/cpu/exec/exec.c            |  6 +++---
+ nemu/src/cpu/exec/system.c          |  7 +++----
+ nemu/src/memory/memory.c            | 10 ++++++++++
+ nexus-am/am/arch/x86-nemu/src/ioe.c | 19 ++++++++++++-------
+ nexus-am/am/arch/x86-nemu/src/trm.c |  2 +-
+ nexus-am/libs/klib/Makefile         |  7 +++++++
+ 8 files changed, 42 insertions(+), 17 deletions(-)
+
+commit 288a01d8d394106206327dce98a6b97403ba81ce
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 01:45:33 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:45:33 up  7:47,  2 users,  load average: 0.36, 0.15, 0.06
+    3268b5e082ddf39b2a404f535513c5d5e8798df
+
+ nemu/include/common.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 131129d31355a2830ab00a47b09d45b552687060
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Wed May 13 01:43:58 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:43:58 up  7:45,  2 users,  load average: 0.30, 0.08, 0.02
+    86f970bbcf69b847262931d33115c229edb2189a
+
+ nemu/include/common.h                  | 2 +-
+ nemu/src/monitor/diff-test/diff-test.c | 6 +++++-
+ 2 files changed, 6 insertions(+), 2 deletions(-)
+
+commit 3f71265a1c47a9d40fc73f34ad65b2a339bb0426
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Sat May 9 22:20:32 2026 +0800
+
+    pa2-2 finish，部分小隐患已经记录到本地，目前先不改
+
+ nemu/src/monitor/monitor.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 21f31f144370fe2d2841f4d6d5a4341e70b3e939
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 22:14:00 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     22:14:00 up  2:26,  2 users,  load average: 0.27, 0.09, 0.03
+    59a057a3d0de4ce84af89bcdb5929683d492fc0c
+
+ nemu/include/cpu/rtl.h    | 39 +++++++++++++++++++++++++++++++++++++++
+ nemu/src/cpu/exec/arith.c |  8 +++++++-
+ nemu/src/cpu/exec/logic.c |  1 +
+ 3 files changed, 47 insertions(+), 1 deletion(-)
+
+commit ebc9c45d893fa82503a6e47e5a563c6863cb484f
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:50:11 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:50:11 up  2:02,  2 users,  load average: 0.24, 0.14, 0.06
+    7fcf0976dfcb32733c3667a01fc48dc07346b5e1
+
+commit d5a40864ba744dadd14bc023dc5b2a458f71275d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:49:31 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:49:31 up  2:01,  2 users,  load average: 0.47, 0.16, 0.06
+    6c0a135e3d82ba5cf1aeca8da6d64233e1c18be1
+
+commit f05de24aaa7dcd01825d20aaf8e2b93285e1654d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:49:28 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:49:28 up  2:01,  2 users,  load average: 0.33, 0.13, 0.05
+    ce75e47194188d5e4864d14539096cb485640bd
+
+commit e4117bee33485f96e3434d87a7016a929f49705e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:47:57 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:47:57 up  2:00,  2 users,  load average: 0.03, 0.04, 0.02
+    131a9012d9f5435c67945ae391ee5cb1516499f
+
+ nemu/src/cpu/exec/exec.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit d1c35d438d1435436d82212301c4bb02f45de3bd
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:45:30 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:45:30 up  1:57,  2 users,  load average: 0.08, 0.02, 0.02
+    ccd1335eea377bbd4ea3696c227a83347f5bead
+
+ nemu/src/cpu/exec/exec.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit c217f8bf65373ee14dc629ed4e6d3d776946ae2b
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:28:14 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:28:14 up  1:40,  2 users,  load average: 0.09, 0.06, 0.07
+    883cce2412df36e0eb848a655eaf9b8ad651ca6c
+
+ nemu/src/cpu/exec/exec.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 6b7f17bfc51bf74cfc89a53342e8da8f9f25747e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:22:33 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:22:33 up  1:34,  2 users,  load average: 0.00, 0.04, 0.06
+    322f80ffbb7f98525a161c7bd2ca0d421330ed98
+
+ nemu/src/cpu/exec/exec.c  | 2 +-
+ nemu/src/cpu/exec/logic.c | 3 +++
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+
+commit 2aaa718697e71805218b0c05b3fa97544c14b5d0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:15:07 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:15:07 up  1:27,  2 users,  load average: 0.29, 0.11, 0.08
+    2e8c285bc26d4deb365c02b4638e207b25294cc4
+
+commit 7c45c1419facb525ef8151e0ca9cd1649034cc70
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 21:11:10 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     21:11:10 up  1:23,  2 users,  load average: 0.10, 0.02, 0.06
+    b41b5f75d907f1d0c5b23bc39f770d2d98339b22
+
+ nemu/include/cpu/rtl.h    | 4 ++--
+ nemu/src/cpu/exec/arith.c | 2 +-
+ nemu/src/cpu/exec/logic.c | 4 +++-
+ 3 files changed, 6 insertions(+), 4 deletions(-)
+
+commit dd9f7f99195bb981d75a371863ec0e9d676c7e6a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:47:38 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:47:38 up  1:00,  2 users,  load average: 0.28, 0.37, 0.23
+    a998afac2d0fa6c588e0575c4c7fae9466a2cac1
+
+ nemu/src/cpu/exec/exec.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+commit ffe69d1c834e3e996ae7e15d4b3f5663fbca958c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:44:50 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:44:50 up 57 min,  2 users,  load average: 0.20, 0.26, 0.16
+    2d2c7cf7860ccbafcb40ac9777ded541c6f15d2d
+
+ nemu/src/cpu/exec/exec.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+commit bc7136398c38bc40d03f7883ac41ce5c8c1401c0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:41:46 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:41:46 up 54 min,  2 users,  load average: 0.11, 0.10, 0.09
+    ffce18f2fbbe7a235a658ee1ba3cdb105aa1db61
+
+ nemu/src/cpu/exec/exec.c | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+commit c2b60585055ef7a0f36534e2c6784f3225c3cecd
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:39:10 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:39:10 up 51 min,  2 users,  load average: 0.04, 0.07, 0.08
+    2cc30445bc97d3308b466f011b5084b3ddfcdd65
+
+ nemu/src/cpu/exec/exec.c | 32 ++++++++++++++++----------------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
+
+commit 20d4425c0c42d5e549f25f1154fbc5264fca1071
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:30:33 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:30:33 up 42 min,  2 users,  load average: 0.10, 0.07, 0.07
+    2595697cfff2cf756c2f3c7750aaedd454854222
+
+ nemu/src/cpu/exec/exec.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit f17214564a3e41e5354424d54e478c20093289a9
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:28:42 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:28:42 up 41 min,  2 users,  load average: 0.00, 0.05, 0.07
+    5d43fc5dee116f35ced85eeaee0674ce76fc4e92
+
+ nemu/src/cpu/exec/exec.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit b394086becce478fe1e14028dd77aab55cef2f58
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:24:15 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:24:15 up 36 min,  2 users,  load average: 0.12, 0.10, 0.08
+    5ee6738c8162b02b534647472bcdc8e544e8837
+
+ nemu/src/cpu/exec/exec.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit a3debc08d923d247aa8818ee83766a538d91573c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:21:47 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:21:47 up 34 min,  2 users,  load average: 0.17, 0.07, 0.07
+    8de6fa9d7902c87aea60615f55a40eb0def6fe67
+
+ nemu/src/cpu/exec/exec.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+commit 6d4a71b4178563593dc23726f07a42ef7933d48d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:19:38 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:19:38 up 32 min,  2 users,  load average: 0.00, 0.02, 0.05
+    2e2e066ad46935979ae7bf0b21b1d46dc3789ea
+
+ nemu/src/cpu/exec/exec.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit e8617bae561204e207bd6b5337879f35b94b9aa8
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 20:11:47 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     20:11:47 up 24 min,  2 users,  load average: 0.06, 0.07, 0.09
+    b07dcec9372af896f02a08dff130021e0cd3420
+
+ nemu/src/cpu/exec/exec.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
+
+commit 9df36985b93953020561846730b3eebb564093fb
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:25:08 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:25:08 up  2:53,  1 user,  load average: 0.29, 0.12, 0.09
+    52ed863a582a87211770d320485056f56199e31b
+
+ nemu/src/cpu/exec/all-instr.h | 2 +-
+ nemu/src/cpu/exec/exec.c      | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+
+commit ec5be455987f24d7847dee6b2d0c64edd8dd196d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:16:34 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:16:34 up  2:44,  1 user,  load average: 0.15, 0.18, 0.09
+    93bf93b654fb7a738ca2f941f5e1ca40e59050
+
+ nemu/src/cpu/exec/exec.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 4d085e4b618e628e38f684b981a6a0c26ee64115
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:14:27 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:14:27 up  2:42,  1 user,  load average: 0.11, 0.16, 0.07
+    a4255f02325a51d35cda9533b336c0e91e83b63
+
+ nemu/src/cpu/exec/exec.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 3a1bc76279f04a7fccfe35a0af86675a43e98f25
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:12:50 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:12:50 up  2:40,  1 user,  load average: 0.25, 0.16, 0.06
+    a939f836564c44f8ce188d39254960686c805328
+
+ nemu/src/cpu/exec/exec.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 151f14aa4d275d60d2099791c5286d015a46fc8b
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:11:46 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:11:46 up  2:39,  1 user,  load average: 0.15, 0.12, 0.04
+    ebf6d7c0876612223093a614a8e149bc4f04181
+
+ nemu/src/cpu/exec/exec.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit b449b8449d28cc42dd3787d9ee7ac3c3a116b6ea
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:10:09 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:10:09 up  2:38,  1 user,  load average: 0.11, 0.10, 0.03
+    f7d5406eefdf27567df59967346f32e9dd59015c
+
+ nemu/src/cpu/exec/exec.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 71cf1985656ce8dc3d032e7e5190f906554415ed
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:07:44 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:07:44 up  2:35,  1 user,  load average: 0.25, 0.10, 0.02
+    4138560e8d72aff3a6b82f08397f60003e343c36
+
+ nemu/src/cpu/exec/exec.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 7015680e35aeba619d98da8e928f5886e35a53c8
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 01:04:06 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     01:04:06 up  2:32,  1 user,  load average: 0.00, 0.03, 0.00
+    d6559c3ead707b9d36acd32ed9a3153a3dc77f2e
+
+ nemu/src/cpu/exec/all-instr.h | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 7ff4619fe7afeb497ff73ca2243f4dd8470631dc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat May 9 00:59:05 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     00:59:05 up  2:27,  1 user,  load average: 0.33, 0.10, 0.02
+    969433ba26b65e71e8ba4bab59931453cf673c0d
+
+ nemu/include/cpu/reg.h        |  2 +-
+ nemu/include/cpu/rtl.h        | 14 ++++++-----
+ nemu/src/cpu/decode/decode.c  |  2 +-
+ nemu/src/cpu/exec/all-instr.h | 58 +++++++++++++++++++++++++++++++++++++++++++
+ nemu/src/cpu/exec/cc.c        | 12 ++++-----
+ nemu/src/cpu/exec/data-mov.c  |  9 ++++---
+ nemu/src/cpu/exec/exec.c      | 19 ++++++--------
+ nemu/src/cpu/exec/logic.c     |  2 +-
+ 8 files changed, 88 insertions(+), 30 deletions(-)
+
+commit 015750231dd71bd8f2382230fe9cad89af79a880
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Sat May 9 00:03:04 2026 +0800
+
+    提交一下control，logic，cc
+
+ nemu/src/cpu/exec/cc.c    | 23 ++++++++++++++++++++++-
+ nemu/src/cpu/exec/logic.c | 41 ++++++++++++++++++++++++-----------------
+ 2 files changed, 46 insertions(+), 18 deletions(-)
+
+commit 1f323776bbd2b0b8d36c26c8d728019e211fc3e2
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Tue May 5 12:14:01 2026 -0400
+
+    写了一下datamov和arith，还剩下control，logic和cc，system，顺便新绑了个ssh，push到github
+
+ nemu/src/cpu/exec/all-instr.h |  1 +
+ nemu/src/cpu/exec/control.c   | 10 +++++++---
+ nemu/src/cpu/exec/data-mov.c  | 46 ++++++++++++++++++++++++++++++-------------
+ nemu/src/cpu/exec/exec.c      | 16 +++++++--------
+ 4 files changed, 48 insertions(+), 25 deletions(-)
+
+commit caf93d6c14b8efb0cf6584b30a17a31b8988b9ad
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Tue May 5 10:40:52 2026 -0400
+
+    补充arith.c
+
+ nemu/src/cpu/decode/decode.c |  2 ++
+ nemu/src/cpu/exec/arith.c    | 29 +++++++++++++++++------------
+ 2 files changed, 19 insertions(+), 12 deletions(-)
+
+commit cc96d672508793e6b3a3bac3aee2ae967df1e46a
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Fri Apr 24 14:33:20 2026 -0400
+
+    补了一下rtl函数和cpustate，还补了一下SI译码，上个电脑坏了，还好那时候做完了pa1，现在从新电脑重新开始，原来的用户名好像和现在的不一样，我好像没改姓名和学号，明天再看吧，我只改了一下global的name和email
+
+ nemu/include/cpu/reg.h       | 19 +++++++++++++++++++
+ nemu/include/cpu/rtl.h       | 43 +++++++++++++++++++++----------------------
+ nemu/src/cpu/decode/decode.c |  8 +++-----
+ nemu/src/cpu/exec/exec.c     |  9 +++++++--
+ 4 files changed, 50 insertions(+), 29 deletions(-)
+
+commit f38374a1e1968fce03ebec2a4cb20b7405420647
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri Apr 24 04:04:41 2026 -0400
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:04:41 up 7 min,  2 users,  load average: 0.14, 0.10, 0.07
+    2bf4911ba77647e53a9a0c97450dd34899008c00
+
+commit 9d6f2033772c60bffe6d1b247d4309e444d2de41
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri Apr 24 04:04:37 2026 -0400
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     04:04:37 up 7 min,  2 users,  load average: 0.15, 0.10, 0.07
+    92e5db05889e4f89787f28af14fe2f3a6f8f821b
+
+commit 3b24b716cc62556508156e76722cc355c07223d2
+Author: 彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Fri Apr 24 03:46:24 2026 -0400
+
+    before starting pa2
+
+commit ed853cd9ba5e62c01c82a38c5b55913680265b76
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Fri Apr 24 02:43:15 2026 -0400
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.4.0-142-generic #168-Ubuntu SMP Wed Jan 16 21:00:45 UTC 2019 x86_64 x86_64 x86_64 GNU/Linux
+     02:43:15 up 3 min,  2 users,  load average: 0.33, 0.31, 0.15
+    4b0fd0462d86dfa7ed5efc727966f3d7398e29e5
+
+commit 51778aa8fd333f339af7ac02889b7481309978fd
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 28 17:50:45 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     17:50:45 up 1 day,  7:17,  2 users,  load average: 0.38, 0.43, 0.45
+    6d0aac7b8e40eefadf0b69f8c60c600dbdc7168
+
+commit 7805ae5f514260ab746b055a6695605adc3920b6
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 28 17:50:13 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     17:50:13 up 1 day,  7:17,  2 users,  load average: 0.21, 0.41, 0.44
+    8d3ae71d3f90379e777fcb7a4a737d7cf44d49fd
+
+commit 332fe06fca85f3983f2a30c22638a720847a877c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 28 17:50:10 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     17:50:10 up 1 day,  7:17,  2 users,  load average: 0.14, 0.40, 0.43
+    44a55a09ce79579e5f7d24d859334a61a7482b
+
+commit 29a35b5f6dd4f4b6d45982a701c87886d120fe6f
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Tue Mar 24 20:15:43 2026 +0800
+
+    很奇怪，有时候明明做了修改但是diff看不到，先留个档吧。负号的bug
+    以及各个操作都调整完了。pa1第二阶段finish，接下来只要实现断点就行，w已经实现了
+
+ nemu/src/monitor/debug/ui.c | 1 -
+ 1 file changed, 1 deletion(-)
+
+commit a76dc97cd6a9425947a91194ffa68f6f82c07fc3
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 20:13:08 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     20:13:08 up 1 day,  2:02,  2 users,  load average: 0.08, 0.02, 0.01
+    a11c7c2ff8862ef7b23225da899dd7e53b5ebbf
+
+commit 8e0d7701007ff2687a103966c3bd7be5dcbe110c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 20:01:14 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     20:01:14 up 1 day,  1:50,  2 users,  load average: 0.09, 0.03, 0.01
+    237267227d2f1855851fc6f3c7b348cebbf9a8af
+
+commit b4e14c51abd1231df894cefa300065418ee8790a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 20:01:14 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     20:01:14 up 1 day,  1:50,  2 users,  load average: 0.09, 0.03, 0.01
+    806e968cdf5d97a9676a6101ac8173e4883507dc
+
+commit 228ff19405fe6961046228ef3b404c737b7dac38
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:59:17 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:59:17 up 1 day,  1:48,  2 users,  load average: 0.07, 0.02, 0.00
+    2410ff45a3c7d46153d0894e593f95334963e0cc
+
+commit 47e3c9af80569b0d31e17cf645b9424984d29cef
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:59:12 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:59:12 up 1 day,  1:48,  2 users,  load average: 0.08, 0.02, 0.01
+    34c752d62e24843aaa698ac07f8ddd8687889fce
+
+ nemu/src/monitor/debug/expr.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+commit a02f36356f67ab37b4b5bfa19138dc80c980b0da
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:52:37 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:52:37 up 1 day,  1:41,  2 users,  load average: 0.00, 0.00, 0.00
+    f542f9c2a3dd74dadd09873f488fa33b6e8a889
+
+commit 50c796fde598d4e594a9d47717996178d544bd38
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:52:34 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:52:34 up 1 day,  1:41,  2 users,  load average: 0.00, 0.00, 0.00
+    b1b4d79191fcde9ba23e9fde788d4f30f065e572
+
+ nemu/src/monitor/debug/ui.c | 5 +++++
+ 1 file changed, 5 insertions(+)
+
+commit c7f423e6c0b1f9d08cb2371fb476f5e7efeb10ec
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:44:37 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:44:37 up 1 day,  1:33,  2 users,  load average: 0.09, 0.08, 0.02
+    b68d96839a1d56c1a825a086a732c404b931930f
+
+commit 3a79734a0b1b27573a06adc58e7a9c95d365f5a1
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:44:26 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:44:26 up 1 day,  1:33,  2 users,  load average: 0.11, 0.08, 0.02
+    85b4224296cae1fb9f69efbfa67d18e10fb2eb2
+
+commit 01617569a5e6bb71ef38bafedab6696a4fe13218
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:44:26 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:44:26 up 1 day,  1:33,  2 users,  load average: 0.11, 0.08, 0.02
+    dd955e01b1267595d75c1cb110576581371bea2d
+
+commit 8495a503c7eb29f38b63c35f523ebad507ed1381
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:44:21 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:44:21 up 1 day,  1:33,  2 users,  load average: 0.03, 0.06, 0.02
+    2c295db1ceb76f987260f7ec1c162963f1357728
+
+commit 32fa3a96231fc0a08e5cbf7efd7af2b47c305ee9
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:44:21 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:44:20 up 1 day,  1:33,  2 users,  load average: 0.03, 0.06, 0.02
+    28f2f87a1e7af5074027e558de46edfc5e5b56a7
+
+ nemu/src/monitor/debug/ui.c | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
+
+commit 221e6e3eca1dc6edbedab6bcaef0505956d17a31
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:42:50 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:42:50 up 1 day,  1:32,  2 users,  load average: 0.16, 0.09, 0.03
+    8e05658ac1513bacda69b7df60c9e80e42aaa96a
+
+commit edfee34bdcd2471c5e1f2710607a6fbd8bc02dde
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:42:50 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:42:50 up 1 day,  1:32,  2 users,  load average: 0.16, 0.09, 0.03
+    46bc49e9400b5d02af0d4102afed992c91319b0
+
+ nemu/src/monitor/debug/ui.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 3d2d9650dbe45d6883b938d26aaeb42082af6e1e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:39:03 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:39:03 up 1 day,  1:28,  2 users,  load average: 0.15, 0.03, 0.01
+    a70770e1975b5e7d8150e45857ea6da8eb144fd9
+
+commit 82ddad465ab67793c50b70b9dff2c66d1c594c3e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:38:51 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:38:51 up 1 day,  1:28,  2 users,  load average: 0.08, 0.02, 0.01
+    1fbf85e0aab7b7dddf6ca23a37d5e67eec3e49b0
+
+commit 2e9db37de4151a378d91f8576afb339244e167be
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:38:51 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:38:51 up 1 day,  1:28,  2 users,  load average: 0.08, 0.02, 0.01
+    4e5f9e3849fd7089a90efcf9750fb0ff3b408325
+
+ nemu/src/monitor/debug/expr.c |  2 +-
+ nemu/src/monitor/debug/ui.c   | 12 ++++++------
+ 2 files changed, 7 insertions(+), 7 deletions(-)
+
+commit ed7bb198b516729fbed760c8553fe988cb21a2b2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:28:34 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:28:34 up 1 day,  1:17,  2 users,  load average: 0.00, 0.02, 0.00
+    ac3f0d64ca3ff708917750cfa9632bec4f2a7fc
+
+commit e36dea103cc17474adbdb3de0728d8405c03f526
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:27:36 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:27:36 up 1 day,  1:16,  2 users,  load average: 0.00, 0.03, 0.00
+    a358cd86c7395b3023c0ba6694b480e97c4b87c
+
+commit 3edf15e264ed228f1ebbb1713f6d2a5500c0b121
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:27:27 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:27:27 up 1 day,  1:16,  2 users,  load average: 0.01, 0.03, 0.00
+    45722702b9b667398f11c959331aec8775ca0023
+
+commit 29557169855636dba8965a5170a289f463380a77
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:27:24 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:27:24 up 1 day,  1:16,  2 users,  load average: 0.01, 0.03, 0.00
+    30ae8ef53441dce8ea0acc5b326888afd360aef6
+
+commit 5f24c4900e46926e960b4de3b678458c553294f5
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:26:58 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:26:58 up 1 day,  1:16,  2 users,  load average: 0.01, 0.03, 0.00
+    41e7fc9c5a19cc1b38d1a3431fade1226c3838
+
+commit 7ba90218a06d169f915cd64a1d88fbcd251fc806
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:26:58 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:26:58 up 1 day,  1:16,  2 users,  load average: 0.01, 0.03, 0.00
+    be526a29ec6086191e5a0466c27a25f95b2ccf4c
+
+ nemu/src/monitor/debug/expr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit e14fa68413a3788521c9fd1884b37a80248112bd
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:25:05 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:25:05 up 1 day,  1:14,  2 users,  load average: 0.08, 0.05, 0.01
+    14cef55959ab2c9ba41aa2dc4dd6439131219fd
+
+commit 554661b28c70fad4adeb0b32da1d9762b0aa4f77
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:24:07 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:24:07 up 1 day,  1:13,  2 users,  load average: 0.01, 0.05, 0.01
+    d780ed7fb389aa624a2df9f2088847e55af1e5f
+
+commit 2dd5f5fad3251dcf267e84c744dc83b29674e642
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:24:07 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:24:07 up 1 day,  1:13,  2 users,  load average: 0.01, 0.05, 0.01
+    fdbe3ab33787d9fce0ead10697fe578df29ae38
+
+ nemu/src/monitor/debug/expr.c | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
+
+commit e8edc903d10969df86471e1a3805d0f1103decc8
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:08:53 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:08:53 up 1 day, 58 min,  2 users,  load average: 0.05, 0.05, 0.00
+    8e73cb2f8adc2d967b9baf4684c1183c119b770
+
+commit 6667d61cf0c67154b3748991cacd7064d14825e0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:08:53 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:08:53 up 1 day, 58 min,  2 users,  load average: 0.05, 0.05, 0.00
+    b96f2faae42efdb3a6b4ee7a21f63f2995f751e6
+
+commit 6fd689986796eb0a8c135f070019e5124d85e889
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:04:47 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:04:47 up 1 day, 54 min,  2 users,  load average: 0.08, 0.05, 0.01
+    35e82e6586ab746ae2431071d06ae925ad5d8764
+
+commit 2f516c1313f39214f75773766b40c358e5e2a08a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:04:45 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:04:45 up 1 day, 53 min,  2 users,  load average: 0.08, 0.05, 0.01
+    369d1c77c9a2883942b44074d997286cc5fc09b4
+
+ nemu/src/monitor/debug/expr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 84bfd97d1fa5b260aa725b9ec49f92785cac55a5
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:02:36 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:02:36 up 1 day, 51 min,  2 users,  load average: 0.03, 0.05, 0.02
+    76a1f3521512b2372d2978dfc139a0568af8488a
+
+commit f18a525cc68da04c3cf2909da26c12f7c8acf795
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 19:02:33 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:02:33 up 1 day, 51 min,  2 users,  load average: 0.04, 0.06, 0.02
+    5c2a7d505efb40e6d014709d953418082a9fcfb6
+
+ nemu/src/monitor/debug/expr.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit 82e0de0d8e587c8907d387401e9b092b34bc4b4a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 18:36:24 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     18:36:24 up 1 day, 25 min,  2 users,  load average: 0.07, 0.08, 0.03
+    1bfc781f947d31e1efa0610be098faa6f5329478
+
+commit d6d6df80eb974e603e9a54345669813dcbc7b59e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 24 18:36:21 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     18:36:21 up 1 day, 25 min,  2 users,  load average: 0.08, 0.08, 0.03
+    e1ea68cbc29df90557171de3a30eb06ffdf30d63
+
+commit f998f497cb93857e4271834c6478259982dab00b
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Mon Mar 23 00:46:08 2026 +0800
+
+    改完了但是测试出问题，接下来调试加改代码
+
+ nemu/src/monitor/debug/ui.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+commit 6b4c749289faf525922bc493468a0438a797b5bb
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Mon Mar 23 00:39:29 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     00:39:29 up 1 day, 0 min,  2 users,  load average: 0.13, 0.05, 0.01
+    88c1a7331520473bad479fc2bd153de8b3c91ca
+
+commit b3edeba5628abfab3a16e090636b6aa844799ca3
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Mon Mar 23 00:39:29 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     00:39:29 up 1 day, 0 min,  2 users,  load average: 0.13, 0.05, 0.01
+    fa8b1fcbdaf94982f90bf700868ad45b1063c9d8
+
+commit ef3ad4dca673609801c9340545142d1b55aeda0e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Mon Mar 23 00:38:28 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     00:38:28 up 23:59,  2 users,  load average: 0.01, 0.02, 0.00
+    d0afb232e04c9421a24bc7166cd020497fbba305
+
+commit 0b4e1e9b8aca3ee27a761e260563a2ec0307d305
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Mon Mar 23 00:38:16 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     00:38:16 up 23:59,  2 users,  load average: 0.01, 0.02, 0.00
+    7c2b9b6569bf8191b21a3fe608165547ddf084d
+
+commit 24771604bc48222562051c5ae364590b11f5734e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Mon Mar 23 00:38:12 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     00:38:12 up 23:59,  2 users,  load average: 0.02, 0.02, 0.00
+    3ffa31a639ddaebcdf56a6772e5aa10bd584a462
+
+ nemu/include/monitor/watchpoint.h   |  2 ++
+ nemu/src/monitor/debug/ui.c         |  4 ++--
+ nemu/src/monitor/debug/watchpoint.c | 28 +++++++++++++++++++++++++++-
+ 3 files changed, 31 insertions(+), 3 deletions(-)
+
+commit aa095c94a102655244b2a0f2fd3225bb4eed40c1
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Sun Mar 22 19:47:56 2026 +0800
+
+    初步实现了new_wp和free_up，todo：1.改ui.c2.改new函数3.测试
+
+ nemu/include/monitor/watchpoint.h   |  3 ++-
+ nemu/src/monitor/debug/ui.c         | 26 ++++++++++++++++++--------
+ nemu/src/monitor/debug/watchpoint.c |  2 ++
+ 3 files changed, 22 insertions(+), 9 deletions(-)
+
+commit 2e52d19856db1d5023f22403c3540faa1816f7b0
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun Mar 22 19:30:18 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:30:18 up 18:51,  2 users,  load average: 0.01, 0.01, 0.00
+    38aa4b5ed8b5fbb89f059b8a37bdf7f7362cfa6b
+
+commit aab2b2a761984bcdc92e20be7aa74c5a9e27c98c
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun Mar 22 19:30:18 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:30:18 up 18:51,  2 users,  load average: 0.01, 0.01, 0.00
+    71787a87e5d491f574a02376653ab5983c0e531d
+
+ nemu/src/monitor/debug/watchpoint.c | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
+
+commit a0a7bc8c8c0feb57ac4dc01ed4685381d486db48
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun Mar 22 17:15:21 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     17:15:21 up 16:36,  2 users,  load average: 1.46, 1.01, 0.50
+    9a35bb74d899d9665e5a39732b2fcf2827d3fcbf
+
+commit dfc6cad75ff10bfd00287c35e5fddeee4512434d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sun Mar 22 17:15:18 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     17:15:18 up 16:36,  2 users,  load average: 1.46, 1.01, 0.50
+    5bdf42d2fd18eab81c26488d4b3006cbd9321641
+
+ nemu/src/monitor/debug/watchpoint.c | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+commit 65e9cbf2575a5d803f42d3e76a7eb9794dfc46fd
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Sun Mar 22 00:56:47 2026 +0800
+
+    PA1阶段二基本完成，负数的运算还有bug，阶段三half,完成后修改ui
+
+ nemu/include/monitor/watchpoint.h   |  5 ++---
+ nemu/src/monitor/debug/watchpoint.c | 27 ++++++++++++++++++++++++++-
+ 2 files changed, 28 insertions(+), 4 deletions(-)
+
+commit 5dfdb7c74936a226637e2bc43e7f33b413c89243
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:32:20 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:32:20 up 14:37,  2 users,  load average: 0.04, 0.03, 0.00
+    3cd9ad0b6ea769b150eb64a9ecba08b778ce0fc
+
+commit 6f219b115d750420077eb5eb6eb452e31ff47def
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:32:18 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:32:18 up 14:37,  2 users,  load average: 0.04, 0.03, 0.00
+    f2e3b5987bda70e573f1965f83615b618c3c03a
+
+ nemu/src/monitor/debug/expr.c | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
+
+commit d97fc6fa41491add004d49f960232adab300d675
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:31:35 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:31:35 up 14:36,  2 users,  load average: 0.08, 0.04, 0.01
+    27a54b571bb825a5c6cc8d501eeb7d43f418f1c
+
+commit 2357cb6a07f86806edb255c4a0ddb8a8a031f191
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:31:16 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:31:16 up 14:36,  2 users,  load average: 0.00, 0.02, 0.00
+    9af4a70ffefe09eb9e727f07b4ec32c619f78cd
+
+commit a55a567ccfd47879860cf5dff535815c48e8252a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:31:14 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:31:14 up 14:36,  2 users,  load average: 0.00, 0.02, 0.01
+    979acc9b3f96d4291ecc2c6abd39a409fc2b6d1d
+
+ nemu/src/monitor/debug/expr.c | 21 +++++++++++----------
+ 1 file changed, 11 insertions(+), 10 deletions(-)
+
+commit 75e12d733bffa9c92de8692fd4af6a9091110288
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:26:04 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:26:04 up 14:31,  2 users,  load average: 0.03, 0.05, 0.02
+    15b66f3b9a0647e86dbd42c71920fcccb9631a71
+
+commit d441bc7f5486668680be0d79f1b9150e8f6af3bc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:23:29 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:23:29 up 14:28,  2 users,  load average: 0.01, 0.08, 0.03
+    2b680ac0a24a4c90bd423dcfe647540adb35e965
+
+commit 2e0dfa7cd14e99fa0d3481c55eaeb5a0e2c2e876
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:23:26 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:23:26 up 14:28,  2 users,  load average: 0.01, 0.08, 0.03
+    1c386c7d11519be7e2c81dd5b4370afdf1be281a
+
+commit 38fb88fb7bdd302318e5a2975a87af775b657391
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:23:20 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:23:20 up 14:28,  2 users,  load average: 0.01, 0.08, 0.03
+    33ca663ed1f4c2a4e4a07f9960d9f0cb47253865
+
+ nemu/src/monitor/debug/expr.c | 95 +++++++++++++++++++++++++++----------------
+ 1 file changed, 59 insertions(+), 36 deletions(-)
+
+commit 6e81e48c7854fade5394315864d9c2ecdbe74246
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:11:42 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:11:42 up 14:16,  2 users,  load average: 0.00, 0.00, 0.00
+    9246a386ef4693d5a262ee017efe04ce7bc41c58
+
+commit 39c13e934ee654cc23dbd5558a91b04b762fb9f9
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:11:40 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:11:40 up 14:16,  2 users,  load average: 0.00, 0.00, 0.00
+    4099cf557963859fce53fe62cde76d01170a557
+
+ nemu/src/monitor/debug/expr.c | 1 +
+ 1 file changed, 1 insertion(+)
+
+commit f2c23d67af408090ce335937a3bef462583a1907
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:09:15 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:09:15 up 14:14,  2 users,  load average: 0.00, 0.01, 0.00
+    e9ce2de72d8da20a8bb2751c11472276af2569e6
+
+commit 7b5166a87e04afebe7e86980d894e047d9515dc4
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:08:54 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:08:54 up 14:13,  2 users,  load average: 0.00, 0.02, 0.00
+    e0dbac2e27f9cd1baa41fa6ce5dd25254352a3e6
+
+commit 526dc50cb0b89508188aba90ed2ebd0db0e0c915
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:08:51 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:08:51 up 14:13,  2 users,  load average: 0.00, 0.02, 0.00
+    3029764f5e2e55ec6defad525b1d3f946aced542
+
+ nemu/src/monitor/debug/expr.c | 4 +---
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+
+commit 5717c08c2996aefa4cf214054781ed07308a19ce
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:07:20 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:07:20 up 14:12,  2 users,  load average: 0.02, 0.03, 0.00
+    92ce5473deb1b0c5cc523656afdb51ec219d6853
+
+commit 618a88e2a78a0b0e90295ee1e50421c0993bec39
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:07:09 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:07:09 up 14:12,  2 users,  load average: 0.02, 0.03, 0.00
+    78caf20b8a57bf112e943fd8487bb1a28a06e90e
+
+commit cbbd0792f7c37563123e04d45ea8a40a3b36bd8a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:07:06 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:07:06 up 14:12,  2 users,  load average: 0.02, 0.03, 0.00
+    655d7d933985ebdfcee8f0a68af08c1375761a4
+
+ nemu/src/monitor/debug/expr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 1f88293140499ec06177e938ad0ce2d81ec2dd74
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:04:52 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:04:52 up 14:09,  2 users,  load average: 0.02, 0.03, 0.00
+    25e6ae2cb9b48a4887e08f6e80243dbc34e7c487
+
+commit b6d8869b7e14e830d3b5cd088e61ae29649e7c3b
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:04:49 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:04:49 up 14:09,  2 users,  load average: 0.02, 0.03, 0.00
+    5801727d90a1f8c91ad1ca5d96b06ab1de0df0d
+
+ nemu/src/monitor/debug/expr.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit e1dbeaec74348a66217764ddc50a66fb69d62241
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:02:57 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:02:57 up 14:07,  2 users,  load average: 0.00, 0.03, 0.01
+    6c33b6697ed0861bd863526d2fb44a5cacf02b57
+
+commit 2e3e6a3f40c519a5ec53277d31cbe06e7b4a86bc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 15:00:59 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     15:00:59 up 14:05,  2 users,  load average: 0.04, 0.06, 0.02
+    ea73452ba4294d8b168aae4a485a55459b5d4cbb
+
+commit 4841722bfe58d6e6f6bfeaee0c50c427707f90dc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 14:59:48 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     14:59:48 up 14:04,  2 users,  load average: 0.13, 0.07, 0.03
+    bd84d70c8f9f6ac94d6500b92b5fb61b21cadd79
+
+commit 04c434f076d4315c4c580950571b1d0cbb1e544e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 14:59:45 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     14:59:45 up 14:04,  2 users,  load average: 0.14, 0.08, 0.03
+    faeaee8e7af21dc2c42e3b6e1361e4a81ab7e753
+
+commit bf7aae4ee20f40dc728ff0fc75c052f22a53b97a
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 14:59:25 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     14:59:25 up 14:04,  2 users,  load average: 0.19, 0.08, 0.03
+    9f3ef69ee038ef60cc4925c46913ee83319651a
+
+commit ad07fbda2d6367ff2a8ba6bfc66d71df41c5490d
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 14:59:25 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     14:59:25 up 14:04,  2 users,  load average: 0.19, 0.08, 0.03
+    196dd47f4aa1a35d99125712901f3e164dc08ef
+
+ nemu/src/monitor/debug/expr.c | 13 +++++++------
+ 1 file changed, 7 insertions(+), 6 deletions(-)
+
+commit c7da420335dd8ba4b3de17590075cc603df88c23
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 14:49:14 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     14:49:14 up 13:54,  2 users,  load average: 0.07, 0.04, 0.01
+    a9d17aa2e9924113f9905c5f997c5ea4928e2fb
+
+commit bdf665db50a68d9de14e9046972caa7804a4c627
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 14:49:10 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     14:49:10 up 13:54,  2 users,  load average: 0.08, 0.04, 0.01
+    ef9b4760ad9d01dcff2a5616bc9e6ba24a8bc8e
+
+ nemu/src/monitor/debug/expr.c | 171 +++++++++++++++++++++++++++++++++++++++---
+ 1 file changed, 159 insertions(+), 12 deletions(-)
+
+commit 776019f8e405b4e819da90948166817db5013ffc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:52:59 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:52:59 up 12:57,  2 users,  load average: 0.05, 0.05, 0.00
+    1f0bfa0f71796d41e662787bbec05e946cf09ebd
+
+commit 1d0d63d7ed409ebdb35b643a8ba34d5c8208f595
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:51:27 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:51:27 up 12:56,  2 users,  load average: 0.05, 0.05, 0.01
+    7fd2085a71de12e62e3e776a25bac4f6bf14fa13
+
+commit 60850433c2b2ac2040c1a867c9a7c6ab58b1190f
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:50:50 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:50:50 up 12:55,  2 users,  load average: 0.08, 0.06, 0.01
+    b1b5958f47ae752ce2ccd25f0cdc25e8e2cd415
+
+commit 2244ab230030381c1b45703b22ce8aea36fe5165
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:50:50 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:50:50 up 12:55,  2 users,  load average: 0.08, 0.06, 0.01
+    2270603dd492b9253ece02af75c7766d16a368b7
+
+ nemu/include/cpu/reg.h | 2 --
+ 1 file changed, 2 deletions(-)
+
+commit cc86c87afe04bdbfc82c822109423bd5a00800b9
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:47:10 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:47:10 up 12:52,  2 users,  load average: 0.10, 0.05, 0.01
+    b800787d3d26473430ef26a4470cf13e743c3c65
+
+commit baf0ad10faa3e1b43c3f2774740fc3c4ee49dce3
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:47:10 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:47:10 up 12:52,  2 users,  load average: 0.10, 0.05, 0.01
+    3376efb6da3a02235d3f58c7f97e3295937dc7ce
+
+ nemu/include/cpu/reg.h | 19 ++++++++++++-------
+ 1 file changed, 12 insertions(+), 7 deletions(-)
+
+commit 67689ef26286473613cc75b107560a78c52f11b2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:34:57 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:34:57 up 12:39,  2 users,  load average: 0.22, 0.05, 0.02
+    4836407baabaf6848c3a1b6af8b7b3f65028cd5f
+
+commit 8d4bad97e127ad2e5a190df7b4f946725dc5f378
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:34:57 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:34:57 up 12:39,  2 users,  load average: 0.22, 0.05, 0.02
+    89ed43c9fea019d6f4a5089f8d8746e09bd73733
+
+ nemu/include/cpu/reg.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 6f5c2e2d1cecc43747087f773c48ee52e4c2f41e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:27:40 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:27:40 up 12:32,  2 users,  load average: 0.09, 0.03, 0.01
+    42f827389e7b57563d6a741be52eddc8868b9940
+
+ nemu/runall.sh              |  0
+ nemu/src/monitor/debug/ui.c | 34 ++++++++++++++++++++++++++++------
+ 2 files changed, 28 insertions(+), 6 deletions(-)
+
+commit 7b0867246100fd6c618dbac705b9315603779633
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:07:23 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:07:23 up 12:12,  2 users,  load average: 0.08, 0.02, 0.03
+    9f3660f64fc79722247c180a82b530c585f9fe0b
+
+commit 54cb64007340af09af5515db786da924a93d9211
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:07:23 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:07:23 up 12:12,  2 users,  load average: 0.08, 0.02, 0.03
+    a5fd45e281accd1ac05cc895d45139a2a19513e
+
+commit 39cea33038c7580992917610af001800c6e2e006
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 13:00:07 2026 +0800
+
+    >  gdb
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     13:00:07 up 12:05,  2 users,  load average: 0.00, 0.03, 0.07
+    7f3ed44c590ff90f50a7a29079433b3837f30082
+
+commit 17df0efed5abd77f1edeac50f2af7585e147c02b
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Sat Mar 21 12:59:50 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     12:59:50 up 12:04,  2 users,  load average: 0.00, 0.03, 0.07
+    95aa8f2740810cc8568be3c764065d331a5a8a0d
+
+ nemu/include/cpu/reg.h      |  2 +-
+ nemu/src/monitor/debug/ui.c | 92 ++++++++++++++++++++++++++++++++++++++++++++-
+ 2 files changed, 92 insertions(+), 2 deletions(-)
+
+commit ce455a2938ab06c7a7309c87b604de835ce231d3
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Thu Mar 19 15:23:24 2026 +0800
+
+    pa0_committed
+
+commit 44db3c366b27becab2a0816f46595321bf829357
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 17 19:30:58 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:30:58 up  1:08,  1 user,  load average: 0.19, 0.10, 0.02
+    8f4dcbe5cb73c86e5e76661e848f01d5e6e93eec
+
+commit 811dfa8a4e4bf82ec8f177b013dc2a92e863828e
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 17 19:30:05 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:30:05 up  1:07,  1 user,  load average: 0.07, 0.08, 0.02
+    2dc7e3a769356fab91b81a8be8dafcd93105ed6
+
+commit 316dedce783a7827795c089a6d92a38feebeb2d2
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 17 19:28:28 2026 +0800
+
+    >  gdb
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:28:28 up  1:05,  1 user,  load average: 0.18, 0.08, 0.02
+    a14e3ba79233f12e64708250514e6b88cec5a5ab
+
+commit db9b5c3b43ea5a2e04ac59d02e8def7224b099fc
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 17 19:25:50 2026 +0800
+
+    >  run
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:25:50 up  1:04,  1 user,  load average: 0.03, 0.04, 0.00
+    bf13d758b6a0d6de1a58a8d9a6e6b4a8be816a4a
+
+commit fe7568bba8d2ca0902066409cfc1215be25adf03
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 17 19:25:50 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:25:50 up  1:04,  1 user,  load average: 0.03, 0.04, 0.00
+    a8c0e2142eb0e8ba8ad99b044320e102c9ceb30
+
+commit fe410459e698129c5eb887c7a1b8c251e9b8f09f
+Author: tracer-ics2017 <tracer@njuics.org>
+Date:   Tue Mar 17 19:25:06 2026 +0800
+
+    >  compile
+    2413460
+    aygnep
+    Linux ubuntu 4.15.0-45-generic #48~16.04.1-Ubuntu SMP Tue Jan 29 18:03:19 UTC 2019 i686 athlon i686 GNU/Linux
+     19:25:06 up  1:03,  1 user,  load average: 0.06, 0.05, 0.01
+    af7254de8ab6c2a576b6df0cd1bf24babf43c5d
+
+commit 871d38a9f9d28132de60a48d4b8d952943860446
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Tue Mar 17 19:19:15 2026 +0800
+
+    modified my STU_ID
+
+ nemu/Makefile.git | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 06bb1b20481e310b4a9c5f9dfbe8ba85206350aa
+Author: 2413460彭亚滨 <2413460@mail.nankai.edu.cn>
+Date:   Tue Mar 17 19:15:09 2026 +0800
+
+    ics2017 initialized
+
+ init.sh                                            |     0
+ nanos-lite/.gitignore                              |     7 +
+ nanos-lite/Makefile                                |    35 +
+ nanos-lite/README.md                               |    15 +
+ nanos-lite/include/common.h                        |    12 +
+ nanos-lite/include/debug.h                         |    29 +
+ nanos-lite/include/fs.h                            |     8 +
+ nanos-lite/include/memory.h                        |    18 +
+ nanos-lite/include/proc.h                          |    22 +
+ nanos-lite/src/.gitignore                          |     2 +
+ nanos-lite/src/device.c                            |    28 +
+ nanos-lite/src/fs.c                                |    26 +
+ nanos-lite/src/initrd.S                            |     5 +
+ nanos-lite/src/irq.c                               |    13 +
+ nanos-lite/src/loader.c                            |     8 +
+ nanos-lite/src/main.c                              |    37 +
+ nanos-lite/src/mm.c                                |    27 +
+ nanos-lite/src/proc.c                              |    31 +
+ nanos-lite/src/ramdisk.c                           |    31 +
+ nanos-lite/src/syscall.c                           |    13 +
+ navy-apps/.gitignore                               |    11 +
+ navy-apps/Makefile                                 |    16 +
+ navy-apps/Makefile.app                             |    57 +
+ navy-apps/Makefile.check                           |     6 +
+ navy-apps/Makefile.compile                         |    64 +
+ navy-apps/Makefile.lib                             |    27 +
+ navy-apps/README.md                                |   104 +
+ navy-apps/apps/init/Makefile                       |     5 +
+ navy-apps/apps/init/init.cpp                       |   143 +
+ navy-apps/apps/litenes/Makefile                    |     5 +
+ navy-apps/apps/litenes/include/common.h            |    52 +
+ navy-apps/apps/litenes/include/cpu.h               |    54 +
+ navy-apps/apps/litenes/include/fce.h               |    17 +
+ navy-apps/apps/litenes/include/memory.h            |    15 +
+ navy-apps/apps/litenes/include/mmc.h               |     8 +
+ navy-apps/apps/litenes/include/ppu.h               |   121 +
+ navy-apps/apps/litenes/include/psg.h               |    14 +
+ navy-apps/apps/litenes/src/common.c                |    15 +
+ navy-apps/apps/litenes/src/cpu-addressing.c        |   114 +
+ navy-apps/apps/litenes/src/cpu.c                   |   648 +
+ navy-apps/apps/litenes/src/fce.c                   |   197 +
+ navy-apps/apps/litenes/src/memory.c                |    45 +
+ navy-apps/apps/litenes/src/mmc.c                   |    32 +
+ navy-apps/apps/litenes/src/ppu.c                   |   407 +
+ navy-apps/apps/litenes/src/psg.c                   |    30 +
+ navy-apps/apps/lua/Makefile                        |     5 +
+ navy-apps/apps/lua/include/lapi.h                  |    24 +
+ navy-apps/apps/lua/include/lauxlib.h               |   264 +
+ navy-apps/apps/lua/include/lcode.h                 |    88 +
+ navy-apps/apps/lua/include/lctype.h                |    95 +
+ navy-apps/apps/lua/include/ldebug.h                |    39 +
+ navy-apps/apps/lua/include/ldo.h                   |    58 +
+ navy-apps/apps/lua/include/lfunc.h                 |    61 +
+ navy-apps/apps/lua/include/lgc.h                   |   147 +
+ navy-apps/apps/lua/include/llex.h                  |    85 +
+ navy-apps/apps/lua/include/llimits.h               |   323 +
+ navy-apps/apps/lua/include/lmem.h                  |    69 +
+ navy-apps/apps/lua/include/lobject.h               |   549 +
+ navy-apps/apps/lua/include/lopcodes.h              |   297 +
+ navy-apps/apps/lua/include/lparser.h               |   133 +
+ navy-apps/apps/lua/include/lprefix.h               |    45 +
+ navy-apps/apps/lua/include/lstate.h                |   235 +
+ navy-apps/apps/lua/include/lstring.h               |    49 +
+ navy-apps/apps/lua/include/ltable.h                |    66 +
+ navy-apps/apps/lua/include/ltm.h                   |    76 +
+ navy-apps/apps/lua/include/lua.h                   |   486 +
+ navy-apps/apps/lua/include/luaconf.h               |   783 +
+ navy-apps/apps/lua/include/lualib.h                |    61 +
+ navy-apps/apps/lua/include/lundump.h               |    32 +
+ navy-apps/apps/lua/include/lvm.h                   |   113 +
+ navy-apps/apps/lua/include/lzio.h                  |    66 +
+ navy-apps/apps/lua/src/lapi.c                      |  1298 +
+ navy-apps/apps/lua/src/lauxlib.c                   |  1043 +
+ navy-apps/apps/lua/src/lbaselib.c                  |   498 +
+ navy-apps/apps/lua/src/lbitlib.c                   |   233 +
+ navy-apps/apps/lua/src/lcode.c                     |  1203 +
+ navy-apps/apps/lua/src/lcorolib.c                  |   168 +
+ navy-apps/apps/lua/src/lctype.c                    |    55 +
+ navy-apps/apps/lua/src/ldblib.c                    |   456 +
+ navy-apps/apps/lua/src/ldebug.c                    |   698 +
+ navy-apps/apps/lua/src/ldo.c                       |   802 +
+ navy-apps/apps/lua/src/ldump.c                     |   215 +
+ navy-apps/apps/lua/src/lfunc.c                     |   151 +
+ navy-apps/apps/lua/src/lgc.c                       |  1178 +
+ navy-apps/apps/lua/src/linit.c                     |    68 +
+ navy-apps/apps/lua/src/liolib.c                    |   771 +
+ navy-apps/apps/lua/src/llex.c                      |   565 +
+ navy-apps/apps/lua/src/lmathlib.c                  |   410 +
+ navy-apps/apps/lua/src/lmem.c                      |   100 +
+ navy-apps/apps/lua/src/loadlib.c                   |   790 +
+ navy-apps/apps/lua/src/lobject.c                   |   521 +
+ navy-apps/apps/lua/src/lopcodes.c                  |   124 +
+ navy-apps/apps/lua/src/loslib.c                    |   407 +
+ navy-apps/apps/lua/src/lparser.c                   |  1650 ++
+ navy-apps/apps/lua/src/lstate.c                    |   347 +
+ navy-apps/apps/lua/src/lstring.c                   |   248 +
+ navy-apps/apps/lua/src/lstrlib.c                   |  1584 +
+ navy-apps/apps/lua/src/ltable.c                    |   669 +
+ navy-apps/apps/lua/src/ltablib.c                   |   450 +
+ navy-apps/apps/lua/src/ltm.c                       |   165 +
+ navy-apps/apps/lua/src/lua.c                       |   611 +
+ navy-apps/apps/lua/src/lundump.c                   |   279 +
+ navy-apps/apps/lua/src/lutf8lib.c                  |   256 +
+ navy-apps/apps/lua/src/lvm.c                       |  1322 +
+ navy-apps/apps/lua/src/lzio.c                      |    68 +
+ navy-apps/apps/nterm/Makefile                      |     6 +
+ navy-apps/apps/nterm/include/nterm.h               |    68 +
+ navy-apps/apps/nterm/src/main.cpp                  |   186 +
+ navy-apps/apps/nterm/src/term.cpp                  |   330 +
+ navy-apps/apps/nwm/Makefile                        |     5 +
+ navy-apps/apps/nwm/include/nwm.h                   |   113 +
+ navy-apps/apps/nwm/include/winimpl.h               |   209 +
+ navy-apps/apps/nwm/src/events.cpp                  |   157 +
+ navy-apps/apps/nwm/src/main.cpp                    |    61 +
+ navy-apps/apps/nwm/src/window.cpp                  |   204 +
+ navy-apps/apps/nwm/src/wm.cpp                      |   136 +
+ navy-apps/apps/pal/Makefile                        |     5 +
+ navy-apps/apps/pal/README.md                       |     4 +
+ navy-apps/apps/pal/include/FLOAT.h                 |    35 +
+ navy-apps/apps/pal/include/_common.h               |   239 +
+ navy-apps/apps/pal/include/ascii.h                 |   136 +
+ navy-apps/apps/pal/include/battle.h                |   239 +
+ navy-apps/apps/pal/include/big5font.h              | 29518 +++++++++++++++++++
+ navy-apps/apps/pal/include/common.h                |    16 +
+ navy-apps/apps/pal/include/ending.h                |    63 +
+ navy-apps/apps/pal/include/fight.h                 |   120 +
+ navy-apps/apps/pal/include/font.h                  |    63 +
+ navy-apps/apps/pal/include/game.h                  |    35 +
+ navy-apps/apps/pal/include/gbfont.h                | 17700 +++++++++++
+ navy-apps/apps/pal/include/getopt.h                |    64 +
+ navy-apps/apps/pal/include/global.h                |   777 +
+ navy-apps/apps/pal/include/hal.h                   |   112 +
+ navy-apps/apps/pal/include/input.h                 |    93 +
+ navy-apps/apps/pal/include/itemmenu.h              |    49 +
+ navy-apps/apps/pal/include/magicmenu.h             |    52 +
+ navy-apps/apps/pal/include/main.h                  |    61 +
+ navy-apps/apps/pal/include/main_PSP.h              |   116 +
+ navy-apps/apps/pal/include/map.h                   |   139 +
+ navy-apps/apps/pal/include/midi.h                  |    49 +
+ navy-apps/apps/pal/include/palcommon.h             |   146 +
+ navy-apps/apps/pal/include/palette.h               |    86 +
+ navy-apps/apps/pal/include/play.h                  |    59 +
+ navy-apps/apps/pal/include/res.h                   |    80 +
+ navy-apps/apps/pal/include/rixplay.h               |    60 +
+ navy-apps/apps/pal/include/rngplay.h               |    44 +
+ navy-apps/apps/pal/include/scene.h                 |    67 +
+ navy-apps/apps/pal/include/script.h                |    48 +
+ navy-apps/apps/pal/include/sound.h                 |    92 +
+ navy-apps/apps/pal/include/text.h                  |   102 +
+ navy-apps/apps/pal/include/ui.h                    |   237 +
+ navy-apps/apps/pal/include/uibattle.h              |   153 +
+ navy-apps/apps/pal/include/uigame.h                |    95 +
+ navy-apps/apps/pal/include/util.h                  |   140 +
+ navy-apps/apps/pal/include/video.h                 |   124 +
+ navy-apps/apps/pal/src/FLOAT/FLOAT.c               |    59 +
+ navy-apps/apps/pal/src/battle/battle.c             |  1474 +
+ navy-apps/apps/pal/src/battle/fight.c              |  5050 ++++
+ navy-apps/apps/pal/src/device/input.c              |   325 +
+ navy-apps/apps/pal/src/device/palette.c            |   634 +
+ navy-apps/apps/pal/src/device/video.c              |  1266 +
+ navy-apps/apps/pal/src/game/game.c                 |   137 +
+ navy-apps/apps/pal/src/game/play.c                 |   624 +
+ navy-apps/apps/pal/src/game/script.c               |  3467 +++
+ navy-apps/apps/pal/src/global/global.c             |  1893 ++
+ navy-apps/apps/pal/src/global/palcommon.c          |   936 +
+ navy-apps/apps/pal/src/global/res.c                |   430 +
+ navy-apps/apps/pal/src/hal/hal.c                   |   282 +
+ navy-apps/apps/pal/src/main.c                      |   568 +
+ navy-apps/apps/pal/src/misc/ending.c               |   533 +
+ navy-apps/apps/pal/src/misc/rngplay.c              |   482 +
+ navy-apps/apps/pal/src/misc/util.c                 |   540 +
+ navy-apps/apps/pal/src/misc/yj1.c                  |   495 +
+ navy-apps/apps/pal/src/pal-main.c                  |    14 +
+ navy-apps/apps/pal/src/scene/map.c                 |   418 +
+ navy-apps/apps/pal/src/scene/scene.c               |   878 +
+ navy-apps/apps/pal/src/ui/font.c                   |   600 +
+ navy-apps/apps/pal/src/ui/itemmenu.c               |   455 +
+ navy-apps/apps/pal/src/ui/magicmenu.c              |   467 +
+ navy-apps/apps/pal/src/ui/text.c                   |  1003 +
+ navy-apps/apps/pal/src/ui/ui.c                     |   816 +
+ navy-apps/apps/pal/src/ui/uibattle.c               |  1779 ++
+ navy-apps/apps/pal/src/ui/uigame.c                 |  1919 ++
+ navy-apps/apps/pal/src/unuse/midi.c                |    59 +
+ navy-apps/apps/pal/src/unuse/rixplay.c             |    99 +
+ navy-apps/apps/pal/src/unuse/sdl.c                 |    37 +
+ navy-apps/apps/pal/src/unuse/sound.c               |   151 +
+ navy-apps/fsimg/etc/init                           |     1 +
+ navy-apps/fsimg/share/fonts/Courier-10.bdf         |  3104 ++
+ navy-apps/fsimg/share/fonts/Courier-11.bdf         |  3253 ++
+ navy-apps/fsimg/share/fonts/Courier-12.bdf         |  3349 +++
+ navy-apps/fsimg/share/fonts/Courier-13.bdf         |  3534 +++
+ navy-apps/fsimg/share/fonts/Courier-7.bdf          |  2635 ++
+ navy-apps/fsimg/share/fonts/Courier-8.bdf          |  2805 ++
+ navy-apps/fsimg/share/fonts/Courier-9.bdf          |  2916 ++
+ navy-apps/fsimg/share/games/nes/battlecity.nes     |   Bin 0 -> 24719 bytes
+ navy-apps/fsimg/share/games/nes/circus.nes         |   Bin 0 -> 24592 bytes
+ navy-apps/fsimg/share/games/nes/kungfu.nes         |   Bin 0 -> 24592 bytes
+ navy-apps/fsimg/share/games/nes/loderunner.nes     |   Bin 0 -> 24592 bytes
+ navy-apps/fsimg/share/games/nes/mario.nes          |   Bin 0 -> 40976 bytes
+ navy-apps/fsimg/share/pictures/projectn.bmp        |   Bin 0 -> 49290 bytes
+ navy-apps/fsimg/share/texts/num                    |  1000 +
+ navy-apps/libs/libc/Makefile                       |     4 +
+ navy-apps/libs/libc/README.md                      |    19 +
+ navy-apps/libs/libc/include/_ansi.h                |    71 +
+ navy-apps/libs/libc/include/_syslist.h             |    29 +
+ navy-apps/libs/libc/include/assert.h               |    32 +
+ navy-apps/libs/libc/include/ctype.h                |    61 +
+ navy-apps/libs/libc/include/dirent.h               |     7 +
+ navy-apps/libs/libc/include/errno.h                |   105 +
+ navy-apps/libs/libc/include/fastmath.h             |    13 +
+ navy-apps/libs/libc/include/fcntl.h                |     1 +
+ navy-apps/libs/libc/include/ieeefp.h               |   241 +
+ navy-apps/libs/libc/include/locale.h               |    60 +
+ navy-apps/libs/libc/include/machine/fastmath.h     |   101 +
+ navy-apps/libs/libc/include/machine/ieeefp.h       |    86 +
+ navy-apps/libs/libc/include/machine/setjmp.h       |    11 +
+ navy-apps/libs/libc/include/machine/types.h        |     9 +
+ navy-apps/libs/libc/include/math.h                 |   362 +
+ navy-apps/libs/libc/include/paths.h                |     6 +
+ navy-apps/libs/libc/include/process.h              |    38 +
+ navy-apps/libs/libc/include/pwd.h                  |    72 +
+ navy-apps/libs/libc/include/reent.h                |    86 +
+ navy-apps/libs/libc/include/regdef.h               |     7 +
+ navy-apps/libs/libc/include/setjmp.h               |    22 +
+ navy-apps/libs/libc/include/signal.h               |    31 +
+ navy-apps/libs/libc/include/stdio.h                |   305 +
+ navy-apps/libs/libc/include/stdlib.h               |   112 +
+ navy-apps/libs/libc/include/string.h               |    71 +
+ navy-apps/libs/libc/include/sys/_types.h           |    15 +
+ navy-apps/libs/libc/include/sys/config.h           |    56 +
+ navy-apps/libs/libc/include/sys/dirent.h           |    15 +
+ navy-apps/libs/libc/include/sys/fcntl.h            |   150 +
+ navy-apps/libs/libc/include/sys/param.h            |    12 +
+ navy-apps/libs/libc/include/sys/reent.h            |   210 +
+ navy-apps/libs/libc/include/sys/signal.h           |   150 +
+ navy-apps/libs/libc/include/sys/stat-dj.h          |    59 +
+ navy-apps/libs/libc/include/sys/stat.h             |   111 +
+ navy-apps/libs/libc/include/sys/time.h             |    37 +
+ navy-apps/libs/libc/include/sys/times.h            |    27 +
+ navy-apps/libs/libc/include/sys/types.h            |   108 +
+ navy-apps/libs/libc/include/sys/unistd.h           |   112 +
+ navy-apps/libs/libc/include/termios.h              |     7 +
+ navy-apps/libs/libc/include/time.h                 |    67 +
+ navy-apps/libs/libc/include/unistd.h               |     6 +
+ navy-apps/libs/libc/include/utime.h                |     7 +
+ navy-apps/libs/libc/include/utmp.h                 |     8 +
+ navy-apps/libs/libc/src/archdep/setjmp.S           |   119 +
+ navy-apps/libs/libc/src/cpp.cpp                    |    17 +
+ navy-apps/libs/libc/src/ctype/ctype_.c             |    58 +
+ navy-apps/libs/libc/src/ctype/isalnum.c            |    46 +
+ navy-apps/libs/libc/src/ctype/isalpha.c            |    44 +
+ navy-apps/libs/libc/src/ctype/isascii.c            |    43 +
+ navy-apps/libs/libc/src/ctype/iscntrl.c            |    48 +
+ navy-apps/libs/libc/src/ctype/isdigit.c            |    43 +
+ navy-apps/libs/libc/src/ctype/islower.c            |    43 +
+ navy-apps/libs/libc/src/ctype/isprint.c            |    60 +
+ navy-apps/libs/libc/src/ctype/ispunct.c            |    46 +
+ navy-apps/libs/libc/src/ctype/isspace.c            |    44 +
+ navy-apps/libs/libc/src/ctype/isupper.c            |    43 +
+ navy-apps/libs/libc/src/ctype/isxdigit.c           |    45 +
+ navy-apps/libs/libc/src/ctype/toascii.c            |    50 +
+ navy-apps/libs/libc/src/ctype/tolower.c            |    70 +
+ navy-apps/libs/libc/src/ctype/toupper.c            |    63 +
+ navy-apps/libs/libc/src/dummy.c                    |     3 +
+ navy-apps/libs/libc/src/errno/errno.c              |    16 +
+ navy-apps/libs/libc/src/locale/locale.c            |   140 +
+ navy-apps/libs/libc/src/math/e_acos.c              |   107 +
+ navy-apps/libs/libc/src/math/e_acosh.c             |    66 +
+ navy-apps/libs/libc/src/math/e_asin.c              |   116 +
+ navy-apps/libs/libc/src/math/e_atan2.c             |   127 +
+ navy-apps/libs/libc/src/math/e_atanh.c             |    71 +
+ navy-apps/libs/libc/src/math/e_cosh.c              |    89 +
+ navy-apps/libs/libc/src/math/e_exp.c               |   163 +
+ navy-apps/libs/libc/src/math/e_fmod.c              |   136 +
+ navy-apps/libs/libc/src/math/e_hypot.c             |   124 +
+ navy-apps/libs/libc/src/math/e_j0.c                |   483 +
+ navy-apps/libs/libc/src/math/e_j1.c                |   482 +
+ navy-apps/libs/libc/src/math/e_jn.c                |   277 +
+ navy-apps/libs/libc/src/math/e_log.c               |   142 +
+ navy-apps/libs/libc/src/math/e_log10.c             |    94 +
+ navy-apps/libs/libc/src/math/e_pow.c               |   308 +
+ navy-apps/libs/libc/src/math/e_rem_pio2.c          |   181 +
+ navy-apps/libs/libc/src/math/e_remainder.c         |    76 +
+ navy-apps/libs/libc/src/math/e_scalb.c             |    51 +
+ navy-apps/libs/libc/src/math/e_sinh.c              |    82 +
+ navy-apps/libs/libc/src/math/e_sqrt.c              |   449 +
+ navy-apps/libs/libc/src/math/ef_acos.c             |    84 +
+ navy-apps/libs/libc/src/math/ef_acosh.c            |    53 +
+ navy-apps/libs/libc/src/math/ef_asin.c             |    87 +
+ navy-apps/libs/libc/src/math/ef_atan2.c            |   101 +
+ navy-apps/libs/libc/src/math/ef_atanh.c            |    54 +
+ navy-apps/libs/libc/src/math/ef_cosh.c             |    66 +
+ navy-apps/libs/libc/src/math/ef_exp.c              |    98 +
+ navy-apps/libs/libc/src/math/ef_fmod.c             |   108 +
+ navy-apps/libs/libc/src/math/ef_hypot.c            |    82 +
+ navy-apps/libs/libc/src/math/ef_j0.c               |   439 +
+ navy-apps/libs/libc/src/math/ef_j1.c               |   439 +
+ navy-apps/libs/libc/src/math/ef_jn.c               |   207 +
+ navy-apps/libs/libc/src/math/ef_log.c              |    92 +
+ navy-apps/libs/libc/src/math/ef_log10.c            |    62 +
+ navy-apps/libs/libc/src/math/ef_pow.c              |   248 +
+ navy-apps/libs/libc/src/math/ef_rem_pio2.c         |   193 +
+ navy-apps/libs/libc/src/math/ef_remainder.c        |    68 +
+ navy-apps/libs/libc/src/math/ef_scalb.c            |    47 +
+ navy-apps/libs/libc/src/math/ef_sinh.c             |    63 +
+ navy-apps/libs/libc/src/math/ef_sqrt.c             |    92 +
+ navy-apps/libs/libc/src/math/er_gamma.c            |    32 +
+ navy-apps/libs/libc/src/math/er_lgamma.c           |   309 +
+ navy-apps/libs/libc/src/math/erf_gamma.c           |    34 +
+ navy-apps/libs/libc/src/math/erf_lgamma.c          |   244 +
+ navy-apps/libs/libc/src/math/fdlibm.h              |   282 +
+ navy-apps/libs/libc/src/math/k_cos.c               |    92 +
+ navy-apps/libs/libc/src/math/k_rem_pio2.c          |   316 +
+ navy-apps/libs/libc/src/math/k_sin.c               |    75 +
+ navy-apps/libs/libc/src/math/k_standard.c          |    93 +
+ navy-apps/libs/libc/src/math/k_tan.c               |   127 +
+ navy-apps/libs/libc/src/math/kf_cos.c              |    59 +
+ navy-apps/libs/libc/src/math/kf_rem_pio2.c         |   208 +
+ navy-apps/libs/libc/src/math/kf_sin.c              |    49 +
+ navy-apps/libs/libc/src/math/kf_tan.c              |    96 +
+ navy-apps/libs/libc/src/math/s_asinh.c             |   107 +
+ navy-apps/libs/libc/src/math/s_atan.c              |   181 +
+ navy-apps/libs/libc/src/math/s_cbrt.c              |   123 +
+ navy-apps/libs/libc/src/math/s_ceil.c              |    80 +
+ navy-apps/libs/libc/src/math/s_copysign.c          |    82 +
+ navy-apps/libs/libc/src/math/s_cos.c               |    82 +
+ navy-apps/libs/libc/src/math/s_erf.c               |   377 +
+ navy-apps/libs/libc/src/math/s_expm1.c             |   271 +
+ navy-apps/libs/libc/src/math/s_fabs.c              |    73 +
+ navy-apps/libs/libc/src/math/s_finite.c            |    35 +
+ navy-apps/libs/libc/src/math/s_floor.c             |   134 +
+ navy-apps/libs/libc/src/math/s_frexp.c             |   114 +
+ navy-apps/libs/libc/src/math/s_ilogb.c             |    92 +
+ navy-apps/libs/libc/src/math/s_infconst.c          |    15 +
+ navy-apps/libs/libc/src/math/s_infinity.c          |    48 +
+ navy-apps/libs/libc/src/math/s_isinf.c             |    26 +
+ navy-apps/libs/libc/src/math/s_isnan.c             |   122 +
+ navy-apps/libs/libc/src/math/s_ldexp.c             |    89 +
+ navy-apps/libs/libc/src/math/s_lib_ver.c           |    19 +
+ navy-apps/libs/libc/src/math/s_log1p.c             |   217 +
+ navy-apps/libs/libc/src/math/s_logb.c              |    42 +
+ navy-apps/libs/libc/src/math/s_matherr.c           |   122 +
+ navy-apps/libs/libc/src/math/s_modf.c              |   131 +
+ navy-apps/libs/libc/src/math/s_nan.c               |    47 +
+ navy-apps/libs/libc/src/math/s_nextafter.c         |   121 +
+ navy-apps/libs/libc/src/math/s_rint.c              |    86 +
+ navy-apps/libs/libc/src/math/s_scalbn.c            |   103 +
+ navy-apps/libs/libc/src/math/s_signif.c            |    34 +
+ navy-apps/libs/libc/src/math/s_sin.c               |   132 +
+ navy-apps/libs/libc/src/math/s_tan.c               |   114 +
+ navy-apps/libs/libc/src/math/s_tanh.c              |   128 +
+ navy-apps/libs/libc/src/math/sf_asinh.c            |    52 +
+ navy-apps/libs/libc/src/math/sf_atan.c             |   115 +
+ navy-apps/libs/libc/src/math/sf_cbrt.c             |    79 +
+ navy-apps/libs/libc/src/math/sf_ceil.c             |    55 +
+ navy-apps/libs/libc/src/math/sf_copysign.c         |    36 +
+ navy-apps/libs/libc/src/math/sf_cos.c              |    54 +
+ navy-apps/libs/libc/src/math/sf_erf.c              |   218 +
+ navy-apps/libs/libc/src/math/sf_expm1.c            |   128 +
+ navy-apps/libs/libc/src/math/sf_fabs.c             |    33 +
+ navy-apps/libs/libc/src/math/sf_finite.c           |    33 +
+ navy-apps/libs/libc/src/math/sf_floor.c            |    65 +
+ navy-apps/libs/libc/src/math/sf_frexp.c            |    47 +
+ navy-apps/libs/libc/src/math/sf_ilogb.c            |    39 +
+ navy-apps/libs/libc/src/math/sf_infinity.c         |    14 +
+ navy-apps/libs/libc/src/math/sf_isinf.c            |    21 +
+ navy-apps/libs/libc/src/math/sf_isnan.c            |    35 +
+ navy-apps/libs/libc/src/math/sf_ldexp.c            |    38 +
+ navy-apps/libs/libc/src/math/sf_log1p.c            |   107 +
+ navy-apps/libs/libc/src/math/sf_logb.c             |    34 +
+ navy-apps/libs/libc/src/math/sf_modf.c             |    59 +
+ navy-apps/libs/libc/src/math/sf_nan.c              |    14 +
+ navy-apps/libs/libc/src/math/sf_nextafter.c        |    65 +
+ navy-apps/libs/libc/src/math/sf_rint.c             |    66 +
+ navy-apps/libs/libc/src/math/sf_scalbn.c           |    57 +
+ navy-apps/libs/libc/src/math/sf_signif.c           |    26 +
+ navy-apps/libs/libc/src/math/sf_sin.c              |    48 +
+ navy-apps/libs/libc/src/math/sf_tan.c              |    43 +
+ navy-apps/libs/libc/src/math/sf_tanh.c             |    59 +
+ navy-apps/libs/libc/src/math/w_acos.c              |   111 +
+ navy-apps/libs/libc/src/math/w_acosh.c             |   115 +
+ navy-apps/libs/libc/src/math/w_asin.c              |   114 +
+ navy-apps/libs/libc/src/math/w_atan2.c             |   109 +
+ navy-apps/libs/libc/src/math/w_atanh.c             |   118 +
+ navy-apps/libs/libc/src/math/w_cosh.c              |    99 +
+ navy-apps/libs/libc/src/math/w_exp.c               |   106 +
+ navy-apps/libs/libc/src/math/w_fmod.c              |    96 +
+ navy-apps/libs/libc/src/math/w_gamma.c             |   174 +
+ navy-apps/libs/libc/src/math/w_hypot.c             |    92 +
+ navy-apps/libs/libc/src/math/w_j0.c                |   189 +
+ navy-apps/libs/libc/src/math/w_j1.c                |    83 +
+ navy-apps/libs/libc/src/math/w_jn.c                |   105 +
+ navy-apps/libs/libc/src/math/w_lgamma.c            |    56 +
+ navy-apps/libs/libc/src/math/w_log.c               |    91 +
+ navy-apps/libs/libc/src/math/w_log10.c             |    91 +
+ navy-apps/libs/libc/src/math/w_pow.c               |   114 +
+ navy-apps/libs/libc/src/math/w_remainder.c         |    93 +
+ navy-apps/libs/libc/src/math/w_scalb.c             |    67 +
+ navy-apps/libs/libc/src/math/w_sinh.c              |   104 +
+ navy-apps/libs/libc/src/math/w_sqrt.c              |    84 +
+ navy-apps/libs/libc/src/math/wf_acos.c             |    49 +
+ navy-apps/libs/libc/src/math/wf_acosh.c            |    50 +
+ navy-apps/libs/libc/src/math/wf_asin.c             |    51 +
+ navy-apps/libs/libc/src/math/wf_atan2.c            |    50 +
+ navy-apps/libs/libc/src/math/wf_atanh.c            |    53 +
+ navy-apps/libs/libc/src/math/wf_cosh.c             |    48 +
+ navy-apps/libs/libc/src/math/wf_exp.c              |    61 +
+ navy-apps/libs/libc/src/math/wf_fmod.c             |    49 +
+ navy-apps/libs/libc/src/math/wf_gamma.c            |    50 +
+ navy-apps/libs/libc/src/math/wf_hypot.c            |    49 +
+ navy-apps/libs/libc/src/math/wf_j0.c               |    77 +
+ navy-apps/libs/libc/src/math/wf_j1.c               |    78 +
+ navy-apps/libs/libc/src/math/wf_jn.c               |    75 +
+ navy-apps/libs/libc/src/math/wf_lgamma.c           |    50 +
+ navy-apps/libs/libc/src/math/wf_log.c              |    50 +
+ navy-apps/libs/libc/src/math/wf_log10.c            |    53 +
+ navy-apps/libs/libc/src/math/wf_pow.c              |    74 +
+ navy-apps/libs/libc/src/math/wf_remainder.c        |    48 +
+ navy-apps/libs/libc/src/math/wf_scalb.c            |    67 +
+ navy-apps/libs/libc/src/math/wf_sinh.c             |    49 +
+ navy-apps/libs/libc/src/math/wf_sqrt.c             |    49 +
+ navy-apps/libs/libc/src/math/wr_gamma.c            |    53 +
+ navy-apps/libs/libc/src/math/wr_lgamma.c           |    53 +
+ navy-apps/libs/libc/src/math/wrf_gamma.c           |    53 +
+ navy-apps/libs/libc/src/math/wrf_lgamma.c          |    53 +
+ navy-apps/libs/libc/src/reent/execr.c              |   101 +
+ navy-apps/libs/libc/src/reent/filer.c              |   232 +
+ navy-apps/libs/libc/src/reent/fstatr.c             |    67 +
+ navy-apps/libs/libc/src/reent/linkr.c              |   104 +
+ navy-apps/libs/libc/src/reent/reent.c              |    84 +
+ navy-apps/libs/libc/src/reent/sbrkr.c              |    66 +
+ navy-apps/libs/libc/src/reent/signalr.c            |    99 +
+ navy-apps/libs/libc/src/reent/statr.c              |    68 +
+ navy-apps/libs/libc/src/reent/timer.c              |   113 +
+ navy-apps/libs/libc/src/signal/raise.c             |    80 +
+ navy-apps/libs/libc/src/signal/signal.c            |   232 +
+ navy-apps/libs/libc/src/start.c                    |    10 +
+ navy-apps/libs/libc/src/stdio/clearerr.c           |    63 +
+ navy-apps/libs/libc/src/stdio/cvt.c                |   254 +
+ navy-apps/libs/libc/src/stdio/fclose.c             |    82 +
+ navy-apps/libs/libc/src/stdio/fdopen.c             |   110 +
+ navy-apps/libs/libc/src/stdio/feof.c               |    40 +
+ navy-apps/libs/libc/src/stdio/ferror.c             |    67 +
+ navy-apps/libs/libc/src/stdio/fflush.c             |    99 +
+ navy-apps/libs/libc/src/stdio/fgetc.c              |    46 +
+ navy-apps/libs/libc/src/stdio/fgetpos.c            |    61 +
+ navy-apps/libs/libc/src/stdio/fgets.c              |   127 +
+ navy-apps/libs/libc/src/stdio/fileno.c             |    40 +
+ navy-apps/libs/libc/src/stdio/findfp.c             |   153 +
+ navy-apps/libs/libc/src/stdio/fiprintf.c           |    38 +
+ navy-apps/libs/libc/src/stdio/flags.c              |    84 +
+ navy-apps/libs/libc/src/stdio/floatio.h            |    27 +
+ navy-apps/libs/libc/src/stdio/fopen.c              |   164 +
+ navy-apps/libs/libc/src/stdio/fprintf.c            |    56 +
+ navy-apps/libs/libc/src/stdio/fputc.c              |    51 +
+ navy-apps/libs/libc/src/stdio/fputs.c              |    71 +
+ navy-apps/libs/libc/src/stdio/fread.c              |    97 +
+ navy-apps/libs/libc/src/stdio/freopen.c            |   170 +
+ navy-apps/libs/libc/src/stdio/fscanf.c             |    60 +
+ navy-apps/libs/libc/src/stdio/fseek.c              |   308 +
+ navy-apps/libs/libc/src/stdio/fsetpos.c            |    54 +
+ navy-apps/libs/libc/src/stdio/ftell.c              |   126 +
+ navy-apps/libs/libc/src/stdio/fvwrite.c            |   195 +
+ navy-apps/libs/libc/src/stdio/fvwrite.h            |    38 +
+ navy-apps/libs/libc/src/stdio/fwalk.c              |    44 +
+ navy-apps/libs/libc/src/stdio/fwrite.c             |   104 +
+ navy-apps/libs/libc/src/stdio/getc.c               |    80 +
+ navy-apps/libs/libc/src/stdio/getchar.c            |    96 +
+ navy-apps/libs/libc/src/stdio/gets.c               |   102 +
+ navy-apps/libs/libc/src/stdio/glue.h               |     0
+ navy-apps/libs/libc/src/stdio/iprintf.c            |   118 +
+ navy-apps/libs/libc/src/stdio/local.h              |    90 +
+ navy-apps/libs/libc/src/stdio/makebuf.c            |    96 +
+ navy-apps/libs/libc/src/stdio/mktemp.c             |   215 +
+ navy-apps/libs/libc/src/stdio/perror.c             |    80 +
+ navy-apps/libs/libc/src/stdio/printf.c             |    83 +
+ navy-apps/libs/libc/src/stdio/putc.c               |    84 +
+ navy-apps/libs/libc/src/stdio/putchar.c            |    94 +
+ navy-apps/libs/libc/src/stdio/puts.c               |   101 +
+ navy-apps/libs/libc/src/stdio/refill.c             |   113 +
+ navy-apps/libs/libc/src/stdio/remove.c             |    69 +
+ navy-apps/libs/libc/src/stdio/rename.c             |    83 +
+ navy-apps/libs/libc/src/stdio/rewind.c             |    65 +
+ navy-apps/libs/libc/src/stdio/rget.c               |    43 +
+ navy-apps/libs/libc/src/stdio/scanf.c              |    75 +
+ navy-apps/libs/libc/src/stdio/setbuf.c             |    79 +
+ navy-apps/libs/libc/src/stdio/setvbuf.c            |   164 +
+ navy-apps/libs/libc/src/stdio/siprintf.c           |    70 +
+ navy-apps/libs/libc/src/stdio/sprintf.c            |   351 +
+ navy-apps/libs/libc/src/stdio/sscanf.c             |   386 +
+ navy-apps/libs/libc/src/stdio/stdio.c              |    92 +
+ navy-apps/libs/libc/src/stdio/tmpfile.c            |    77 +
+ navy-apps/libs/libc/src/stdio/tmpnam.c             |   195 +
+ navy-apps/libs/libc/src/stdio/ungetc.c             |   145 +
+ navy-apps/libs/libc/src/stdio/vfprintf.c           |   591 +
+ navy-apps/libs/libc/src/stdio/vfscanf.c            |   891 +
+ navy-apps/libs/libc/src/stdio/vprintf.c            |    35 +
+ navy-apps/libs/libc/src/stdio/vsprintf.c           |    50 +
+ navy-apps/libs/libc/src/stdio/wbuf.c               |    81 +
+ navy-apps/libs/libc/src/stdio/wsetup.c             |    79 +
+ navy-apps/libs/libc/src/stdlib/__adjust.c          |    44 +
+ navy-apps/libs/libc/src/stdlib/__exp10.c           |    29 +
+ navy-apps/libs/libc/src/stdlib/__ten_mu.c          |    23 +
+ navy-apps/libs/libc/src/stdlib/abort.c             |    62 +
+ navy-apps/libs/libc/src/stdlib/abs.c               |    43 +
+ navy-apps/libs/libc/src/stdlib/assert.c            |    62 +
+ navy-apps/libs/libc/src/stdlib/atexit.c            |    80 +
+ navy-apps/libs/libc/src/stdlib/atexit.h            |    13 +
+ navy-apps/libs/libc/src/stdlib/atof.c              |    79 +
+ navy-apps/libs/libc/src/stdlib/atoi.c              |    59 +
+ navy-apps/libs/libc/src/stdlib/atol.c              |    36 +
+ navy-apps/libs/libc/src/stdlib/bsearch.c           |   100 +
+ navy-apps/libs/libc/src/stdlib/calloc.c            |    78 +
+ navy-apps/libs/libc/src/stdlib/callocr.c           |    24 +
+ navy-apps/libs/libc/src/stdlib/div.c               |    84 +
+ navy-apps/libs/libc/src/stdlib/dtoa.c              |   851 +
+ navy-apps/libs/libc/src/stdlib/dtoastub.c          |    23 +
+ navy-apps/libs/libc/src/stdlib/ecvtbuf.c           |   469 +
+ navy-apps/libs/libc/src/stdlib/efgcvt.c            |   197 +
+ navy-apps/libs/libc/src/stdlib/exit.c              |    72 +
+ navy-apps/libs/libc/src/stdlib/getenv.c            |   116 +
+ navy-apps/libs/libc/src/stdlib/labs.c              |    49 +
+ navy-apps/libs/libc/src/stdlib/ldiv.c              |    98 +
+ navy-apps/libs/libc/src/stdlib/local.h             |     8 +
+ navy-apps/libs/libc/src/stdlib/malloc.c            |   153 +
+ navy-apps/libs/libc/src/stdlib/malloc.h            |    46 +
+ navy-apps/libs/libc/src/stdlib/mallocr.c           |   336 +
+ navy-apps/libs/libc/src/stdlib/mblen.c             |    13 +
+ navy-apps/libs/libc/src/stdlib/mbstowcs.c          |    20 +
+ navy-apps/libs/libc/src/stdlib/mbtowc.c            |    57 +
+ navy-apps/libs/libc/src/stdlib/mprec.c             |   952 +
+ navy-apps/libs/libc/src/stdlib/mprec.h             |   257 +
+ navy-apps/libs/libc/src/stdlib/mstats.c            |    35 +
+ navy-apps/libs/libc/src/stdlib/putenv.c            |    46 +
+ navy-apps/libs/libc/src/stdlib/qsort.c             |   190 +
+ navy-apps/libs/libc/src/stdlib/rand.c              |   108 +
+ navy-apps/libs/libc/src/stdlib/setenv.c            |   114 +
+ navy-apps/libs/libc/src/stdlib/std.h               |    33 +
+ navy-apps/libs/libc/src/stdlib/strdup.c            |    14 +
+ navy-apps/libs/libc/src/stdlib/strtod.c            |   705 +
+ navy-apps/libs/libc/src/stdlib/strtol.c            |   148 +
+ navy-apps/libs/libc/src/stdlib/strtoul.c           |   203 +
+ navy-apps/libs/libc/src/stdlib/system.c            |   111 +
+ navy-apps/libs/libc/src/stdlib/wcstombs.c          |    20 +
+ navy-apps/libs/libc/src/stdlib/wctomb.c            |    49 +
+ navy-apps/libs/libc/src/string/bcmp.c              |    50 +
+ navy-apps/libs/libc/src/string/bcopy.c             |    38 +
+ navy-apps/libs/libc/src/string/bzero.c             |    42 +
+ navy-apps/libs/libc/src/string/index.c             |    44 +
+ navy-apps/libs/libc/src/string/memchr.c            |    57 +
+ navy-apps/libs/libc/src/string/memcmp.c            |    60 +
+ navy-apps/libs/libc/src/string/memcpy.c            |    55 +
+ navy-apps/libs/libc/src/string/memmove.c           |    69 +
+ navy-apps/libs/libc/src/string/memset.c            |    74 +
+ navy-apps/libs/libc/src/string/rindex.c            |    44 +
+ navy-apps/libs/libc/src/string/strcasecmp.c        |    56 +
+ navy-apps/libs/libc/src/string/strcat.c            |    54 +
+ navy-apps/libs/libc/src/string/strchr.c            |    56 +
+ navy-apps/libs/libc/src/string/strcmp.c            |    52 +
+ navy-apps/libs/libc/src/string/strcoll.c           |    48 +
+ navy-apps/libs/libc/src/string/strcpy.c            |    51 +
+ navy-apps/libs/libc/src/string/strcspn.c           |    54 +
+ navy-apps/libs/libc/src/string/strerror.c          |   408 +
+ navy-apps/libs/libc/src/string/strlen.c            |    47 +
+ navy-apps/libs/libc/src/string/strncasecmp.c       |    64 +
+ navy-apps/libs/libc/src/string/strncat.c           |    64 +
+ navy-apps/libs/libc/src/string/strncmp.c           |    59 +
+ navy-apps/libs/libc/src/string/strncpy.c           |    65 +
+ navy-apps/libs/libc/src/string/strpbrk.c           |    58 +
+ navy-apps/libs/libc/src/string/strrchr.c           |    61 +
+ navy-apps/libs/libc/src/string/strspn.c            |    59 +
+ navy-apps/libs/libc/src/string/strstr.c            |    73 +
+ navy-apps/libs/libc/src/string/strtok.c            |   149 +
+ navy-apps/libs/libc/src/string/strxfrm.c           |    73 +
+ navy-apps/libs/libc/src/syscalls/sysclose.c        |    14 +
+ navy-apps/libs/libc/src/syscalls/sysfcntl.c        |    17 +
+ navy-apps/libs/libc/src/syscalls/sysfork.c         |    13 +
+ navy-apps/libs/libc/src/syscalls/sysfstat.c        |    16 +
+ navy-apps/libs/libc/src/syscalls/sysgetpid.c       |    13 +
+ navy-apps/libs/libc/src/syscalls/syskill.c         |    15 +
+ navy-apps/libs/libc/src/syscalls/syslink.c         |    15 +
+ navy-apps/libs/libc/src/syscalls/syslseek.c        |    17 +
+ navy-apps/libs/libc/src/syscalls/sysopen.c         |    43 +
+ navy-apps/libs/libc/src/syscalls/sysread.c         |    17 +
+ navy-apps/libs/libc/src/syscalls/syssbrk.c         |    18 +
+ navy-apps/libs/libc/src/syscalls/sysstat.c         |    16 +
+ navy-apps/libs/libc/src/syscalls/sysunlink.c       |    14 +
+ navy-apps/libs/libc/src/syscalls/syswait.c         |    14 +
+ navy-apps/libs/libc/src/syscalls/syswrite.c        |    17 +
+ navy-apps/libs/libc/src/time/asctime.c             |    92 +
+ navy-apps/libs/libc/src/time/clock.c               |    69 +
+ navy-apps/libs/libc/src/time/ctime.c               |    44 +
+ navy-apps/libs/libc/src/time/difftime.c            |    44 +
+ navy-apps/libs/libc/src/time/gmtime.c              |    57 +
+ navy-apps/libs/libc/src/time/localtime.c           |   127 +
+ navy-apps/libs/libc/src/time/mktime.c              |   191 +
+ navy-apps/libs/libc/src/time/strftime.c            |   441 +
+ navy-apps/libs/libc/src/time/time.c                |    59 +
+ navy-apps/libs/libc/src/unix/TODO                  |     1 +
+ navy-apps/libs/libfont/Makefile                    |     4 +
+ navy-apps/libs/libfont/fonts/convert               |     6 +
+ navy-apps/libs/libfont/fonts/courier_10_pitch.ttf  |   Bin 0 -> 54272 bytes
+ navy-apps/libs/libfont/include/font.h              |    20 +
+ navy-apps/libs/libfont/src/font.cpp                |    84 +
+ navy-apps/libs/libndl/Makefile                     |     4 +
+ navy-apps/libs/libndl/include/ndl.h                |    54 +
+ navy-apps/libs/libndl/src/bmp.c                    |    64 +
+ navy-apps/libs/libndl/src/ndl.c                    |   143 +
+ navy-apps/libs/libos/Makefile                      |    12 +
+ navy-apps/libs/libos/README.md                     |    29 +
+ navy-apps/libs/libos/src/nanos.c                   |   144 +
+ navy-apps/libs/libos/src/native.cpp                |   270 +
+ navy-apps/libs/libos/src/syscall.h                 |    27 +
+ navy-apps/tests/bmp/Makefile                       |     6 +
+ navy-apps/tests/bmp/main.cpp                       |    15 +
+ navy-apps/tests/dummy/Makefile                     |     4 +
+ navy-apps/tests/dummy/dummy.c                      |    10 +
+ navy-apps/tests/events/Makefile                    |     4 +
+ navy-apps/tests/events/events.c                    |    27 +
+ navy-apps/tests/hello/Makefile                     |     4 +
+ navy-apps/tests/hello/hello.c                      |    16 +
+ navy-apps/tests/text/Makefile                      |     4 +
+ navy-apps/tests/text/text.c                        |    40 +
+ navy-apps/tests/videotest/Makefile                 |     6 +
+ navy-apps/tests/videotest/main.cpp                 |    95 +
+ nemu/.gitignore                                    |     8 +
+ nemu/Makefile                                      |    54 +
+ nemu/Makefile.git                                  |    12 +
+ nemu/README.md                                     |    25 +
+ nemu/include/common.h                              |    29 +
+ nemu/include/cpu/decode.h                          |   115 +
+ nemu/include/cpu/exec.h                            |    53 +
+ nemu/include/cpu/reg.h                             |    60 +
+ nemu/include/cpu/rtl.h                             |   189 +
+ nemu/include/debug.h                               |    45 +
+ nemu/include/device/mmio.h                         |    14 +
+ nemu/include/device/port-io.h                      |    13 +
+ nemu/include/macro.h                               |    13 +
+ nemu/include/memory/memory.h                       |    18 +
+ nemu/include/memory/mmu.h                          |    82 +
+ nemu/include/monitor/expr.h                        |     8 +
+ nemu/include/monitor/monitor.h                     |     7 +
+ nemu/include/monitor/watchpoint.h                  |    15 +
+ nemu/include/nemu.h                                |     8 +
+ nemu/runall.sh                                     |    39 +
+ nemu/src/cpu/decode/decode.c                       |   311 +
+ nemu/src/cpu/decode/modrm.c                        |   113 +
+ nemu/src/cpu/exec/all-instr.h                      |     8 +
+ nemu/src/cpu/exec/arith.c                          |   223 +
+ nemu/src/cpu/exec/cc.c                             |    32 +
+ nemu/src/cpu/exec/control.c                        |    43 +
+ nemu/src/cpu/exec/data-mov.c                       |    77 +
+ nemu/src/cpu/exec/exec.c                           |   255 +
+ nemu/src/cpu/exec/logic.c                          |    60 +
+ nemu/src/cpu/exec/prefix.c                         |     9 +
+ nemu/src/cpu/exec/special.c                        |    46 +
+ nemu/src/cpu/exec/system.c                         |    65 +
+ nemu/src/cpu/intr.c                                |    13 +
+ nemu/src/cpu/reg.c                                 |    43 +
+ nemu/src/device/device.c                           |    98 +
+ nemu/src/device/io/mmio.c                          |    70 +
+ nemu/src/device/io/port-io.c                       |    56 +
+ nemu/src/device/keyboard.c                         |    70 +
+ nemu/src/device/serial.c                           |    29 +
+ nemu/src/device/timer.c                            |    28 +
+ nemu/src/device/vga.c                              |    38 +
+ nemu/src/main.c                                    |    12 +
+ nemu/src/memory/memory.c                           |    28 +
+ nemu/src/misc/logo.c                               |    31 +
+ nemu/src/monitor/cpu-exec.c                        |    44 +
+ nemu/src/monitor/debug/expr.c                      |   109 +
+ nemu/src/monitor/debug/ui.c                        |   116 +
+ nemu/src/monitor/debug/watchpoint.c                |    23 +
+ nemu/src/monitor/diff-test/diff-test.c             |   157 +
+ nemu/src/monitor/diff-test/gdb-host.c              |   106 +
+ nemu/src/monitor/diff-test/protocol.c              |   314 +
+ nemu/src/monitor/diff-test/protocol.h              |    48 +
+ nemu/src/monitor/monitor.c                         |   143 +
+ nexus-am/.gitignore                                |    13 +
+ nexus-am/Makefile                                  |    15 +
+ nexus-am/Makefile.app                              |    38 +
+ nexus-am/Makefile.check                            |    14 +
+ nexus-am/Makefile.compile                          |    86 +
+ nexus-am/Makefile.lib                              |    27 +
+ nexus-am/README.md                                 |    37 +
+ nexus-am/SPEC.md                                   |    71 +
+ nexus-am/am/Makefile                               |     4 +
+ nexus-am/am/am.h                                   |   127 +
+ nexus-am/am/arch/native/README.md                  |     3 +
+ nexus-am/am/arch/native/img/build                  |     6 +
+ nexus-am/am/arch/native/img/run                    |     3 +
+ nexus-am/am/arch/native/include/arch.h             |    10 +
+ nexus-am/am/arch/native/src/gui.c                  |   106 +
+ nexus-am/am/arch/native/src/ioe.c                  |    22 +
+ nexus-am/am/arch/native/src/trm.c                  |    24 +
+ nexus-am/am/arch/x86-nemu/README.md                |     1 +
+ nexus-am/am/arch/x86-nemu/img/boot/Makefile        |     4 +
+ nexus-am/am/arch/x86-nemu/img/boot/start.S         |     8 +
+ nexus-am/am/arch/x86-nemu/img/build                |    12 +
+ nexus-am/am/arch/x86-nemu/img/loader.ld            |    25 +
+ nexus-am/am/arch/x86-nemu/img/run                  |     3 +
+ nexus-am/am/arch/x86-nemu/include/arch.h           |    26 +
+ nexus-am/am/arch/x86-nemu/include/x86-nemu.h       |    11 +
+ nexus-am/am/arch/x86-nemu/include/x86.h            |   135 +
+ nexus-am/am/arch/x86-nemu/src/asye.c               |    53 +
+ nexus-am/am/arch/x86-nemu/src/ioe.c                |    36 +
+ nexus-am/am/arch/x86-nemu/src/pte.c                |    76 +
+ nexus-am/am/arch/x86-nemu/src/trap.S               |    16 +
+ nexus-am/am/arch/x86-nemu/src/trm.c                |    48 +
+ nexus-am/apps/coremark/Makefile                    |     4 +
+ nexus-am/apps/coremark/README.md                   |   231 +
+ nexus-am/apps/coremark/include/core_portme.h       |   186 +
+ nexus-am/apps/coremark/include/coremark.h          |   174 +
+ nexus-am/apps/coremark/src/core_list_join.c        |   496 +
+ nexus-am/apps/coremark/src/core_main.c             |   339 +
+ nexus-am/apps/coremark/src/core_matrix.c           |   308 +
+ nexus-am/apps/coremark/src/core_portme.c           |   107 +
+ nexus-am/apps/coremark/src/core_state.c            |   277 +
+ nexus-am/apps/coremark/src/core_util.c             |   210 +
+ nexus-am/apps/dhrystone/Makefile                   |     4 +
+ nexus-am/apps/dhrystone/dry.c                      |   949 +
+ nexus-am/apps/hello/Makefile                       |     3 +
+ nexus-am/apps/hello/README.md                      |    11 +
+ nexus-am/apps/hello/hello.c                        |    12 +
+ nexus-am/apps/litenes/Makefile                     |     3 +
+ nexus-am/apps/litenes/README.md                    |    15 +
+ nexus-am/apps/litenes/include/common.h             |    58 +
+ nexus-am/apps/litenes/include/cpu.h                |    54 +
+ nexus-am/apps/litenes/include/fce.h                |    21 +
+ nexus-am/apps/litenes/include/memory.h             |    51 +
+ nexus-am/apps/litenes/include/mmc.h                |     8 +
+ nexus-am/apps/litenes/include/ppu.h                |   120 +
+ nexus-am/apps/litenes/include/psg.h                |    14 +
+ nexus-am/apps/litenes/src/common.c                 |    15 +
+ nexus-am/apps/litenes/src/cpu-addressing.c         |   114 +
+ nexus-am/apps/litenes/src/cpu.c                    |   648 +
+ nexus-am/apps/litenes/src/fce.c                    |   187 +
+ nexus-am/apps/litenes/src/mmc.c                    |    32 +
+ nexus-am/apps/litenes/src/ppu.c                    |   446 +
+ nexus-am/apps/litenes/src/psg.c                    |    41 +
+ nexus-am/apps/litenes/src/rom_mario.c              |  3418 +++
+ nexus-am/apps/microbench/Makefile                  |     8 +
+ nexus-am/apps/microbench/README.md                 |    57 +
+ nexus-am/apps/microbench/include/benchmark.h       |   116 +
+ nexus-am/apps/microbench/src/15pz/15pz.cpp         |    80 +
+ nexus-am/apps/microbench/src/15pz/heap.h           |   222 +
+ nexus-am/apps/microbench/src/15pz/puzzle.h         |   475 +
+ nexus-am/apps/microbench/src/bench.c               |   163 +
+ nexus-am/apps/microbench/src/bf/bf.c               |   151 +
+ nexus-am/apps/microbench/src/dinic/dinic.cpp       |   132 +
+ nexus-am/apps/microbench/src/fib/fib.c             |    64 +
+ nexus-am/apps/microbench/src/lzip/lzip.c           |    29 +
+ nexus-am/apps/microbench/src/lzip/quicklz.c        |   761 +
+ nexus-am/apps/microbench/src/lzip/quicklz.h        |   163 +
+ nexus-am/apps/microbench/src/md5/md5.c             |   159 +
+ nexus-am/apps/microbench/src/qsort/qsort.c         |    42 +
+ nexus-am/apps/microbench/src/queen/queen.c         |    32 +
+ nexus-am/apps/microbench/src/sieve/sieve.c         |    42 +
+ nexus-am/apps/microbench/src/ssort/ssort.cpp       |   111 +
+ nexus-am/apps/typing/Makefile                      |     4 +
+ nexus-am/apps/typing/README.md                     |     6 +
+ nexus-am/apps/typing/draw.c                        |    80 +
+ nexus-am/apps/typing/font.c                        |   153 +
+ nexus-am/apps/typing/game.c                        |   118 +
+ nexus-am/apps/typing/game.h                        |   126 +
+ nexus-am/apps/typing/keyboard.c                    |    57 +
+ nexus-am/libs/fixmath/Makefile                     |     3 +
+ nexus-am/libs/fixmath/README.md                    |     9 +
+ nexus-am/libs/fixmath/include/fix16.h              |   322 +
+ nexus-am/libs/fixmath/include/fix16.hpp            |   156 +
+ nexus-am/libs/fixmath/include/fix16_trig_sin_lut.h | 12844 ++++++++
+ nexus-am/libs/fixmath/include/fixmath.h            |    23 +
+ nexus-am/libs/fixmath/include/fract32.h            |    38 +
+ nexus-am/libs/fixmath/include/int64.h              |   162 +
+ nexus-am/libs/fixmath/include/uint32.h             |    19 +
+ nexus-am/libs/fixmath/src/fix16.c                  |   510 +
+ nexus-am/libs/fixmath/src/fix16_exp.c              |   198 +
+ nexus-am/libs/fixmath/src/fix16_sqrt.c             |    84 +
+ nexus-am/libs/fixmath/src/fix16_str.c              |   114 +
+ nexus-am/libs/fixmath/src/fix16_trig.c             |   182 +
+ nexus-am/libs/fixmath/src/fract32.c                |    27 +
+ nexus-am/libs/fixmath/src/uint32.c                 |    15 +
+ nexus-am/libs/imgui/Makefile                       |     4 +
+ nexus-am/libs/imgui/include/imconfig.h             |    64 +
+ nexus-am/libs/imgui/include/imgui.h                |  1400 +
+ nexus-am/libs/imgui/include/imgui_internal.h       |   774 +
+ nexus-am/libs/imgui/include/stb_rect_pack.h        |   581 +
+ nexus-am/libs/imgui/include/stb_textedit.h         |  1321 +
+ nexus-am/libs/imgui/include/stb_truetype.h         |  4010 +++
+ nexus-am/libs/imgui/src/imgui.cpp                  |  9676 ++++++
+ nexus-am/libs/imgui/src/imgui_demo.cpp             |  2637 ++
+ nexus-am/libs/imgui/src/imgui_draw.cpp             |  2407 ++
+ nexus-am/libs/klib/include/klib.h                  |   100 +
+ nexus-am/tests/asyetest/Makefile                   |     4 +
+ nexus-am/tests/asyetest/main.c                     |    37 +
+ nexus-am/tests/cputest/.gitignore                  |     1 +
+ nexus-am/tests/cputest/Makefile                    |    21 +
+ nexus-am/tests/cputest/README.md                   |    27 +
+ nexus-am/tests/cputest/include/trap.h              |    12 +
+ nexus-am/tests/cputest/tests/add-longlong.c        |    22 +
+ nexus-am/tests/cputest/tests/add.c                 |    25 +
+ nexus-am/tests/cputest/tests/bit.c                 |    46 +
+ nexus-am/tests/cputest/tests/bubble-sort.c         |    39 +
+ nexus-am/tests/cputest/tests/dummy.c               |     3 +
+ nexus-am/tests/cputest/tests/fact.c                |    20 +
+ nexus-am/tests/cputest/tests/fib.c                 |    16 +
+ nexus-am/tests/cputest/tests/goldbach.c            |    34 +
+ nexus-am/tests/cputest/tests/hello-str.c           |    16 +
+ nexus-am/tests/cputest/tests/if-else.c             |    28 +
+ nexus-am/tests/cputest/tests/leap-year.c           |    16 +
+ nexus-am/tests/cputest/tests/load-store.c          |    50 +
+ nexus-am/tests/cputest/tests/matrix-mul.c          |    60 +
+ nexus-am/tests/cputest/tests/max.c                 |    27 +
+ nexus-am/tests/cputest/tests/min3.c                |    31 +
+ nexus-am/tests/cputest/tests/mov-c.c               |    25 +
+ nexus-am/tests/cputest/tests/movsx.c               |    33 +
+ nexus-am/tests/cputest/tests/mul-longlong.c        |    26 +
+ nexus-am/tests/cputest/tests/pascal.c              |    30 +
+ nexus-am/tests/cputest/tests/prime.c               |    25 +
+ nexus-am/tests/cputest/tests/quick-sort.c          |    49 +
+ nexus-am/tests/cputest/tests/recursion.c           |    46 +
+ nexus-am/tests/cputest/tests/select-sort.c         |    42 +
+ nexus-am/tests/cputest/tests/shift.c               |    38 +
+ nexus-am/tests/cputest/tests/shuixianhua.c         |    26 +
+ nexus-am/tests/cputest/tests/string.c              |    27 +
+ nexus-am/tests/cputest/tests/sub-longlong.c        |    22 +
+ nexus-am/tests/cputest/tests/sum.c                 |    14 +
+ nexus-am/tests/cputest/tests/switch.c              |    29 +
+ nexus-am/tests/cputest/tests/to-lower-case.c       |    18 +
+ nexus-am/tests/cputest/tests/unalign.c             |    14 +
+ nexus-am/tests/cputest/tests/wanshu.c              |    24 +
+ nexus-am/tests/floattest/Makefile                  |     4 +
+ nexus-am/tests/floattest/main.cpp                  |    64 +
+ nexus-am/tests/fuzz/.gitignore                     |     1 +
+ nexus-am/tests/fuzz/Makefile                       |     3 +
+ nexus-am/tests/fuzz/README.md                      |    19 +
+ nexus-am/tests/fuzz/instgen.py                     |   137 +
+ nexus-am/tests/fuzz/run                            |     4 +
+ nexus-am/tests/fuzz/trap.h                         |    21 +
+ nexus-am/tests/guitest/Makefile                    |     4 +
+ nexus-am/tests/guitest/guitest.cpp                 |   170 +
+ nexus-am/tests/keytest/Makefile                    |     4 +
+ nexus-am/tests/keytest/main.cpp                    |    26 +
+ nexus-am/tests/timetest/Makefile                   |     4 +
+ nexus-am/tests/timetest/main.c                     |    17 +
+ nexus-am/tests/videotest/Makefile                  |     4 +
+ nexus-am/tests/videotest/main.cpp                  |    88 +
+ 847 files changed, 226271 insertions(+)
+
+commit 5b5b182ef51f58176117571d6b4780eb312b263a
+Merge: a811862 a7f5ac6
+Author: Zihao Yu <19884013+sashimi-yzh@users.noreply.github.com>
+Date:   Sat Feb 10 15:13:59 2018 +0800
+
+    Merge pull request #2 from CURAS/patch-1
+    
+    Typo
+
+commit a7f5ac6cb38888516858918b60fa669c53f0119d
+Author: CURAS <3398519433@qq.com>
+Date:   Sat Feb 10 11:19:34 2018 +0800
+
+    Typo
+
+ Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit a8118623d11f2c540825821d29d1737b1f714c8b
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Sat Aug 26 11:50:37 2017 +0800
+
+    init.sh: add retry
+
+ init.sh | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
+
+commit 7d0c8943ce4ee05eda975d3c29678ac25fc59af4
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Fri Aug 25 17:24:20 2017 +0800
+
+    add README.md
+
+ .gitignore |  1 +
+ README.md  | 17 +++++++++++++++++
+ 2 files changed, 18 insertions(+)
+
+commit bfdc521994b2df6e29920ae635aa78920936eff4
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Wed Aug 23 22:41:17 2017 +0800
+
+    init.sh: record the HEADs of each subproject in the initialization commit log
+
+ init.sh | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+commit d53485895c5fe21c9b5aafd31bf06f7f7ba681ff
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Wed Aug 23 22:40:35 2017 +0800
+
+    init.sh: use readlink to get absolute path
+    
+    * ubuntu may not have realpath installed by default
+
+ init.sh | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit ae4e3e77574ebce23ad4f2d8b212f16ed775c5f4
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Wed Aug 23 16:03:56 2017 +0800
+
+    init.sh: source bashrc
+
+ init.sh | 3 +++
+ 1 file changed, 3 insertions(+)
+
+commit 1f274c0dd14e79370c7df1e743bec5326d3fe6a4
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Wed Aug 23 16:03:14 2017 +0800
+
+    Makefile: print a message by default, instead of cleaning everything
+
+ Makefile | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
+
+commit 650f6930847f41c6c921806c27ed34ca75ebbeee
+Author: yzh <yuzihao@ict.ac.cn>
+Date:   Thu Aug 17 00:21:47 2017 +0800
+
+    Makefile: fix tar path
+
+ Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+commit 322acff6af13038101c6d0647873e6fd7b88f516
+Author: Zihao Yu <yuzihao@ict.ac.cn>
+Date:   Wed Aug 16 20:57:54 2017 +0800
+
+    first commit
+
+ .gitignore |  6 ++++++
+ Makefile   | 13 +++++++++++++
+ init.sh    | 36 ++++++++++++++++++++++++++++++++++++
+ 3 files changed, 55 insertions(+)

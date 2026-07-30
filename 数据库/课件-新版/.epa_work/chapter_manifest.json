@@ -1,0 +1,13 @@
+{
+  "target_dir": "/Users/peng/大二下/数据库/课件-新版",
+  "epa_dir": "/Users/peng/大二下/数据库/课件-新版/EPA",
+  "chapters": {
+    "课件-新版": {
+      "bundle_path": "/Users/peng/大二下/数据库/课件-新版/.epa_work/chapters/课件-新版/_extraction_bundle.json",
+      "work_dir": "/Users/peng/大二下/数据库/课件-新版/.epa_work/chapters/课件-新版",
+      "file_count": 11,
+      "image_count": 7786,
+      "text_length": 393880
+    }
+  }
+}

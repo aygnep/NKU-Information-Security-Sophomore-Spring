@@ -1,0 +1,52 @@
+{
+  "course": "密码学",
+  "version": "ExamPass Assistant v2.0 review-revised",
+  "index": "index.html",
+  "plan": "/Users/peng/大二下/密码学/docs/superpowers/plans/2026-06-19-exampass-v2-review-revision.md",
+  "chapters": [
+    {
+      "label": "ch1",
+      "title": "第1章 古典密码学",
+      "combined_html": "ch1.html"
+    },
+    {
+      "label": "ch2",
+      "title": "第2章 Shannon 理论",
+      "combined_html": "ch2.html"
+    },
+    {
+      "label": "ch3",
+      "title": "第3章 分组密码与 AES",
+      "combined_html": "ch3.html"
+    },
+    {
+      "label": "ch4",
+      "title": "第4章 Hash 函数与消息认证",
+      "combined_html": "ch4.html"
+    },
+    {
+      "label": "ch5",
+      "title": "第5章 RSA 与整数分解",
+      "combined_html": "ch5.html"
+    },
+    {
+      "label": "ch6",
+      "title": "第6章 离散对数与椭圆曲线",
+      "combined_html": "ch6.html"
+    },
+    {
+      "label": "ch7",
+      "title": "第7章 数字签名",
+      "combined_html": "ch7.html"
+    },
+    {
+      "label": "ch8",
+      "title": "第8章 伪随机数生成与概率加密",
+      "combined_html": "ch8.html"
+    }
+  ],
+  "knowledge_graph": "密码学期末知识图谱-v2.html",
+  "final_exam": "密码学期末模拟卷-v2.html",
+  "final_exam_points": 100,
+  "rerun": "/Users/peng/Claude-sources/ExamPass-Assistant/.venv/bin/python /Users/peng/大二下/密码学/期末复习/ExamPass-v2-course/build_v2_review.py && /Users/peng/Claude-sources/ExamPass-Assistant/.venv/bin/python /Users/peng/Claude-sources/ExamPass-Assistant/scripts/render_chapters.py /Users/peng/大二下/密码学/期末复习/ExamPass-v2-course key"
+}

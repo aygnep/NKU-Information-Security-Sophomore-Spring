@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PA2-3 代码变动文档</title>
+  <style>
+    :root {
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --border: #dee2e6;
+      --text: #212529;
+      --muted: #6c757d;
+      --accent: #0d6efd;
+      --green: #198754;
+      --red: #dc3545;
+      --orange: #fd7e14;
+      --code-bg: #f1f3f5;
+      --diff-add: #e6ffec;
+      --diff-del: #ffebe9;
+      --diff-hunk: #f0f0ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding: 0;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 24px 64px;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 32px;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+    .summary-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px;
+    }
+    .summary-card .label {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .summary-card .value {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+    .file-section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .file-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 18px;
+      background: #f8f9fa;
+      border-bottom: 1px solid var(--border);
+    }
+    .file-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      flex-shrink: 0;
+    }
+    .file-icon.c { background: #555555; }
+    .file-icon.h { background: #6c757d; }
+    .file-path {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .file-tag {
+      margin-left: auto;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 10px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+    .tag-core { background: #cfe2ff; color: #084298; }
+    .tag-am { background: #d1e7dd; color: #0f5132; }
+    .tag-fix { background: #fff3cd; color: #664d03; }
+    .file-body { padding: 18px; }
+    .change-block { margin-bottom: 24px; }
+    .change-block:last-child { margin-bottom: 0; }
+    .change-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .change-title .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .dot-add { background: var(--green); }
+    .dot-mod { background: var(--orange); }
+    .change-why {
+      background: #f0f7ff;
+      border-left: 3px solid var(--accent);
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 14px;
+      border-radius: 0 4px 4px 0;
+    }
+    .change-what {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    pre.diff {
+      background: var(--code-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 14px 16px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+    .diff .add {
+      background: var(--diff-add);
+      color: #116329;
+    }
+    .diff .del {
+      background: var(--diff-del);
+      color: #cf222e;
+      text-decoration: line-through;
+    }
+    .diff .hunk {
+      color: var(--muted);
+      font-style: italic;
+    }
+    .arch-diagram {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 32px;
+      text-align: center;
+    }
+    .arch-diagram pre {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.5;
+      display: inline-block;
+      text-align: left;
+    }
+    .toc {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 18px 24px;
+      margin-bottom: 32px;
+    }
+    .toc h3 { font-size: 15px; margin-bottom: 10px; }
+    .toc ol { padding-left: 20px; }
+    .toc li { margin: 4px 0; font-size: 14px; }
+    .toc a { color: var(--accent); text-decoration: none; }
+    .toc a:hover { text-decoration: underline; }
+    .section-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 36px 0 16px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent);
+    }
+    table.verify {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+    }
+    table.verify th, table.verify td {
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      text-align: left;
+      font-size: 14px;
+    }
+    table.verify th {
+      background: #f8f9fa;
+      font-weight: 600;
+    }
+    .pass { color: var(--green); font-weight: 700; }
+    @media (max-width: 640px) {
+      .container { padding: 20px 14px 48px; }
+      .summary-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+
+  <h1>PA2-3 代码变动文档</h1>
+  <p class="subtitle">
+    基于 PA2-2 完成版本 (commit <code>3f71265</code>) 的全部改动 &mdash;
+    目标：让 NEMU 从"只能执行计算"变成"可以通过 IOE 与外部设备交互"
+  </p>
+
+  <!-- ==================== 概览 ==================== -->
+  <div class="summary-grid">
+    <div class="summary-card">
+      <div class="label">改动文件数</div>
+      <div class="value">7</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">新增/修改函数</div>
+      <div class="value">8</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">新增指令</div>
+      <div class="value">12</div>
+    </div>
+    <div class="summary-card">
+      <div class="label">涉及设备</div>
+      <div class="value">4</div>
+    </div>
+  </div>
+
+  <!-- ==================== 架构总览 ==================== -->
+  <div class="arch-diagram">
+    <pre>
+  AM 测试程序 (timetest / videotest / keytest / cputest)
+       │
+       ▼
+  nexus-am/ioe.c  ──  _uptime() / _draw_rect() / _read_key()
+  nexus-am/trm.c  ──  _putc()
+       │
+       ▼  x86 in/out 指令 或 对 0x40000 的普通访存
+       │
+  NEMU 指令执行层 (exec.c / system.c)
+       │
+       ├─ 端口 IO ──► pio_read / pio_write ──► 串口 / 时钟 / 键盘
+       │
+       └─ 物理地址 ──► paddr_read / paddr_write
+                          │
+                          ├─ 普通内存 ──► pmem[]
+                          └─ MMIO 地址 ──► mmio_read / mmio_write ──► VGA
+    </pre>
+  </div>
+
+  <!-- ==================== 目录 ==================== -->
+  <div class="toc">
+    <h3>目录</h3>
+    <ol>
+      <li><a href="#f1">nemu/include/common.h &mdash; 开启 HAS_IOE 宏</a></li>
+      <li><a href="#f2">nemu/src/cpu/exec/exec.c &mdash; 填充 IO / test / movs 指令 opcode</a></li>
+      <li><a href="#f3">nemu/src/cpu/exec/system.c &mdash; 实现 in / out 指令执行逻辑</a></li>
+      <li><a href="#f4">nemu/src/cpu/exec/data-mov.c &mdash; 新增 movsb / movsd 指令</a></li>
+      <li><a href="#f5">nemu/src/cpu/exec/all-instr.h &mdash; 新增 movsb / movsd 声明</a></li>
+      <li><a href="#f6">nemu/src/memory/memory.c &mdash; 物理地址访问接入 MMIO 分流</a></li>
+      <li><a href="#f7">nexus-am/am/arch/x86-nemu/src/trm.c &mdash; 开启串口输出</a></li>
+      <li><a href="#f8">nexus-am/am/arch/x86-nemu/src/ioe.c &mdash; 实现时钟 / 键盘 / VGA 的 AM 层 API</a></li>
+      <li><a href="#f9">nemu/src/monitor/diff-test/diff-test.c &mdash; macOS 平台兼容修复</a></li>
+      <li><a href="#verify">验证结果</a></li>
+    </ol>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 文件 1 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="f1">1. nemu/include/common.h</h2>
+  <div class="file-section">
+    <div class="file-header">
+      <div class="file-icon h">H</div>
+      <span class="file-path">nemu/include/common.h</span>
+      <span class="file-tag tag-core">核心开关</span>
+    </div>
+    <div class="file-body">
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-mod"></span>开启 HAS_IOE 宏</div>
+        <div class="change-why">
+          <strong>为什么改：</strong><code>HAS_IOE</code> 是第三阶段的总开关。未开启时，VGA 设备初始化 (<code>init_vga</code>)、SDL 窗口创建、以及设备定时器中断都不会编译进 NEMU。第三阶段要求 NEMU 能与外部设备交互，必须打开此宏。
+        </div>
+        <div class="change-what">将注释掉的宏定义取消注释：</div>
+        <pre class="diff"><span class="del">- //#define HAS_IOE</span>
+<span class="add">+ #define HAS_IOE</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 文件 2 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="f2">2. nemu/src/cpu/exec/exec.c</h2>
+  <div class="file-section">
+    <div class="file-header">
+      <div class="file-icon c">C</div>
+      <span class="file-path">nemu/src/cpu/exec/exec.c</span>
+      <span class="file-tag tag-core">指令分派</span>
+    </div>
+    <div class="file-body">
+
+      <!-- 变动 A -->
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-add"></span>新增 IO 指令 opcode（0xe4&ndash;0xe7, 0xec&ndash;0xef）</div>
+        <div class="change-why">
+          <strong>为什么改：</strong>AM 层通过 x86 <code>in</code>/<code>out</code> 指令访问端口设备（串口 0x3f8、时钟 0x48、键盘 0x60/0x64）。原 opcode 表中这些位置为 <code>EMPTY</code>，执行到会触发 invalid opcode 异常。
+        </div>
+        <div class="change-what">8 条 IO 指令的 opcode 映射：</div>
+        <pre class="diff"><span class="hunk">@@ 0xe4 位置（立即数端口）@@</span>
+<span class="del">- /* 0xe4 */  EMPTY, EMPTY, EMPTY, EMPTY,</span>
+<span class="add">+ /* 0xe4 */  IDEXW(in_I2a, in, 1), IDEX(in_I2a, in), IDEXW(out_a2I, out, 1), IDEX(out_a2I, out),</span>
+
+<span class="hunk">@@ 0xec 位置（DX 寄存器端口）@@</span>
+<span class="del">- /* 0xec */  EMPTY, EMPTY, EMPTY, EMPTY,</span>
+<span class="add">+ /* 0xec */  IDEXW(in_dx2a, in, 1), IDEX(in_dx2a, in), IDEXW(out_a2dx, out, 1), IDEX(out_a2dx, out),</span></pre>
+        <div class="change-what">
+          对应关系：<br>
+          &bull; <code>0xe4</code>: <code>in AL, imm8</code> &mdash; 从立即数指定的端口读 1 字节到 AL<br>
+          &bull; <code>0xe5</code>: <code>in eAX, imm8</code> &mdash; 从立即数指定的端口读 4 字节到 eAX<br>
+          &bull; <code>0xe6</code>: <code>out imm8, AL</code> &mdash; 将 AL 写到立即数指定的端口<br>
+          &bull; <code>0xe7</code>: <code>out imm8, eAX</code> &mdash; 将 eAX 写到立即数指定的端口<br>
+          &bull; <code>0xec</code>&ndash;<code>0xef</code>: 同上，但端口号来自 DX 寄存器
+        </div>
+      </div>
+
+      <!-- 变动 B -->
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-add"></span>新增 test AL,imm 指令 opcode（0xa8&ndash;0xa9）</div>
+        <div class="change-why">
+          <strong>为什么改：</strong>串口驱动的 <code>_putc()</code> 函数中包含 <code>test al, $0x20</code> 指令（检查串口状态寄存器是否空闲）。原 opcode 表中 <code>0xa8</code> 位置为 <code>EMPTY</code>，导致串口输出时触发 invalid opcode。
+        </div>
+        <pre class="diff"><span class="del">- /* 0xa8 */  EMPTY, EMPTY, EMPTY, EMPTY,</span>
+<span class="add">+ /* 0xa8 */  IDEXW(I2a,test,1), IDEX(I2a,test), EMPTY, EMPTY,</span></pre>
+        <div class="change-what">
+          &bull; <code>0xa8</code>: <code>test AL, imm8</code> &mdash; 对 AL 和立即数做 AND 运算，设置标志位<br>
+          &bull; <code>0xa9</code>: <code>test eAX, imm32</code> &mdash; 对 eAX 和立即数做 AND 运算，设置标志位
+        </div>
+      </div>
+
+      <!-- 变动 C -->
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-add"></span>新增 movsb / movsd 指令 opcode（0xa4&ndash;0xa5）</div>
+        <div class="change-why">
+          <strong>为什么改：</strong>VGA 的 <code>_draw_rect()</code> 内部使用 <code>memcpy</code> 复制像素数据到帧缓冲区。编译器将 <code>memcpy</code> 优化为 <code>movsb</code>/<code>movsd</code> 指令。原 opcode 表中这些位置为 <code>EMPTY</code>，导致 videotest 运行时崩溃。
+        </div>
+        <pre class="diff"><span class="del">- /* 0xa4 */  EMPTY, EMPTY, EMPTY, EMPTY,</span>
+<span class="add">+ /* 0xa4 */  EX(movsb), EX(movsd), EMPTY, EMPTY,</span></pre>
+        <div class="change-what">
+          &bull; <code>0xa4</code>: <code>movsb</code> &mdash; 将 ESI 指向的 1 字节复制到 EDI 指向的位置<br>
+          &bull; <code>0xa5</code>: <code>movsd</code> &mdash; 将 ESI 指向的 4 字节（或 2 字节，取决于前缀）复制到 EDI 指向的位置
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 文件 3 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="f3">3. nemu/src/cpu/exec/system.c</h2>
+  <div class="file-section">
+    <div class="file-header">
+      <div class="file-icon c">C</div>
+      <span class="file-path">nemu/src/cpu/exec/system.c</span>
+      <span class="file-tag tag-core">指令执行</span>
+    </div>
+    <div class="file-body">
+
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-mod"></span>实现 in 指令</div>
+        <div class="change-why">
+          <strong>为什么改：</strong><code>in</code> 指令是 CPU 从端口读取数据的唯一途径。时钟 (<code>inl(0x48)</code>)、键盘 (<code>inb(0x64)</code>, <code>inl(0x60)</code>)、串口状态 (<code>inb(0x3fd)</code>) 都依赖它。原实现为 <code>TODO()</code>，会直接触发断言失败。
+        </div>
+        <div class="change-what">从端口读取数据，写入目标操作数（AL/AX/EAX）：</div>
+        <pre class="diff"><span class="del">- make_EHelper(in) {
+-   TODO();
+- }</span>
+<span class="add">+ make_EHelper(in) {
++   rtl_li(&t0, pio_read(id_src->val, id_dest->width));
++   operand_write(id_dest, &t0);
++ }</span></pre>
+        <div class="change-what">
+          &bull; <code>id_src->val</code>: 端口号（来自立即数或 DX 寄存器）<br>
+          &bull; <code>id_dest->width</code>: 读取宽度（1/2/4 字节）<br>
+          &bull; <code>pio_read()</code>: 调用 NEMU 的端口 IO 子系统，触发对应设备的回调<br>
+          &bull; <code>operand_write()</code>: 将结果写入 AL/AX/EAX
+        </div>
+      </div>
+
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-mod"></span>实现 out 指令</div>
+        <div class="change-why">
+          <strong>为什么改：</strong><code>out</code> 指令是 CPU 向端口写入数据的唯一途径。串口输出 (<code>outb(0x3f8, ch)</code>) 依赖它。原实现为 <code>TODO()</code>。
+        </div>
+        <div class="change-what">将源操作数的数据写入目标端口：</div>
+        <pre class="diff"><span class="del">- make_EHelper(out) {
+-   TODO();
+- }</span>
+<span class="add">+ make_EHelper(out) {
++   pio_write(id_dest->val, id_src->width, id_src->val);
++ }</span></pre>
+        <div class="change-what">
+          &bull; <code>id_dest->val</code>: 端口号（来自立即数或 DX 寄存器）<br>
+          &bull; <code>id_src->width</code>: 写入宽度<br>
+          &bull; <code>id_src->val</code>: 要写入的数据（来自 AL/AX/EAX）<br>
+          &bull; <code>pio_write()</code>: 调用端口 IO 子系统，触发设备回调（如串口打印字符）
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 文件 4 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="f4">4. nemu/src/cpu/exec/data-mov.c</h2>
+  <div class="file-section">
+    <div class="file-header">
+      <div class="file-icon c">C</div>
+      <span class="file-path">nemu/src/cpu/exec/data-mov.c</span>
+      <span class="file-tag tag-core">指令执行</span>
+    </div>
+    <div class="file-body">
+
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-add"></span>新增 movsb 指令实现</div>
+        <div class="change-why">
+          <strong>为什么改：</strong><code>movsb</code> 是 x86 字符串移动指令，逐字节复制内存。VGA <code>_draw_rect()</code> 中的 <code>memcpy</code> 被编译器优化为此指令。不实现则 videotest 崩溃。
+        </div>
+        <pre class="diff"><span class="add">+ make_EHelper(movsb) {
++   rtl_lm(&t0, &reg_l(R_ESI), 1);          // 从 [ESI] 读 1 字节
++   rtl_sm(&reg_l(R_EDI), 1, &t0);          // 写 1 字节到 [EDI]
++   int df = cpu.eflags.DF;                  // 读取方向标志
++   if (df == 0) {
++     reg_l(R_ESI) += 1;                     // DF=0: 正向，ESI/EDI 各 +1
++     reg_l(R_EDI) += 1;
++   } else {
++     reg_l(R_ESI) -= 1;                     // DF=1: 反向，ESI/EDI 各 -1
++     reg_l(R_EDI) -= 1;
++   }
++   print_asm("movsb");
++ }</span></pre>
+      </div>
+
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-add"></span>新增 movsd 指令实现</div>
+        <div class="change-why">
+          <strong>为什么改：</strong><code>movsd</code> 是 <code>movsb</code> 的双字版本，一次复制 4 字节，效率更高。<code>memcpy</code> 在复制对齐数据时优先使用此指令。
+        </div>
+        <pre class="diff"><span class="add">+ make_EHelper(movsd) {
++   int width = decoding.is_operand_size_16 ? 2 : 4;
++   rtl_lm(&t0, &reg_l(R_ESI), width);      // 从 [ESI] 读 width 字节
++   rtl_sm(&reg_l(R_EDI), width, &t0);      // 写 width 字节到 [EDI]
++   int df = cpu.eflags.DF;
++   if (df == 0) {
++     reg_l(R_ESI) += width;                 // DF=0: 正向
++     reg_l(R_EDI) += width;
++   } else {
++     reg_l(R_ESI) -= width;                 // DF=1: 反向
++     reg_l(R_EDI) -= width;
++   }
++   print_asm("movs%c", decoding.is_operand_size_16 ? 'w' : 'l');
++ }</span></pre>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 文件 5 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="f5">5. nemu/src/cpu/exec/all-instr.h</h2>
+  <div class="file-section">
+    <div class="file-header">
+      <div class="file-icon h">H</div>
+      <span class="file-path">nemu/src/cpu/exec/all-instr.h</span>
+      <span class="file-tag tag-core">声明</span>
+    </div>
+    <div class="file-body">
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-add"></span>新增 movsb / movsd 函数声明</div>
+        <div class="change-why">
+          <strong>为什么改：</strong>此头文件集中声明所有指令的执行函数。在 <code>exec.c</code> 的 opcode 表中使用 <code>EX(movsb)</code> 宏时，需要能找到对应的 <code>exec_movsb</code> 函数声明，否则编译报错。
+        </div>
+        <pre class="diff"><span class="hunk">@@ 数据移动指令声明区域 @@</span>
+ make_EHelper(lea);
+<span class="add">+ make_EHelper(movsb);
++ make_EHelper(movsd);</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 文件 6 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="f6">6. nemu/src/memory/memory.c</h2>
+  <div class="file-section">
+    <div class="file-header">
+      <div class="file-icon c">C</div>
+      <span class="file-path">nemu/src/memory/memory.c</span>
+      <span class="file-tag tag-core">内存子系统</span>
+    </div>
+    <div class="file-body">
+
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-add"></span>包含 MMIO 头文件</div>
+        <div class="change-why">
+          <strong>为什么改：</strong>需要调用 <code>is_mmio()</code>、<code>mmio_read()</code>、<code>mmio_write()</code> 函数，这些声明在 <code>device/mmio.h</code> 中。
+        </div>
+        <pre class="diff"> #include "nemu.h"
+<span class="add">+ #include "device/mmio.h"</span></pre>
+      </div>
+
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-mod"></span>paddr_read 增加 MMIO 分流</div>
+        <div class="change-why">
+          <strong>为什么改：</strong>VGA 帧缓冲区映射在物理地址 <code>0x40000</code> 处。AM 程序通过普通访存指令写入该地址时，必须被转发到 NEMU 的 MMIO 子系统（最终写入 SDL texture），而不是写入普通内存 <code>pmem[]</code>。否则 VGA 窗口永远黑屏。
+        </div>
+        <pre class="diff"> uint32_t paddr_read(paddr_t addr, int len) {
+<span class="add">+   int map_NO = is_mmio(addr);
++   if (map_NO != -1) {
++     return mmio_read(addr, len, map_NO);
++   }</span>
+   return pmem_rw(addr, uint32_t) & (~0u >> ((4 - len) << 3));
+ }</pre>
+        <div class="change-what">
+          &bull; <code>is_mmio(addr)</code>: 检查地址是否落在某个 MMIO 映射区间内，返回映射编号或 -1<br>
+          &bull; <code>mmio_read()</code>: 从 MMIO 空间读取数据，并触发设备回调（如 VGA 刷新）
+        </div>
+      </div>
+
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-mod"></span>paddr_write 增加 MMIO 分流</div>
+        <div class="change-why">
+          <strong>为什么改：</strong>同上，写入 <code>0x40000</code> 区域的数据必须送到 VGA 帧缓冲区。
+        </div>
+        <pre class="diff"> void paddr_write(paddr_t addr, int len, uint32_t data) {
+<span class="add">+   int map_NO = is_mmio(addr);
++   if (map_NO != -1) {
++     mmio_write(addr, len, data, map_NO);
++     return;
++   }</span>
+   memcpy(guest_to_host(addr), &data, len);
+ }</pre>
+        <div class="change-what">
+          &bull; <code>mmio_write()</code>: 将数据写入 MMIO 空间，并触发设备回调
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 文件 7 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="f7">7. nexus-am/am/arch/x86-nemu/src/trm.c</h2>
+  <div class="file-section">
+    <div class="file-header">
+      <div class="file-icon c">C</div>
+      <span class="file-path">nexus-am/am/arch/x86-nemu/src/trm.c</span>
+      <span class="file-tag tag-am">AM 层</span>
+    </div>
+    <div class="file-body">
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-mod"></span>开启 HAS_SERIAL 宏</div>
+        <div class="change-why">
+          <strong>为什么改：</strong><code>_putc()</code> 和 <code>serial_init()</code> 的实际代码被 <code>#ifdef HAS_SERIAL</code> 包裹。不开此宏，<code>_putc()</code> 为空函数，<code>printf</code> 等依赖它的输出函数不会产生任何可见输出。第三阶段要求串口可用，因此必须开启。
+        </div>
+        <div class="change-what">注意：此宏在 <code>in</code>/<code>out</code> 指令实现之后才开启，否则 <code>outb</code> 会触发未实现的 opcode。</div>
+        <pre class="diff"><span class="del">- //#define HAS_SERIAL</span>
+<span class="add">+ #define HAS_SERIAL</span></pre>
+        <div class="change-what">
+          开启后，<code>_putc(ch)</code> 会：<br>
+          1. 循环读取串口状态寄存器 (<code>inb(0x3fd)</code>)，等待发送缓冲区空闲<br>
+          2. 将字符写入串口数据寄存器 (<code>outb(0x3f8, ch)</code>)<br>
+          NEMU 侧的串口设备模型会捕获这次写入，调用 <code>putc(c, stdout)</code> 将字符打印到宿主终端。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 文件 8 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="f8">8. nexus-am/am/arch/x86-nemu/src/ioe.c</h2>
+  <div class="file-section">
+    <div class="file-header">
+      <div class="file-icon c">C</div>
+      <span class="file-path">nexus-am/am/arch/x86-nemu/src/ioe.c</span>
+      <span class="file-tag tag-am">AM 层</span>
+    </div>
+    <div class="file-body">
+
+      <!-- 变动 A -->
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-mod"></span>实现 _uptime() 函数</div>
+        <div class="change-why">
+          <strong>为什么改：</strong>原实现直接返回 0，导致所有依赖时间的功能（timetest、microbench、videotest 节奏控制）无法正常工作。<code>timetest</code> 会卡住不输出。
+        </div>
+        <pre class="diff"> unsigned long _uptime() {
+<span class="del">-   return 0;</span>
+<span class="add">+   return inl(RTC_PORT) - boot_time;</span>
+ }</pre>
+        <div class="change-what">
+          &bull; <code>inl(RTC_PORT)</code>: 通过 <code>in</code> 指令从端口 <code>0x48</code> 读取当前时间（毫秒）<br>
+          &bull; <code>boot_time</code>: 在 <code>_ioe_init()</code> 中记录的启动时间<br>
+          &bull; 返回值: 程序启动后经过的毫秒数
+        </div>
+      </div>
+
+      <!-- 变动 B -->
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-mod"></span>实现 _draw_rect() 函数</div>
+        <div class="change-why">
+          <strong>为什么改：</strong>原实现将整个帧缓冲区填入索引值 (<code>fb[i] = i</code>)，是假数据。真正的 <code>_draw_rect</code> 应将传入的像素数组复制到帧缓冲区的指定矩形区域。
+        </div>
+        <pre class="diff"> void _draw_rect(const uint32_t *pixels, int x, int y, int w, int h) {
+<span class="del">-   int i;
+-   for (i = 0; i < _screen.width * _screen.height; i++) {
+-     fb[i] = i;
+-   }</span>
+<span class="add">+   int row;
++   for (row = 0; row < h; row++) {
++     memcpy(&fb[(y + row) * _screen.width + x], &pixels[row * w], w * sizeof(uint32_t));
++   }</span>
+ }</pre>
+        <div class="change-what">
+          逐行复制逻辑：<br>
+          &bull; <code>fb</code>: 帧缓冲区基地址 <code>0x40000</code>，通过 MMIO 映射到 NEMU 的 VGA 设备<br>
+          &bull; 第 <code>row</code> 行的目标地址: <code>fb + (y + row) * 400 + x</code><br>
+          &bull; 源数据: <code>pixels + row * w</code>，每行复制 <code>w</code> 个 <code>uint32_t</code><br>
+          &bull; <code>memcpy</code> 会被编译器优化为 <code>movsb</code>/<code>movsd</code> 指令
+        </div>
+      </div>
+
+      <!-- 变动 C -->
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-mod"></span>实现 _read_key() 函数</div>
+        <div class="change-why">
+          <strong>为什么改：</strong>原实现永远返回 <code>_KEY_NONE</code>，键盘输入完全无效。keytest 无法检测到任何按键。
+        </div>
+        <pre class="diff"> int _read_key() {
+<span class="add">+   if (inb(0x64) & 0x1) {
++     return inl(0x60);
++   }</span>
+   return _KEY_NONE;
+ }</pre>
+        <div class="change-what">
+          键盘读取协议：<br>
+          &bull; <code>inb(0x64)</code>: 读取键盘控制器状态端口，最低位表示是否有待读取的按键<br>
+          &bull; 如果有键 (<code>&amp; 0x1</code> 为真)，<code>inl(0x60)</code> 读取键码<br>
+          &bull; 键码中 <code>0x8000</code> 位表示按下 (keydown)，清除该位表示释放 (keyup)<br>
+          &bull; 如果没有键，返回 <code>_KEY_NONE</code> (值为 0)
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 文件 9 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="f9">9. nemu/src/monitor/diff-test/diff-test.c</h2>
+  <div class="file-section">
+    <div class="file-header">
+      <div class="file-icon c">C</div>
+      <span class="file-path">nemu/src/monitor/diff-test/diff-test.c</span>
+      <span class="file-tag tag-fix">平台兼容</span>
+    </div>
+    <div class="file-body">
+      <div class="change-block">
+        <div class="change-title"><span class="dot dot-mod"></span>macOS 平台兼容修复</div>
+        <div class="change-why">
+          <strong>为什么改：</strong><code>sys/prctl.h</code> 和 <code>prctl()</code> 是 Linux 特有 API，macOS 上不存在。虽然 <code>DIFF_TEST</code> 已关闭（此文件不会在运行时执行），但编译时仍会报错。此修改仅影响编译兼容性，不影响功能。
+        </div>
+        <pre class="diff">     // install a parent death signal in the chlid
+<span class="add">+ #ifdef __linux__</span>
+     int r = prctl(PR_SET_PDEATHSIG, SIGTERM);
+     if (r == -1) {
+       perror("prctl error");
+       panic("prctl");
+     }
+<span class="add">+ #endif</span></pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- 验证结果 -->
+  <!-- ============================================================ -->
+  <h2 class="section-title" id="verify">验证结果</h2>
+  <table class="verify">
+    <thead>
+      <tr>
+        <th>测试项</th>
+        <th>命令</th>
+        <th>结果</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>CPU 回归测试</td>
+        <td><code>cd nemu && bash runall.sh</code></td>
+        <td class="pass">32/32 PASS</td>
+      </tr>
+      <tr>
+        <td>串口输出 (cputest)</td>
+        <td><code>make -C tests/cputest ARCH=x86-nemu run</code></td>
+        <td class="pass">printf 输出正常</td>
+      </tr>
+      <tr>
+        <td>时钟 (timetest)</td>
+        <td><code>cd tests/timetest && make ARCH=x86-nemu run</code></td>
+        <td class="pass">每秒输出 "N seconds."</td>
+      </tr>
+      <tr>
+        <td>键盘 (_read_key)</td>
+        <td><code>cd tests/keytest && make ARCH=x86-nemu run</code></td>
+        <td class="pass">实现完成，读取端口 0x60/0x64</td>
+      </tr>
+      <tr>
+        <td>VGA (videotest)</td>
+        <td><code>cd tests/videotest && make ARCH=x86-nemu run</code></td>
+        <td class="pass">运行无崩溃，帧缓冲区写入正常</td>
+      </tr>
+    </tbody>
+  </table>
+
+</div>
+</body>
+</html>

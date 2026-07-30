@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第十章_WEB安全基础_进阶卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第十章_WEB安全基础_进阶卷</h1>
+</header>
+<h1 id="第十章-web安全基础---进阶卷">第十章 WEB安全基础 - 进阶卷</h1>
+<h2 id="一选择题每题3分共30分">一、选择题（每题3分，共30分）</h2>
+<ol type="1">
+<li><p>以下哪个是高级SQL注入技术？（ ） A. 二阶注入 B. 堆叠查询注入 C.
+带外注入 D. 以上都是</p></li>
+<li><p>以下哪个是XSS的高级利用技术？（ ） A. XSS蠕虫 B. 钓鱼攻击 C.
+键盘记录 D. 以上都是</p></li>
+<li><p>以下哪个是CSRF的高级攻击方式？（ ） A. 登录CSRF B. CSRF蠕虫 C.
+绕过Token保护 D. 以上都是</p></li>
+<li><p>以下哪个是WEB安全防护的深度防御策略？（ ） A. WAF B. RASP C.
+安全头部 D. 以上都是</p></li>
+<li><p>以下哪个是高级认证安全技术？（ ） A. OAuth 2.0 B. JWT C.
+多因素认证 D. 以上都是</p></li>
+<li><p>以下哪个是WEB应用防火墙的主要功能？（ ） A. SQL注入防护 B.
+XSS防护 C. DDoS防护 D. 以上都是</p></li>
+<li><p>以下哪个是WEB安全测试的高级方法？（ ） A. 渗透测试 B. 代码审计 C.
+模糊测试 D. 以上都是</p></li>
+<li><p>以下哪个是WEB安全监控的重要指标？（ ） A. 异常请求检测 B.
+攻击行为识别 C. 安全事件响应 D. 以上都是</p></li>
+<li><p>以下哪个是WEB应用安全架构的关键要素？（ ） A. 身份认证 B.
+访问控制 C. 数据保护 D. 以上都是</p></li>
+<li><p>以下哪个是WEB安全的发展趋势？（ ） A. 零信任架构 B. 安全左移 C.
+自动化安全 D. 以上都是</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>二阶注入需要第一次注入存储在数据库中。（ ）</p></li>
+<li><p>XSS蠕虫可以通过社交网络传播。（ ）</p></li>
+<li><p>登录CSRF可以劫持用户账户。（ ）</p></li>
+<li><p>WAF可以完全防止所有WEB攻击。（ ）</p></li>
+<li><p>OAuth 2.0是安全的认证协议，没有安全风险。（ ）</p></li>
+<li><p>JWT是无状态的认证机制，不需要服务器存储会话。（ ）</p></li>
+<li><p>多因素认证可以完全防止账户劫持。（ ）</p></li>
+<li><p>WEB安全测试应该在开发完成后进行。（ ）</p></li>
+<li><p>安全头部（Security Headers）可以防止所有客户端攻击。（
+）</p></li>
+<li><p>零信任架构假设网络内部是安全的。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请解释二阶SQL注入的原理和攻击过程。</p></li>
+<li><p>请说明OAuth 2.0的工作流程和安全风险。</p></li>
+<li><p>请介绍WEB应用防火墙（WAF）的工作原理和部署方式。</p></li>
+</ol>
+<h2
+id="四综合应用题每题20分共20分">四、综合应用题（每题20分，共20分）</h2>
+<ol type="1">
+<li>请设计一个完整的WEB应用安全防护方案，包括各层防护措施和监控机制。</li>
+</ol>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>D 2. D 3. D 4. D 5. D 6. D 7. D 8. D 9. D 10. D</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>√ 2. √ 3. √ 4. × 5. × 6. √ 7. × 8. × 9. × 10. ×</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>二阶SQL注入原理和攻击过程</strong>：
+<ul>
+<li><strong>原理</strong>：第一次注入将恶意代码存储在数据库中，第二次注入触发执行</li>
+<li><strong>攻击过程</strong>：
+<ul>
+<li>第一次注入：在注册、留言等功能中注入恶意代码</li>
+<li>存储阶段：恶意代码存储在数据库中</li>
+<li>第二次注入：在查询等功能中触发存储的恶意代码</li>
+<li>执行阶段：恶意代码被执行，造成安全危害</li>
+</ul></li>
+</ul></li>
+<li><strong>OAuth 2.0工作流程和安全风险</strong>：
+<ul>
+<li><strong>工作流程</strong>：
+<ul>
+<li>用户授权第三方应用访问资源</li>
+<li>第三方应用获取授权码</li>
+<li>使用授权码获取访问令牌</li>
+<li>使用访问令牌访问资源</li>
+</ul></li>
+<li><strong>安全风险</strong>：
+<ul>
+<li>重定向URI劫持</li>
+<li>授权码拦截</li>
+<li>令牌泄露</li>
+<li>CSRF攻击</li>
+</ul></li>
+</ul></li>
+<li><strong>WEB应用防火墙工作原理和部署方式</strong>：
+<ul>
+<li><strong>工作原理</strong>：
+<ul>
+<li>分析HTTP/HTTPS流量</li>
+<li>匹配攻击特征</li>
+<li>阻断恶意请求</li>
+<li>记录安全事件</li>
+</ul></li>
+<li><strong>部署方式</strong>：
+<ul>
+<li>透明模式：无需修改网络配置</li>
+<li>反向代理模式：作为服务器前端</li>
+<li>云WAF：基于云的防护服务</li>
+</ul></li>
+</ul></li>
+</ol>
+<h3 id="四综合应用题">四、综合应用题</h3>
+<ol type="1">
+<li><p><strong>WEB应用安全防护方案</strong>：</p>
+<p><strong>网络层防护</strong>：</p>
+<ul>
+<li>部署防火墙和IDS/IPS</li>
+<li>使用CDN和DDoS防护</li>
+<li>网络隔离和分段</li>
+</ul>
+<p><strong>应用层防护</strong>：</p>
+<ul>
+<li>部署WAF</li>
+<li>实施安全头部</li>
+<li>使用HTTPS</li>
+<li>输入验证和输出编码</li>
+</ul>
+<p><strong>数据层防护</strong>：</p>
+<ul>
+<li>数据加密存储</li>
+<li>参数化查询</li>
+<li>访问控制</li>
+<li>数据备份</li>
+</ul>
+<p><strong>身份认证</strong>：</p>
+<ul>
+<li>多因素认证</li>
+<li>会话管理</li>
+<li>密码策略</li>
+<li>账户锁定</li>
+</ul>
+<p><strong>监控机制</strong>：</p>
+<ul>
+<li>日志记录和分析</li>
+<li>异常检测</li>
+<li>攻击行为识别</li>
+<li>安全事件响应</li>
+</ul>
+<p><strong>应急响应</strong>：</p>
+<ul>
+<li>安全事件分类</li>
+<li>响应流程</li>
+<li>恢复措施</li>
+<li>事后分析</li>
+</ul></li>
+</ol>
+</body>
+</html>

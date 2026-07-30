@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第三章_软件调试基础_进阶卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      {   }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span.al { color: #ff0000; font-weight: bold; } /* Alert */
+    code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } /* Annotation */
+    code span.at { color: #7d9029; } /* Attribute */
+    code span.bn { color: #40a070; } /* BaseN */
+    code span.bu { color: #008000; } /* BuiltIn */
+    code span.cf { color: #007020; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #4070a0; } /* Char */
+    code span.cn { color: #880000; } /* Constant */
+    code span.co { color: #60a0b0; font-style: italic; } /* Comment */
+    code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } /* CommentVar */
+    code span.do { color: #ba2121; font-style: italic; } /* Documentation */
+    code span.dt { color: #902000; } /* DataType */
+    code span.dv { color: #40a070; } /* DecVal */
+    code span.er { color: #ff0000; font-weight: bold; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #40a070; } /* Float */
+    code span.fu { color: #06287e; } /* Function */
+    code span.im { color: #008000; font-weight: bold; } /* Import */
+    code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } /* Information */
+    code span.kw { color: #007020; font-weight: bold; } /* Keyword */
+    code span.op { color: #666666; } /* Operator */
+    code span.ot { color: #007020; } /* Other */
+    code span.pp { color: #bc7a00; } /* Preprocessor */
+    code span.sc { color: #4070a0; } /* SpecialChar */
+    code span.ss { color: #bb6688; } /* SpecialString */
+    code span.st { color: #4070a0; } /* String */
+    code span.va { color: #19177c; } /* Variable */
+    code span.vs { color: #4070a0; } /* VerbatimString */
+    code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } /* Warning */
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第三章_软件调试基础_进阶卷</h1>
+</header>
+<h1 id="第三章-软件调试基础---进阶卷">第三章 软件调试基础 - 进阶卷</h1>
+<h2 id="一选择题每题2分共20分">一、选择题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>IDA Pro的主要功能是（ ） A. 动态调试 B. 静态反汇编 C. 代码编译 D.
+性能分析</p></li>
+<li><p>以下哪个调试器支持内核调试？（ ） A. OllyDbg B. IDA Pro C. WinDbg
+D. GDB</p></li>
+<li><p>硬件断点和软件断点的区别是（ ） A. 硬件断点更准确 B.
+软件断点更快速 C. 硬件断点数量有限 D. 软件断点不能设置</p></li>
+<li><p>以下哪个是内存断点？（ ） A. 执行断点 B. 写入断点 C. 读取断点 D.
+以上都是</p></li>
+<li><p>在调试器中，“跟踪”功能的作用是（ ） A. 记录程序执行路径 B.
+修改程序代码 C. 终止程序 D. 优化程序</p></li>
+<li><p>以下哪个工具用于动态二进制插桩？（ ） A. IDA Pro B. OllyDbg C.
+Pin D. WinDbg</p></li>
+<li><p>反调试技术的目的是（ ） A. 提高程序性能 B. 阻止调试器分析 C.
+保护源代码 D. 加密程序</p></li>
+<li><p>以下哪个是常见的反调试技术？（ ） A. 检测调试器 B. 代码混淆 C.
+加壳 D. 以上都是</p></li>
+<li><p>调试器附加到进程的含义是（ ） A. 创建新进程 B. 调试已运行的进程
+C. 终止进程 D. 修改进程</p></li>
+<li><p>以下哪个是调试器的核心组件？（ ） A. 反汇编器 B. 断点管理器 C.
+内存查看器 D. 以上都是</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>IDA Pro只能进行静态分析，不能进行动态调试。（ ）</p></li>
+<li><p>硬件断点使用CPU的调试寄存器。（ ）</p></li>
+<li><p>软件断点通过修改代码实现。（ ）</p></li>
+<li><p>调试器可以绕过所有的反调试技术。（ ）</p></li>
+<li><p>动态二进制插桩可以在运行时修改程序行为。（ ）</p></li>
+<li><p>WinDbg是微软提供的调试器。（ ）</p></li>
+<li><p>反调试技术可以完全阻止程序被分析。（ ）</p></li>
+<li><p>调试符号文件通常以.pdb为扩展名。（ ）</p></li>
+<li><p>调试器可以调试多线程程序。（ ）</p></li>
+<li><p>内存断点比执行断点更消耗资源。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请介绍IDA Pro的主要功能和使用场景。</p></li>
+<li><p>请解释硬件断点和软件断点的工作原理及区别。</p></li>
+<li><p>请列举三种常见的反调试技术及其原理。</p></li>
+</ol>
+<h2
+id="四综合分析题每题15分共30分">四、综合分析题（每题15分，共30分）</h2>
+<ol type="1">
+<li><p>请描述使用WinDbg进行内核调试的基本步骤和常用命令。</p></li>
+<li><p>请分析以下反调试代码，说明其检测原理和绕过方法：</p></li>
+</ol>
+<div class="sourceCode" id="cb1"><pre class="sourceCode c"><code class="sourceCode c"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;windows.h&gt;</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="pp">#include </span><span class="im">&lt;stdio.h&gt;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="dt">int</span> main<span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>IsDebuggerPresent<span class="op">())</span> <span class="op">{</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        printf<span class="op">(</span><span class="st">&quot;Debugger detected!</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="dv">1</span><span class="op">;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    printf<span class="op">(</span><span class="st">&quot;No debugger detected.</span><span class="sc">\n</span><span class="st">&quot;</span><span class="op">);</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>B 2. C 3. C 4. D 5. A 6. C 7. B 8. D 9. B 10. D</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>× 2. √ 3. √ 4. × 5. √ 6. √ 7. × 8. √ 9. √ 10. √</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>IDA Pro功能和场景</strong>：
+<ul>
+<li><strong>主要功能</strong>：
+<ul>
+<li>反汇编和反编译</li>
+<li>交叉引用分析</li>
+<li>函数识别和命名</li>
+<li>插件支持</li>
+</ul></li>
+<li><strong>使用场景</strong>：
+<ul>
+<li>恶意软件分析</li>
+<li>漏洞研究</li>
+<li>逆向工程</li>
+<li>软件安全审计</li>
+</ul></li>
+</ul></li>
+<li><strong>硬件断点 vs 软件断点</strong>：
+<ul>
+<li><strong>硬件断点</strong>：
+<ul>
+<li>使用CPU调试寄存器（DR0-DR3）</li>
+<li>数量有限（通常4个）</li>
+<li>不修改代码</li>
+<li>可以设置在ROM上</li>
+</ul></li>
+<li><strong>软件断点</strong>：
+<ul>
+<li>修改代码为断点指令（INT 3）</li>
+<li>数量不限</li>
+<li>修改代码内容</li>
+<li>只能设置在RAM上</li>
+</ul></li>
+</ul></li>
+<li><strong>反调试技术</strong>：
+<ul>
+<li><strong>检测调试器</strong>：
+<ul>
+<li>IsDebuggerPresent() API</li>
+<li>检查PEB的BeingDebugged字段</li>
+<li>检查进程的调试端口</li>
+</ul></li>
+<li><strong>时间检测</strong>：
+<ul>
+<li>测量代码执行时间</li>
+<li>检测单步执行的延迟</li>
+</ul></li>
+<li><strong>异常处理</strong>：
+<ul>
+<li>使用SEH异常处理</li>
+<li>触发异常检测调试器</li>
+</ul></li>
+</ul></li>
+</ol>
+<h3 id="四综合分析题">四、综合分析题</h3>
+<ol type="1">
+<li><strong>WinDbg内核调试</strong>：
+<ul>
+<li><strong>步骤</strong>：
+<ul>
+<li>配置目标机内核调试</li>
+<li>启动WinDbg，连接到目标机</li>
+<li>加载符号文件</li>
+<li>设置断点</li>
+<li>分析内核代码</li>
+</ul></li>
+<li><strong>常用命令</strong>：
+<ul>
+<li>bp：设置断点</li>
+<li>g：继续执行</li>
+<li>p：单步执行</li>
+<li>t：单步进入</li>
+<li>k：查看调用栈</li>
+<li>dt：查看数据结构</li>
+</ul></li>
+</ul></li>
+<li><strong>反调试代码分析</strong>：
+<ul>
+<li><strong>检测原理</strong>：
+<ul>
+<li>调用IsDebuggerPresent() API</li>
+<li>检查进程环境块（PEB）的BeingDebugged字段</li>
+<li>如果检测到调试器，返回1</li>
+</ul></li>
+<li><strong>绕过方法</strong>：
+<ul>
+<li>修改PEB的BeingDebugged字段为0</li>
+<li>Hook IsDebuggerPresent()函数</li>
+<li>使用调试器的反反调试插件</li>
+<li>修改程序逻辑，跳过检测代码</li>
+</ul></li>
+</ul></li>
+</ol>
+</body>
+</html>

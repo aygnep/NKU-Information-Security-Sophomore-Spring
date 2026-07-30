@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>范式与分解：学习节点</title>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$', '$'], ['\(', '\)']],
+    displayMath: [['$$', '$$'], ['\[', '\]']]
+  }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js"></script>
+<style>
+/* === ExamPass Shared Styles === */
+/* Paper-like warm background, clean typography, responsive */
+
+:root {
+  --paper: #fdf6e3;
+  --paper-dark: #f5ecd7;
+  --ink: #2c2c2c;
+  --ink-light: #555;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --divider: #d6c8a8;
+  --card-bg: #fef9ef;
+  --card-border: #e8dcc8;
+  --correct: #22c55e;
+  --correct-bg: #f0fdf4;
+  --wrong: #ef4444;
+  --wrong-bg: #fef2f2;
+  --tag-bg: #fef3c7;
+  --tag-text: #92400e;
+  --radius: 6px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: "Microsoft YaHei", "Noto Sans SC", "SimSun", sans-serif;
+  font-size: 12pt; line-height: 1.75; color: var(--ink);
+  max-width: 860px; margin: auto; padding: 24px 20px 60px;
+  background: var(--paper);
+}
+
+@media print {
+  body { font-size: 10.5pt; background: #fff; }
+  .no-print { display: none !important; }
+  h1, h2, h3 { page-break-after: avoid; }
+}
+
+/* ── Header ── */
+#exampass-header {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding: 6px 0; margin-bottom: 0;
+}
+.header-brand { font-size: 1.2em; font-weight: 700; color: #1a1a2e; letter-spacing: 0.3px; }
+.header-url  { font-size: 0.78em; color: #999; }
+.header-divider { border: none; border-top: 2px solid var(--divider); margin: 4px 0 20px 0; }
+
+/* ── Typography ── */
+h1 { font-size: 1.55em; text-align: center; border-bottom: 2px solid var(--divider); padding-bottom: 8px; margin-top: 0; }
+h2 { font-size: 1.25em; border-bottom: 1px solid var(--divider); padding-bottom: 4px; margin-top: 28px; }
+h3 { font-size: 1.08em; margin-top: 20px; color: var(--ink); }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* ── Tables ── */
+table { border-collapse: collapse; width: 100%; margin: 10px 0; font-size: 0.95em; }
+td, th { border: 1px solid var(--card-border); padding: 5px 9px; text-align: left; }
+th { background: var(--paper-dark); font-weight: 700; }
+
+/* ── Knowledge point vs explanation ── */
+.kp { font-weight: 700; color: var(--ink); }           /* key point: bold dark */
+.exp { font-weight: 400; color: var(--ink-light); }    /* explanation: lighter */
+.exp em, .exp strong { color: var(--ink); }             /* emphasis inside explanation */
+
+/* ── Block elements ── */
+blockquote {
+  border-left: 3px solid #c0392b; background: #fef9ef;
+  padding: 6px 14px; margin: 10px 0; font-size: 0.95em;
+}
+/* Modern monospace stack — avoids the ugly Courier New fallback on Windows. */
+:root {
+  --mono: "Cascadia Code", "JetBrains Mono", "Fira Code", "Source Code Pro",
+          Consolas, "SF Mono", Menlo, "DejaVu Sans Mono", monospace;
+}
+code {
+  font-family: var(--mono);
+  background: #eee8d8; color: #8a4b1e;
+  padding: 1px 5px; border-radius: 4px; font-size: 0.9em;
+}
+pre {
+  font-family: var(--mono);
+  background: #2d2a26; color: #ece6da;
+  padding: 14px 16px; border-radius: var(--radius);
+  overflow-x: auto; line-height: 1.6; font-size: 0.9em;
+  border: 1px solid #3d3934; tab-size: 2;
+}
+pre code {
+  background: none; color: inherit; padding: 0; font-size: 1em; border-radius: 0;
+}
+
+/* ── Long display formulas: scroll inside their column, never overflow ── */
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ── TOC ── */
+div.toc {
+  background: var(--card-bg); padding: 14px 18px;
+  border: 1px solid var(--card-border); border-radius: var(--radius); margin-bottom: 22px;
+}
+div.toc ul { padding-left: 18px; }
+div.toc li { margin: 3px 0; font-size: 0.95em; }
+
+/* ── Priority tags ── */
+.tag-must   { background: #fee2e2; color: #991b1b; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-key    { background: #fef3c7; color: #92400e; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-freq   { background: #dbeafe; color: #1e40af; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+.tag-info   { background: #f0fdf4; color: #166534; padding: 1px 6px; border-radius: 3px; font-size: 0.82em; font-weight: 600; }
+
+/* ── Checkpoint self-test ── */
+.checkpoint {
+  background: #eff6ff; border: 1px solid #bfdbfe; border-radius: var(--radius);
+  padding: 10px 16px; margin: 18px 0;
+  font-size: 0.95em;
+}
+.checkpoint::before {
+  content: '🧠 自测：';
+  font-weight: 700; color: #1e40af;
+}
+.checkpoint .cp-answer { margin-top: 10px; border-top: 1px dashed #bfdbfe; padding-top: 8px; }
+.checkpoint .cp-answer summary {
+  cursor: pointer; color: #1e40af; font-weight: 600; user-select: none;
+  list-style: none;
+}
+.checkpoint .cp-answer summary::before { content: '💡 '; }
+.checkpoint .cp-answer summary::-webkit-details-marker { display: none; }
+.checkpoint .cp-answer[open] summary { margin-bottom: 6px; }
+.checkpoint .cp-answer ol, .checkpoint .cp-answer p { font-weight: 400; color: var(--ink); }
+
+/* ── TL;DR summary ── */
+.tldr {
+  background: #fefce8; border-left: 3px solid #eab308;
+  padding: 8px 14px; margin: 10px 0;
+  font-weight: 600; font-size: 0.95em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 640px) {
+  body { max-width: 100%; padding: 12px 10px 40px; font-size: 11pt; }
+  h1 { font-size: 1.3em; }
+  h2 { font-size: 1.12em; }
+  table { font-size: 0.85em; }
+  td, th { padding: 4px 6px; }
+  pre { font-size: 0.85em; padding: 6px; }
+}
+@media (max-width: 400px) {
+  body { padding: 8px 6px 32px; font-size: 10.5pt; }
+}
+
+
+</style>
+</head>
+<body>
+
+<header id="exampass-header">
+  <div class="header-left"><span class="header-brand">ExamPass Assistant</span></div>
+  <div class="header-right"><span class="header-url">github.com/WUBING2023/ExamPass-Assistant</span></div>
+</header>
+<hr class="header-divider">
+
+<h1>范式与分解：学习节点</h1>
+<div class="toc">
+<h2>目录</h2>
+<ul>
+<li><a href="#s60687275">1. 本章目标</a></li>
+<li><a href="#s33052733">2. 学习节点</a></li>
+  <li><a href="#s49266912">节点 1：属性闭包与候选键 必考</a></li>
+  <li><a href="#s51498167">节点 2：BCNF 与 3NF 必考</a></li>
+  <li><a href="#s56046195">节点 3：多值依赖与 4NF 重点</a></li>
+</ul>
+</div>
+<h2 id="s60687275">1. 本章目标</h2>
+<p><span class="kp">会用函数依赖分析关系模式，完成闭包、候选键、3NF/BCNF、无损连接、保持依赖。</span><span class="exp">这是近年大题固定核心，通常 15 分，还有简答题会继续追问无损分解和多值依赖。</span></p>
+
+<h2 id="s33052733">2. 学习节点</h2>
+<h3 id="s49266912">节点 1：属性闭包与候选键 <span class="tag tag-must">必考</span></h3>
+<p><span class="kp">从 X 出发，反复用左部已满足的 FD 扩张属性集合，直到不再增长。</span><span class="exp">闭包能判断超键、FD 蕴含，也是找候选键的核心步骤。</span></p>
+<blockquote>易错：不在任何 FD 右边出现的属性，通常必须在候选键中；但最终仍要用闭包验证。</blockquote>
+
+<h3 id="s51498167">节点 2：BCNF 与 3NF <span class="tag tag-must">必考</span></h3>
+<p><span class="kp">BCNF：每条非平凡 FD 的左部必须是超键。3NF：左部是超键，或右部是主属性。</span><span class="exp">BCNF 更严格，能减少冗余但可能不保持依赖；3NF 通常能保持依赖。</span></p>
+<figure style="margin:1.2em 0;padding:1em;border:1px solid #e8decf;border-radius:8px;background:#fffaf1"><img src="assets/无损分解.png" alt="分解必须保证无损连接" style="max-width:100%;height:auto;display:block;margin:auto"><figcaption style="text-align:center;color:#7a6a55;margin-top:.6em">分解必须保证无损连接</figcaption></figure>
+<figure style="margin:1.2em 0;padding:1em;border:1px solid #e8decf;border-radius:8px;background:#fffaf1"><img src="assets/三范式分解算法.png" alt="3NF 分解算法：兼顾无损与保持依赖" style="max-width:100%;height:auto;display:block;margin:auto"><figcaption style="text-align:center;color:#7a6a55;margin-top:.6em">3NF 分解算法：兼顾无损与保持依赖</figcaption></figure>
+<figure style="margin:1.2em 0;padding:1em;border:1px solid #e8decf;border-radius:8px;background:#fffaf1"><img src="assets/极小函数依赖集.png" alt="极小函数依赖集：3NF 综合算法的输入" style="max-width:100%;height:auto;display:block;margin:auto"><figcaption style="text-align:center;color:#7a6a55;margin-top:.6em">极小函数依赖集：3NF 综合算法的输入</figcaption></figure>
+<figure style="margin:1.2em 0;padding:1em;border:1px solid #e8decf;border-radius:8px;background:#fffaf1"><img src="assets/判断无损分解.png" alt="判断无损连接的表格算法" style="max-width:100%;height:auto;display:block;margin:auto"><figcaption style="text-align:center;color:#7a6a55;margin-top:.6em">判断无损连接的表格算法</figcaption></figure>
+
+<h3 id="s56046195">节点 3：多值依赖与 4NF <span class="tag tag-key">重点</span></h3>
+<p><span class="kp">多值依赖 X ->-> Y 表示给定 X 后，Y 的取值集合与其他属性可以独立组合。</span><span class="exp">4NF 要求每个非平凡 MVD 的左部都是超键，用来消除 BCNF 仍处理不了的组合冗余。</span></p>
+<figure style="margin:1.2em 0;padding:1em;border:1px solid #e8decf;border-radius:8px;background:#fffaf1"><img src="assets/多值依赖.png" alt="多值依赖：同一 X 下的属性组合需要成对出现" style="max-width:100%;height:auto;display:block;margin:auto"><figcaption style="text-align:center;color:#7a6a55;margin-top:.6em">多值依赖：同一 X 下的属性组合需要成对出现</figcaption></figure>
+
+
+</body>
+</html>

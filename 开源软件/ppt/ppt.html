@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LiteLLM 与 DeepCode 供应链安全报告 - 蓝色极简版</title>
+    <style>
+        :root {
+            --primary-blue: #1a367c;
+            --text-dark: #333333;
+            --text-light: #666666;
+            --nav-bg: rgba(230, 235, 245, 0.9);
+        }
+
+        * { box-sizing: border-box; }
+        body { 
+            margin: 0; 
+            padding: 20px 0; 
+            background-color: #f0f2f5; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            gap: 40px; 
+            font-family: "PingFang SC", "Microsoft YaHei", sans-serif;
+        }
+
+        .slide {
+            width: 1280px;
+            height: 720px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            background-color: white;
+            page-break-after: always;
+        }
+
+        .top-nav {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 45px;
+            background: var(--nav-bg);
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            font-size: 14px;
+            color: var(--primary-blue);
+            z-index: 10;
+        }
+        .top-nav span { margin-right: 30px; font-weight: 500; opacity: 0.8; }
+        .top-nav .icons { margin-left: auto; display: flex; gap: 15px; }
+
+        .content-title {
+            position: absolute;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 42px;
+            font-weight: bold;
+            color: var(--text-dark);
+            letter-spacing: 2px;
+        }
+
+        .toc-list {
+            position: absolute;
+            right: 120px;
+            top: 200px;
+            display: flex;
+            flex-direction: column;
+            gap: 35px;
+        }
+        .toc-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        .toc-num {
+            background: var(--primary-blue);
+            color: white;
+            width: 60px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: bold;
+            border-radius: 4px;
+        }
+        .toc-text {
+            display: flex;
+            flex-direction: column;
+        }
+        .toc-main { font-size: 32px; font-weight: bold; color: var(--text-dark); }
+        .toc-sub { font-size: 14px; color: var(--text-light); text-transform: uppercase; }
+
+        .content-body {
+            position: absolute;
+            top: 160px;
+            left: 80px;
+            right: 80px;
+            bottom: 60px;
+        }
+
+        .box-container {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            width: 60%;
+        }
+        .info-box {
+            background: rgba(230, 235, 245, 0.7);
+            padding: 30px;
+            border-radius: 10px;
+            position: relative;
+            border-left: 8px solid var(--primary-blue);
+        }
+        .info-box h3 { margin: 0 0 10px 0; color: var(--primary-blue); font-size: 24px; }
+        .info-box p { margin: 0; color: var(--text-dark); line-height: 1.6; font-size: 18px; }
+
+        .footer-info {
+            position: absolute;
+            bottom: 40px;
+            left: 80px;
+            font-size: 16px;
+            color: var(--primary-blue);
+            display: flex;
+            gap: 30px;
+        }
+
+        .thanks-container {
+            margin-top: 240px;
+            margin-left: 100px;
+            text-align: left;
+        }
+        .thanks-title { font-size: 72px; font-weight: bold; color: var(--text-dark); margin-bottom: 20px; }
+        .thanks-subtitle { font-size: 36px; color: var(--primary-blue); margin-bottom: 40px; }
+        .author-info { display: flex; gap: 20px; }
+        .author-tag { background: var(--primary-blue); color: white; padding: 10px 25px; border-radius: 20px; font-size: 18px; }
+
+        @media print {
+            body { padding: 0; background: none; }
+            .slide { box-shadow: none; margin: 0; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="slide" style="background-image: url('1.jpg');">
+    <div class="top-nav">
+        <span>选材的背景意义</span><span>研究方法与过程</span><span>研究成果与展示</span><span>论文总结与致谢</span>
+    </div>
+    <div class="toc-list">
+        <div class="toc-item">
+            <div class="toc-num">01</div>
+            <div class="toc-text">
+                <span class="toc-main">攻击事件复盘</span>
+                <span class="toc-sub">Case Incident Review</span>
+            </div>
+        </div>
+        <div class="toc-item">
+            <div class="toc-num">02</div>
+            <div class="toc-text">
+                <span class="toc-main">供应链安全总结</span>
+                <span class="toc-sub">Supply Chain Security</span>
+            </div>
+        </div>
+        <div class="toc-item">
+            <div class="toc-num">03</div>
+            <div class="toc-text">
+                <span class="toc-main">核心价值意义</span>
+                <span class="toc-sub">Core Value Analysis</span>
+            </div>
+        </div>
+        <div class="toc-item">
+            <div class="toc-num">04</div>
+            <div class="toc-text">
+                <span class="toc-main">安全体系构建</span>
+                <span class="toc-sub">Defense Architecture</span>
+            </div>
+        </div>
+    </div>
+    <div class="footer-info">
+        <span>LiteLLM 供应链投毒案例分析</span>
+        <span>2026.03.24</span>
+    </div>
+</div>
+
+<div class="slide" style="background-image: url('2.jpg');">
+    <div class="top-nav">
+        <span>选材的背景意义</span><span>研究方法与过程</span><span>研究成果与展示</span><span>论文总结与致谢</span>
+    </div>
+    <h2 class="content-title">LiteLLM 投毒事件背景</h2>
+    <div class="content-body">
+        <div class="box-container">
+            <div class="info-box">
+                <h3>事件起因</h3>
+                <p>2026年3月24日，黑客利用自动化脚本向 PyPI 上传了恶意版本的 LiteLLM。该版本含有隐蔽的后门，旨在窃取使用该中间件的 AI 开发者凭证。</p>
+            </div>
+            <div class="info-box">
+                <h3>攻击类型：供应链投毒</h3>
+                <p>利用开发者对官方仓库（PyPI）的信任，通过恶意版本替换正常版本，实现对下游应用（如 DeepCode）的批量渗透。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide" style="background-image: url('3.jpg');">
+    <div class="top-nav">
+        <span>选材的背景意义</span><span>研究方法与过程</span><span>研究成果与展示</span><span>论文总结与致谢</span>
+    </div>
+    <h2 class="content-title">供应链漏洞传播规律</h2>
+    <div class="content-body">
+        <div style="margin-top: 350px; width: 45%; margin-left: 55%;">
+            <div class="info-box" style="border-left: 8px solid #6b21a8;">
+                <h3>链式传播分析</h3>
+                <p>LiteLLM 作为“模型中间件”，一旦被污染，其风险会迅速通过 DeepCode 等 AI 编程平台，扩散至学术复现代码和产业级后端服务中。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="slide" style="background-image: url('4.png');">
+    <div class="top-nav">
+        <span>选材的背景意义</span><span>研究方法与过程</span><span>研究成果与展示</span><span>论文总结与致谢</span>
+    </div>
+    <div style="position: absolute; left: 100px; top: 250px;">
+        <div style="font-size: 120px; font-weight: bold; color: #1a367c; line-height: 1;">02</div>
+        <div style="font-size: 64px; font-weight: bold; color: #333; margin-top: 20px;">供应链安全总结</div>
+        <div style="background: #1a367c; color: white; padding: 10px 20px; display: inline-block; margin-top: 20px; border-radius: 5px;">
+            SUPPLY CHAIN SECURITY SUMMARY
+        </div>
+    </div>
+</div>
+
+<div class="slide" style="background-image: url('5.png');">
+    <div class="top-nav">
+        <span>选材的背景意义</span><span>研究方法与过程</span><span>研究成果与展示</span><span>论文总结与致谢</span>
+    </div>
+    <div style="position: absolute; left: 180px; top: 380px; width: 300px; text-align: center;">
+        <h3 style="color: #1a367c;">风险识别</h3>
+        <p style="font-size: 16px;">SBOM 缺失、老旧依赖、<br>AI 幻觉依赖等 44 类关键漏洞。</p>
+    </div>
+    <div style="position: absolute; right: 180px; top: 580px; width: 300px; text-align: center;">
+        <h3 style="color: #1a367c;">防御体系</h3>
+        <p style="font-size: 16px;">通过分级依赖管理、复合型风险台账、<br>AI 专属安全检测构建全链路防御。</p>
+    </div>
+</div>
+
+<div class="slide" style="background-image: url('6.jpg');">
+    <div class="top-nav">
+        <span>选材的背景意义</span><span>研究方法与过程</span><span>研究成果与展示</span><span>论文总结与致谢</span>
+    </div>
+    <div style="position: absolute; left: 340px; top: 300px; right: 340px; background: rgba(26, 54, 124, 0.9); padding: 50px; color: white; border-radius: 10px;">
+        <h2 style="margin-top: 0;">软件核心价值</h2>
+        <ul style="font-size: 20px; line-height: 2;">
+            <li><strong>学术价值：</strong> Paper2Code 效率提升 10 倍。</li>
+            <li><strong>产业价值：</strong> Text2Web 降低中小企业成本。</li>
+            <li><strong>生态价值：</strong> 衔接大模型、学术与软件开发。</li>
+        </ul>
+    </div>
+</div>
+
+<div class="slide" style="background-image: url('7.png');">
+    <div class="top-nav">
+        <span>选材的背景意义</span><span>研究方法与过程</span><span>研究成果与展示</span><span>论文总结与致谢</span>
+    </div>
+    <div style="display: flex; height: 100%; align-items: center; justify-content: center; color: white; text-align: center; padding: 100px;">
+        <div>
+            <h2 style="font-size: 56px; margin-bottom: 30px;">阻断漏洞链式传播</h2>
+            <p style="font-size: 24px; opacity: 0.8; max-width: 800px; margin: 0 auto; line-height: 1.8;">
+                保障科研成果与应用开发的安全性是开源 AI 技术普惠化的前提。建立安全规范与最佳实践，具有重要的示范意义。
+            </p>
+        </div>
+    </div>
+</div>
+
+<div class="slide" style="background-image: url('8.jpg');">
+    <div class="top-nav">
+        <span>选材的背景意义</span><span>研究方法与过程</span><span>研究成果与展示</span><span>论文总结与致谢</span>
+    </div>
+    <div class="thanks-container">
+        <h1 class="thanks-title">谢谢各位老师批评指正</h1>
+        <p class="thanks-subtitle">开源软件与安全：LiteLLM 案例分析</p>
+        <div class="author-info">
+            <div class="author-tag">汇报学生：张小可</div>
+            <div class="author-tag" style="background: #333;">指导老师：李小画</div>
+        </div>
+    </div>
+    <div style="position: absolute; bottom: 80px; left: 100px; font-size: 22px; color: #666;">
+        北京可画大学视觉传达一班
+    </div>
+</div>
+
+</body>
+</html>

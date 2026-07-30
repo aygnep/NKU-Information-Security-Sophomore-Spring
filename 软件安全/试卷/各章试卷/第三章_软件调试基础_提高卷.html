@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第三章_软件调试基础_提高卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第三章_软件调试基础_提高卷</h1>
+</header>
+<h1 id="第三章-软件调试基础---提高卷">第三章 软件调试基础 - 提高卷</h1>
+<h2 id="一选择题每题3分共30分">一、选择题（每题3分，共30分）</h2>
+<ol type="1">
+<li><p>以下哪个调试器支持Python脚本扩展？（ ） A. OllyDbg B. IDA Pro C.
+WinDbg D. GDB</p></li>
+<li><p>Pin工具是Intel提供的（ ） A. 静态分析工具 B. 动态二进制插桩框架
+C. 反汇编器 D. 编译器</p></li>
+<li><p>以下哪个是调试器的高级功能？（ ） A. 设置断点 B. 数据流分析 C.
+查看内存 D. 单步执行</p></li>
+<li><p>在调试器中，“跟踪记录”功能可以（ ） A. 记录所有执行的指令 B.
+修改程序代码 C. 终止程序 D. 优化程序</p></li>
+<li><p>以下哪个技术用于对抗调试器的内存断点？（ ） 代码混淆 B.
+自修改代码 C. 加壳 D. 以上都是</p></li>
+<li><p>调试器的”符号执行”功能是指（ ） A. 使用符号代替具体值进行执行 B.
+执行程序的符号表 C. 修改程序的符号 D. 删除程序的符号</p></li>
+<li><p>以下哪个工具支持远程调试？（ ） A. OllyDbg B. IDA Pro C. GDB D.
+以上都是</p></li>
+<li><p>调试器的”条件断点”是指（ ） A. 在特定条件下暂停程序 B.
+无条件暂停程序 C. 永不暂停程序 D. 以上都不是</p></li>
+<li><p>以下哪个是调试器的反汇编引擎？（ ） A. Capstone B. Keystone C.
+Unicorn D. 以上都是</p></li>
+<li><p>调试器的”内存快照”功能是指（ ） A. 保存内存状态 B. 修改内存内容
+C. 清空内存 D. 以上都不是</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>动态二进制插桩可以在不修改程序的情况下分析程序行为。（
+）</p></li>
+<li><p>调试器的符号执行可以探索程序的所有执行路径。（ ）</p></li>
+<li><p>反调试技术可以完全阻止程序被逆向分析。（ ）</p></li>
+<li><p>调试器可以调试加壳后的程序。（ ）</p></li>
+<li><p>内存断点比硬件断点更消耗资源。（ ）</p></li>
+<li><p>调试器的跟踪功能会显著降低程序执行速度。（ ）</p></li>
+<li><p>调试符号文件必须与程序版本完全匹配。（ ）</p></li>
+<li><p>调试器可以调试多进程程序。（ ）</p></li>
+<li><p>调试器的反汇编引擎可以准确识别所有指令。（ ）</p></li>
+<li><p>调试器的内存快照可以用于程序恢复。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请解释动态二进制插桩（DBI）的工作原理及其在安全分析中的应用。</p></li>
+<li><p>请说明符号执行的基本原理及其在漏洞挖掘中的应用。</p></li>
+<li><p>请比较静态分析、动态分析和混合分析的区别和适用场景。</p></li>
+</ol>
+<h2
+id="四综合论述题每题20分共20分">四、综合论述题（每题20分，共20分）</h2>
+<ol type="1">
+<li>请设计一个完整的软件调试和分析方案，包括工具选择、分析流程和关键技术。</li>
+</ol>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>B 2. B 3. B 4. A 5. B 6. A 7. D 8. A 9. A 10. A</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>√ 2. √ 3. × 4. √ 5. √ 6. √ 7. √ 8. √ 9. × 10. √</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>动态二进制插桩</strong>：
+<ul>
+<li><strong>工作原理</strong>：
+<ul>
+<li>在程序运行时动态插入分析代码</li>
+<li>不修改原始程序文件</li>
+<li>实时收集程序执行信息</li>
+</ul></li>
+<li><strong>安全分析应用</strong>：
+<ul>
+<li>漏洞检测和分析</li>
+<li>恶意软件行为分析</li>
+<li>代码覆盖率分析</li>
+<li>性能分析</li>
+</ul></li>
+</ul></li>
+<li><strong>符号执行</strong>：
+<ul>
+<li><strong>基本原理</strong>：
+<ul>
+<li>使用符号值代替具体值</li>
+<li>收集路径约束条件</li>
+<li>探索程序的多条执行路径</li>
+</ul></li>
+<li><strong>漏洞挖掘应用</strong>：
+<ul>
+<li>自动生成测试用例</li>
+<li>发现深路径漏洞</li>
+<li>分析程序的安全属性</li>
+</ul></li>
+</ul></li>
+<li><strong>分析方法比较</strong>：
+<ul>
+<li><strong>静态分析</strong>：
+<ul>
+<li>优点：覆盖率高，效率高</li>
+<li>缺点：误报率高，无法分析运行时行为</li>
+</ul></li>
+<li><strong>动态分析</strong>：
+<ul>
+<li>优点：准确率高，可分析实际行为</li>
+<li>缺点：覆盖率低，效率低</li>
+</ul></li>
+<li><strong>混合分析</strong>：
+<ul>
+<li>结合静态和动态分析的优点</li>
+<li>提高分析的准确性和覆盖率</li>
+</ul></li>
+</ul></li>
+</ol>
+<h3 id="四综合论述题">四、综合论述题</h3>
+<ol type="1">
+<li><p><strong>软件调试和分析方案</strong>：</p>
+<p><strong>工具选择</strong>：</p>
+<ul>
+<li>静态分析：IDA Pro、Ghidra</li>
+<li>动态分析：OllyDbg、WinDbg、GDB</li>
+<li>插桩工具：Pin、DynamoRIO</li>
+<li>符号执行：KLEE、angr</li>
+</ul>
+<p><strong>分析流程</strong>：</p>
+<ul>
+<li><strong>阶段1：信息收集</strong>
+<ul>
+<li>获取程序的基本信息</li>
+<li>识别程序的保护机制</li>
+<li>确定分析目标</li>
+</ul></li>
+<li><strong>阶段2：静态分析</strong>
+<ul>
+<li>反汇编和反编译</li>
+<li>识别关键函数</li>
+<li>分析程序结构</li>
+</ul></li>
+<li><strong>阶段3：动态分析</strong>
+<ul>
+<li>设置调试环境</li>
+<li>设置断点和跟踪</li>
+<li>分析程序行为</li>
+</ul></li>
+<li><strong>阶段4：深入分析</strong>
+<ul>
+<li>使用插桩工具</li>
+<li>符号执行分析</li>
+<li>漏洞检测和验证</li>
+</ul></li>
+</ul>
+<p><strong>关键技术</strong>：</p>
+<ul>
+<li>反调试对抗技术</li>
+<li>加壳程序分析技术</li>
+<li>漏洞利用分析技术</li>
+<li>恶意软件分析技术</li>
+</ul></li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,8 @@
+task mode: create
+primary deck-profile: engineering-platform
+secondary gates: appendix-heavy because the course uses formulas, algorithms, and exam blueprints.
+required proof objects: priority map, attack-flow comparison, RSA tool pipeline, ECDSA formula derivation, mock-exam blueprint.
+source requirements: local course PDFs and prior exam PDFs only; no web reference used.
+asset constraints: no logos or external identity assets.
+QA gates: editable text/shapes, readable Chinese at 16:9, no repeated card-grid cadence, includes exam signal evidence.
+known missing inputs: exact instructor grading rubric is not provided; blueprint inferred from local prior-exam notes.

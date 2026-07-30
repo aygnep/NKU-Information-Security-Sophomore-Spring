@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第十二章_WEB渗透实战进阶_进阶卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第十二章_WEB渗透实战进阶_进阶卷</h1>
+</header>
+<h1 id="第十二章-web渗透实战进阶---进阶卷">第十二章 WEB渗透实战进阶 -
+进阶卷</h1>
+<h2 id="一选择题每题3分共30分">一、选择题（每题3分，共30分）</h2>
+<ol type="1">
+<li><p>以下哪个是高级逻辑漏洞利用技术？（ ） A. 竞争条件利用 B.
+状态机绕过 C. 业务流程绕过 D. 以上都是</p></li>
+<li><p>以下哪个是高级权限提升技术？（ ） A. 提权漏洞利用 B. 配置错误利用
+C. 服务滥用 D. 以上都是</p></li>
+<li><p>以下哪个是高级横向移动技术？（ ） A. Kerberoasting D. AS-REP
+Roasting C. DCSync D. 以上都是</p></li>
+<li><p>以下哪个是高级持久化技术？（ ） A. 内存Webshell B. 无文件攻击 C.
+高级后门 D. 以上都是</p></li>
+<li><p>以下哪个是高级隐蔽技术？（ ） A. 流量伪装 B. 通信加密 C. 协议隧道
+D. 以上都是</p></li>
+<li><p>以下哪个是高级内网渗透技术？（ ） A. 域渗透 B. 信任关系利用 C.
+跨域攻击 D. 以上都是</p></li>
+<li><p>以下哪个是高级数据提取技术？（ ） A. 数据编码 B. 分片传输 C.
+隐蔽通道 D. 以上都是</p></li>
+<li><p>以下哪个是高级漏洞利用链技术？（ ） A. 自动化利用链 B.
+智能化利用链 C. 自适应利用链 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透的自动化工具？（ ） A. 自动化渗透框架 B.
+智能化攻击平台 C. 自适应攻击系统 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透的实战案例？（ ） A. 真实企业渗透 B. 红队演练 C.
+安全评估 D. 以上都是</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>竞争条件是常见的逻辑漏洞类型。（ ）</p></li>
+<li><p>提权漏洞利用是权限提升的常用方法。（ ）</p></li>
+<li><p>Kerberoasting是Active Directory攻击技术。（ ）</p></li>
+<li><p>内存Webshell是高级持久化技术。（ ）</p></li>
+<li><p>流量伪装可以隐藏攻击流量。（ ）</p></li>
+<li><p>域渗透是内网渗透的重要技术。（ ）</p></li>
+<li><p>数据编码可以用于数据提取。（ ）</p></li>
+<li><p>自动化利用链可以提高攻击效率。（ ）</p></li>
+<li><p>智能化攻击平台是WEB渗透的发展趋势。（ ）</p></li>
+<li><p>红队演练是WEB渗透的重要应用。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请解释竞争条件漏洞的原理和利用方法。</p></li>
+<li><p>请说明Kerberoasting攻击的原理和步骤。</p></li>
+<li><p>请介绍高级持久化技术中的内存Webshell。</p></li>
+</ol>
+<h2
+id="四综合应用题每题20分共20分">四、综合应用题（每题20分，共20分）</h2>
+<ol type="1">
+<li>请设计一个完整的高级WEB渗透测试方案，包括逻辑漏洞利用、权限提升、横向移动和持久化的详细步骤。</li>
+</ol>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>D 2. D 3. D 4. D 5. D 6. D 7. D 8. D 9. D 10. D</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>√ 2. √ 3. √ 4. √ 5. √ 6. √ 7. √ 8. √ 9. √ 10. √</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>竞争条件漏洞原理和利用方法</strong>：
+<ul>
+<li><strong>原理</strong>：
+<ul>
+<li>多个线程同时访问共享资源</li>
+<li>执行顺序不确定</li>
+<li>可能导致逻辑错误</li>
+</ul></li>
+<li><strong>利用方法</strong>：
+<ul>
+<li>并发请求攻击</li>
+<li>时间窗口利用</li>
+<li>状态竞争利用</li>
+<li>资源竞争利用</li>
+</ul></li>
+</ul></li>
+<li><strong>Kerberoasting攻击原理和步骤</strong>：
+<ul>
+<li><strong>原理</strong>：
+<ul>
+<li>利用Kerberos协议缺陷</li>
+<li>请求服务票据</li>
+<li>离线破解密码</li>
+</ul></li>
+<li><strong>攻击步骤</strong>：
+<ul>
+<li>枚举服务账户</li>
+<li>请求服务票据</li>
+<li>导出票据</li>
+<li>离线破解密码</li>
+</ul></li>
+</ul></li>
+<li><strong>内存Webshell技术</strong>：
+<ul>
+<li><strong>原理</strong>：
+<ul>
+<li>将Webshell加载到内存</li>
+<li>不写入磁盘文件</li>
+<li>难以被检测</li>
+</ul></li>
+<li><strong>实现方式</strong>：
+<ul>
+<li>动态加载</li>
+<li>反射加载</li>
+<li>注入加载</li>
+</ul></li>
+<li><strong>特点</strong>：
+<ul>
+<li>无文件痕迹</li>
+<li>难以检测</li>
+<li>易于清除</li>
+</ul></li>
+</ul></li>
+</ol>
+<h3 id="四综合应用题">四、综合应用题</h3>
+<ol type="1">
+<li><p><strong>高级WEB渗透测试方案</strong>：</p>
+<p><strong>阶段1：逻辑漏洞利用</strong></p>
+<ul>
+<li>识别业务逻辑</li>
+<li>发现逻辑缺陷</li>
+<li>设计利用方案</li>
+<li>验证漏洞</li>
+</ul>
+<p><strong>阶段2：权限提升</strong></p>
+<ul>
+<li>识别提权路径</li>
+<li>利用提权漏洞</li>
+<li>获取更高权限</li>
+<li>维持权限</li>
+</ul>
+<p><strong>阶段3：横向移动</strong></p>
+<ul>
+<li>枚举内网资源</li>
+<li>获取凭据</li>
+<li>横向移动</li>
+<li>扩大控制范围</li>
+</ul>
+<p><strong>阶段4：持久化</strong></p>
+<ul>
+<li>部署Webshell</li>
+<li>建立后门</li>
+<li>隐藏痕迹</li>
+<li>维持访问</li>
+</ul>
+<p><strong>阶段5：数据提取</strong></p>
+<ul>
+<li>识别敏感数据</li>
+<li>编码数据</li>
+<li>安全传输</li>
+<li>清理痕迹</li>
+</ul>
+<p><strong>阶段6：报告编写</strong></p>
+<ul>
+<li>详细记录过程</li>
+<li>分析漏洞风险</li>
+<li>提供修复建议</li>
+<li>总结经验教训</li>
+</ul></li>
+</ol>
+</body>
+</html>

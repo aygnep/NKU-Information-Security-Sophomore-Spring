@@ -1,0 +1,195 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]: DeepAgents · Learning Path Lab
+    - heading "把“想学什么”变成可执行路径" [level=1] [ref=e4]
+    - paragraph [ref=e5]: 协调智能体委派两个专用子智能体，调用时间预算与路径校验工具，并把学习偏好保存为跨会话记忆。页面展示可审计的决策摘要，不暴露模型私有思维链。
+    - generic [ref=e6]:
+      - generic [ref=e7]: 用户输入
+      - generic [ref=e8]: →
+      - generic [ref=e9]: Coordinator
+      - generic [ref=e10]: →
+      - generic [ref=e11]: Profile Analyst
+      - generic [ref=e12]: →
+      - generic [ref=e13]: Path Planner
+      - generic [ref=e14]: →
+      - generic [ref=e15]: Validator
+      - generic [ref=e16]: →
+      - generic [ref=e17]: Long-term Memory
+  - main [ref=e18]:
+    - generic [ref=e19]:
+      - generic [ref=e20]:
+        - heading "创建学习任务" [level=2] [ref=e21]
+        - paragraph [ref=e22]: 保持同一 learner ID，切换新 session ID，即可演示跨会话记忆。
+        - generic [ref=e23]:
+          - generic [ref=e24]:
+            - text: 学习目标
+            - textbox "学习目标" [ref=e25]: 8 周入门 Python
+          - generic [ref=e26]:
+            - text: 当前基础
+            - textbox "当前基础" [ref=e27]: 零基础
+          - generic [ref=e28]:
+            - text: 学习偏好
+            - textbox "学习偏好" [ref=e29]: 项目实践
+          - generic [ref=e30]:
+            - text: 每周时间
+            - spinbutton "每周时间" [ref=e31]: "6"
+          - generic [ref=e32]:
+            - text: 计划周数
+            - spinbutton "计划周数" [ref=e33]: "8"
+          - generic [ref=e34]:
+            - text: 学习者 ID
+            - textbox "学习者 ID" [ref=e35]: demo-student
+          - generic [ref=e36]:
+            - text: 会话 ID
+            - textbox "会话 ID" [ref=e37]: session-001
+          - generic [ref=e38]:
+            - checkbox "将本次目标与偏好写入长期记忆" [checked] [ref=e39]
+            - text: 将本次目标与偏好写入长期记忆
+        - generic [ref=e40]:
+          - button "生成路径并查看轨迹" [ref=e41] [cursor=pointer]
+          - button "新会话" [ref=e42] [cursor=pointer]
+        - generic [ref=e43]:
+          - button "用例 1 · Python" [ref=e44] [cursor=pointer]
+          - button "用例 2 · 机器学习" [ref=e45] [cursor=pointer]
+      - generic [ref=e46]:
+        - generic [ref=e50]:
+          - generic [ref=e51]:
+            - generic [ref=e52]:
+              - generic [ref=e53]: Coordinator decision
+              - heading "这次如何规划" [level=2] [ref=e54]
+            - generic [ref=e55]:
+              - generic [ref=e56]: DeepAgents workflow mock
+              - generic [ref=e57]: mock
+              - generic [ref=e58]: run run-1238ebf43d
+          - list [ref=e59]:
+            - listitem [ref=e60]: 先诊断“零基础”起点，再在 8 周内分配任务
+            - listitem [ref=e61]: 将每周 6 小时转换为 48 小时总预算
+            - listitem [ref=e62]: 先由专用子智能体分析和规划，再通过工具校验结构与时长
+        - generic [ref=e63]:
+          - generic [ref=e64]: Cross-session memory
+          - heading "跨会话记忆已参与本次规划" [level=2] [ref=e65]
+          - generic [ref=e66]:
+            - generic [ref=e67]: "1"
+            - generic [ref=e68]:
+              - text: 已保存本次会话，累计 1 次学习记录
+              - paragraph [ref=e69]: 历史目标：8 周入门 Python
+              - paragraph [ref=e70]: 偏好：项目实践 · learner demo-student · session session-001
+        - generic [ref=e71]:
+          - generic [ref=e72]: Execution trace
+          - heading "子智能体与工具链" [level=2] [ref=e73]
+          - paragraph [ref=e74]: 展示可审计的步骤摘要，而非模型私有思维链。
+          - generic [ref=e75]:
+            - article [ref=e76]:
+              - generic [ref=e77]: "1"
+              - generic [ref=e78]:
+                - heading "读取跨会话记忆" [level=3] [ref=e79]
+                - paragraph [ref=e80]: 输入 · learner_id=demo-student
+                - paragraph [ref=e81]: 输出 · 尚无历史记忆
+                - code [ref=e82]: recall_learner_memory
+              - generic [ref=e83]: coordinator
+            - article [ref=e84]:
+              - generic [ref=e85]: "2"
+              - generic [ref=e86]:
+                - heading "生成可公开的决策摘要" [level=3] [ref=e87]
+                - paragraph [ref=e88]: 输出 · 先诊断“零基础”起点，再在 8 周内分配任务；将每周 6 小时转换为 48 小时总预算；先由专用子智能体分析和规划，再通过工具校验结构与时长
+              - generic [ref=e89]: coordinator
+            - article [ref=e90]:
+              - generic [ref=e91]: "3"
+              - generic [ref=e92]:
+                - heading "委派学习者画像诊断" [level=3] [ref=e93]
+                - paragraph [ref=e94]: 输入 · 基础=零基础，偏好=项目实践
+                - paragraph [ref=e95]: 输出 · 得到起点、节奏和 2 项风险
+                - code [ref=e96]: task(profile-analyst)
+              - generic [ref=e97]: profile-analyst
+            - article [ref=e98]:
+              - generic [ref=e99]: "4"
+              - generic [ref=e100]:
+                - heading "计算学习时间预算" [level=3] [ref=e101]
+                - paragraph [ref=e102]: 输入 · 6 小时/周 × 8 周
+                - paragraph [ref=e103]: 输出 · 总预算 48 小时
+                - code [ref=e104]: calculate_time_budget
+              - generic [ref=e105]: profile-analyst
+            - article [ref=e106]:
+              - generic [ref=e107]: "5"
+              - generic [ref=e108]:
+                - heading "委派三阶段路径规划" [level=3] [ref=e109]
+                - paragraph [ref=e110]: 输入 · 目标=8 周入门 Python，总预算=48 小时
+                - paragraph [ref=e111]: 输出 · 生成 3 个阶段、7 项任务
+                - code [ref=e112]: task(path-planner)
+              - generic [ref=e113]: path-planner
+            - article [ref=e114]:
+              - generic [ref=e115]: "6"
+              - generic [ref=e116]:
+                - heading "校验路径结构与时间预算" [level=3] [ref=e117]
+                - paragraph [ref=e118]: 输入 · 3 阶段，上限 48 小时
+                - paragraph [ref=e119]: 输出 · 校验通过
+                - code [ref=e120]: validate_learning_path
+              - generic [ref=e121]: coordinator
+            - article [ref=e122]:
+              - generic [ref=e123]: "7"
+              - generic [ref=e124]:
+                - heading "写入跨会话学习记忆" [level=3] [ref=e125]
+                - paragraph [ref=e126]: 输入 · conversation_id=session-001
+                - paragraph [ref=e127]: 输出 · 已保存本次会话，累计 1 次学习记录
+                - code [ref=e128]: remember_learning_session
+              - generic [ref=e129]: coordinator
+            - article [ref=e130]:
+              - generic [ref=e131]: "8"
+              - generic [ref=e132]:
+                - heading "整合最终结构化结果" [level=3] [ref=e133]
+                - paragraph [ref=e134]: 输出 · 画像、三阶段路径、工具轨迹和记忆摘要已对齐
+              - generic [ref=e135]: coordinator
+        - generic [ref=e136]:
+          - generic [ref=e137]: Learner profile
+          - heading "学习者画像" [level=2] [ref=e138]
+          - generic [ref=e139]:
+            - generic [ref=e140]:
+              - strong [ref=e141]: 起点
+              - text: 当前基础：零基础
+            - generic [ref=e142]:
+              - strong [ref=e143]: 节奏
+              - text: 每周 6 小时，计划周期 8 周
+            - generic [ref=e144]:
+              - strong [ref=e145]: 偏好
+              - text: 项目实践
+            - generic [ref=e146]:
+              - strong [ref=e147]: 风险提示
+              - text: 避免只看资料不练习；每周预留一次复盘
+        - generic [ref=e148]:
+          - generic [ref=e149]: Validated path
+          - heading "8 周·8 周入门 Python学习路径" [level=2] [ref=e150]
+          - generic [ref=e151]:
+            - article [ref=e152]:
+              - generic [ref=e153]:
+                - text: "14"
+                - generic [ref=e154]: HOURS
+              - generic [ref=e155]:
+                - heading "阶段 1：语法与调试基础" [level=3] [ref=e156]
+                - paragraph [ref=e157]: 语法与调试基础
+                - list [ref=e158]:
+                  - listitem [ref=e159]: 掌握变量、分支、循环与函数
+                  - listitem [ref=e160]: 用调试器定位 3 类常见错误
+                  - listitem [ref=e161]: 每周用一个可运行产物验证学习结果
+                - paragraph [ref=e162]: 检查点：能展示本阶段产物，并解释完成与未完成项。
+            - article [ref=e163]:
+              - generic [ref=e164]:
+                - text: "19"
+                - generic [ref=e165]: HOURS
+              - generic [ref=e166]:
+                - heading "阶段 2：数据处理与模块化" [level=3] [ref=e167]
+                - paragraph [ref=e168]: 数据处理与模块化
+                - list [ref=e169]:
+                  - listitem [ref=e170]: 完成文件读写与异常处理练习
+                  - listitem [ref=e171]: 将脚本拆分为可测试函数
+                - paragraph [ref=e172]: 检查点：能展示本阶段产物，并解释完成与未完成项。
+            - article [ref=e173]:
+              - generic [ref=e174]:
+                - text: "15"
+                - generic [ref=e175]: HOURS
+              - generic [ref=e176]:
+                - heading "阶段 3：可演示的 Python 小项目" [level=3] [ref=e177]
+                - paragraph [ref=e178]: 可演示的 Python 小项目
+                - list [ref=e179]:
+                  - listitem [ref=e180]: 完成命令行学习记录工具
+                  - listitem [ref=e181]: 补充测试、README 和复盘
+                - paragraph [ref=e182]: 检查点：能展示本阶段产物，并解释完成与未完成项。

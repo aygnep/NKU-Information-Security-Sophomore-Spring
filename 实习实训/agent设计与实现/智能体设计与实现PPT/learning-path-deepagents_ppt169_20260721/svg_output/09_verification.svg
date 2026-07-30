@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F7FB"/>
+
+  <g id="header" data-pptx-bounds="60 44 1160 78">
+    <text x="60" y="82" font-size="36" font-weight="700" fill="#132238">11 项自动化测试覆盖结构、记忆和 API 边界</text>
+    <text x="60" y="114" font-size="16" fill="#6D7F95">演示效果由可重复验证支撑，不依赖一次偶然生成</text>
+  </g>
+
+  <g id="test-result" data-pptx-bounds="60 154 356 458">
+    <rect x="60" y="154" width="356" height="458" rx="28" fill="#132238"/>
+    <text x="96" y="202" font-size="14" font-weight="700" fill="#9FC2FF">PYTEST RECEIPT</text>
+    <text x="96" y="330" font-size="96" font-weight="700" fill="#FFFFFF">11</text>
+    <text x="96" y="382" font-family="Menlo, Consolas, monospace" font-size="32" font-weight="700" fill="#8AD9D5">passed</text>
+    <line x1="96" y1="420" x2="380" y2="420" stroke="#40536B" stroke-width="1"/>
+    <text x="96" y="458" font-family="Menlo, Consolas, monospace" font-size="14" fill="#D8E2EE">.venv/bin/python -m pytest -q</text>
+    <text x="96" y="500" font-size="16" fill="#B8C9DD">结构校验<tspan x="96" dy="32">API 输入边界</tspan><tspan x="96" dy="32">跨会话与幂等行为</tspan></text>
+  </g>
+
+  <g id="coverage-track" data-pptx-bounds="466 150 754 462">
+    <line x1="494" y1="184" x2="494" y2="550" stroke="#B8C9DD" stroke-width="3"/>
+
+    <circle cx="494" cy="184" r="15" fill="#00A9A5"/>
+    <text x="526" y="190" font-size="18" font-weight="700" fill="#132238">子智能体与工具事件可见</text>
+    <text x="1030" y="190" font-size="14" fill="#6D7F95">可观测性</text>
+
+    <circle cx="494" cy="258" r="15" fill="#00A9A5"/>
+    <text x="526" y="264" font-size="18" font-weight="700" fill="#132238">Python 与机器学习任务具体且不同</text>
+    <text x="1030" y="264" font-size="14" fill="#6D7F95">个性化</text>
+
+    <circle cx="494" cy="332" r="15" fill="#00A9A5"/>
+    <text x="526" y="338" font-size="18" font-weight="700" fill="#132238">路径恰好三阶段，总小时不超预算</text>
+    <text x="1030" y="338" font-size="14" fill="#6D7F95">结构与预算</text>
+
+    <circle cx="494" cy="406" r="15" fill="#00A9A5"/>
+    <text x="526" y="412" font-size="18" font-weight="700" fill="#132238">无效输入返回 422</text>
+    <text x="1030" y="412" font-size="14" fill="#6D7F95">API 边界</text>
+
+    <circle cx="494" cy="480" r="15" fill="#00A9A5"/>
+    <text x="526" y="486" font-size="18" font-weight="700" fill="#132238">不同 conversation 命中长期记忆</text>
+    <text x="1030" y="486" font-size="14" fill="#6D7F95">跨会话</text>
+
+    <circle cx="494" cy="554" r="15" fill="#00A9A5"/>
+    <text x="526" y="560" font-size="18" font-weight="700" fill="#132238">同一 conversation 重复写入不重复计数</text>
+    <text x="1030" y="560" font-size="14" fill="#6D7F95">幂等性</text>
+  </g>
+
+  <g id="warning-note" data-pptx-bounds="466 590 754 52">
+    <rect x="466" y="590" width="754" height="52" rx="16" fill="#FFF7EE" stroke="#F2C89A" stroke-width="1"/>
+    <text x="490" y="622" font-size="15" font-weight="700" fill="#B75B09">1 warning</text>
+    <text x="584" y="622" font-size="15" fill="#31435A">仅为 FastAPI TestClient 的第三方弃用提示，不影响测试通过。</text>
+  </g>
+
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="60 684 1160 18">
+    <text x="60" y="698" font-size="14" fill="#6D7F95">工程验证 · 11 passed，1 个非阻塞第三方警告</text>
+    <text x="1220" y="698" text-anchor="end" font-size="14" fill="#6D7F95">09</text>
+  </g>
+</svg>

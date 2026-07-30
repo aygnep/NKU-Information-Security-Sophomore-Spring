@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>从零理解 SPN 线性密码分析</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../assets/course.css">
+  <script defer src="../assets/spn-linear.js"></script>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <p class="eyebrow">Lesson 0001</p>
+      <h1>从零理解 SPN 的线性密码分析</h1>
+      <p class="lead">这节课只抓一件事：线性密码分析不是“把非线性密码变成线性的”，而是找到一点点偏向，然后用很多明密文对把这点偏向放大到能猜密钥。</p>
+      <nav class="toc" aria-label="章节">
+        <a href="#intuition">1. 从零直觉</a>
+        <a href="#lat">2. LAT 动画</a>
+        <a href="#path">3. 线性路径</a>
+        <a href="#code">4. 代码思路</a>
+        <a href="#formula">5. 公式整理</a>
+        <a href="#practice">6. 例题实战</a>
+        <a href="../reference/0001-spn-linear-analysis-cheatsheet.html">速查表</a>
+      </nav>
+    </section>
+
+    <section id="intuition">
+      <h2>1. 从零直觉：我们到底在数什么？</h2>
+      <p>SPN 每轮做三件事：加轮密钥、过 S 盒、过 P 盒。加轮密钥和 P 盒对 XOR 来说都很友好，真正麻烦的是 S 盒，因为 S 盒是非线性的。</p>
+      <p>线性密码分析的第一步，就是问一个很朴素的问题：有没有某些输入比特的 XOR，和某些输出比特的 XOR，经常相等？如果完全随机，成立概率大约是 <code>1/2</code>。如果某个关系成立概率是 <code>3/4</code> 或 <code>1/4</code>，它就有统计信号。</p>
+
+      <div class="grid">
+        <div class="panel" data-mask-sandbox>
+          <h3>S 盒掩码小实验</h3>
+          <p class="muted">拖动输入和两个掩码，观察左右两边的 parity 是否相等。</p>
+          <div class="controls">
+            <label>x <input id="sandbox-x" type="range" min="0" max="15" value="7"></label>
+            <label>α <input id="sandbox-alpha" type="range" min="0" max="15" value="6"></label>
+            <label>β <input id="sandbox-beta" type="range" min="0" max="15" value="11"></label>
+          </div>
+          <p>输入 x，被 α 选中的位：</p>
+          <div class="bits" data-x-bits></div>
+          <p>输出 S(x)，被 β 选中的位：</p>
+          <div class="bits" data-y-bits></div>
+          <div class="note" data-sandbox-result></div>
+        </div>
+
+        <div class="note">
+          <h3>先记住这一句</h3>
+          <p>掩码不是加密的一部分，它只是分析者拿来“挑比特”的工具。</p>
+          <p>比如 <code>α=0110</code> 不是说输入变成 0110，而是说：我只看输入的中间两位，并把它们 XOR 起来。</p>
+          <p>所以 <code>parity(x & α)</code> 的意思是：把 x 中被 α 标出来的位做 XOR。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="lat">
+      <h2>2. LAT：把“有点偏”做成一张表</h2>
+      <p>对一个 4-bit S 盒，输入只有 16 种。我们可以枚举每个输入掩码 <code>α</code> 和输出掩码 <code>β</code>，数一数这个等式成立多少次：</p>
+      <p class="formula"><code>parity(x & α) = parity(S(x) & β)</code></p>
+      <p>课程 SPN 使用的 S 盒是 <code>[E,4,D,1,2,F,B,8,3,A,6,C,5,9,0,7]</code>。下面这张表里的数是 <code>count - 8</code>，也就是相对随机一半多出来的次数。</p>
+
+      <div class="grid">
+        <div class="panel">
+          <h3>线性逼近表</h3>
+          <div class="lat-wrap" data-lat-table></div>
+        </div>
+        <div class="note">
+          <h3>读表方法</h3>
+          <p data-lat-readout></p>
+          <p>最常用的关系之一是 <code>α=6 (0110)</code>、<code>β=11 (1011)</code>，表项是 <code>+4</code>。这表示 16 个输入中有 12 个满足，概率 <code>12/16=3/4</code>，偏差 <code>+1/4</code>。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="path">
+      <h2>3. 线性路径：让偏差穿过多轮 SPN</h2>
+      <p>一个 S 盒的偏差还不够。攻击要把多个 S 盒逼近沿着 P 盒串起来，得到一个横跨多轮的线性关系。P 盒只是搬位置，所以它负责把上一轮的输出掩码搬成下一轮的输入掩码。</p>
+
+      <div class="panel" data-path-animation>
+        <svg class="path-svg" viewBox="0 0 760 310" role="img" aria-label="SPN linear path animation">
+          <line class="path-line" data-step-line x1="155" y1="88" x2="300" y2="88"></line>
+          <line class="path-line" data-step-line x1="365" y1="88" x2="500" y2="145"></line>
+          <line class="path-line" data-step-line x1="565" y1="145" x2="650" y2="220"></line>
+          <line class="path-line" data-step-line x1="650" y1="220" x2="705" y2="220"></line>
+
+          <rect class="path-node" data-step-node x="40" y="58" width="115" height="60" rx="8"></rect>
+          <text x="97" y="93" text-anchor="middle">S盒近似</text>
+
+          <rect class="path-node" data-step-node x="300" y="58" width="65" height="60" rx="8"></rect>
+          <text x="332" y="93" text-anchor="middle">P盒</text>
+
+          <rect class="path-node" data-step-node x="500" y="115" width="65" height="60" rx="8"></rect>
+          <text x="532" y="150" text-anchor="middle">多轮</text>
+
+          <rect class="path-node" data-step-node x="620" y="190" width="90" height="60" rx="8"></rect>
+          <text x="665" y="225" text-anchor="middle">U4</text>
+
+          <rect class="path-node" data-step-node x="40" y="205" width="135" height="58" rx="8"></rect>
+          <text x="107" y="239" text-anchor="middle">猜 K5 统计</text>
+        </svg>
+        <p class="note" data-path-caption></p>
+        <button type="button" class="primary" data-next-path>下一步</button>
+      </div>
+
+      <div class="note">
+        <p>关键停点是最后一轮 S 盒的输入 <code>U4</code>。密文 <code>C</code> 是看得到的，但 <code>U4</code> 被最后一轮的 <code>S盒 + XOR K5</code> 遮住了。所以攻击才要猜 <code>K5</code> 的一小块：猜了以后就能算 <code>U4 = S^-1(C_nibble XOR k)</code>。</p>
+      </div>
+    </section>
+
+    <section id="code">
+      <h2>4. 代码思路：为什么要遍历最后一轮子密钥？</h2>
+      <p>你本地的 Lab2 攻击代码在 <a href="../lab/Lab2：SPN线性攻击/my_work/attack.py">attack.py</a>。它的核心不是复杂算法，而是一个统计循环。</p>
+      <pre><code>for k1 in range(16):
+    for k3 in range(16):
+        count = 0
+        for p, c in pairs:
+            u4_n1 = SBOX_INV[c_nibble1 ^ k1]
+            u4_n3 = SBOX_INV[c_nibble3 ^ k3]
+            z = p_bits ^ selected_bits_from_u4_n1 ^ selected_bits_from_u4_n3
+            if z == 0:
+                count += 1
+        score[k1][k3] = abs(count - N / 2)</code></pre>
+      <p>如果 <code>k1, k3</code> 猜错，算出来的 <code>U4</code> 基本像乱的，线性等式成立次数接近 <code>N/2</code>。如果猜对，前面多轮线性路径留下的偏差会浮出来，<code>|count - N/2|</code> 会明显更大。</p>
+
+      <div class="panel" data-attack-demo>
+        <h3>浏览器里跑一个第一阶段小攻击</h3>
+        <p class="muted">这里用和 Lab2 一样的 S 盒、P 盒和 master key，只演示第一阶段：恢复 K5 第 2 和第 4 个 nibble。样本少时第一名可能不是正确密钥，这正是线性攻击依赖统计量的地方。</p>
+        <div class="controls">
+          <label>明密文对数量 <strong data-pair-count-value>4000</strong> <input id="pair-count" type="range" min="800" max="8000" step="400" value="4000"></label>
+          <button type="button" class="primary" data-run-attack>跑统计</button>
+        </div>
+        <div class="note" data-attack-summary>点击按钮后，你会看到候选 key nibble 的偏差排名；如果正确候选没有排第一，页面会把它额外标出来。</div>
+        <div class="bars" data-attack-bars></div>
+      </div>
+    </section>
+
+    <section id="formula">
+      <h2>5. 公式整理：现在再看它们就不吓人了</h2>
+      <div class="grid">
+        <div class="panel">
+          <h3>LAT 定义</h3>
+          <p class="formula">LAT[α][β] = #{x : parity(x & α) = parity(S(x) & β)} - 8</p>
+          <p>减 8 是因为 4-bit S 盒共有 16 个输入，随机关系期望成立 8 次。</p>
+        </div>
+        <div class="panel">
+          <h3>偏差</h3>
+          <p class="formula">ε = Pr[等式成立] - 1/2 = LAT[α][β] / 16</p>
+          <p>比如 <code>LAT=+4</code>，偏差就是 <code>+4/16=+1/4</code>。</p>
+        </div>
+        <div class="panel">
+          <h3>堆积引理</h3>
+          <p class="formula">ε_total = 2^(n-1) · ε1 · ε2 · ... · εn</p>
+          <p>串联的近似越多，偏差通常越小，所以需要更多明密文对来把信号看出来。</p>
+        </div>
+        <div class="panel">
+          <h3>密钥评分</h3>
+          <p class="formula">score(k) = |count_k - N/2|</p>
+          <p>不是看成立次数最大，而是看离一半最远。偏差为负时，正确 key 可能让成立次数低于一半。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="practice">
+      <h2>6. 例题实战</h2>
+      <div class="exercise" data-quiz>
+        <h3>题 1：读 LAT</h3>
+        <p>某 4-bit S 盒有 <code>LAT[6][11]=+4</code>。这个逼近成立概率是多少？</p>
+        <div class="quiz-options">
+          <button class="choice" data-correct="false" data-explain="差一点。+4 表示 count-8=4，所以 count=12，不是 4。">4/16</button>
+          <button class="choice" data-correct="true" data-explain="对。count=8+4=12，所以概率是 12/16=3/4。">12/16</button>
+          <button class="choice" data-correct="false" data-explain="这是随机关系的概率；LAT=0 才对应 8/16。">8/16</button>
+        </div>
+        <p class="feedback" data-feedback></p>
+      </div>
+
+      <div class="exercise" data-quiz>
+        <h3>题 2：为什么 score 要取绝对值？</h3>
+        <p>如果某条线性路径总偏差是负的，正确密钥候选最可能出现什么情况？</p>
+        <div class="quiz-options">
+          <button class="choice" data-correct="false" data-explain="不一定。负偏差时，成立次数反而会少于一半。">count 明显大于 N/2</button>
+          <button class="choice" data-correct="true" data-explain="对。负偏差就是成立概率低于一半，所以离一半远但方向向下。">count 明显小于 N/2</button>
+          <button class="choice" data-correct="false" data-explain="如果完全接近 N/2，就没有可利用的统计信号了。">count 总是等于 N/2</button>
+        </div>
+        <p class="feedback" data-feedback></p>
+      </div>
+
+      <div class="exercise" data-quiz>
+        <h3>题 3：代码动作</h3>
+        <p>在最后一轮攻击里，为什么要计算 <code>SBOX_INV[c_nibble ^ k]</code>？</p>
+        <div class="quiz-options">
+          <button class="choice" data-correct="true" data-explain="对。密文 nibble = S(U4_nibble) XOR k，猜 k 后就能反推 U4_nibble。">猜 k 后反推 U4</button>
+          <button class="choice" data-correct="false" data-explain="P 盒在最后一轮之前已经不在这个表达式里了，这里不是反 P 盒。">恢复 P 盒输出</button>
+          <button class="choice" data-correct="false" data-explain="主密钥不会直接由一个密文 nibble 反推出来；这里只是在猜最后一轮子密钥片段。">直接得到主密钥</button>
+        </div>
+        <p class="feedback" data-feedback></p>
+      </div>
+    </section>
+
+    <section>
+      <h2>下一步怎么学</h2>
+      <p>先把这节课里的三个问题答到不用看提示，再去读 <a href="../reference/0001-spn-linear-analysis-cheatsheet.html">速查表</a>。如果你要继续，我建议下一节只做一件事：手推一遍 Lab2 那条三轮线性特征，从 <code>LAT[6][11]</code> 一直推到 <code>U4,6 ⊕ U4,8 ⊕ U4,14 ⊕ U4,16 ⊕ P5 ⊕ P7 ⊕ P8</code>。</p>
+      <p class="note">有任何一步卡住，直接问我“这里为什么这样选掩码”或“这行代码为什么取这个 bit”。我们就从那一行拆。</p>
+    </section>
+
+    <p class="footer">Sources: local Lab2 report and code in <code>lab/Lab2：SPN线性攻击/my_work/</code>; Matsui linear cryptanalysis paper in local Lab2 documents; Stinson cryptography textbook in this workspace.</p>
+  </main>
+</body>
+</html>

@@ -1,0 +1,565 @@
+\documentclass[12pt, a4paper]{article}
+
+% 从父目录引用 yibin.sty
+\makeatletter
+\def\input@path{{../}}
+\makeatother
+\usepackage{yibin}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}%标题横线
+
+%-------------------------字体设置--------------
+\newcommand{\yihao}{\fontsize{26pt}{36pt}\selectfont}           % 一号, 1.4 倍行距
+\newcommand{\erhao}{\fontsize{22pt}{28pt}\selectfont}          % 二号, 1.25倍行距
+\newcommand{\xiaoer}{\fontsize{18pt}{18pt}\selectfont}          % 小二, 单倍行距
+\newcommand{\sanhao}{\fontsize{16pt}{24pt}\selectfont}  %三号字
+\newcommand{\xiaosan}{\fontsize{15pt}{22pt}\selectfont}        % 小三, 1.5倍行距
+\newcommand{\sihao}{\fontsize{14pt}{21pt}\selectfont}            % 四号, 1.5 倍行距
+\newcommand{\banxiaosi}{\fontsize{13pt}{19.5pt}\selectfont}    % 半小四, 1.5倍行距
+\newcommand{\xiaosi}{\fontsize{12pt}{18pt}\selectfont}            % 小四, 1.5倍行距
+\newcommand{\dawuhao}{\fontsize{11pt}{11pt}\selectfont}       % 大五号, 单倍行距
+\newcommand{\wuhao}{\fontsize{10.5pt}{15.75pt}\selectfont}    % 五号, 单倍行距
+
+% 编译命令：xelatex --shell-escape lab3.tex（minted 需要 shell-escape）
+
+% TODO：1.看约束文件和引脚绑定，done
+%      2.看仿真波形，分析时序，done
+%      3.上箱验证，拍照留证
+
+\title{\textbf{实验三：寄存器堆实验报告}}
+
+\author{
+  \begin{tabular}{ll}
+    姓名：& 彭亚滨 \\
+    学号：& 2413460 \\
+    班级：& 信息安全 \\
+  \end{tabular} \\[10pt]
+}
+\date{\today}
+%\title{\textbf{实验三：寄存器堆实验报告}}
+%\author{姓名：\underline{\hspace{4cm}} \quad 学号：\underline{\hspace{4cm}}}
+%\date{2026年4月}
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{images/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{密码与网络空间安全学院}}}\\[0.5cm]
+    \textsc{\Large \textbf{组成原理实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries 寄存器堆实现及改进}\\[0.4cm]
+    { \LARGE \bfseries 同步/异步的RAM/ROM的实现}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 董前琨}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+%=============================================================
+\section{实验目的}
+%=============================================================
+
+\begin{enumerate}
+    \item 熟悉并掌握 MIPS 计算机中寄存器堆的原理和设计方法。
+    \item 初步了解 MIPS 指令结构和源操作数/目的操作数的概念。
+    \item 熟悉并运用 verilog 语言进行电路设计。
+    \item 为后续设计 cpu 的实验打下基础。
+\end{enumerate}
+
+%=============================================================
+\section{实验原理}
+%=============================================================
+
+\subsection{寄存器堆基本结构}
+
+寄存器堆（Register File）是 CPU 数据通路的核心存储单元，由一组寄存器及其读写控制逻辑组成。本实验采用的寄存器堆具有以下特征：
+
+\begin{itemize}
+    \item \textbf{存储容量}：32 个 32 位寄存器，共 1024 位。
+    \item \textbf{写端口}：1 个，同步写入（上升沿触发）。
+    \item \textbf{读端口}：2 个，异步读出（组合逻辑）。
+    \item \textbf{测试端口}：1 个额外只读端口，供 LCD 显示使用。
+\end{itemize}
+
+\subsection{原始设计原理图}
+
+图~\ref{fig:orig} 所示为原始寄存器堆的结构框图。写操作由单比特 \texttt{wen} 信号控制，高电平有效时在时钟上升沿将 \texttt{wdata[31:0]} 整体写入 \texttt{waddr} 指定的寄存器。两个读端口均为纯组合逻辑，根据 \texttt{raddr1}/\texttt{raddr2} 异步输出对应寄存器值；地址0在原设计中默认返回全0（硬连线）。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/regfile.png}
+    \caption{原始寄存器堆结构框图}  % <-- 添加这一行
+    \label{fig:orig}
+\end{figure}
+
+
+\iffalse
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    box/.style={draw, rectangle, minimum width=4cm, minimum height=3cm,
+                align=center, font=\small},
+    port/.style={font=\footnotesize\ttfamily},
+    arr/.style={->, >=stealth, thick}
+]
+    % 主寄存器堆方框
+    \node[box] (rf) at (0,0) {寄存器堆\\[4pt]32 $\times$ 32 bit\\[4pt]\texttt{rf[0..31]}};
+
+    % 左侧输入端口
+    \node[port, left=2.8cm of rf, yshift= 1.0cm] (clk)   {clk};
+    \node[port, left=2.8cm of rf, yshift= 0.4cm] (wen)   {wen (1位)};
+    \node[port, left=2.8cm of rf, yshift=-0.2cm] (waddr) {waddr[4:0]};
+    \node[port, left=2.8cm of rf, yshift=-0.8cm] (wdata) {wdata[31:0]};
+    \node[port, left=2.8cm of rf, yshift=-1.4cm] (ra1)   {raddr1[4:0]};
+    \node[port, left=2.8cm of rf, yshift=-2.0cm] (ra2)   {raddr2[4:0]};
+
+    % 右侧输出端口
+    \node[port, right=2.8cm of rf, yshift= 0.5cm] (rd1) {rdata1[31:0]};
+    \node[port, right=2.8cm of rf, yshift=-0.5cm] (rd2) {rdata2[31:0]};
+
+    % 连线
+    \draw[arr] (clk.east)   -- ++(0.6,0) |- ([yshift= 1.0cm]rf.west);
+    \draw[arr] (wen.east)   -- ++(0.6,0) |- ([yshift= 0.4cm]rf.west);
+    \draw[arr] (waddr.east) -- ++(0.6,0) |- ([yshift=-0.2cm]rf.west);
+    \draw[arr] (wdata.east) -- ++(0.6,0) |- ([yshift=-0.8cm]rf.west);
+    \draw[arr] (ra1.east)   -- ++(0.6,0) |- ([yshift=-1.4cm]rf.west);
+    \draw[arr] (ra2.east)   -- ++(0.6,0) |- ([yshift=-2.0cm]rf.west);
+
+    \draw[arr] ([yshift= 0.5cm]rf.east) -- ++(0.6,0) -- (rd1.west);
+    \draw[arr] ([yshift=-0.5cm]rf.east) -- ++(0.6,0) -- (rd2.west);
+
+    % 标注：同步写/异步读
+    \node[font=\scriptsize, text=gray, below=0.2cm of rf] {同步写（posedge clk） / 异步读（组合逻辑）};
+    \node[font=\scriptsize, text=gray, above=0.2cm of rf] {地址0：输出 32'b0（硬连线）};
+\end{tikzpicture}
+\caption{原始寄存器堆结构框图}
+\label{fig:orig}
+\end{figure}
+\fi
+
+\subsection{改进后设计原理图}
+
+图~\ref{fig:new} 所示为功能改进后的寄存器堆结构框图，主要新增以下两处变化：
+
+\begin{enumerate}
+    \item \textbf{写使能扩展}：\texttt{wen} 由1位扩展为2位，\texttt{wen[0]} 控制写入低16位，\texttt{wen[1]} 控制写入高16位，两者独立使能，互不影响。写地址0时无论使能状态如何均被保护，不执行写操作。
+    \item \textbf{专用求和寄存器}：新增 \texttt{sum\_reg}，通过加法器在每个时钟上升沿同步更新为 \texttt{rf[1] + rf[2]}。地址0的三个读端口均输出 \texttt{sum\_reg}，且地址0被写保护。
+\end{enumerate}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/regfile-formal.png}
+    \caption{改进后寄存器堆结构框图}  % <-- 添加这一行
+    \label{fig:new}
+\end{figure}
+
+
+\iffalse
+图~\ref{fig:new} 所示为功能改进后的寄存器堆结构框图，主要新增以下两处变化：
+
+\begin{enumerate}
+    \item \textbf{写使能扩展}：\texttt{wen} 由1位扩展为2位，\texttt{wen[0]} 控制写入低16位，\texttt{wen[1]} 控制写入高16位，两者独立使能，互不影响。写地址0时无论使能状态如何均被保护，不执行写操作。
+    \item \textbf{专用求和寄存器}：新增 \texttt{sum\_reg}，通过加法器在每个时钟上升沿同步更新为 \texttt{rf[1] + rf[2]}。地址0的三个读端口均输出 \texttt{sum\_reg}，且地址0被写保护。
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    box/.style={draw, rectangle, minimum width=4cm, minimum height=3.5cm,
+                align=center, font=\small},
+    adder/.style={draw, rectangle, minimum width=2cm, minimum height=1cm,
+                  align=center, font=\small, fill=gray!10},
+    sumreg/.style={draw, rectangle, minimum width=2cm, minimum height=0.8cm,
+                   align=center, font=\small, fill=yellow!20},
+    gate/.style={draw, diamond, minimum width=1.2cm, minimum height=0.8cm,
+                 align=center, font=\scriptsize, fill=blue!10},
+    port/.style={font=\footnotesize\ttfamily},
+    arr/.style={->, >=stealth, thick}
+]
+    % 主寄存器堆
+    \node[box] (rf) at (0,0) {寄存器堆\\[4pt]32 $\times$ 32 bit\\[4pt]\texttt{rf[1..31]}};
+
+    % 加法器与sum_reg
+    \node[adder, right=3.5cm of rf, yshift=2.5cm] (add) {\texttt{rf[1]+rf[2]}\\加法器};
+    \node[sumreg, right=3.5cm of rf, yshift=1.4cm] (sr) {\texttt{sum\_reg}\\（同步更新）};
+
+    % 写保护门
+    \node[gate, above=1.5cm of rf, xshift=-0.5cm] (guard) {\texttt{waddr}\\$\neq 0$?};
+
+    % 左侧输入
+    \node[port, left=3cm of rf, yshift= 1.2cm] (clk)   {clk};
+    \node[port, left=3cm of rf, yshift= 0.5cm] (wen0)  {wen[0]（低16位）};
+    \node[port, left=3cm of rf, yshift=-0.1cm] (wen1)  {wen[1]（高16位）};
+    \node[port, left=3cm of rf, yshift=-0.7cm] (waddr) {waddr[4:0]};
+    \node[port, left=3cm of rf, yshift=-1.3cm] (wdata) {wdata[31:0]};
+    \node[port, left=3cm of rf, yshift=-1.9cm] (ra1)   {raddr1[4:0]};
+    \node[port, left=3cm of rf, yshift=-2.5cm] (ra2)   {raddr2[4:0]};
+
+    % 右侧输出（MUX：addr=0 → sum_reg，否则 rf[raddr]）
+    \node[port, right=6.8cm of rf, yshift= 0.3cm] (rd1) {rdata1[31:0]};
+    \node[port, right=6.8cm of rf, yshift=-0.5cm] (rd2) {rdata2[31:0]};
+
+    % 连线：输入→寄存器堆
+    \draw[arr] (clk.east)   -- ++(0.5,0) |- ([yshift= 1.2cm]rf.west);
+    \draw[arr] (wen0.east)  -- ++(0.5,0) |- ([yshift= 0.5cm]rf.west);
+    \draw[arr] (wen1.east)  -- ++(0.5,0) |- ([yshift=-0.1cm]rf.west);
+    \draw[arr] (waddr.east) -- ++(0.5,0) |- (guard.west);
+    \draw[arr] (guard.south) -- (rf.north);
+    \draw[arr] (wdata.east) -- ++(0.5,0) |- ([yshift=-1.3cm]rf.west);
+    \draw[arr] (ra1.east)   -- ++(0.5,0) |- ([yshift=-1.9cm]rf.west);
+    \draw[arr] (ra2.east)   -- ++(0.5,0) |- ([yshift=-2.5cm]rf.west);
+
+    % 连线：rf[1]/rf[2] → 加法器 → sum_reg
+    \draw[arr] ([yshift=1.0cm]rf.east) -- ++(0.8,0) node[font=\scriptsize,above]{rf[1]} |- (add.west);
+    \draw[arr] ([yshift=0.3cm]rf.east) -- ++(0.6,0) node[font=\scriptsize,below]{rf[2]} |- (add.west);
+    \draw[arr] (add.south) -- (sr.north);
+
+    % 连线：读端口（addr=0 → sum_reg，else → rf）
+    \draw[arr] ([yshift=0.3cm]rf.east)  -- ++(5.5,0) -- (rd1.west);
+    \draw[arr] ([yshift=-0.5cm]rf.east) -- ++(5.5,0) -- (rd2.west);
+    \draw[->, >=stealth, thick, dashed] (sr.east) -| ++(0.3, -0.8) node[font=\scriptsize,right]{addr=0} -- (rd1.north);
+
+    \node[font=\scriptsize, text=gray, below=0.15cm of rf]
+        {写：同步（posedge clk），地址0写保护};
+    \node[font=\scriptsize, text=gray, above=2.8cm of rf]
+        {读：异步（组合逻辑），地址0输出 sum\_reg};
+\end{tikzpicture}
+\caption{改进后寄存器堆结构框图}
+\label{fig:new}
+\end{figure}
+\fi
+
+
+%=============================================================
+\section{实验步骤}
+%=============================================================
+ 
+\subsection{改进一：写使能信号扩展为2位}
+
+原始设计中，\texttt{wen} 为1位信号，写使能有效时将32位 \texttt{wdata} 整体写入目标寄存器。
+改进后将 \texttt{wen} 扩展为 \texttt{[1:0]} 两位，\texttt{wen[0]} 独立控制写入低16位，\texttt{wen[1]} 独立控制写入高16位，从而支持字节粒度的部分写操作，并对地址0增加写保护。
+
+\vspace{0.5em}
+\noindent\textbf{原始代码（regfile.v 写逻辑）：}
+
+\begin{maccode}[regfile.v — 原始写逻辑]{verilog}
+// 原始：1位 wen，整体写入32位
+module regfile(
+    input             clk,
+    input             wen,    // 1位写使能
+    input      [4:0]  waddr,
+    input      [31:0] wdata,
+    ...
+);
+    reg [31:0] rf[31:0];
+
+    always @(posedge clk) begin
+        if (wen)
+            rf[waddr] <= wdata;   // 整体写，无地址保护
+    end
+\end{maccode}
+
+\vspace{0.5em}
+\noindent\textbf{改进后代码（regfile.v 写逻辑）：}
+
+\begin{maccode}[regfile.v — 改进后写逻辑]{verilog}
+// 改进：2位 wen，高/低16位独立写，地址0写保护
+module regfile(
+    input             clk,
+    input      [1:0]  wen,   // wen[0]: 低16位使能, wen[1]: 高16位使能
+    input      [4:0]  waddr,
+    input      [31:0] wdata,
+    ...
+);
+    reg [31:0] rf[31:0];
+    reg [31:0] sum_reg;
+
+    always @(posedge clk) begin
+        if (waddr != 5'd0) begin          // 地址0写保护
+            if (wen[0]) rf[waddr][15:0]  <= wdata[15:0];  // 低16位
+            if (wen[1]) rf[waddr][31:16] <= wdata[31:16]; // 高16位
+        end
+    end
+\end{maccode}
+
+\vspace{0.5em}
+\noindent 典型操作示例：
+
+\begin{table}[H]
+\centering
+\caption{写使能组合与效果}
+\begin{tabular}{cccl}
+\toprule
+\textbf{wen[1]} & \textbf{wen[0]} & \textbf{写入范围} & \textbf{说明} \\
+\midrule
+0 & 0 & 无写入 & 两位均无效，保持原值 \\
+0 & 1 & \texttt{[15:0]}  & 仅更新低16位，高16位不变 \\
+1 & 0 & \texttt{[31:16]} & 仅更新高16位，低16位不变 \\
+1 & 1 & \texttt{[31:0]}  & 整体写入32位（等效原始行为）\\
+\bottomrule
+\end{tabular}
+\label{tab:wen}
+\end{table}
+
+\subsection{改进二：专用求和寄存器 sum\_reg}
+
+新增 \texttt{sum\_reg} 寄存器，其值在每个时钟上升沿同步更新为 \texttt{rf[1] + rf[2]}，并通过将地址0映射至该寄存器来提供只读访问。地址0对写操作永久屏蔽，确保 \texttt{sum\_reg} 不被外部覆盖。
+
+\begin{maccode}[regfile.v — sum\_reg 实现]{verilog}
+    // 专用求和寄存器，同步更新
+    reg [31:0] sum_reg;
+
+    always @(posedge clk) begin
+        sum_reg <= rf[1] + rf[2];   // 每拍自动更新
+    end
+
+    // 读端口1：地址0 → sum_reg，其余地址读普通寄存器
+    always @(*) begin
+        case (raddr1)
+            5'd0 : rdata1 <= sum_reg;
+            5'd1 : rdata1 <= rf[1];
+            5'd2 : rdata1 <= rf[2];
+            // ... 其余地址类似
+            default : rdata1 <= 32'd0;
+        endcase
+    end
+\end{maccode}
+
+\noindent \textbf{关键说明：} \texttt{sum\_reg} 为同步寄存器，在 \texttt{rf[1]} 或 \texttt{rf[2]} 被写入后，需等待一个时钟周期 \texttt{sum\_reg} 才会更新。因此读取地址0时，读到的是上一拍计算的求和结果。
+
+\subsection{改进三：顶层模块与约束文件适配}
+
+顶层模块 \texttt{regfile\_display.v} 同步修改端口，将 \texttt{wen} 由1位扩展为2位：
+
+\begin{maccode}[regfile\_display.v — 端口对比]{verilog}
+// 原始：
+input wen,           // 1位
+output led_wen,      // 1位 LED 指示
+
+// 改进后：
+input [1:0] wen,     // 2位
+output [1:0] led_wen, // 2位 LED 指示（分别指示高/低写使能）
+assign led_wen = wen; // 直接透传
+\end{maccode}
+
+约束文件 \texttt{regfile.xdc} 新增 \texttt{wen[1]} 引脚绑定（原只有 \texttt{wen} 对应一个拨码开关）：
+
+\begin{maccode}[regfile.xdc — 新增引脚]{verilog}
+# 原始：
+set_property PACKAGE_PIN H7 [get_ports led_wen]
+set_property PACKAGE_PIN D5 [get_ports led_waddr]
+set_property PACKAGE_PIN A3 [get_ports led_wdata]
+set_property PACKAGE_PIN A5 [get_ports led_raddr1]
+set_property PACKAGE_PIN A4 [get_ports led_raddr2]
+... 其他引脚绑定 ...
+
+set_property PACKAGE_PIN AC21 [get_ports wen]
+set_property PACKAGE_PIN AD24 [get_ports input_sel[1]]
+set_property PACKAGE_PIN AC22 [get_ports input_sel[0]]
+
+# 改进后（两个拨码开关独立控制高/低写使能）：
+set_property PACKAGE_PIN H7 [get_ports {led_wen[0]}]
+set_property PACKAGE_PIN D5 [get_ports {led_wen[1]}]
+set_property PACKAGE_PIN A3 [get_ports led_waddr]
+set_property PACKAGE_PIN A5 [get_ports led_wdata]
+set_property PACKAGE_PIN A4 [get_ports led_raddr1]
+set_property PACKAGE_PIN F7 [get_ports led_raddr2]
+
+set_property PACKAGE_PIN AC21 [get_ports {wen[0]}]
+set_property PACKAGE_PIN AD24 [get_ports {wen[1]}]
+set_property PACKAGE_PIN AC22 [get_ports input_sel[1]]
+set_property PACKAGE_PIN AC23 [get_ports input_sel[0]]
+...其他...
+\end{maccode}
+
+\subsection{同步/异步的RAM/ROM的实现}
+
+下图为四个项目文件夹，前两个是同步实现，后两个是异步实现。
+\begin{center}
+    \includegraphics[width=0.8\textwidth]{images/lab5.png}
+\end{center}
+
+接下来生成bit文件，说明了如何在 FPGA 上实现同步/异步的 RAM/ROM 电路。通过修改 \texttt{regfile\_display.v} 的输入选择逻辑（\texttt{input\_sel}），可以切换不同的输入模式来测试 RAM/ROM 功能：
+
+\begin{center}
+    \includegraphics[width=0.8\textwidth]{images/lab5-bit.png}
+\end{center}
+
+关于这部分的仿真以及上箱验证省略。
+
+%=============================================================
+\section{仿真结果}
+%=============================================================
+
+\subsection{仿真测试用例}
+
+编写测试平台 \texttt{regfile\_tb.v}，对改进后的寄存器堆进行全面验证，共6个测试用例，如表~\ref{tab:sim} 所示。
+
+\begin{table}[H]
+\centering
+\caption{仿真测试用例及期望结果}
+\label{tab:sim}
+% 把表格缩放到页面宽度（关键修复）
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{clll}
+\toprule
+\textbf{编号} & \textbf{测试内容} & \textbf{操作} & \textbf{期望结果} \\
+\midrule
+1 & 全字写入 & \texttt{wen=2'b11}，REG1=\texttt{AAAA\_5555}，REG2=\texttt{1111\_2222} & 寄存器值正确写入 \\
+2 & sum\_reg读取 & 读地址0（等1拍更新） & \texttt{BBBB\_7777}（两数之和）\\
+3 & 低16位部分写 & \texttt{wen=01}，向REG3低16位写\texttt{1234} & 高16保持\texttt{DEAD}，低16变\texttt{1234} \\
+4 & 高16位部分写 & \texttt{wen=10}，向REG4高16位写\texttt{ABCD} & 低16保持\texttt{BEEF}，高16变\texttt{ABCD} \\
+5 & 地址0写保护 & \texttt{wen=11}，写地址0=\texttt{FFFF\_FFFF} & sum\_reg 不变，仍为\texttt{BBBB\_7777} \\
+6 & sum\_reg动态更新 & 修改REG1=\texttt{0000\_0001} & 下一拍sum\_reg更新为\texttt{1111\_2223} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{仿真波形}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/simulation.png}
+    \caption{寄存器堆改进后仿真波形（Vivado Simulation）}
+    \label{fig:sim}
+    \vspace{0.5em}
+    \begin{small}
+    波形包含信号：$\text{clk}$、$\text{wen}[1:0]$、$\text{waddr}$、$\text{wdata}$、$\text{rdata1}$（地址0读）、$\text{test\_data}$ 等。
+    重点标注：测试2（$\text{sum\_reg}$ 正确计算）、测试3/4（部分写保留高/低位）对应波形区间。
+    \end{small}
+\end{figure}
+
+在 0--45000ns 区间内，$\text{rdata1}$、$\text{rdata2}$ 与 $\text{test\_data}$ 显示为 $\text{XXXXXXXX}$，属于 Verilog 仿真的正常未知态（X）。
+原因是设计中 \texttt{initial} 块仅初始化了寄存器堆数组 \texttt{rf[]}，未对输出端口赋予初始值，同时组合逻辑使用非阻塞赋值 \texttt{<=}，导致在 Xilinx xsim 仿真器中无法自动消除初始 X 状态。
+该现象属于仿真器行为特征，\textbf{不影响电路功能与正确性验证}，当测试用例正常写入数据后，输出信号会立即更新为预期数值，证明寄存器堆逻辑正确。
+%=============================================================
+\section{上箱验证}
+%=============================================================
+
+\subsection{操作流程}
+
+将工程综合、实现并生成比特流文件后，下载至 FPGA 实验箱，通过 LCD 触摸屏输入数据，操作步骤如下：
+
+\begin{enumerate}
+    \item \textbf{复位}：按下 \texttt{resetn} 按键，清除所有寄存器状态。
+    \item \textbf{设置写地址}：拨动 \texttt{input\_sel=2'b10}，通过触摸屏输入 \texttt{waddr}。
+    \item \textbf{设置写数据}：拨动 \texttt{input\_sel=2'b11}，通过触摸屏输入 \texttt{wdata}。
+    \item \textbf{执行写操作}：拨动 \texttt{wen[1:0]} 拨码开关选择写使能（11=全写，01=低16位，10=高16位）。
+    \item \textbf{设置读地址}：拨动 \texttt{input\_sel=2'b00/01}，输入读地址，LCD 实时显示读出数据。
+    \item \textbf{验证 sum\_reg}：将读地址设为0，LCD 应显示 \texttt{rf[1]+rf[2]} 的求和结果。
+\end{enumerate}
+
+
+
+\subsection{验证一：全字写入与 sum\_reg 验证}
+
+\begin{center}
+    \centering
+    % 调整图片宽度，确保留出足够的页边距
+    \includegraphics[width=0.8\textwidth]{images/onboard.png} \\
+    \vspace{0.8em}
+    \small \textbf{操作说明：} \texttt{wen=2'b11}，向 REG1 写入 \texttt{0x0000\_0003}，向 REG2 写入 \texttt{0x0000\_0005}；\\
+    读地址0，LCD 上 RDAT1 应显示 \texttt{0x0000\_0008}（即 $3+5=8$）。
+    \captionof{figure}{全字写入与求和寄存器验证}
+    \label{fig:box1}
+\end{center}
+
+
+\subsection{验证二：低16位部分写}
+
+\begin{center}
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/onboard1.png} \\
+    \vspace{0.8em}
+    \small \textbf{操作说明：} 先以 \texttt{wen=2'b11} 向 REG3 写入 \texttt{0xDEAD\_0000}；\\
+    再以 \texttt{wen=2'b01}（低16位使能）写入 \texttt{0xFFFF\_1234}；\\
+    读 REG3，RDAT1 显示 \texttt{0xDEAD\_1234}，验证高16位保持不变。
+    \captionof{figure}{低16位部分写验证}
+    \label{fig:box2}
+\end{center}
+
+\subsection{验证三：地址0写保护}
+
+\begin{center}
+    \centering
+    \includegraphics[width=0.8\textwidth]{images/onboard2.png} \\
+    \vspace{0.8em}
+    \small \textbf{操作说明：} 尝试以 \texttt{wen=2'b11} 向地址0写入 \texttt{0xFFFF\_FFFF}；\\
+    再读地址0，RDAT1 应仍显示 \texttt{rf[1]+rf[2]} 的正确求和值，\\
+    证明地址0写保护有效，\texttt{sum\_reg} 未被覆盖。
+    \captionof{figure}{地址0写保护验证}
+    \label{fig:box3}
+\end{center}
+
+%=============================================================
+\section{实验总结}
+%=============================================================
+
+\subsection{ROM 与 RAM 的区别}
+
+\begin{table}[H]
+\centering
+\caption{ROM 与 RAM 对比}
+\begin{tabular}{lll}
+\toprule
+\textbf{特性} & \textbf{ROM（只读存储器）} & \textbf{RAM（随机存取存储器）} \\
+\midrule
+读写性 & 只读（或一次性编程） & 可读可写 \\
+掉电保持 & 数据不丢失 & 数据丢失（SRAM/DRAM）\\
+典型用途 & 固件存储、查找表（LUT） & 数据暂存、寄存器堆 \\
+Verilog 实现 & \texttt{initial} 块初始化，无写端口 & 时钟驱动 \texttt{always} 写入 \\
+FPGA 映射 & Block RAM（仅读模式）或分布式LUT & Block RAM（读写模式）或触发器 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent 本实验的寄存器堆属于 \textbf{RAM}：具有完整的读写端口，寄存器内容由运行时写操作决定，掉电后数据不保留。
+
+\subsection{同步存储器与异步存储器的区别}
+
+\begin{itemize}
+    \item \textbf{同步写（本实验写端口）}：写操作在时钟上升沿触发，数据建立时间与保持时间有保障，有利于时序分析与高频综合。行为由 \texttt{always @(posedge clk)} 描述。
+
+    \item \textbf{异步读（本实验读端口）}：读操作为纯组合逻辑（\texttt{always @(*)}），地址变化后输出立即响应，无需等待时钟边沿，延迟更低但不利于极高频设计。
+
+    \item \textbf{同步读}：在某些设计（如 Block RAM）中，读操作也在时钟边沿锁存地址后输出，延迟多一个周期，但可获得更高的时钟频率。Xilinx Block Memory Generator 默认为同步读出，使用时需注意与异步读行为的差异。
+\end{itemize}
+
+\subsection{IP 核相关知识}
+
+Xilinx Vivado 提供的 \textbf{Block Memory Generator（BRAM IP 核）}是实现片上存储的高效方式，与手写 RTL 寄存器堆相比具有以下特点：
+
+\begin{itemize}
+    \item \textbf{面积优势}：FPGA 内嵌专用 BRAM 硬核，容量可达数十 Kbit，不占用 LUT 或触发器资源。
+    \item \textbf{读写模式丰富}：支持 Simple Dual Port、True Dual Port 等多种端口模式，以及读优先、写优先、无改变等写操作策略。
+    \item \textbf{初始化支持}：可通过 \texttt{.coe} 文件在综合时预置存储内容，实现 ROM 功能。
+    \item \textbf{使用限制}：默认同步读出，延迟一拍；端口宽度受 BRAM 物理限制（通常为18Kbit/36Kbit块）。
+    \item \textbf{本实验场景}：本实验寄存器堆容量小（32×32 bit = 1024 bit），异步读要求严格，故采用手写 RTL 实现更为灵活；若容量扩大（如 1K×32），则 IP 核方案具有明显优势。
+\end{itemize}
+
+\section{调试代码心得}
+
+\begin{enumerate}
+    \item 在写完之后，尝试综合与实现，根据报错信息修改代码。这些一般是语法或者结构的问题。
+    
+    \item 尝试设计测试案例去进行模拟仿真。
+    
+    \item 观察仿真的波形图，思考功能是否正确。沿着时间轴往前寻找，要找到一开始错误的地方，此处错误可能会导致后面时间里一系列的错误，所以一开始找到的错误可能是前面出现的错误导致的，并非根本原因。
+    
+    \item 在CPU的书本上介绍了各种常见错误，进行一一对应并寻找原因。
+    
+    \item 进行上箱验证功能，上箱能更加直观地找出错误，个人上箱验证也能验证自己的约束文件是否写错。感觉这种错误一般是阻塞和非阻塞的居多。
+\end{enumerate}
+
+\end{document}

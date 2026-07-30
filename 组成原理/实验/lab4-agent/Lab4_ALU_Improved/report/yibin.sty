@@ -1,0 +1,53 @@
+%% yibin.sty
+%% Created by Yibin Liu, updated for minted + tcolorbox
+%% All rights reserved. Unauthorized modification is prohibited.
+
+% 基础设置
+\usepackage[fontset=fandol]{ctex} % 中文支持
+\usepackage{xcolor} % 颜色支持
+\usepackage{graphicx} % 图片支持
+\usepackage{amsmath, amssymb} % 数学公式支持
+\usepackage[colorlinks=false, linktoc=all, hidelinks]{hyperref} % 超链接支持
+\usepackage{caption} % 图表标题支持
+\usepackage{subcaption} % 子图支持
+\usepackage{float} % 控制图表浮动位置
+\usepackage{booktabs} % 表格支持
+\usepackage{geometry} % 页面布局
+\usepackage{array} % 增强的表格功能
+\usepackage{multirow} % 表格中的多行单元格
+\usepackage{tikz} % 绘制复杂图形
+\usepackage[cache=false]{minted}
+\usepackage[minted, skins, breakable, xparse]{tcolorbox}
+
+% 定义带有 MacOS 风格圆点和纯粹高亮的圆角立体卡片框
+\newtcblisting{maccode}[2][]{
+  listing engine=minted,
+  minted language=#2,
+  minted style=xcode,
+  minted options={breaklines, fontsize=\small, linenos=false},
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=black!80,
+  coltitle=white,
+  title=\ifstrempty{#1}{}{\hfill#1\hfill},
+  fonttitle=\bfseries\sffamily,
+  colbacktitle=black!85,
+  boxrule=0.7pt,
+  arc=8pt,
+  outer arc=8pt,
+  drop shadow=black!50,
+  listing only,
+  left=2mm,
+  top=3mm,
+  bottom=3mm,
+  overlay={
+    \fill[red]    (frame.north west) ++(4.5mm,-3.4mm) circle (1.6mm);
+    \fill[yellow] (frame.north west) ++(9.0mm,-3.4mm) circle (1.6mm);
+    \fill[green]  (frame.north west) ++(13.5mm,-3.4mm) circle (1.6mm);
+  }
+}
+
+\usetikzlibrary{positioning,3d,decorations.pathreplacing}
+\geometry{left=3cm, right=3cm, top=2.5cm, bottom=2.5cm}
+\usetikzlibrary{shapes,arrows,positioning,shapes.geometric}

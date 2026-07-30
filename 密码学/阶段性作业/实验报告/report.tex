@@ -1,0 +1,447 @@
+
+\documentclass[conference]{IEEEtran}
+\usepackage{ctex}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{url}
+\usepackage{xcolor}
+\usepackage{listings}
+
+\definecolor{codegreen}{rgb}{0,0.6,0}
+\definecolor{codegray}{rgb}{0.5,0.5,0.5}
+\definecolor{codepurple}{rgb}{0.58,0,0.82}
+\definecolor{backcolour}{RGB}{245,245,245}
+\lstdefinestyle{mystyle}{
+    backgroundcolor=\color{backcolour},
+    commentstyle=\color{codegreen},
+    keywordstyle=\color{magenta},
+    numberstyle=\tiny\color{codegray},
+    stringstyle=\color{codepurple},
+    basicstyle=\ttfamily\footnotesize,
+    breakatwhitespace=false,
+    breaklines=true,
+    captionpos=b,
+    keepspaces=true,
+    numbers=left,
+    numbersep=4pt,
+    showspaces=false,
+    showstringspaces=false,
+    showtabs=false,
+    tabsize=2
+}
+\lstset{style=mystyle}
+\definecolor{darkgreen}{rgb}{0,0.5,0}
+
+\renewcommand{\IEEEkeywordsname}{关键词}
+\makeatletter
+\renewcommand\normalsize{%
+   \@setfontsize\normalsize{11pt}{14pt}%
+}
+\makeatother
+
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\LC}{\operatorname{LC}}
+\newcommand{\dH}{d_\mathrm{H}}
+
+\begin{document}
+
+\title{序列的k-错线性逼近\\\vspace{0.3em}\small 第五届全国高校密码数学挑战赛赛题一}
+
+\author{
+\IEEEauthorblockN{彭亚滨}
+\IEEEauthorblockA{\textit{信息安全} \\
+    2413460@mail.nankai.edu.cn}
+}
+
+\markboth{序列的 k-错线性逼近实验报告，2026年5月}{第五届全国高校密码数学挑战赛赛题一}
+
+\maketitle
+
+\begin{abstract}
+本文围绕第五届全国高校密码数学挑战赛赛题一“序列的 k-错线性逼近”开展实验。赛题要求对七条长度为 1000 的二元序列分别寻找近似序列，使近似序列与原序列的错误比特数 $k$ 和线性复杂度 $LC$ 之和尽可能小。实验实现了基于 Berlekamp-Massey 算法的线性复杂度计算与验证模块，并尝试了周期多数投票、随机 LFSR/taps 搜索、局部搜索、beam search、SAT 建模以及截断式 BM 原型等方法。当前最优结果总分为 112.305883，其中序列 4、5 的周期结构较明显，序列 1、2、3 通过 capped BM 与局部精炼获得较好结果，序列 6、7 仍是主要瓶颈。实验表明，单纯追求低线性复杂度容易导致错误位数过大，后续应进一步发展截断 BM、系统 k-错遍历与并行搜索方法。
+\end{abstract}
+
+\begin{IEEEkeywords}
+线性复杂度,~k-错线性逼近,~Berlekamp-Massey 算法,~二元序列,~SAT 搜索
+\end{IEEEkeywords}
+
+\section{\textbf{实验目的}}
+本实验的目标是围绕有限域 $\Ftwo$ 上二元序列的线性复杂度问题，完成一次从理论理解、程序实现到实验分析的完整过程。具体目标包括：理解序列线性复杂度、极小多项式、汉明距离和 k-错线性逼近的概念；对 7 条长度为 1000 的二元序列寻找 k-错线性逼近；尽量降低每条序列的 $k+LC$；给出逼近序列的极小多项式和错误比特位置；实现一个可以自动搜索、验证和生成结果的实验程序；最后分析当前算法效果、主要瓶颈和后续改进方向。
+
+实验过程中重点关注两个方面。一方面，需要保证输出结果合法，即给出的极小多项式能够生成对应的逼近序列，错误位置从 0 开始编号且与原序列匹配。另一方面，需要围绕评分函数优化 $k+LC$，避免只降低线性复杂度而引入过多错误位，也避免只保留很小的 $k$ 而无法有效降低复杂度。
+
+\section{\textbf{赛题背景与问题描述}}
+赛题给出 7 条长度为 1000 的 $\Ftwo$ 上二元序列，分别记为序列 1 至序列 7。对每条原始序列 $s=(s_0,s_1,\ldots,s_{999})$，需要寻找一条同样长度的近似序列 $s'$，使 $s'$ 与 $s$ 的不同位置数量为 $k$，并且 $\LC(s')<\LC(s)$。这样的 $s'$ 称为 $s$ 的一条 k-错线性逼近序列。
+
+赛题要求参赛者给出每条逼近序列的极小多项式，以及逼近序列与原序列不同的错误比特位置。题目明确规定序列比特位置从 0 开始编号，因此程序输出和报告中的错误位置均采用 0-based 编号。
+
+第 $i$ 条序列的评分公式为
+\begin{equation}
+    \mathrm{score}_i=\left(\frac{1000}{k+l}-1.5\right)\times i,
+    \label{eq:score}
+\end{equation}
+其中 $l$ 是逼近序列的线性复杂度，$k$ 是错误比特数。七条序列的得分之和为最终得分。由公式 \eqref{eq:score} 可知，优化核心是减小 $k+l$。如果只追求很低的线性复杂度，可能需要修改大量比特，导致 $k$ 过大；如果只追求很小的 $k$，线性复杂度可能仍接近原序列，得分同样不高。因此，本实验把 $k+LC$ 作为主要评价指标。
+
+从密码学背景看，线性递归序列是序列密码和伪随机数发生器中的重要结构。高线性复杂度能够抵抗直接的 BM 分析，但如果改变少量比特后线性复杂度大幅下降，则序列仍可能存在安全隐患。k-错线性逼近正是用于衡量这种复杂度稳定性的一个问题。
+
+\section{\textbf{相关理论基础}}
+\subsection{有限域 $\Ftwo$ 上的二元序列}
+$\Ftwo$ 是只含有 0 和 1 两个元素的有限域，加法和乘法均在模 2 意义下进行。长度为 $N$ 的二元序列可写为 $s=(s_0,s_1,\ldots,s_{N-1})$，其中 $s_i\in\Ftwo$。本实验中 $N=1000$。
+
+\subsection{线性递推关系、特征多项式与极小多项式}
+如果序列 $s$ 从某个位置开始满足
+\begin{equation}
+    s_i+d_1s_{i-1}+d_2s_{i-2}+\cdots+d_Ls_{i-L}=0,
+    \quad L\leq i\leq N-1,
+\end{equation}
+其中 $d_j\in\Ftwo$，则称
+\begin{equation}
+    x^L+d_1x^{L-1}+\cdots+d_L
+\end{equation}
+为该序列的一个特征多项式。所有特征多项式中次数最小的称为极小多项式，其次数就是序列的线性复杂度 $\LC(s)$。全 0 序列的线性复杂度定义为 0。
+
+\subsection{汉明距离与 k-错线性逼近}
+两条等长二元序列 $s$ 和 $s'$ 的汉明距离 $\dH(s,s')$ 是二者不同位置的个数。若 $\LC(s')<\LC(s)$ 且 $\dH(s,s')=k$，则 $s'$ 是 $s$ 的 k-错线性逼近。本实验中，错误比特位置就是所有满足 $s_i\neq s'_i$ 的下标 $i$。
+
+\subsection{Berlekamp-Massey 算法}
+Berlekamp-Massey 算法可以根据有限长二元序列计算其线性复杂度和极小多项式。本实验中 BM 算法主要承担三个作用：计算原序列的线性复杂度；评估候选逼近序列的 $LC$；生成和验证提交所需的极小多项式。当前实现中的 BM 主要作为评估器和验证器使用，尚未完全复现高分队伍使用的“截断式改造 B-M 算法”，但后续的 capped BM 和 C++ 分支原型已经开始向这一方向探索。
+
+\section{\textbf{总体设计思路}}
+实验程序的总体流程如算法 \ref{alg:overall} 所示。程序首先读取 7 条原始序列，对每条序列计算原始 LC；随后由多种策略生成候选逼近序列；对每个候选计算汉明距离 $k$、线性复杂度 $LC$ 和得分；如果候选的 $k+LC$ 优于已有记录，则更新结果。所有搜索结束后，程序生成 \texttt{results.json}、\texttt{submission.md} 和 \texttt{summary.png}，并通过 \texttt{verify\_results()} 进行一致性验证。
+
+\begin{algorithm}[htbp]
+\caption{k-错线性逼近搜索总体流程}
+\label{alg:overall}
+\begin{algorithmic}[1]
+\For{each original sequence $s$}
+    \State $LC_s \gets \textsc{BerlekampMassey}(s)$
+    \State generate candidate set $\mathcal{C}$
+    \For{each candidate $s'\in\mathcal{C}$}
+        \State $k \gets \dH(s,s')$
+        \State $LC' \gets \textsc{BerlekampMassey}(s')$
+        \If{$LC'<LC_s$ and $k+LC'$ improves current record}
+            \State save candidate result
+        \EndIf
+    \EndFor
+\EndFor
+\State verify all saved results and write reports
+\end{algorithmic}
+\end{algorithm}
+
+\section{\textbf{算法实现方法}}
+\subsection{周期多数投票近似方法}
+周期多数投票方法假设原序列接近某个周期序列。对给定周期 $p$，程序按下标模 $p$ 将位置分为 $p$ 个余数类，并在每个余数类中统计 0 和 1 的出现次数，取多数位作为周期模板中对应位置的值。随后将该模板重复展开为长度 1000 的候选序列，再用 BM 算法计算候选序列的 LC。
+
+该方法简单稳定，是早期 baseline 的主要来源。由于周期序列通常具有较低线性复杂度，周期候选可以快速构造出低 LC 结果。需要注意的是，候选的 LC 并不一定等于周期长度；程序对周期候选的前 1000 位运行 BM，因此 period=128 的候选可能得到 LC=127、71 或更低。
+
+实验结果显示，该方法对 seq4、seq5 效果较好，当前两条序列的最优结果均来自 \texttt{best\_period\_128}。但对 seq1、seq2、seq3、seq6、seq7，简单周期候选往往需要修改大量比特，容易出现低 LC 但高 $k$ 的问题。
+
+\subsection{Berlekamp-Massey 验证模块}
+\texttt{berlekamp\_massey()} 用于计算候选序列的线性复杂度和极小多项式系数；\texttt{polynomial\_string()} 将系数转换为可读多项式；\texttt{verify\_polynomial()} 检查多项式是否确实满足候选序列的递推关系；\texttt{verify\_results()} 则重新读取最终结果，检查错误位置、LC、$k+LC$ 和多项式的一致性。这一模块保证了结果的可信性，是整个实验框架的核心。
+
+\subsection{随机 LFSR / taps 搜索}
+随机 LFSR/taps 搜索固定一个目标递推阶数和 taps 结构，构造该递推空间中的一组基向量，再用 \texttt{greedy\_decode()}、\texttt{beam\_decode()} 或多起点坐标下降方法尝试组合基向量，使生成序列尽可能接近原序列。该方法等价于在固定线性递推结构下寻找近似码字。
+
+早期 seq7 的较好结果与低阶稀疏 taps 搜索有关，说明该序列在某些低阶递推结构附近存在信号。但是后续针对 seq7 的 LC=35 到 45 区间、3/4/5 taps 组合搜索未能继续突破，表明单纯扩大随机 taps 搜索并不稳定。
+
+\subsection{局部搜索、模拟退火和 beam search}
+局部搜索从已有候选附近出发，随机翻转少量 bit 或周期模板位，并以 $k+LC$ 是否下降作为接受标准。beam search 同时保存多个候选，既保留当前目标值较低的候选，也保留一些 $k$ 较小但 LC 暂时较高的候选，以减少过早陷入局部最优的风险。
+
+实验中，这些方法对 seq3 有一定贡献，当前 seq3 的最优结果来源为 \texttt{single\_flip\_refine\_pos7\_pos4\_pos1}。但对 seq6、seq7 没有明显突破。诊断记录显示，seq7 从当时的较好候选出发做局部精炼，最终仍停留在相同的 $k+LC$，说明当前候选附近存在较强局部稳定性。
+
+\subsection{SAT / guided SAT 搜索探索}
+SAT 搜索尝试将“是否存在 $LC\leq L$ 且错误数 $k\leq K$ 的候选”建模为布尔可满足性问题。模型中，$x_i$ 表示候选序列第 $i$ 位，$e_i$ 表示该位是否与原序列不同，$c_j$ 表示递推系数。递推约束要求从第 $L$ 位开始满足二元线性递推，cardinality 约束要求 $\sum e_i\leq K$。
+
+自由 SAT 同时搜索递推系数和候选序列，模型规模较大。当前 \texttt{sat\_diagnostics.md} 记录了 seq6 在 $L=49$ 到 $L=55$ 附近的搜索，结果均为 TIMEOUT，而不是 UNSAT。TIMEOUT 只说明限定时间内没有求出结果，不能说明不存在解。guided SAT 的思想是固定部分 taps、多项式或候选错误位集合，使 SAT 搜索更可控；当前目录没有找到 \texttt{guided\_sat\_diagnostics.md}，因此本报告只将其作为探索方向说明。
+
+\subsection{截断式 BM / k-错遍历搜索探索}
+一等奖方案使用截断式改造 B-M 算法、截断 k-错遍历搜索算法和 GPU 并行计算。本实验没有完全复现该高分方案，但已经进行了初步探索。基本思想是不等完整序列全部生成后才计算 BM，而是在前缀构造阶段维护 BM 状态；当某个分支已经导致 LC 超过上界，或无法超过当前最优时提前剪枝。
+
+当前 Python 程序中的 \texttt{capped\_bm\_search()} 对 seq1、seq2 有明显效果；\texttt{tools/bm\_branch.cpp} 则是维护 BM 前缀状态的 C++ 原型。这部分仍属于后续改进方向，尚未形成系统化高分搜索器。
+
+\section{\textbf{代码结构说明}}
+表 \ref{tab:code} 概括了 \texttt{solve.py} 中主要模块的作用。
+
+\begin{table*}[htbp]
+\centering
+\caption{\texttt{solve.py} 主要模块说明}
+\label{tab:code}
+\footnotesize
+\begin{tabularx}{\textwidth}{p{0.25\textwidth}X}
+\toprule
+模块/函数 & 作用 \\
+\midrule
+\texttt{load\_sequences()} & 读取 7 条原始二元序列，并检查长度和字符合法性。 \\
+\texttt{berlekamp\_massey()} & 计算序列线性复杂度和极小多项式系数。 \\
+\texttt{polynomial\_string()} & 将多项式系数转换为提交报告中的可读字符串。 \\
+\texttt{verify\_polynomial()} & 验证给定多项式是否满足候选序列的线性递推关系。 \\
+\texttt{result\_record()} & 生成包含 $k$、LC、得分、错误位置和多项式的候选记录。 \\
+\texttt{consider()} & 比较新候选和已有结果，只保存更优结果。 \\
+\texttt{baseline\_candidates()} & 生成全 0、全 1 和周期候选。 \\
+\texttt{power2\_pattern\_search()} & 围绕 2 的幂周期及其附近周期生成候选。 \\
+\texttt{recurrence\_search()} & 对不同目标 LC 和 taps 组合进行随机递推搜索。 \\
+\texttt{greedy\_decode()} & 在固定递推空间中贪心寻找接近原序列的候选。 \\
+\texttt{local\_flip\_search()} & 从已有候选出发进行局部 bit flip。 \\
+\texttt{original\_small\_flip\_search()} & 从原序列出发尝试少量翻转，以寻找小 $k$ 候选。 \\
+\texttt{beam\_flip\_search()} & 使用 beam 保存多个局部搜索候选。 \\
+\texttt{capped\_bm\_search()} & 在指定 LC cap 附近构造候选，属于截断 BM 思路原型。 \\
+\texttt{dynamic\_residual\_period\_search()} & 将 residual 分解为多个周期分量组合，改进弱序列候选。 \\
+\texttt{run\_diagnose()} & 输出候选分布诊断，不覆盖 \texttt{results.json}。 \\
+\texttt{seq6\_special\_search()}、\texttt{seq7\_special\_search()} & 针对 seq6、seq7 的专门诊断和搜索。 \\
+\texttt{sat\_search()} & 对固定 $LC\leq L$、$k\leq K$ 条件进行 SAT 建模探索。 \\
+\texttt{write\_report()} & 生成 \texttt{submission.md}。 \\
+\texttt{write\_plot()} & 生成 \texttt{summary.png}。 \\
+\texttt{verify\_results()} & 验证最终结果合法性和一致性。 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+当前程序中存在 \texttt{diagnose} 和 \texttt{--strategy sat} 等命令；未发现正式的 \texttt{bm-diagnose} 和 \texttt{guided-sat} 命令入口，相关内容仍属于后续计划或原型探索。
+
+\section{\textbf{实验过程}}
+实验首先构造了可验证 baseline。程序实现序列读取、BM 计算、极小多项式输出、候选比较和验证闭环，然后使用全 0、全 1、周期多数投票和初步 recurrence 搜索生成候选。这一阶段可以得到可提交结果，但 seq1、seq2、seq3、seq6、seq7 的 $k$ 较大。
+
+随后实验加入诊断命令，统计 all zero/all one、不同周期候选、2 的幂周期候选以及多个目标 LC 下的 recurrence 候选。\texttt{diagnostics.md} 显示，弱序列早期结果大多属于“低 LC、远距离”候选，说明简单周期和随机递推不能充分解释原序列。
+
+第三阶段针对 seq6 和 seq7 进行专门搜索。seq6 的错误余数分布分析表明，旧候选错误位置没有明显集中在少数周期余数上；seq7 的 LC=35 到 45 taps 搜索记录了 27135 个候选，但未突破当时最优。这些结果说明继续盲目扩大周期和稀疏 taps 搜索收益有限。
+
+第四阶段尝试局部翻转、beam search 和 C++ 辅助精炼。该阶段对 seq3 有实际改进，但对 seq6、seq7 仍没有明显突破。随后引入 capped BM 和 dynamic residual period search，显著改善了 seq1、seq2，并将 seq6、seq7 的 $k+LC$ 降到 414 和 413。
+
+最后，实验实现了固定 LC 上界的 SAT 搜索。当前可追溯记录中，seq6 若干边界 case 均为 TIMEOUT，说明自由 SAT 模型表达能力强但直接求解困难，需要进一步引导和剪枝。
+
+\section{\textbf{实验结果}}
+表 \ref{tab:results} 给出当前 \texttt{results.json} 中记录的最优结果。当前总分为 \textbf{112.305883}。
+
+\begin{table*}[htbp]
+\centering
+\caption{当前最优 k-错线性逼近结果}
+\label{tab:results}
+\footnotesize
+\begin{tabularx}{\textwidth}{c r r r r r X}
+\toprule
+序列 & 原始 LC & $k$ & 逼近 LC & $k+LC$ & 得分 & 来源 \\
+\midrule
+1 & 530 & 5 & 120 & 125 & 6.500000 & \texttt{capped\_bm\_cap\_120} \\
+2 & 502 & 10 & 100 & 110 & 15.181818 & \texttt{capped\_bm\_cap\_100} \\
+3 & 502 & 22 & 100 & 122 & 20.090164 & \texttt{single\_flip\_refine\_pos7\_pos4\_pos1} \\
+4 & 499 & 6 & 127 & 133 & 24.075188 & \texttt{best\_period\_128} \\
+5 & 500 & 48 & 71 & 119 & 34.516807 & \texttt{best\_period\_128} \\
+6 & 499 & 368 & 46 & 414 & 5.492754 & \texttt{deep\_period\_residual\_p17\_p12\_p17\_p24\_p34\_p34\_p24\_p34} \\
+7 & 502 & 342 & 71 & 413 & 6.449153 & \texttt{deep\_period\_residual\_p25\_p24\_p25\_p24\_p16\_p25\_p48\_p25\_p48} \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{figure*}[htbp]
+    \centering
+    \includegraphics[width=0.82\textwidth]{img/summary.png}
+    \caption{当前各序列 k、逼近 LC 与得分分布。图片由程序 \texttt{write\_plot()} 根据 \texttt{results.json} 生成。}
+    \label{fig:summary}
+\end{figure*}
+
+从表 \ref{tab:results} 可以看出，seq1、seq2、seq3、seq4、seq5 的 $k+LC$ 均已降低到 133 以下；seq6、seq7 仍在 400 以上，是当前总分继续提升的主要瓶颈。完整极小多项式和错误位置列表见附录。
+
+\section{\textbf{结果分析}}
+seq4、seq5 的结果相对较好，主要因为二者与 period=128 的周期结构吻合较明显。seq4 只需修改 6 位即可得到 LC=127 的候选，seq5 修改 48 位即可得到 LC=71 的候选，说明周期多数投票抓住了这两条序列的主要结构。
+
+seq1、seq2、seq3 早期也存在 $k$ 较大的问题，但 capped BM 与单点精炼找到了小 $k$、中等 LC 的候选。例如 seq1 当前为 $k=5,LC=120$，seq2 当前为 $k=10,LC=100$。这说明它们并非只能用远距离低 LC 序列逼近，关键在于找到更合适的中等阶递推结构。
+
+seq6、seq7 仍然较弱。当前二者 LC 已分别降到 46 和 71，但 $k$ 仍为 368 和 342，导致 $k+LC$ 偏高。诊断文件显示，seq6 的错误位置周期余数分布较均匀，seq7 的低阶 taps 搜索存在多个近似候选但难以突破。这表明当前方法只捕捉到部分结构。
+
+当前方法容易得到“低 LC 但高 $k$”的结果，是因为周期候选和随机 LFSR 候选天然偏向低复杂度空间，但它们未必靠近原始序列。评分公式关注 $k+LC$，所以低 LC 本身并不充分。一个 $k=400,LC=30$ 的候选，其 $k+LC=430$；而一个 $k=20,LC=120$ 的候选，其 $k+LC=140$，后者得分明显更高。
+
+周期候选的优势是稳定、快速、容易解释；局限是只能表达单一周期或少量周期结构。随机 LFSR 搜索可以探索更一般的线性递推空间，但结果依赖 taps 选择和解码策略，稳定性不足。局部搜索没有显著突破，说明当前候选附近可能存在较强局部最优，也说明 BM 的 LC 对 bit flip 的响应并不平滑。SAT 搜索理论上更精确，但自由模型同时搜索系数和序列，容易超时。总体而言，当前结果是一个可提交 baseline，而不是接近满分的高分解。
+
+\section{\textbf{失败尝试与经验总结}}
+负结果同样反映了问题结构。首先，从原序列出发的小翻转通常不能快速降低 LC。原序列 LC 大多在 500 左右，少量随机翻转很难直接命中关键错误位组合。其次，局部 bit flip 对当前候选改进有限，特别是 seq7 的局部精炼记录没有带来进一步下降。
+
+第三，power-of-two 周期搜索只对部分序列有效。seq4、seq5 能被 period=128 较好解释，但 seq1、seq2、seq3、seq6、seq7 的周期候选往往仍有很大汉明距离。第四，自由 SAT 同时搜索系数和候选序列，边界 case 容易 TIMEOUT；TIMEOUT 不能当作 UNSAT，只能说明当前求解预算和模型引导不足。
+
+第五，周期扰动容易卡在已有 best period 附近。对 seq6 的错误余数分析表明，错误位并没有集中在少数余数类上，因此简单针对高频余数修正效果有限。虽然这些诊断没有直接带来突破，但帮助明确了后续方向：需要更系统的候选错误位生成、BM 前缀剪枝和并行遍历。
+
+\section{\textbf{与高分方案的差距}}
+根据中国科学院数学与系统科学研究院新闻报道，获得一等奖的“峰华璐转”战队使用了截断式改造 B-M 算法、截断的 k-错遍历搜索算法，并利用 GPU 编程技术进行高效并行分析计算。与该高分方案相比，本实验仍有明显差距。
+
+当前方法中，BM 主要用于计算和验证，尚未充分利用 BM 中间过程指导搜索；k-错搜索仍以启发式方法为主，包括周期、随机 taps、局部翻转和 residual 分解；并行化不足，GPU 未充分利用；截断剪枝仍处于 capped BM 和 C++ 原型探索阶段。
+
+高分方案更可能在搜索过程中深度维护 BM 状态，系统遍历错误位组合，并通过 GPU 提升候选评估吞吐量。本实验已经具备 BM 实现、验证框架、候选搜索框架和若干原型，但距离完整复现高分方案仍需要进一步工作。
+
+\section{\textbf{后续改进方向}}
+短期工作包括：完善 BM 诊断命令，输出前缀 LC 曲线和 discrepancy 信息；生成 candidate positions，优先考虑 BM 突增点、周期 residual 和已有错误位置邻域；对 seq7、seq6 做更系统的 guided SAT 和截断 BM 小范围搜索；完善日志记录与结果分析。
+
+中期工作包括：实现更系统的截断 k-错遍历；引入多进程 CPU 并行；设计更强的剪枝下界；针对不同序列采用不同搜索器，例如 seq4、seq5 继续围绕周期结构验证，seq6、seq7 重点围绕 BM 前缀状态和 residual 结构搜索。
+
+长期工作包括：研究并复现更接近一等奖方案的截断 B-M 算法；尝试 GPU 并行；扩大候选错误位组合搜索规模；争取将总分推进到 120 以上。
+
+\section{\textbf{结论}}
+本实验完成了一个面向序列 k-错线性逼近问题的完整求解框架，实现了 BM 计算、候选生成、结果验证和报告输出。当前结果可以形成可提交解，总分为 112.305883。其中 seq4、seq5 的周期结构明显，结果较好；seq1、seq2、seq3 通过 capped BM 和局部精炼取得较大改进；seq6、seq7 仍有明显提升空间。
+
+总体来看，当前方法主要属于启发式 baseline 加初步截断 BM 探索。后续若要继续提高得分，需要把 BM 从单纯评估器推进为搜索过程中的状态剪枝工具，并结合系统 k-错遍历和并行计算。
+
+\appendices
+\section{极小多项式与错误位置列表}
+本附录列出当前 \texttt{results.json} 中每条序列的极小多项式和错误比特位置。由于 seq6、seq7 的错误位置较多，列表使用等宽字体并允许自动换行。
+
+
+\subsection{序列 1 的提交结果}
+\noindent 来源：\texttt{capped\_bm\_cap\_120}；原始 LC=530，$k=5$，逼近 LC=120，$k+LC=125$，得分=6.500000。
+
+\noindent 极小多项式：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+x^120 + x^117 + x^116 + x^109 + x^108 + x^101 + x^99 + x^97 + x^96 + x^94 + x^93 + x^91 + x^88 + x^82 + x^81 + x^80 + x^79 + x^77 + x^75 + x^74 + x^70 + x^69 + x^68 + x^66 + x^65 + x^64 + x^63 + x^60 + x^58 + x^57 + x^55 + x^54 + x^51 + x^50 + x^44 + x^43 + x^42 + x^40 + x^38 + x^37 + x^34 + x^32 + x^28 + x^26 + x^24 + x^20 + x^19 + x^18 + x^17 + x^15 + x^11 + x^9 + x^4 + x^2 + 1
+\end{lstlisting}
+
+\noindent 错误比特位置：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+[300, 600, 900, 950, 990]
+\end{lstlisting}
+
+
+\subsection{序列 2 的提交结果}
+\noindent 来源：\texttt{capped\_bm\_cap\_100}；原始 LC=502，$k=10$，逼近 LC=100，$k+LC=110$，得分=15.181818。
+
+\noindent 极小多项式：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+x^100 + x^96 + x^87 + x^81 + x^80 + x^78 + x^75 + x^73 + x^72 + x^70 + x^67 + x^66 + x^65 + x^62 + x^61 + x^57 + x^56 + x^53 + x^52 + x^51 + x^49 + x^48 + x^47 + x^45 + x^42 + x^41 + x^40 + x^38 + x^37 + x^29 + x^27 + x^23 + x^22 + x^18 + x^16 + x^13 + x^11 + x^8 + x^6 + x^4 + x^2 + x + 1
+\end{lstlisting}
+
+\noindent 错误比特位置：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+[220, 240, 461, 477, 698, 719, 940, 950, 966, 988]
+\end{lstlisting}
+
+
+\subsection{序列 3 的提交结果}
+\noindent 来源：\texttt{single\_flip\_refine\_pos7\_pos4\_pos1}；原始 LC=502，$k=22$，逼近 LC=100，$k+LC=122$，得分=20.090164。
+
+\noindent 极小多项式：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+x^100 + x^99 + x^98 + x^97 + x^96 + x^95 + x^94 + x^92 + x^91 + x^90 + x^89 + x^86 + x^85 + x^81 + x^79 + x^78 + x^73 + x^72 + x^70 + x^68 + x^66 + x^63 + x^52 + x^51 + x^49 + x^44 + x^41 + x^40 + x^38 + x^36 + x^33 + x^32 + x^29 + x^27 + x^26 + x^22 + x^21 + x^18 + x^17 + x^14 + x^11 + x^10 + x^9 + x^8 + x^7 + x^6 + x^4 + x + 1
+\end{lstlisting}
+
+\noindent 错误比特位置：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+[1, 4, 7, 242, 246, 249, 474, 489, 530, 571, 576, 600, 612, 679, 723, 749, 759, 815, 870, 914, 963, 971]
+\end{lstlisting}
+
+
+\subsection{序列 4 的提交结果}
+\noindent 来源：\texttt{best\_period\_128}；原始 LC=499，$k=6$，逼近 LC=127，$k+LC=133$，得分=24.075188。
+
+\noindent 极小多项式：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+x^127 + x^126 + x^125 + x^124 + x^123 + x^122 + x^121 + x^120 + x^119 + x^118 + x^117 + x^116 + x^115 + x^114 + x^113 + x^112 + x^111 + x^110 + x^109 + x^108 + x^107 + x^106 + x^105 + x^104 + x^103 + x^102 + x^101 + x^100 + x^99 + x^98 + x^97 + x^96 + x^95 + x^94 + x^93 + x^92 + x^91 + x^90 + x^89 + x^88 + x^87 + x^86 + x^85 + x^84 + x^83 + x^82 + x^81 + x^80 + x^79 + x^78 + x^77 + x^76 + x^75 + x^74 + x^73 + x^72 + x^71 + x^70 + x^69 + x^68 + x^67 + x^66 + x^65 + x^64 + x^63 + x^62 + x^61 + x^60 + x^59 + x^58 + x^57 + x^56 + x^55 + x^54 + x^53 + x^52 + x^51 + x^50 + x^49 + x^48 + x^47 + x^46 + x^45 + x^44 + x^43 + x^42 + x^41 + x^40 + x^39 + x^38 + x^37 + x^36 + x^35 + x^34 + x^33 + x^32 + x^31 + x^30 + x^29 + x^28 + x^27 + x^26 + x^25 + x^24 + x^23 + x^22 + x^21 + x^20 + x^19 + x^18 + x^17 + x^16 + x^15 + x^14 + x^13 + x^12 + x^11 + x^10 + x^9 + x^8 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1
+\end{lstlisting}
+
+\noindent 错误比特位置：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+[257, 387, 519, 666, 790, 926]
+\end{lstlisting}
+
+
+\subsection{序列 5 的提交结果}
+\noindent 来源：\texttt{best\_period\_128}；原始 LC=500，$k=48$，逼近 LC=71，$k+LC=119$，得分=34.516807。
+
+\noindent 极小多项式：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+x^71 + x^70 + x^69 + x^68 + x^67 + x^66 + x^65 + x^64 + x^7 + x^6 + x^5 + x^4 + x^3 + x^2 + x + 1
+\end{lstlisting}
+
+\noindent 错误比特位置：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+[6, 19, 20, 50, 52, 95, 133, 134, 185, 221, 223, 253, 270, 271, 295, 297, 344, 362, 401, 402, 443, 493,
+495, 505, 513, 532, 539, 540, 584, 586, 666, 667, 683, 713, 724, 726, 789, 790, 857, 865, 882, 884, 915,
+925, 926, 951, 953, 995]
+\end{lstlisting}
+
+
+\subsection{序列 6 的提交结果}
+\noindent 来源：\path|deep_period_residual_p17_p12_p17_p24_p34_p34_p24_p34|；原始 LC=499，$k=368$，逼近 LC=46，$k+LC=414$，得分=5.492754。
+
+\noindent 极小多项式：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+x^46 + x^45 + x^44 + x^40 + x^39 + x^37 + x^36 + x^34 + x^33 + x^31 + x^29 + x^27 + x^25 + x^23 + x^21 + x^19 + x^17 + x^15 + x^13 + x^12 + x^10 + x^9 + x^7 + x^6 + x^2 + x + 1
+\end{lstlisting}
+
+\noindent 错误比特位置：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+[1, 4, 5, 7, 8, 10, 11, 13, 14, 16, 18, 22, 30, 33, 34, 39, 40, 41, 42, 44, 45, 46, 48, 51, 52, 53, 54,
+57, 60, 63, 64, 69, 71, 72, 74, 75, 78, 79, 80, 83, 85, 86, 89, 90, 93, 95, 96, 98, 100, 105, 110, 114,
+115, 116, 118, 122, 123, 124, 127, 128, 133, 138, 140, 142, 146, 148, 149, 151, 154, 157, 158, 165, 172,
+176, 178, 180, 187, 188, 191, 195, 198, 202, 203, 208, 211, 213, 220, 221, 223, 224, 225, 228, 229, 230,
+233, 234, 235, 238, 240, 247, 248, 252, 263, 264, 265, 266, 271, 275, 284, 285, 288, 294, 295, 296, 298,
+299, 300, 302, 303, 304, 306, 311, 315, 316, 324, 326, 327, 328, 331, 332, 336, 337, 338, 345, 348, 353,
+355, 368, 371, 372, 374, 384, 385, 386, 388, 389, 390, 391, 392, 393, 394, 397, 399, 400, 403, 404, 412,
+413, 429, 431, 432, 435, 436, 437, 444, 448, 451, 453, 456, 457, 463, 465, 466, 467, 468, 472, 476, 477,
+478, 479, 484, 485, 487, 488, 490, 493, 496, 498, 500, 501, 504, 505, 506, 507, 508, 510, 519, 522, 525,
+532, 537, 539, 540, 543, 546, 547, 551, 552, 553, 555, 557, 563, 565, 570, 571, 579, 584, 585, 587, 588,
+592, 598, 599, 600, 602, 603, 604, 608, 610, 611, 615, 616, 617, 620, 622, 631, 632, 638, 639, 640, 646,
+647, 650, 651, 655, 660, 662, 665, 668, 670, 673, 675, 676, 679, 682, 684, 685, 687, 688, 689, 694, 696,
+697, 699, 702, 703, 704, 706, 710, 712, 713, 715, 719, 721, 722, 725, 729, 731, 734, 735, 737, 738, 743,
+746, 747, 749, 752, 761, 764, 765, 768, 769, 771, 772, 773, 775, 777, 780, 781, 782, 785, 788, 789, 791,
+799, 805, 806, 810, 815, 816, 822, 823, 825, 827, 828, 831, 835, 837, 841, 843, 844, 848, 849, 850, 858,
+859, 867, 870, 874, 877, 878, 879, 884, 885, 886, 889, 890, 892, 906, 907, 909, 910, 915, 917, 925, 930,
+932, 933, 946, 949, 950, 953, 958, 959, 961, 965, 967, 971, 972, 974, 976, 985, 990, 991, 992, 996, 998,
+999]
+\end{lstlisting}
+
+
+\subsection{序列 7 的提交结果}
+\noindent 来源：\path|deep_period_residual_p25_p24_p25_p24_p16_p25_p48_p25_p48|；原始 LC=502，$k=342$，逼近 LC=71，$k+LC=413$，得分=6.449153。
+
+\noindent 极小多项式：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+x^71 + x^69 + x^67 + x^65 + x^63 + x^61 + x^59 + x^57 + x^55 + x^53 + x^51 + x^49 + x^47 + x^46 + x^45 + x^44 + x^43 + x^42 + x^41 + x^40 + x^39 + x^38 + x^37 + x^36 + x^35 + x^34 + x^33 + x^32 + x^31 + x^30 + x^29 + x^28 + x^27 + x^26 + x^25 + x^24 + x^22 + x^20 + x^18 + x^16 + x^14 + x^12 + x^10 + x^8 + x^6 + x^4 + x^2 + 1
+\end{lstlisting}
+
+\noindent 错误比特位置：
+\begin{lstlisting}[breaklines=true,basicstyle=\ttfamily\scriptsize]
+[1, 10, 11, 12, 14, 15, 17, 18, 19, 20, 25, 26, 27, 30, 32, 34, 38, 39, 40, 44, 46, 54, 55, 58, 64, 69,
+70, 72, 73, 74, 81, 84, 85, 90, 91, 93, 96, 104, 106, 108, 111, 113, 116, 118, 120, 121, 127, 128, 132,
+133, 134, 138, 139, 145, 146, 147, 149, 160, 163, 165, 174, 176, 177, 178, 183, 184, 185, 188, 192, 193,
+196, 204, 205, 208, 216, 219, 221, 223, 224, 225, 236, 237, 238, 245, 247, 248, 252, 253, 255, 261, 265,
+266, 267, 269, 271, 272, 274, 280, 282, 286, 288, 289, 293, 301, 306, 307, 308, 309, 310, 311, 316, 323,
+324, 325, 328, 332, 340, 344, 347, 351, 354, 359, 361, 364, 366, 370, 375, 379, 380, 383, 384, 385, 391,
+395, 405, 408, 414, 415, 417, 419, 424, 425, 427, 428, 429, 436, 438, 444, 445, 446, 450, 452, 453, 454,
+455, 456, 458, 459, 463, 464, 465, 466, 468, 474, 476, 479, 486, 488, 489, 490, 492, 496, 499, 502, 504,
+509, 514, 516, 521, 529, 530, 531, 533, 535, 537, 539, 541, 542, 545, 547, 548, 553, 555, 557, 560, 563,
+568, 571, 573, 580, 582, 587, 589, 590, 591, 593, 599, 600, 604, 606, 608, 610, 618, 622, 624, 625, 629,
+630, 631, 632, 635, 637, 639, 648, 650, 653, 657, 665, 666, 669, 672, 674, 677, 680, 681, 683, 692, 695,
+698, 699, 700, 701, 702, 707, 711, 712, 716, 719, 723, 726, 728, 729, 734, 736, 740, 742, 743, 754, 755,
+758, 759, 760, 761, 762, 767, 769, 770, 775, 776, 777, 781, 784, 786, 788, 790, 793, 794, 799, 801, 803,
+805, 810, 812, 816, 818, 819, 820, 823, 828, 829, 830, 836, 842, 843, 845, 846, 848, 851, 853, 866, 867,
+874, 879, 881, 882, 888, 889, 890, 897, 900, 902, 903, 904, 912, 920, 929, 931, 932, 933, 935, 939, 940,
+941, 946, 947, 949, 950, 951, 956, 957, 958, 969, 971, 973, 974, 982, 983, 985, 986, 991, 992, 997]
+\end{lstlisting}
+
+
+\section{关键命令与诊断文件说明}
+\subsection{关键命令}
+\begin{lstlisting}[language=bash,basicstyle=\ttfamily\scriptsize]
+python3 solve.py search --seconds 300 --seed 1 --target-seqs 1,2,3,6,7 --strategy all
+python3 solve.py diagnose --target-seqs 1,2,3,6,7 --top 20
+python3 solve.py search --seconds 600 --seed 1 --target-seqs 6 --strategy sat
+python3 solve.py verify
+python3 solve.py report
+\end{lstlisting}
+
+\subsection{诊断文件}
+\texttt{diagnostics.md} 记录周期候选和 recurrence 候选分布；\texttt{diagnostics\_seq6.md} 记录 seq6 错误位置周期余数分布；\texttt{diagnostics\_seq7.md} 记录 seq7 专门 taps 搜索候选；\texttt{diagnostics\_seq7\_refine.md} 记录 seq7 局部精炼结果；\texttt{sat\_diagnostics.md} 记录固定 LC 上界 SAT 搜索 case。
+
+\section{参考资料}
+\begin{thebibliography}{9}
+\bibitem{massey} J. L. Massey, ``Shift-register synthesis and BCH decoding,'' \emph{IEEE Transactions on Information Theory}, vol. 15, no. 1, pp. 122--127, 1969.
+\bibitem{stamp} M. Stamp and C. F. Martin, ``An algorithm for the k-error linear complexity of binary sequences with period $2^n$,'' \emph{IEEE Transactions on Information Theory}, vol. 39, no. 4, pp. 1398--1401, 1993.
+\bibitem{salagean} A. Sǎlǎgean, ``On the computation of the linear complexity and the k-error linear complexity of binary sequences with period a power of two,'' \emph{IEEE Transactions on Information Theory}, vol. 51, no. 3, pp. 1145--1150, 2005.
+\bibitem{challenge} 第五届全国高校密码数学挑战赛赛题一，\emph{序列的 k-错线性逼近}，2020。
+\bibitem{amss} 中国科学院数学与系统科学研究院，我院博士生王建华、秦璐获“天融信杯”2020全国高校密码数学挑战赛一等奖，\url{https://amss.cas.cn/zhxw/2020/202009/t20200915_5697269.html}，访问日期：2026-05-17。
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F7FB"/>
+
+  <g id="header" data-pptx-bounds="60 44 1160 76">
+    <text x="60" y="82" font-size="36" font-weight="700" fill="#132238">整改不是改名：三个能力必须真实发生</text>
+    <text x="60" y="112" font-size="16" fill="#6D7F95">框架委派、工具闭环和跨会话持久化，都要能被观察与验证</text>
+  </g>
+
+  <g id="initial-state" data-pptx-bounds="60 154 420 454">
+    <rect x="60" y="154" width="420" height="454" rx="24" fill="#FFF7EE" stroke="#F2C89A" stroke-width="1"/>
+    <rect x="84" y="178" width="96" height="32" rx="16" fill="#FCE2C6"/>
+    <text x="104" y="200" font-size="14" font-weight="700" fill="#B75B09">初版缺口</text>
+    <text x="84" y="252" font-size="25" font-weight="700" fill="#132238">看起来像多智能体</text>
+    <text x="84" y="284" font-size="18" fill="#6D7F95">本质仍是普通 Python 类顺序调用</text>
+
+    <circle cx="104" cy="350" r="17" fill="#E67A19"/>
+    <text x="104" y="356" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="136" y="344" font-size="18" font-weight="700" fill="#31435A">没有框架层 task 委派</text>
+    <text x="136" y="371" font-size="15" fill="#6D7F95">角色名称存在，独立执行边界不存在</text>
+
+    <circle cx="104" cy="430" r="17" fill="#E67A19"/>
+    <text x="104" y="436" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="136" y="424" font-size="18" font-weight="700" fill="#31435A">过程不可审计</text>
+    <text x="136" y="451" font-size="15" fill="#6D7F95">难以回答谁调用了什么、结果是什么</text>
+
+    <circle cx="104" cy="510" r="17" fill="#E67A19"/>
+    <text x="104" y="516" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="136" y="504" font-size="18" font-weight="700" fill="#31435A">状态止于一次请求</text>
+    <text x="136" y="531" font-size="15" fill="#6D7F95">换一个会话，历史目标和偏好就丢失</text>
+  </g>
+
+  <g id="migration" data-pptx-bounds="504 240 116 270">
+    <line x1="562" y1="270" x2="562" y2="478" stroke="#B8C9DD" stroke-width="4"/>
+    <circle cx="562" cy="270" r="8" fill="#176BFF"/>
+    <circle cx="562" cy="478" r="8" fill="#00A9A5"/>
+    <rect x="504" y="332" width="116" height="74" rx="20" fill="#132238"/>
+    <text x="562" y="362" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">能力边界</text>
+    <text x="562" y="386" text-anchor="middle" font-size="14" fill="#DDE9FF">重新设计</text>
+  </g>
+
+  <g id="target-state" data-pptx-bounds="644 154 576 454">
+    <text x="644" y="192" font-size="15" font-weight="700" fill="#176BFF">整改后的可验收能力</text>
+    <text x="644" y="232" font-size="27" font-weight="700" fill="#132238">真实发生，而且留下证据</text>
+
+    <rect x="644" y="272" width="576" height="92" rx="18" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1"/>
+    <rect x="644" y="272" width="8" height="92" rx="4" fill="#6C4CF1"/>
+    <text x="676" y="310" font-size="20" font-weight="700" fill="#132238">DeepAgents 子智能体</text>
+    <text x="676" y="340" font-size="16" fill="#6D7F95">真实 task 委派 · 独立提示词 · 受限工具集</text>
+
+    <rect x="644" y="384" width="576" height="92" rx="18" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1"/>
+    <rect x="644" y="384" width="8" height="92" rx="4" fill="#176BFF"/>
+    <text x="676" y="422" font-size="20" font-weight="700" fill="#132238">四工具闭环</text>
+    <text x="676" y="452" font-size="16" fill="#6D7F95">读记忆 · 算预算 · 校验路径 · 写回会话</text>
+
+    <rect x="644" y="496" width="576" height="92" rx="18" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1"/>
+    <rect x="644" y="496" width="8" height="92" rx="4" fill="#00A9A5"/>
+    <text x="676" y="534" font-size="20" font-weight="700" fill="#132238">SQLite 两层记忆</text>
+    <text x="676" y="564" font-size="16" fill="#6D7F95">会话检查点 + 学习者长期画像 + 幂等写入</text>
+  </g>
+
+  <g id="takeaway" data-pptx-bounds="60 626 1160 50">
+    <rect x="60" y="626" width="1160" height="50" rx="16" fill="#E7F0FF"/>
+    <text x="88" y="658" font-size="18" font-weight="700" fill="#176BFF">验收标准：</text>
+    <text x="202" y="658" font-size="18" fill="#31435A">能力不仅存在于代码里，也能在页面轨迹、记忆命中和自动化测试中被复核。</text>
+  </g>
+
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="60 684 1160 18">
+    <text x="60" y="698" font-size="14" fill="#6D7F95">01 → 02 · 从形式拆分到能力边界</text>
+    <text x="1220" y="698" text-anchor="end" font-size="14" fill="#6D7F95">02</text>
+  </g>
+</svg>

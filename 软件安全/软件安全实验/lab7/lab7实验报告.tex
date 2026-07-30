@@ -1,0 +1,338 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\begin{document}
+
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\newcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+ 
+
+% 封面
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{images/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{密码与网络空间安全学院}}}\\[0.5cm]
+    \textsc{\Large \textbf{《软件安全》实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries AFL模糊测试实验}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 李想}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+
+
+
+\textbf{AFL 模糊测试实验}
+
+
+\section{实验要求：}
+
+根据教材第 7.4.5 节，在 Kali 环境下复现 AFL 的安装与应用过程，并查阅资料理解“覆盖引导”和“文件变异”的基本概念与实际作用。
+
+
+\section{实验过程：}
+
+\subsection{实验目标与基本思路}
+
+本实验的目标是使用 AFL 对一个简单测试程序进行模糊测试，观察 AFL 如何通过插桩记录路径覆盖信息、如何从初始输入样本出发不断生成新测试用例，并最终发现能够触发程序崩溃的输入。
+
+实验的总体流程包括：
+
+1. 在 Kali 中安装 AFL。
+2. 编写并编译一个带有显式崩溃条件的测试程序。
+3. 创建输入样本目录和输出目录。
+4. 启动 AFL 进行模糊测试并观察结果。
+5. 分析 crash 用例，并总结覆盖引导与文件变异的原理。
+
+
+\subsection{AFL 的安装}
+
+实验在 Kali 虚拟机中完成。由于虚拟机环境中网络连接出现了问题，我们按照以下步骤解决：
+
+\begin{enumerate}
+    \item 更换apt下载源，kali连接外网比较麻烦，我们使用 \texttt{sudo nano /etc/apt/sources.list} 命令把
+    
+    \texttt{deb http://http.kali.org/kali}\\
+    \texttt{kali-rolling main contrib non-free non-free-firmware}
+
+    替换成中科大镜像
+    
+    \texttt{deb https://mirrors.ustc.edu.cn/kali}\\
+    \texttt{kali-rolling main contrib non-free non-free-firmware}
+
+    \item 发现虚拟机无法联网，我们按照以下步骤解决：
+
+    \texttt{cat /etc/resolv.conf} 发现只有 192.168.64.1 一个DNS服务器，先测试这个DNS服务器是否可用，使用命令 \texttt{nslookup baidu.com 192.168.64.1}。
+
+    发现失败了，原因是宿主机的DNS服务器无法被虚拟机访问到，我们把公共DNS添加到 \texttt{resolv.conf} 中，使用命令：
+    \begin{maccode}[代码]{bash}
+sudo bash -c 'echo "nameserver 223.5.5.5" > /etc/resolv.conf'
+sudo bash -c 'echo "nameserver 8.8.8.8" >> /etc/resolv.conf'
+    \end{maccode}
+    为了永久生效，执行：
+    \begin{maccode}[代码]{bash}
+sudo nmcli connection modify "Wired connection 1" ipv4.dns "223.5.5.5 8.8.8.8"
+sudo nmcli connection modify "Wired connection 1" ipv4.ignore-auto-dns yes
+sudo systemctl restart NetworkManager
+    \end{maccode}
+    接下来尝试一下 \texttt{ping baidu.com}，发现我使用的kali没有官方的密钥，需要更新GPG签名密钥，手动安装一下，命令为：
+    \begin{maccode}[代码]{bash}
+sudo wget https://archive.kali.org/archive-key.asc -O /etc/apt/trusted.gpg.d/kali-archive-key.asc
+    \end{maccode}
+    最后尝试 \texttt{sudo apt-get update} 或者 \texttt{ping baidu.com} 成功了，说明网络问题解决了，可以继续安装afl了。
+
+    \item 接下来尝试安装afl：
+    \begin{maccode}[代码]{bash}
+sudo apt-get install afl
+    \end{maccode}
+
+    显示：
+    \begin{maccode}[代码]{bash}
+┌──(kali㉿kali)-[~]
+└─$ sudo apt-get install afl
+Reading package lists... Done
+Building dependency tree... Done
+Reading state information... Done
+Package afl is not available, but is referred to by another package.
+This may mean that the package is missing, has been obsoleted, or
+is only available from another source
+However the following packages replace it:
+  afl++
+
+E: Package 'afl' has no installation candidate
+    \end{maccode}
+
+    说明经典 AFL 已逐步被 \texttt{afl++} 替代，而 \texttt{afl++} 兼容 afl 的所有操作，所以我们选择使用 \texttt{afl++} 替代 afl：
+    \begin{maccode}[代码]{bash}
+sudo apt-get install afl++
+    \end{maccode}
+\end{enumerate}
+
+\begin{figure}[htbp]
+    \centering % 图片居中（比 center 环境更稳定）
+    \includegraphics[width=0.8\textwidth]{images/afl_start.png}
+    \caption{afl包下载内容} % 图片注释
+\end{figure}
+
+后面统称为 AFL，实际使用的是 AFL++。
+
+
+\subsection{编写并编译测试程序}
+
+\subsubsection{测试程序设计}
+
+实验中构造了一个简单的控制台程序，当输入字符串为 \texttt{deadbeef} 时，程序调用 \texttt{abort()} 主动崩溃；否则输出读入内容。源码如下：
+
+\begin{maccode}[代码]{c}
+#include <stdio.h>
+#include <stdlib.h>
+
+int main(int argc, char **argv) {
+    char ptr[20];
+    if (argc > 1) {
+        FILE *fp = fopen(argv[1], "r");
+        fgets(ptr, sizeof(ptr), fp);
+    } else {
+        fgets(ptr, sizeof(ptr), stdin);
+    }
+
+    printf("%s", ptr);
+
+    if (ptr[0] == 'd') {
+        if (ptr[1] == 'e') {
+            if (ptr[2] == 'a') {
+                if (ptr[3] == 'd') {
+                    if (ptr[4] == 'b') {
+                        if (ptr[5] == 'e') {
+                            if (ptr[6] == 'e') {
+                                if (ptr[7] == 'f') {
+                                    abort();
+                                } else printf("%c", ptr[7]);
+                            } else printf("%c", ptr[6]);
+                        } else printf("%c", ptr[5]);
+                    } else printf("%c", ptr[4]);
+                } else printf("%c", ptr[3]);
+            } else printf("%c", ptr[2]);
+        } else printf("%c", ptr[1]);
+    } else printf("%c", ptr[0]);
+
+    return 0;
+}
+\end{maccode}
+
+该程序的设计目的是人为构造一条“较深”的路径条件，使 AFL 通过不断变异输入，逐步逼近并最终命中 \texttt{deadbeef}，从而触发崩溃。
+
+\begin{figure}[htbp]
+    \centering % 图片居中（比 center 环境更稳定）
+    \includegraphics[width=0.8\textwidth]{images/test.png}
+    \caption{创建\texttt{test.c}文件} % 图片注释
+    \label{test-c}    % 交叉引用标签（文中引用图片）
+\end{figure}
+
+\subsubsection{使用 AFL 编译测试程序}
+
+为了让 AFL 能够根据路径覆盖率进行引导，需要使用 AFL 自带的编译器对程序进行插桩编译：
+
+\begin{maccode}[代码]{bash}
+afl-clang-fast -o test test.c
+\end{maccode}
+
+\begin{figure}[htbp]
+    \centering % 图片居中（比 center 环境更稳定）
+    \includegraphics[width=0.8\textwidth]{images/clang.png}
+    \caption{使用 afl-clang-fast 编译 test.c} % 图片注释
+    \label{start}    % 交叉引用标签（文中引用图片）
+\end{figure}
+
+编译完成后会生成带插桩信息的可执行文件 \texttt{test}。随后可以使用如下命令检查二进制中是否存在 AFL 相关符号，以确认插桩成功：
+
+\begin{maccode}[代码]{bash}
+readelf -s ./test | grep afl
+\end{maccode}
+
+\begin{figure}[htbp]
+    \centering % 图片居中（比 center 环境更稳定）
+    \includegraphics[width=0.8\textwidth]{images/hook.png}
+    \caption{afl包下载内容} % 图片注释
+    \label{hook}    % 交叉引用标签（文中引用图片）
+\end{figure}
+
+为了便于 AFL 正确捕获崩溃信息，还可以设置 core dump 输出方式：
+
+\begin{maccode}[代码]{bash}
+sudo sh -c 'echo core > /proc/sys/kernel/core_pattern'
+\end{maccode}
+
+\subsection{构造测试用例并启动 AFL}
+
+\subsubsection{创建输入语料与输出目录}
+
+在 AFL 中，通常需要准备一个初始输入目录 \texttt{in} 和输出目录 \texttt{out}。可执行如下命令：
+
+\begin{maccode}[代码]{bash}
+mkdir in out
+echo hello > in/foo
+\end{maccode}
+
+这里的 \texttt{in/foo} 是初始种子文件，内容为 \texttt{hello}。AFL 会以该输入为起点，通过不断变异生成更多测试样本。
+
+\subsubsection{启动模糊测试}
+
+启动 AFL 的命令如下：
+
+\begin{maccode}[代码]{bash}
+afl-fuzz -i in -o out -- ./test @@
+\end{maccode}
+
+其中：
+
+1. \texttt{-i in} 指定输入语料目录。
+2. \texttt{-o out} 指定 AFL 运行结果输出目录。
+3. \texttt{@@} 表示当前变异后的输入文件路径会在运行时替换到这里，传给目标程序。
+
+运行后，AFL 会不断对输入文件进行变异，执行目标程序，并根据新的代码覆盖路径决定是否保留某个变异结果。
+
+\begin{figure}[htbp]
+    \centering % 图片居中（比 center 环境更稳定）
+    \includegraphics[width=0.8\textwidth]{images/afl-run.png}
+    \caption{afl运行界面} % 图片注释
+    \label{running}    % 交叉引用标签（文中引用图片）
+\end{figure}
+
+\subsection{Crash 分析与结果验证}
+
+随着模糊测试进行，AFL 会在输出目录下生成大量文件和子目录，其中：
+
+1. \texttt{queue} 中保存的是能够产生新覆盖路径的输入样本。
+2. \texttt{crashes} 中保存的是触发程序崩溃的输入样本。
+
+当实验中观察到 AFL 报告出现 crash 后，进入 \texttt{out/crashes} 目录查看相应文件，可以发现导致程序崩溃的输入与预期设计一致，即 \texttt{deadbeef}。
+
+为了进一步验证，可以手动将该输入重新提供给程序运行，确认程序确实会调用 \texttt{abort()} 并崩溃。这样就说明 AFL 已成功发现目标路径和对应的异常输入。
+
+\begin{figure}[htbp]
+    \centering % 图片居中（比 center 环境更稳定）
+    \includegraphics[width=0.8\textwidth]{images/manyfiles.png}
+    \caption{crashes文件夹内容} % 图片注释
+    \label{crashes}    % 交叉引用标签（文中引用图片）
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering % 图片居中（比 center 环境更稳定）
+    \includegraphics[width=0.8\textwidth]{images/fault.png}
+    \caption{程序崩溃} % 图片注释
+    \label{dump}    % 交叉引用标签（文中引用图片）
+\end{figure}
+
+
+\subsection{覆盖引导与文件变异的理解}
+
+\subsubsection{覆盖引导}
+
+覆盖引导（Coverage-guided）的含义是：AFL 不会盲目地随机生成输入，而是根据"某个输入是否让程序走到了新的执行路径"来决定后续是否保留它、是否继续在它的基础上进行变异。
+
+其核心机制可以概括为：
+
+\begin{enumerate}
+    \item 在编译阶段对程序插桩，记录分支与路径信息。
+    \item 每个测试输入运行后，AFL 统计其触达的覆盖情况。
+    \item 如果一个新输入触发了之前未出现过的路径，AFL 就把它加入队列。
+    \item 后续再围绕这些"有价值的输入"继续变异，以探索更深层逻辑。
+\end{enumerate}
+
+因此，覆盖引导的本质是在"是否发现新路径"的反馈下，不断调整测试重点。
+
+\subsubsection{文件变异}
+
+文件变异（File Mutation）是 AFL 生成新测试用例的方式。它会对已有输入文件进行多种字节级修改，例如：
+
+\begin{enumerate}
+    \item 随机翻转某些比特位。
+    \item 改写某些字节值。
+    \item 插入或删除部分内容。
+    \item 替换为常见边界值、特殊字符或重复结构。
+\end{enumerate}
+
+通过不断变异已有样本，AFL 可以逐步逼近程序中的关键条件。
+
+\subsubsection{两者的关系}
+
+文件变异负责"产生新钥匙"，覆盖引导负责"判断哪把钥匙更接近能打开更多门"。二者结合后，AFL 就能不断从已有样本中筛选出更有价值的输入，并逐步探索更深的程序路径。
+
+
+\subsection{实验总结}
+
+通过本实验，成功在 Kali 环境中完成了 AFL 的安装、插桩编译、输入样本构造、模糊测试启动以及 crash 用例验证。实验结果表明，AFL 能够从简单种子样本出发，通过持续变异和覆盖反馈，逐步命中隐藏较深的目标输入 \texttt{deadbeef}，并成功发现程序中的崩溃点。
+
+同时，本实验也帮助理解了 AFL 的核心思想：并不是单纯随机试错，而是借助插桩收集到的路径覆盖率信息，对输入样本进行有反馈的选择与迭代。覆盖引导决定"朝哪里测"，文件变异决定"怎么改输入"，二者结合显著提高了发现漏洞和崩溃的效率。
+
+\section{心得体会}
+
+说实话，在动手做这个实验之前，我对模糊测试的理解基本停留在课本上的那几段描述，觉得无非就是不停地往程序里扔随机数据。真正自己从头到尾操作一遍之后才发现，事情远没有那么简单。
+
+整个实验过程中，光是把 AFL 装好、让插桩编译顺利跑通就花了不少时间。中间还碰到了网络连接异常的问题，安装依赖包的时候反复超时报错，好在最后我解决了网络连接异常问题，环境才算是真正搭好了。这种卡在"还没开始写代码就被环境绊住"的经历虽然让人头疼，但回过头看，确实比只看教程印象深刻得多——至少以后再遇到类似的环境配置问题，心里不会再慌。
+
+另一个比较深的体会是，覆盖引导和文件变异这两个概念，单独看都不难理解，但它们配合起来的逻辑是做实验之后才真正想明白的。文件变异就是在不断地"改输入"，覆盖引导则是在背后默默地"打分"——哪些改动真的让程序走到了新的分支，哪些改动是无效的。AFL 会把得分高的样本留下来继续改，得分低的就丢掉。
+
+还有就是，因为一开始只是装这个kali，还没有开始做实验，没想到会遇到网络问题，结果解决完了看到往届学长的资料发现他们也遇到了这个问题，但是都没有解决。如果先看了往届学长的资料，可能就直接用他们的办法，在宿主机下载压缩包然后拖到虚拟机里面，就不会有后面锻炼自己解决问题能力的机会了。
+
+\end{document}

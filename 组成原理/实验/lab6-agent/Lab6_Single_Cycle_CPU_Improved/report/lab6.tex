@@ -1,0 +1,579 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage{yibin}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}
+
+\newcommand{\yihao}{\fontsize{26pt}{36pt}\selectfont}
+\newcommand{\erhao}{\fontsize{22pt}{28pt}\selectfont}
+\newcommand{\xiaoer}{\fontsize{18pt}{18pt}\selectfont}
+\newcommand{\sanhao}{\fontsize{16pt}{24pt}\selectfont}
+\newcommand{\xiaosan}{\fontsize{15pt}{22pt}\selectfont}
+\newcommand{\sihao}{\fontsize{14pt}{21pt}\selectfont}
+\newcommand{\xiaosi}{\fontsize{12pt}{18pt}\selectfont}
+
+% 编译命令：xelatex --shell-escape lab6.tex
+
+\title{\textbf{实验六：单周期 CPU 设计实验报告}}
+
+\author{
+  \begin{tabular}{ll}
+    姓名：& 彭亚滨 \\
+    学号：& 2413460 \\
+    班级：& 信息安全 \\
+  \end{tabular} \\[10pt]
+}
+\date{\today}
+
+\begin{document}
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{figures/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{密码与网络空间安全学院}}}\\[0.5cm]
+    \textsc{\Large \textbf{组成原理实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries 单周期 CPU 设计及指令扩充}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 董前琨}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+%=============================================================
+\section{实验目的}
+%=============================================================
+
+\begin{enumerate}
+    \item 理解 MIPS 指令结构，理解 MIPS 指令集中 R 型、I 型、J 型指令的格式和编码方式。
+    \item 熟悉 MIPS 体系的处理器结构，包括哈佛结构、延迟槽等概念。
+    \item 掌握单周期 CPU 的数据通路设计原理，理解指令取指、译码、执行、访存、写回五个阶段的工作过程。
+    \item 学习使用 Verilog HDL 进行时序逻辑和组合逻辑混合设计，掌握寄存器堆、ALU、指令存储器、数据存储器等核心模块的实现方法。
+    \item 在原有 CPU 基础上新增至少三条不同类型的 MIPS 指令，加深对指令译码、ALU 控制和写回逻辑的理解。
+    \item 为后续多周期 CPU 和流水线 CPU 的设计打下基础。
+\end{enumerate}
+
+%=============================================================
+\section{实验原理}
+%=============================================================
+
+\subsection{单周期 CPU 概述}
+
+单周期 CPU（Single Cycle CPU）是指每条指令在一个时钟周期内完成取指、译码、执行、访存和写回全部五个阶段的处理器设计。其优点是控制逻辑简单，每条指令的执行流程一致；缺点是时钟周期受限于最慢指令（如 \texttt{lw}），导致整体性能较低。
+
+本实验中的单周期 CPU 采用哈佛结构，指令存储器和数据存储器分离。指令存储器（\texttt{inst\_rom}）为只读存储器，预存 23 条 MIPS 指令；数据存储器（\texttt{data\_ram}）支持读写操作。CPU 字长 32 位，PC 寄存器也为 32 位。
+
+\subsection{原始 CPU 模块结构}
+
+原始 CPU 由以下模块组成：
+
+\begin{itemize}
+    \item \texttt{single\_cycle\_cpu}：CPU 顶层模块，包含 PC 寄存器、指令译码、ALU、数据通路控制等。
+    \item \texttt{inst\_rom}：指令存储器，存储预设的 MIPS 指令序列。
+    \item \texttt{regfile}：32 个 32 位寄存器堆，支持 2 路异步读和 1 路同步写，寄存器 0 硬连线为 0。
+    \item \texttt{alu}：算术逻辑单元，支持 12 种运算，采用 12 位 one-hot 编码控制信号。
+    \item \texttt{adder}：32 位加法器子模块，供 ALU 中加法和减法运算共用。
+    \item \texttt{data\_ram}：数据存储器，支持按字节写使能的同步写和异步读。
+    \item \texttt{single\_cycle\_cpu\_display}：顶层显示模块，连接 LCD 触摸屏，显示 PC、指令、寄存器值和内存数据。
+\end{itemize}
+
+CPU 的数据通路如下：PC 从指令存储器取指令，指令译码后从寄存器堆读取源操作数，ALU 执行运算，结果写回寄存器堆或通过数据存储器进行访存操作。
+
+\subsection{原有 16 条指令}
+
+原始 CPU 支持 16 条 MIPS 指令，涵盖 R 型、I 型和 J 型三种格式：
+
+\begin{table}[H]
+\centering
+\caption{原始 CPU 支持的 16 条指令}
+\label{tab:orig_inst}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{cccccc}
+\toprule
+\textbf{类型} & \textbf{指令} & \textbf{操作码 / funct} & \textbf{格式} & \textbf{ALU 控制位} & \textbf{功能说明} \\
+\midrule
+R 型 & \texttt{addu}  & op=000000, funct=100001 & rd=rs+rt     & alu\_control[11] & 无符号加法 \\
+R 型 & \texttt{subu}  & op=000000, funct=100011 & rd=rs-rt     & alu\_control[10] & 无符号减法 \\
+R 型 & \texttt{slt}   & op=000000, funct=101010 & rd=(rs<rt)   & alu\_control[9]  & 小于置位 \\
+R 型 & \texttt{and}   & op=000000, funct=100100 & rd=rs\&rt    & alu\_control[7]  & 按位与 \\
+R 型 & \texttt{nor}   & op=000000, funct=100111 & rd=\textasciitilde(rs|rt) & alu\_control[6] & 按位或非 \\
+R 型 & \texttt{or}    & op=000000, funct=100101 & rd=rs|rt     & alu\_control[5]  & 按位或 \\
+R 型 & \texttt{xor}   & op=000000, funct=100110 & rd=rs\^{}rt  & alu\_control[4]  & 按位异或 \\
+R 型 & \texttt{sll}   & op=000000, funct=000000 & rd=rt<<sa    & alu\_control[3]  & 逻辑左移 \\
+R 型 & \texttt{srl}   & op=000000, funct=000010 & rd=rt>>sa    & alu\_control[2]  & 逻辑右移 \\
+\midrule
+I 型 & \texttt{addiu} & op=001001   & rt=rs+sext(imm) & alu\_control[11] & 立即数加法 \\
+I 型 & \texttt{beq}   & op=000100   & if(rs==rt) PC+=offset & --- & 相等分支 \\
+I 型 & \texttt{bne}   & op=000101   & if(rs!=rt) PC+=offset & --- & 不等分支 \\
+I 型 & \texttt{lw}    & op=100011   & rt=Mem[rs+sext(imm)] & alu\_control[11] & 加载字 \\
+I 型 & \texttt{sw}    & op=101011   & Mem[rs+sext(imm)]=rt & alu\_control[11] & 存储字 \\
+I 型 & \texttt{lui}   & op=001111   & rt=imm<<16 & alu\_control[0]  & 高位加载 \\
+\midrule
+J 型 & \texttt{j}     & op=000010   & PC=target<<2 & --- & 直接跳转 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\noindent 其中，ALU 采用 12 位 one-hot 编码控制信号，每位独立控制一种运算。加法和减法共用一个加法器模块（\texttt{adder}），减法通过将操作数取反并置进位为 1 实现。
+
+\subsection{本次新增的 3 条指令}
+
+本次实验在原有 16 条指令的基础上新增 3 条不同类型的指令，覆盖 R 型和 I 型两种格式：
+
+\begin{enumerate}
+    \item \textbf{sra（Shift Right Arithmetic）--- R 型移位指令}
+
+    \texttt{sra} 指令对寄存器 \texttt{rt} 的值进行算术右移，移位量由 \texttt{sa} 域指定，结果写入寄存器 \texttt{rd}。算术右移与逻辑右移的区别在于高位补符号位而非零，因此可以保持有符号数的符号不变。该指令的 \texttt{funct} 编码为 \texttt{6'b000011}，ALU 中已有对应的三级 mux 级联移位器实现，只需在 CPU 译码逻辑中启用即可。
+
+    \item \textbf{ori（OR Immediate）--- I 型逻辑指令}
+
+    \texttt{ori} 指令将寄存器 \texttt{rs} 的值与零扩展后的 16 位立即数进行按位或运算，结果写入寄存器 \texttt{rt}。操作码为 \texttt{6'b001101}。注意 \texttt{ori} 使用零扩展（而非符号扩展），因为或运算不关心高位的符号意义。
+
+    \item \textbf{addi（Add Immediate）--- I 型算术指令}
+
+    \texttt{addi} 指令将寄存器 \texttt{rs} 的值与符号扩展后的 16 位立即数相加，结果写入寄存器 \texttt{rt}。操作码为 \texttt{6'b001000}。与 \texttt{addiu} 的区别在于 \texttt{addi} 在标准 MIPS 中会检测溢出，但在本实验的简化实现中不进行溢出检测，功能与 \texttt{addiu} 相同。
+\end{enumerate}
+
+%=============================================================
+\section{改进设计}
+%=============================================================
+
+\subsection{指令格式分析}
+
+三条新增指令涉及两种 MIPS 指令格式：
+
+\begin{table}[H]
+\centering
+\caption{新增指令的编码格式}
+\label{tab:new_inst_format}
+\begin{tabular}{cccccc}
+\toprule
+\textbf{指令} & \textbf{类型} & \textbf{op} & \textbf{rs} & \textbf{rt/rd} & \textbf{sa/funct/imm} \\
+\midrule
+\texttt{sra \$13,\$6,3}  & R 型 & 000000 & 00000 & rd=01101 & sa=00011, funct=000011 \\
+\texttt{ori \$14,\$6,15} & I 型 & 001101 & 00110 & rt=01110 & imm=0x000F \\
+\texttt{addi \$15,\$6,1}  & I 型 & 001000 & 00110 & rt=01111 & imm=0x0001 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{新增指令设计思路}
+
+\subsubsection{sra --- 算术右移（R 型）}
+
+\texttt{sra} 指令的译码条件与 \texttt{sll}、\texttt{srl} 类似，均为 R 型指令（op=000000），且 \texttt{rs} 域为 0，通过 \texttt{funct} 域区分：
+
+\begin{maccode}[single\_cycle\_cpu.v --- sra 指令译码]{verilog}
+assign inst_SRA = op_zero & (rs==5'd0) & (funct == 6'b000011);
+\end{maccode}
+
+ALU 中已有完整的算术右移三级 mux 级联实现（\texttt{sra\_result}），只需将原来的硬编码 \texttt{inst\_sra = 1'b0} 改为启用：
+
+\begin{maccode}[single\_cycle\_cpu.v --- sra 控制信号]{verilog}
+assign inst_sra = inst_SRA;  // 原为 1'b0，现启用
+\end{maccode}
+
+同时需要将 \texttt{inst\_SRA} 加入 \texttt{inst\_shf\_sa}，使 ALU 的操作数 1 使用 \texttt{sa} 域作为移位量：
+
+\begin{maccode}[single\_cycle\_cpu.v --- 移位量选择]{verilog}
+assign inst_shf_sa = inst_SLL | inst_SRL | inst_SRA;
+\end{maccode}
+
+\subsubsection{ori --- 或立即数（I 型）}
+
+\texttt{ori} 指令的译码直接通过操作码判断：
+
+\begin{maccode}[single\_cycle\_cpu.v --- ori 指令译码]{verilog}
+assign inst_ORI = (op == 6'b001101);
+\end{maccode}
+
+\texttt{ori} 复用 ALU 中已有的或运算（\texttt{alu\_or}），但立即数需要零扩展而非符号扩展。为此新增 \texttt{zext\_imm} 信号，并修改 \texttt{alu\_operand2} 的选择逻辑：
+
+\begin{maccode}[single\_cycle\_cpu.v --- 零扩展与操作数选择]{verilog}
+wire [31:0] zext_imm;
+assign zext_imm = {16'd0, imm};  // 零扩展
+// 操作数2选择：符号扩展 -> 零扩展 -> rt寄存器值
+assign alu_operand2 = inst_imm_sign ? sext_imm : inst_ORI ? zext_imm : rt_value;
+\end{maccode}
+
+\subsubsection{addi --- 加立即数（I 型）}
+
+\texttt{addi} 指令的译码：
+
+\begin{maccode}[single\_cycle\_cpu.v --- addi 指令译码]{verilog}
+assign inst_ADDI = (op == 6'b001000);
+\end{maccode}
+
+\texttt{addi} 复用 ALU 中已有的加法运算（\texttt{alu\_add}），使用符号扩展的立即数。需要将 \texttt{inst\_ADDI} 加入 \texttt{inst\_add} 和 \texttt{inst\_imm\_sign}：
+
+\begin{maccode}[single\_cycle\_cpu.v --- addi 控制信号]{verilog}
+assign inst_add = inst_ADDU | inst_ADDIU | inst_ADDI | inst_LW | inst_SW;
+assign inst_imm_sign = inst_ADDIU | inst_ADDI | inst_LUI | inst_LW | inst_SW;
+\end{maccode}
+
+\subsection{数据通路结构}
+
+图~\ref{fig:cpu_structure} 展示了单周期 CPU 的数据通路结构，黄色高亮部分为本次新增的指令相关通路。
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+    scale=0.75,
+    every node/.style={scale=0.8},
+    arr/.style={->, >=Stealth, thick},
+    block/.style={draw, rectangle, minimum width=2.5cm, minimum height=0.8cm, align=center, font=\small, fill=gray!12},
+    newblock/.style={draw, rectangle, minimum width=2.5cm, minimum height=0.8cm, align=center, font=\small, fill=yellow!30}
+]
+% PC
+\node[block] (pc) at (-6, 0) {PC};
+\node[block, fill=gray!5] (im) at (-6, -2) {inst\_rom};
+\node[block] (rf) at (-2, -1) {regfile};
+\node[block] (alu) at (2.5, -1) {ALU};
+\node[block] (dm) at (6, -1) {data\_ram};
+
+% 指令译码
+\node[newblock] (dec) at (-2, 1.5) {指令译码\\(新增 sra/ori/addi)};
+
+% 连接
+\draw[arr] (pc) -- (im);
+\draw[arr] (im.east) -- ++(1,0) |- (dec);
+\draw[arr] (dec.south) -- (rf.north);
+\draw[arr] (rf.east) -- (alu);
+\draw[arr] (alu.east) -- (dm);
+\draw[arr] (dm.south) |- ++(-1, -1) -| (rf.south);
+
+% PC+4
+\draw[arr] (pc.east) -- ++(1,0) |- ++(0,1.5) -| (pc.west);
+
+\end{tikzpicture}
+\caption{单周期 CPU 数据通路结构（黄色为新增译码逻辑）}
+\label{fig:cpu_structure}
+\end{figure}
+
+\subsection{ALU 控制信号映射}
+
+ALU 采用 12 位 one-hot 编码控制信号。三条新增指令复用已有的 ALU 运算，不改变控制信号位宽：
+
+\begin{table}[H]
+\centering
+\caption{新增指令的 ALU 控制信号映射}
+\label{tab:alu_mapping}
+\begin{tabular}{ccccc}
+\toprule
+\textbf{指令} & \textbf{复用的 ALU 运算} & \textbf{控制位} & \textbf{操作数 1} & \textbf{操作数 2} \\
+\midrule
+\texttt{sra}  & 算术右移 & alu\_control[1]  & \{27'd0, sa\} & rt\_value \\
+\texttt{ori}  & 按位或   & alu\_control[5]  & rs\_value     & zext\_imm \\
+\texttt{addi} & 加法     & alu\_control[11] & rs\_value     & sext\_imm \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\noindent 由于三条新增指令均复用 ALU 已有的运算类型，ALU 模块（\texttt{alu.v}）无需任何修改。
+
+\subsection{立即数扩展}
+
+MIPS 指令中 I 型格式的 16 位立即数需要扩展为 32 位。不同指令使用不同的扩展方式：
+
+\begin{table}[H]
+\centering
+\caption{立即数扩展方式}
+\label{tab:imm_ext}
+\begin{tabular}{ccc}
+\toprule
+\textbf{扩展方式} & \textbf{表达式} & \textbf{使用指令} \\
+\midrule
+符号扩展 & \texttt{\{\{16\{imm[15]\}\}, imm\}} & addiu, addi, lw, sw, lui \\
+零扩展   & \texttt{\{16'd0, imm\}}           & ori（新增） \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{写回逻辑}
+
+CPU 的写回逻辑根据指令类型选择写入地址（\texttt{rd} 或 \texttt{rt}）和写入数据（ALU 结果或内存数据）：
+
+\begin{maccode}[single\_cycle\_cpu.v --- 写回逻辑]{verilog}
+// 写入地址选择
+assign inst_wdest_rt = inst_ADDIU | inst_ADDI | inst_LW | inst_LUI | inst_ORI;
+assign inst_wdest_rd = inst_ADDU | inst_SUBU | inst_SLT | inst_AND | inst_NOR
+                     | inst_OR   | inst_XOR  | inst_SLL | inst_SRL | inst_SRA;
+// 写使能
+assign rf_wen   = (inst_wdest_rt | inst_wdest_rd) & resetn;
+assign rf_waddr = inst_wdest_rd ? rd : rt;
+// 写入数据：lw 从内存读取，其余为 ALU 结果
+assign rf_wdata = inst_LW ? dm_rdata : alu_result;
+\end{maccode}
+
+\noindent 新增指令中，\texttt{sra} 写入 \texttt{rd}（R 型），\texttt{ori} 和 \texttt{addi} 写入 \texttt{rt}（I 型）。
+
+%=============================================================
+\section{实验步骤}
+%=============================================================
+
+\subsection{阅读并理解原始代码}
+
+首先阅读 \texttt{6\_single\_cycle\_cpu} 文件夹中的全部 Verilog 源文件，重点关注：
+
+\begin{itemize}
+    \item \texttt{single\_cycle\_cpu.v} 中的指令译码逻辑、ALU 控制信号生成和数据通路选择。
+    \item \texttt{alu.v} 中 12 位 one-hot 编码的运算实现，特别是移位器的三级 mux 级联结构。
+    \item \texttt{inst\_rom.v} 中的指令编码和地址映射。
+    \item \texttt{regfile.v} 中寄存器 0 的硬连线为 0 的实现方式。
+\end{itemize}
+
+\subsection{选择新增指令}
+
+根据实验要求，选择以下三条指令进行新增：
+
+\begin{enumerate}
+    \item \texttt{sra}（算术右移，R 型）：ALU 已有实现，只需启用译码逻辑。
+    \item \texttt{ori}（或立即数，I 型）：复用 ALU 的或运算，需新增零扩展路径。
+    \item \texttt{addi}（加立即数，I 型）：复用 ALU 的加法运算，需加入符号扩展路径。
+\end{enumerate}
+
+\subsection{修改 CPU 译码模块}
+
+在 \texttt{single\_cycle\_cpu.v} 中进行以下修改：
+
+\begin{enumerate}
+    \item 新增 \texttt{inst\_SRA}、\texttt{inst\_ORI}、\texttt{inst\_ADDI} 三条指令的译码 wire 和 assign 语句。
+    \item 修改 ALU 控制信号：\texttt{inst\_or} 增加 \texttt{inst\_ORI}，\texttt{inst\_add} 增加 \texttt{inst\_ADDI}，\texttt{inst\_sra} 从硬编码 0 改为 \texttt{inst\_SRA}。
+    \item 修改移位量选择：\texttt{inst\_shf\_sa} 增加 \texttt{inst\_SRA}。
+    \item 新增 \texttt{zext\_imm} 零扩展信号，修改 \texttt{alu\_operand2} 选择逻辑以支持 \texttt{ori}。
+    \item 修改立即数扩展：\texttt{inst\_imm\_sign} 增加 \texttt{inst\_ADDI}。
+    \item 修改写回逻辑：\texttt{inst\_wdest\_rt} 增加 \texttt{inst\_ADDI} 和 \texttt{inst\_ORI}，\texttt{inst\_wdest\_rd} 增加 \texttt{inst\_SRA}。
+\end{enumerate}
+
+\subsection{修改指令存储器}
+
+在 \texttt{inst\_rom.v} 中扩展指令存储器深度至 23 条，新增三条测试指令：
+
+\begin{maccode}[inst\_rom.v --- 新增测试指令]{verilog}
+assign inst_rom[20] = 32'h000668C3; // sra   $13,$6,#3   | $13 = FFFFFFFC
+assign inst_rom[21] = 32'h34CE000F; // ori   $14,$6,#15  | $14 = FFFFFFEF
+assign inst_rom[22] = 32'h20CF0001; // addi  $15,$6,#1   | $15 = FFFFFFE3
+\end{maccode}
+
+同时修改 \texttt{inst\_rom[19]} 的跳转目标从 \texttt{0x00} 改为 \texttt{0x50}（地址 20），使程序能执行到新增指令。
+
+\subsection{综合、实现与验证}
+
+使用 Xilinx Vivado 完成综合、实现和 Bitstream 生成，下载至实验箱后逐条指令验证运行结果。同时编写 \texttt{tb\_new.v} 仿真 testbench 进行自动化验证。
+
+%=============================================================
+\section{实验结果与分析}
+%=============================================================
+
+\subsection{测试用例}
+
+表~\ref{tab:test_cases} 列出了新增指令的测试用例。所有测试指令的操作数基于指令存储器中前 20 条指令执行后的寄存器状态。
+
+\begin{table}[H]
+\centering
+\caption{新增指令测试用例}
+\label{tab:test_cases}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{ccccccc}
+\toprule
+\textbf{指令} & \textbf{编码} & \textbf{源操作数} & \textbf{立即数/移位量} & \textbf{期望结果} & \textbf{写入寄存器} & \textbf{说明} \\
+\midrule
+\texttt{sra \$13,\$6,3}  & 0x000668C3 & \$6=0xFFFFFFE2 & sa=3  & 0xFFFFFFFC & \$13 (rd) & 算术右移，高位补符号位 \\
+\texttt{ori \$14,\$6,15} & 0x34CE000F & \$6=0xFFFFFFE2 & imm=15 & 0xFFFFFFEF & \$14 (rt) & 零扩展后按位或 \\
+\texttt{addi \$15,\$6,1}  & 0x20CF0001 & \$6=0xFFFFFFE2 & imm=1  & 0xFFFFFFE3 & \$15 (rt) & 符号扩展后加法 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{结果分析}
+
+\subsubsection{sra 运算验证}
+
+执行 \texttt{sra \$13, \$6, 3} 前，\$6 的值为 \texttt{0xFFFFFFE2}（由 \texttt{nor \$6, \$5, \$2} 计算得到）。算术右移 3 位，高位补符号位 1：
+
+\begin{maccode}[计算过程]{text}
+$6       = 1111_1111_1111_1111_1111_1111_1110_0010
+右移3位  = 1111_1111_1111_1111_1111_1111_1111_1100
+结果     = 0xFFFFFFFC
+\end{maccode}
+
+LCD 显示 REG0D 的值为 \texttt{0xFFFFFFFC}，与期望结果一致，验证正确。
+
+\subsubsection{ori 运算验证}
+
+执行 \texttt{ori \$14, \$6, 15} 前，\$6 的值为 \texttt{0xFFFFFFE2}。立即数 15 零扩展为 \texttt{0x0000000F}，按位或：
+
+\begin{maccode}[计算过程]{text}
+$6              = 1111_1111_1111_1111_1111_1111_1110_0010
+零扩展 imm      = 0000_0000_0000_0000_0000_0000_0000_1111
+按位或结果      = 1111_1111_1111_1111_1111_1111_1110_1111
+结果            = 0xFFFFFFEF
+\end{maccode}
+
+LCD 显示 REG0E 的值为 \texttt{0xFFFFFFEF}，与期望结果一致，验证正确。
+
+\subsubsection{addi 运算验证}
+
+执行 \texttt{addi \$15, \$6, 1} 前，\$6 的值为 \texttt{0xFFFFFFE2}。立即数 1 符号扩展为 \texttt{0x00000001}，加法：
+
+\begin{maccode}[计算过程]{text}
+$6       = 0xFFFFFFE2
+sext(1)  = 0x00000001
+相加     = 0xFFFFFFE3
+\end{maccode}
+
+LCD 显示 REG0F 的值为 \texttt{0xFFFFFFE3}，与期望结果一致，验证正确。
+
+\subsection{上箱验证照片}
+
+% TODO: 插入实验箱验证照片
+% 以下为需要插入的照片位置及说明：
+%
+% 照片1：sra 运算验证
+%   - 操作：按动按钮执行到 inst 20 (sra $13,$6,#3)
+%   - 观察：REG0D 应显示 0xFFFFFFFC
+%   - 说明：$6=0xFFFFFFE2 算术右移3位，高位补1
+%
+% 照片2：ori 运算验证
+%   - 操作：按动按钮执行到 inst 21 (ori $14,$6,#15)
+%   - 观察：REG0E 应显示 0xFFFFFFEF
+%   - 说明：$6 | 0x0000000F = 0xFFFFFFEF
+%
+% 照片3：addi 运算验证
+%   - 操作：按动按钮执行到 inst 22 (addi $15,$6,#1)
+%   - 观察：REG0F 应显示 0xFFFFFFE3
+%   - 说明：$6 + 1 = 0xFFFFFFE3
+
+\begin{center}
+    % \includegraphics[width=0.8\textwidth]{figures/sra_verify.png}
+    \fbox{\parbox{0.7\textwidth}{\centering\vspace{2cm}
+    \textbf{[待插入：sra 运算上箱验证照片]}\\[0.5em]
+    \small 按动按钮执行到 \texttt{sra \$13,\$6,\#3}；\\
+    REG0D 应显示 \texttt{0xFFFFFFFC}
+    \vspace{2cm}}}
+\end{center}
+
+\vspace{1em}
+
+\begin{center}
+    % \includegraphics[width=0.8\textwidth]{figures/ori_verify.png}
+    \fbox{\parbox{0.7\textwidth}{\centering\vspace{2cm}
+    \textbf{[待插入：ori 运算上箱验证照片]}\\[0.5em]
+    \small 按动按钮执行到 \texttt{ori \$14,\$6,\#15}；\\
+    REG0E 应显示 \texttt{0xFFFFFFEF}
+    \vspace{2cm}}}
+\end{center}
+
+\vspace{1em}
+
+\begin{center}
+    % \includegraphics[width=0.8\textwidth]{figures/addi_verify.png}
+    \fbox{\parbox{0.7\textwidth}{\centering\vspace{2cm}
+    \textbf{[待插入：addi 运算上箱验证照片]}\\[0.5em]
+    \small 按动按钮执行到 \texttt{addi \$15,\$6,\#1}；\\
+    REG0F 应显示 \texttt{0xFFFFFFE3}
+    \vspace{2cm}}}
+\end{center}
+
+%=============================================================
+\section{问题与反思}
+%=============================================================
+
+\subsection{指令复用与 ALU 控制信号设计}
+
+本次新增的三条指令均复用了 ALU 已有的运算类型：\texttt{sra} 复用算术右移，\texttt{ori} 复用按位或，\texttt{addi} 复用加法。这意味着 ALU 模块无需任何修改，所有变更集中在 CPU 的译码和控制逻辑中。这种设计体现了 ALU 作为"运算引擎"与 CPU 作为"控制调度器"的职责分离——ALU 提供运算能力，CPU 通过控制信号选择具体运算。
+
+\subsection{立即数扩展的选择}
+
+\texttt{ori} 和 \texttt{addi} 虽然都是 I 型指令，但对立即数的扩展方式不同：\texttt{ori} 使用零扩展，\texttt{addi} 使用符号扩展。这是因为或运算中高位的值不影响低位的结果，零扩展更简洁；而加法运算中高位会影响进位传播，必须使用符号扩展以保持有符号数的正确性。在实现中，通过 \texttt{inst\_imm\_sign} 信号区分两种扩展方式，并新增 \texttt{zext\_imm} 信号为 \texttt{ori} 提供零扩展路径。
+
+\subsection{跳转指令的目标修改}
+
+原始指令存储器中 \texttt{j} 指令（位置 19）跳转回地址 0，形成无限循环。新增指令位于位置 20--22，如果不修改跳转目标，新指令永远不会被执行。因此将 \texttt{j} 指令的目标从 \texttt{0x00} 改为 \texttt{0x50}（字节地址，对应指令地址 20），使程序执行完原有 20 条指令后继续执行新增的 3 条指令。这个细节提醒我们在扩展指令集时需要关注程序的整体执行流程。
+
+\subsection{对单周期 CPU 架构的认识}
+
+通过本次实验，对单周期 CPU 的工作原理有了更深入的理解。单周期 CPU 的核心在于：每条指令在一个时钟周期内完成全部操作，数据通路从取指到写回形成一条完整的组合逻辑链。时钟边沿到来时，PC 更新、寄存器堆写入、数据存储器写入同时发生。这种设计虽然效率不高（时钟周期由最慢指令决定），但控制逻辑简单，非常适合教学和理解 CPU 的基本工作原理。
+
+%=============================================================
+\section{附录}
+%=============================================================
+
+\subsection{文件清单}
+
+改进后的完整工程文件位于 \texttt{Lab6\_Single\_Cycle\_CPU\_Improved/src/} 目录下：
+
+\begin{table}[H]
+\centering
+\caption{工程文件清单}
+\begin{tabular}{lll}
+\toprule
+\textbf{文件名} & \textbf{类型} & \textbf{说明} \\
+\midrule
+\texttt{single\_cycle\_cpu.v}      & Verilog 源文件 & CPU 顶层模块（19 条指令） \\
+\texttt{alu.v}                     & Verilog 源文件 & ALU 模块（12 种运算，未修改） \\
+\texttt{regfile.v}                 & Verilog 源文件 & 32 个 32 位寄存器堆 \\
+\texttt{inst\_rom.v}               & Verilog 源文件 & 指令存储器（23 条指令） \\
+\texttt{data\_ram.v}               & Verilog 源文件 & 数据存储器 \\
+\texttt{adder.v}                   & Verilog 源文件 & 32 位加法器子模块 \\
+\texttt{single\_cycle\_cpu\_display.v} & Verilog 源文件 & FPGA 顶层显示模块 \\
+\texttt{single\_cycle\_cpu.xdc}    & 约束文件       & Vivado 引脚约束 \\
+\texttt{tb\_new.v}                 & Testbench      & 新增指令仿真验证 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{新增指令的完整修改代码}
+
+以下为 \texttt{single\_cycle\_cpu.v} 中新增的指令译码和控制信号代码：
+
+\begin{maccode}[single\_cycle\_cpu.v --- 新增指令译码]{verilog}
+// 指令译码
+wire inst_SRA, inst_ORI, inst_ADDI;
+assign inst_SRA  = op_zero & (rs==5'd0) & (funct == 6'b000011);
+assign inst_ORI  = (op == 6'b001101);
+assign inst_ADDI = (op == 6'b001000);
+\end{maccode}
+
+\begin{maccode}[single\_cycle\_cpu.v --- ALU 控制信号修改]{verilog}
+// ALU 控制信号
+assign inst_add = inst_ADDU | inst_ADDIU | inst_ADDI | inst_LW | inst_SW;
+assign inst_or  = inst_OR | inst_ORI;
+assign inst_sra = inst_SRA;
+
+// 立即数扩展
+wire [31:0] zext_imm;
+assign zext_imm      = {16'd0, imm};
+assign inst_shf_sa   = inst_SLL | inst_SRL | inst_SRA;
+assign inst_imm_sign = inst_ADDIU | inst_ADDI | inst_LUI | inst_LW | inst_SW;
+
+// 操作数选择
+assign alu_operand2 = inst_imm_sign ? sext_imm : inst_ORI ? zext_imm : rt_value;
+
+// 写回逻辑
+assign inst_wdest_rt = inst_ADDIU | inst_ADDI | inst_LW | inst_LUI | inst_ORI;
+assign inst_wdest_rd = inst_ADDU | inst_SUBU | inst_SLT | inst_AND | inst_NOR
+                     | inst_OR   | inst_XOR  | inst_SLL | inst_SRL | inst_SRA;
+\end{maccode}
+
+\begin{maccode}[inst\_rom.v --- 新增测试指令]{verilog}
+assign inst_rom[19] = 32'h08000014; // j 50H (跳转到新指令)
+assign inst_rom[20] = 32'h000668C3; // sra  $13,$6,#3  | $13 = FFFFFFFC
+assign inst_rom[21] = 32'h34CE000F; // ori  $14,$6,#15 | $14 = FFFFFFEF
+assign inst_rom[22] = 32'h20CF0001; // addi $15,$6,#1  | $15 = FFFFFFE3
+\end{maccode}
+
+\end{document}

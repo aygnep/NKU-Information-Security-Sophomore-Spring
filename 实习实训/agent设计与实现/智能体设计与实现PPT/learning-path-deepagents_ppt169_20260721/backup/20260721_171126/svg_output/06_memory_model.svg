@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F7FB"/>
+
+  <g id="header" data-pptx-bounds="60 44 1160 78">
+    <text x="60" y="82" font-size="36" font-weight="700" fill="#132238">两层 SQLite 状态把“同一次对话”和“同一个学习者”分开</text>
+    <text x="60" y="114" font-size="16" fill="#6D7F95">一个键负责恢复与幂等，另一个键负责跨会话连续性</text>
+  </g>
+
+  <g id="memory-flow" data-pptx-bounds="90 150 1100 260">
+    <line x1="304" y1="260" x2="480" y2="206" stroke="#B8C9DD" stroke-width="4"/>
+    <line x1="304" y1="260" x2="480" y2="326" stroke="#B8C9DD" stroke-width="4"/>
+    <line x1="800" y1="206" x2="1016" y2="206" stroke="#9AB9E8" stroke-width="4"/>
+    <line x1="800" y1="326" x2="1016" y2="326" stroke="#8AD9D5" stroke-width="4"/>
+
+    <circle cx="236" cy="260" r="74" fill="#132238"/>
+    <text x="236" y="252" text-anchor="middle" font-size="22" font-weight="700" fill="#FFFFFF">一次规划请求</text>
+    <text x="236" y="282" text-anchor="middle" font-size="15" fill="#D8E2EE">同一 learner，不同会话</text>
+
+    <rect x="480" y="162" width="320" height="88" rx="22" fill="#E7F0FF" stroke="#BBD1F2" stroke-width="1"/>
+    <text x="510" y="196" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#176BFF">conversation_id</text>
+    <text x="510" y="226" font-size="17" fill="#31435A">标识一次会话与幂等写入键</text>
+
+    <rect x="480" y="282" width="320" height="88" rx="22" fill="#E4F7F5" stroke="#A8E1DE" stroke-width="1"/>
+    <text x="510" y="316" font-family="Menlo, Consolas, monospace" font-size="17" font-weight="700" fill="#008A87">learner_id</text>
+    <text x="510" y="346" font-size="17" fill="#31435A">隔离同一学习者的长期命名空间</text>
+
+    <rect x="1016" y="166" width="174" height="80" rx="20" fill="#176BFF"/>
+    <text x="1103" y="199" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">SqliteSaver</text>
+    <text x="1103" y="226" text-anchor="middle" font-size="14" fill="#DDE9FF">短期检查点</text>
+
+    <rect x="1016" y="286" width="174" height="80" rx="20" fill="#00A9A5"/>
+    <text x="1103" y="319" text-anchor="middle" font-size="19" font-weight="700" fill="#FFFFFF">SqliteStore</text>
+    <text x="1103" y="346" text-anchor="middle" font-size="14" fill="#D8FFFC">长期 profile / session</text>
+  </g>
+
+  <g id="memory-proof" data-pptx-bounds="170 430 940 218">
+    <rect x="170" y="430" width="940" height="218" rx="22" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1"/>
+    <circle cx="278" cy="539" r="70" fill="#E4F7F5"/>
+    <text x="278" y="554" text-anchor="middle" font-size="54" font-weight="700" fill="#008A87">2</text>
+    <text x="378" y="492" font-size="15" font-weight="700" fill="#00A9A5">跨会话用例事实</text>
+    <text x="378" y="532" font-size="22" font-weight="700" fill="#132238">已保存本次会话，累计 2 次学习记录</text>
+    <text x="378" y="566" font-size="17" fill="#31435A">新 conversation 读取了同一 learner 的 Python 目标与项目实践偏好</text>
+    <line x1="378" y1="594" x2="1058" y2="594" stroke="#D8E2EE" stroke-width="1"/>
+    <text x="378" y="622" font-size="15" fill="#6D7F95">写入前检查 conversation_id：同一会话重试不会让记忆重复计数。</text>
+  </g>
+
+  <g id="memory-caption" data-pptx-bounds="170 638 940 34">
+    <text x="170" y="660" font-size="15" fill="#6D7F95">用例二把这套状态模型落到真实的新会话命中与路径衔接中。</text>
+  </g>
+
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="60 684 1160 18">
+    <text x="60" y="698" font-size="14" fill="#6D7F95">状态模型 · 短期恢复与长期连续服务并存</text>
+    <text x="1220" y="698" text-anchor="end" font-size="14" fill="#6D7F95">06</text>
+  </g>
+</svg>

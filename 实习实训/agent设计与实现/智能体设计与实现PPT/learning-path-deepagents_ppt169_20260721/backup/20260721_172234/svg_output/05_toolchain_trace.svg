@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F7FB"/>
+
+  <g id="header" data-pptx-bounds="60 44 1160 78">
+    <text x="60" y="82" font-size="36" font-weight="700" fill="#132238">每一次规划都留下可复核的工具链轨迹</text>
+    <text x="60" y="114" font-size="16" fill="#6D7F95">展示真实委派、工具名、输入与输出；不展示模型私有思维链</text>
+  </g>
+
+  <g id="audit-boundary" data-pptx-bounds="60 146 660 58">
+    <rect x="60" y="146" width="660" height="58" rx="18" fill="#E7F0FF"/>
+    <text x="84" y="181" font-size="17" font-weight="700" fill="#176BFF">公开决策摘要</text>
+    <text x="230" y="181" font-size="17" fill="#31435A">解释“为什么做这一步”，并保留执行者、输入、输出和耗时。</text>
+  </g>
+
+  <g id="toolchain-steps" data-pptx-bounds="72 224 648 414">
+    <line x1="100" y1="252" x2="100" y2="590" stroke="#B8C9DD" stroke-width="3"/>
+
+    <circle cx="100" cy="252" r="22" fill="#176BFF"/>
+    <text x="100" y="259" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="138" y="247" font-size="19" font-weight="700" fill="#132238">读取历史记忆</text>
+    <text x="138" y="274" font-size="15" fill="#6D7F95">recall_learner_memory</text>
+
+    <circle cx="100" cy="320" r="22" fill="#E67A19"/>
+    <text x="100" y="327" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="138" y="315" font-size="19" font-weight="700" fill="#132238">生成公开决策摘要</text>
+    <text x="138" y="342" font-size="15" fill="#6D7F95">确定本次规划的约束与衔接信息</text>
+
+    <circle cx="100" cy="388" r="22" fill="#6C4CF1"/>
+    <text x="100" y="395" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="138" y="383" font-size="19" font-weight="700" fill="#132238">委派画像诊断</text>
+    <text x="138" y="410" font-size="15" fill="#6D7F95">task(profile-analyst)</text>
+
+    <circle cx="100" cy="456" r="22" fill="#176BFF"/>
+    <text x="100" y="463" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">4</text>
+    <text x="138" y="451" font-size="19" font-weight="700" fill="#132238">计算可用时间预算</text>
+    <text x="138" y="478" font-size="15" fill="#6D7F95">calculate_time_budget</text>
+
+    <circle cx="100" cy="524" r="22" fill="#6C4CF1"/>
+    <text x="100" y="531" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">5</text>
+    <text x="138" y="519" font-size="19" font-weight="700" fill="#132238">规划三阶段并校验</text>
+    <text x="138" y="546" font-size="15" fill="#6D7F95">task(path-planner) · validate_learning_path</text>
+
+    <circle cx="100" cy="592" r="22" fill="#00A9A5"/>
+    <text x="100" y="599" text-anchor="middle" font-size="15" font-weight="700" fill="#FFFFFF">6</text>
+    <text x="138" y="587" font-size="19" font-weight="700" fill="#132238">写回跨会话记忆</text>
+    <text x="138" y="614" font-size="15" fill="#6D7F95">remember_learning_session</text>
+  </g>
+
+  <g id="trace-screenshot" data-pptx-bounds="780 132 430 532">
+    <rect x="780" y="132" width="430" height="532" rx="18" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1"/>
+    <image href="../images/02_toolchain_trace.png" x="792" y="142" width="406" height="510" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="792" y="142" width="406" height="510" rx="10" fill="none" stroke="#D8E2EE" stroke-width="1"/>
+  </g>
+
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="60 684 1160 18">
+    <text x="60" y="698" font-size="14" fill="#6D7F95">真实界面证据 · 执行轨迹完整无裁切</text>
+    <text x="1220" y="698" text-anchor="end" font-size="14" fill="#6D7F95">05</text>
+  </g>
+</svg>

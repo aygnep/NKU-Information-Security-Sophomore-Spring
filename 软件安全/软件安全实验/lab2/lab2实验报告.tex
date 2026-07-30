@@ -1,0 +1,245 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\begin{document}
+
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\newcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+
+% 封面
+\title{{\Huge 《软件安全》实验报告{\large\linebreak\\}}{\Large 实验名称：LAB2\linebreak\linebreak}}
+\author{\\
+姓\ 名: \underline{\hspace{3cm}}\\
+学\ 号: \underline{\hspace{3cm}}\\
+班\ 级: \underline{\hspace{3cm}}\\\\
+软件安全实验\\
+}
+\date{\today}
+\maketitle
+\newpage
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+
+
+
+\textbf{OLLYDBG软件破解}
+
+
+\section{实验要求：}
+
+1. 在 Windows XP 与 VC6 环境下，根据教材第三章示例 3-1 生成 DEBUG 模式程序，并使用 OllyDBG 进行动态调试。
+2. 定位 \texttt{verifyPwd} 函数，分析其对应 \texttt{flag==0} 判断区域的汇编代码，并说明各条关键指令的作用。
+3. 对生成的 DEBUG 程序进行破解，复现两种常见的修改方法，并验证修改结果。
+
+
+\section{实验过程：}
+
+\subsection{一、实验准备与初步测试}
+
+首先在 Windows XP 虚拟机中打开 VC6，新建工程并输入实验源码，使用 Debug 模式编译生成可执行文件。程序运行后可知：当输入的密码不正确时，会输出 \texttt{wrong password}，程序无法进入后续通过分支；只有满足校验条件时，才会进入 \texttt{passed} 对应逻辑。
+
+\textbf{【图片占位：VC6 中编译生成实验程序截图】}
+
+\textbf{【图片占位：程序输入错误密码后的运行结果截图】}
+
+随后将生成的 \texttt{exe} 文件拖入 OllyDBG 中，准备进行动态调试与破解分析。
+
+\textbf{【图片占位：将 exe 文件导入 OllyDBG 的界面截图】}
+
+
+\subsection{二、定位并分析 `verifyPwd` 函数}
+
+\subsubsection{2.1 通过关键字符串定位校验逻辑}
+
+为了快速找到密码校验相关代码，可以先在 OllyDBG 中搜索 \texttt{wrong password} 等字符串引用。顺着引用位置继续跟踪，即可定位到主函数中的判断分支，并进一步找到 \texttt{verifyPwd} 函数。
+
+在这一过程中可以看到，程序是否跳转到错误提示分支，与一条条件跳转指令密切相关，即：
+
+\begin{maccode}[代码]{nasm}
+jz short 00401105
+\end{maccode}
+
+这说明程序会根据前面比较指令设置的零标志位 \texttt{ZF}，决定进入“密码错误”还是“密码通过”的逻辑。
+
+\textbf{【图片占位：搜索 wrong password 并定位到相关代码的截图】}
+
+\textbf{【图片占位：跟随进入 verifyPwd 函数的截图】}
+
+\subsubsection{2.2 `verifyPwd` 关键汇编代码}
+
+在 \texttt{verifyPwd} 中，与密码比较和返回值相关的核心代码如下：
+
+\begin{maccode}[代码]{nasm}
+push ebp
+mov ebp,esp
+sub esp,44
+push ebx
+push esi
+push edi
+lea edi,[ebp-44]
+mov ecx,11
+mov eax,0CCCCCCCC
+rep stos dword ptr [edi]
+mov eax,dword ptr [ebp+8]
+push eax
+push offset 0043101C            ; ASCII "12345678"
+call strcmp
+add esp,8
+mov dword ptr [ebp-4],eax
+xor eax,eax
+cmp dword ptr [ebp-4],0
+sete al
+\end{maccode}
+
+\textbf{【图片占位：verifyPwd 函数核心汇编代码截图】}
+
+其中后半部分是本实验最关键的校验逻辑，其含义如下：
+
+1. \texttt{mov eax,dword ptr [ebp+8]}：取出函数参数，即用户输入密码字符串的首地址。
+2. \texttt{push eax} 与 \texttt{push offset 0043101C}：将用户输入和正确密码 \texttt{"12345678"} 依次压栈，作为 \texttt{strcmp} 的两个参数。
+3. \texttt{call strcmp}：比较两个字符串是否相等。若相等，\texttt{eax=0}；若不相等，\texttt{eax} 为非零值。
+4. \texttt{mov dword ptr [ebp-4],eax}：将 \texttt{strcmp} 的返回值保存到局部变量 \texttt{flag} 中。
+5. \texttt{xor eax,eax}：先将 \texttt{eax} 清零。
+6. \texttt{cmp dword ptr [ebp-4],0}：判断 \texttt{flag} 是否为 0。
+7. \texttt{sete al}：若比较结果相等，则将 \texttt{al} 置为 1，否则置为 0。
+
+因此，这段代码的本质是：如果输入密码与 \texttt{"12345678"} 相同，则函数最终返回 1；否则返回 0。主函数再根据这个返回值决定进入 \texttt{passed} 还是 \texttt{wrong password} 分支。
+
+
+\subsection{三、两种破解方法}
+
+\subsubsection{3.1 方法一：修改条件跳转指令}
+
+在主函数中，调用 \texttt{verifyPwd} 后会根据返回值进行判断。相关逻辑通常表现为：
+
+\begin{maccode}[代码]{nasm}
+test eax,eax
+jz short 00401105
+\end{maccode}
+
+这里的含义是：若 \texttt{eax==0}，则跳转到 \texttt{00401105}，也就是输出错误信息的分支。反过来说，只要不跳到这里，就会进入密码通过分支。
+
+因此，第一种破解思路是直接修改条件跳转方向，将：
+
+\begin{maccode}[代码]{nasm}
+jz short 00401105
+\end{maccode}
+
+改为：
+
+\begin{maccode}[代码]{nasm}
+jnz short 00401105
+\end{maccode}
+
+修改后，程序的判断逻辑被反转，原本输入错误密码会进入 \texttt{wrong password}，现在会跳到 \texttt{passed} 逻辑；而原本正确密码反而会落入错误分支。
+
+在 OllyDBG 中双击该指令进行汇编修改，再选择将修改写回可执行文件，重新运行程序即可验证结果。
+
+\textbf{【图片占位：定位 test/jz 判断语句的截图】}
+
+\textbf{【图片占位：将 jz 修改为 jnz 的截图】}
+
+\textbf{【图片占位：修改后输入错误密码得到 passed 的截图】}
+
+\textbf{【图片占位：修改后输入正确密码反而得到 wrong 的截图】}
+
+\subsubsection{3.2 方法二：直接修改 `flag==0` 的返回值逻辑}
+
+第二种方法不是修改主函数分支，而是直接修改 \texttt{verifyPwd} 函数内部，让它“无条件返回成功”。
+
+由前面的分析可知，返回值生成依赖以下两条指令：
+
+\begin{maccode}[代码]{nasm}
+cmp dword ptr [ebp-4],0
+sete al
+\end{maccode}
+
+只要让 \texttt{al} 始终为 1，函数返回值就恒为真，主函数无论接收到什么输入，都会认为密码校验通过。
+
+具体做法可以是：
+
+1. 将比较逻辑替换为直接赋值，让 \texttt{al=1}。
+2. 将后续 \texttt{sete al} 用 \texttt{nop} 填充，避免其覆盖前面的修改结果。
+
+一种等价的修改示意如下：
+
+\begin{maccode}[代码]{nasm}
+mov al,1
+nop
+nop
+\end{maccode}
+
+这样处理后，不论输入何种密码，\texttt{verifyPwd} 都会返回成功值，程序都会进入通过分支。
+
+同样地，完成修改后需要将变更写回可执行文件，再重新运行程序验证破解结果。
+
+\textbf{【图片占位：定位 cmp dword ptr [ebp-4],0 与 sete al 的截图】}
+
+\textbf{【图片占位：将返回值逻辑改为恒为 1 的截图】}
+
+\textbf{【图片占位：对 sete al 使用 nop 填充的截图】}
+
+\textbf{【图片占位：修改后任意密码均通过的运行结果截图】}
+
+
+\subsection{四、两种方法的比较与总结}
+
+两种破解方法都能绕过密码校验，但修改位置和效果有所不同：
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{llll}
+    \toprule
+    方法 & 修改位置 & 核心思路 & 结果特点 \\
+    \midrule
+    方法一 & 主函数条件跳转 & 将 `jz` 改为 `jnz`，反转分支逻辑 & 错误密码通过，正确密码失败 \\
+    方法二 & `verifyPwd` 返回值逻辑 & 让函数始终返回 1 & 任意密码都能通过 \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+从实验效果看，方法一属于“修改外部控制流”，实现简单、定位直观；方法二属于“修改内部返回值”，更贴近逆向分析中的关键逻辑修补。两种方式都说明：只要能够准确定位程序的关键判断点，就可以通过少量汇编修改改变程序行为。
+
+\textbf{【图片占位：两种破解方法对比截图】}
+
+
+<div STYLE="page-break-after: always;"></div>
+
+\section{心得体会：}
+
+通过本次实验，我进一步熟悉了 OllyDBG 的动态调试方法，包括字符串搜索、交叉引用跟踪、单步调试、跟随代码与汇编修改等基本操作。相比只看源代码，直接在二进制层面观察程序的分支跳转与返回值生成过程，更能理解软件校验逻辑的真实执行机制。
+
+本实验还让我认识到，软件破解的核心并不在于大规模修改程序，而在于定位关键判断语句。无论是修改主函数中的条件跳转，还是修改 \texttt{verifyPwd} 内部的返回值逻辑，本质上都是围绕“校验成功/失败”这一核心条件展开。只要能够准确找到关键分支和关键变量，往往只需改动一两条指令，就足以改变程序行为。
+
+同时，这次实验也加深了我对汇编语言、函数调用过程和控制流的理解。它说明在逆向分析、漏洞研究和 CTF 题目中，掌握汇编级别的观察与修改能力是非常基础且重要的技能。后续还需要继续练习，以提高对复杂程序逻辑的定位和分析效率。
+
+
+\section{附录：需要填充的图片列表}
+
+1. VC6 中编译生成实验程序截图
+2. 程序输入错误密码后的运行结果截图
+3. 将 exe 文件导入 OllyDBG 的界面截图
+4. 搜索 wrong password 并定位到相关代码的截图
+5. 跟随进入 verifyPwd 函数的截图
+6. verifyPwd 函数核心汇编代码截图
+7. 定位 \texttt{test eax,eax} 与 \texttt{jz} 判断语句的截图
+8. 将 \texttt{jz} 修改为 \texttt{jnz} 的截图
+9. 修改后输入错误密码得到 passed 的截图
+10. 修改后输入正确密码反而得到 wrong 的截图
+11. 定位 \texttt{cmp dword ptr [ebp-4],0} 与 \texttt{sete al} 的截图
+12. 将返回值逻辑改为恒为 1 的截图
+13. 对 \texttt{sete al} 使用 \texttt{nop} 填充的截图
+14. 修改后任意密码均通过的运行结果截图
+15. 两种破解方法对比截图
+
+
+\end{document}

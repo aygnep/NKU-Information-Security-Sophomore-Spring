@@ -1,0 +1,492 @@
+{
+  "schema": "ppt-master.svg-quality-report.v1",
+  "stage": "final",
+  "target": "/Users/peng/大二下/实习实训/智能体设计与实现PPT/learning-path-deepagents_ppt169_20260721",
+  "source_fingerprint": {
+    "algorithm": "sha256",
+    "digest": "da2429fdcdd563c50b767261ef0eb26794193f5912dd7940e918abdecb7b0045",
+    "file_count": 10,
+    "files": [
+      {
+        "file": "01_cover.svg",
+        "sha256": "39fc2d3ca353823980b90cd44a0e7a5ba42e03c97d17e1997221302596069e27"
+      },
+      {
+        "file": "02_gap_and_target.svg",
+        "sha256": "eb20af27585eec7f2353c80d0f96998f26d3b8d14f3322c18d867a83bd53024a"
+      },
+      {
+        "file": "03_architecture.svg",
+        "sha256": "2003401640dd6292bcb1e536e4030e9da171e24fd83480ffea4404a1b86dbf4e"
+      },
+      {
+        "file": "04_agent_assembly.svg",
+        "sha256": "d4fb09d4803d40cee7bdfbd305e36d6dc02cf63f0fdb746fa1ac6b5d2e551ee9"
+      },
+      {
+        "file": "05_toolchain_trace.svg",
+        "sha256": "6bcd36f6a4ddf8109fc92afd5a5e4d1a4f927a43859ec8710a4b400f99860bfd"
+      },
+      {
+        "file": "06_memory_model.svg",
+        "sha256": "5cc7c9c6c0ee0034da97f870559efa173487c0effdd1eec1ae98ea7346a675d1"
+      },
+      {
+        "file": "07_first_session.svg",
+        "sha256": "5367e4a0f544521f31bb217a75538f2b54fb02eaf752ec2c3437547b1c8a700f"
+      },
+      {
+        "file": "08_cross_session.svg",
+        "sha256": "640ea22a45762899187a5f6de569019f73676a15b7ce5e3d73044f69a6c82451"
+      },
+      {
+        "file": "09_verification.svg",
+        "sha256": "2b00d9c16093ef048a8ee19b3c86c9cb76e06837955e164f4cde5591f5a00de4"
+      },
+      {
+        "file": "10_closing.svg",
+        "sha256": "829ed0f2d209c8e46c2ad31f07290c7f3986ca90d823175eac37d74fb0ca7230"
+      }
+    ]
+  },
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "warnings": 0,
+    "errors": 0
+  },
+  "issue_types": {},
+  "categories": {
+    "blocking": {
+      "count": 0,
+      "issues": []
+    },
+    "introduced": {
+      "count": 0,
+      "issues": []
+    },
+    "inherited": {
+      "count": 0,
+      "issues": []
+    },
+    "source-import": {
+      "count": 0,
+      "summary": {
+        "warning_count": 0,
+        "by_code": {}
+      }
+    }
+  },
+  "drift": {
+    "colors": {
+      "#008A87": [
+        "01_cover.svg",
+        "03_architecture.svg",
+        "04_agent_assembly.svg",
+        "06_memory_model.svg",
+        "07_first_session.svg",
+        "08_cross_session.svg"
+      ],
+      "#20334D": [
+        "04_agent_assembly.svg"
+      ],
+      "#2A3E58": [
+        "03_architecture.svg"
+      ],
+      "#40536B": [
+        "04_agent_assembly.svg",
+        "07_first_session.svg",
+        "09_verification.svg"
+      ],
+      "#6AB0FF": [
+        "04_agent_assembly.svg"
+      ],
+      "#6C4CF1": [
+        "01_cover.svg",
+        "02_gap_and_target.svg",
+        "03_architecture.svg",
+        "04_agent_assembly.svg",
+        "05_toolchain_trace.svg",
+        "07_first_session.svg",
+        "08_cross_session.svg",
+        "10_closing.svg"
+      ],
+      "#8AD9D5": [
+        "03_architecture.svg",
+        "04_agent_assembly.svg",
+        "06_memory_model.svg",
+        "09_verification.svg"
+      ],
+      "#9AB9E8": [
+        "06_memory_model.svg"
+      ],
+      "#9FC2FF": [
+        "07_first_session.svg",
+        "09_verification.svg"
+      ],
+      "#A8E1DE": [
+        "03_architecture.svg",
+        "06_memory_model.svg"
+      ],
+      "#B75B09": [
+        "02_gap_and_target.svg",
+        "09_verification.svg"
+      ],
+      "#B8C9DD": [
+        "01_cover.svg",
+        "02_gap_and_target.svg",
+        "03_architecture.svg",
+        "04_agent_assembly.svg",
+        "05_toolchain_trace.svg",
+        "06_memory_model.svg",
+        "07_first_session.svg",
+        "08_cross_session.svg",
+        "09_verification.svg",
+        "10_closing.svg"
+      ],
+      "#BBD1F2": [
+        "06_memory_model.svg"
+      ],
+      "#CBBFFF": [
+        "03_architecture.svg",
+        "04_agent_assembly.svg"
+      ],
+      "#D8FFFC": [
+        "06_memory_model.svg"
+      ],
+      "#DDE9FF": [
+        "01_cover.svg",
+        "02_gap_and_target.svg",
+        "03_architecture.svg",
+        "06_memory_model.svg"
+      ],
+      "#E4F7F5": [
+        "01_cover.svg",
+        "03_architecture.svg",
+        "04_agent_assembly.svg",
+        "06_memory_model.svg",
+        "07_first_session.svg",
+        "08_cross_session.svg",
+        "10_closing.svg"
+      ],
+      "#E7F0FF": [
+        "01_cover.svg",
+        "02_gap_and_target.svg",
+        "05_toolchain_trace.svg",
+        "06_memory_model.svg",
+        "10_closing.svg"
+      ],
+      "#F1EDFF": [
+        "03_architecture.svg"
+      ],
+      "#F2C89A": [
+        "02_gap_and_target.svg",
+        "09_verification.svg"
+      ],
+      "#F2C94C": [
+        "04_agent_assembly.svg"
+      ],
+      "#FCE2C6": [
+        "02_gap_and_target.svg"
+      ],
+      "#FFF7EE": [
+        "02_gap_and_target.svg",
+        "09_verification.svg"
+      ]
+    },
+    "fonts": {},
+    "sizes": {}
+  },
+  "project_issues": {
+    "template": [],
+    "animation": [],
+    "illustration": [],
+    "communication_trace": [],
+    "pptx_structure": []
+  },
+  "files": [
+    {
+      "file": "01_cover.svg",
+      "path": "/Users/peng/大二下/实习实训/智能体设计与实现PPT/learning-path-deepagents_ppt169_20260721/svg_output/01_cover.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "fonts": [
+          "Menlo, Consolas, monospace",
+          "Microsoft YaHei, Arial, sans-serif"
+        ],
+        "text_elements": 21,
+        "tspan_elements": 2,
+        "contextual_values": {
+          "colors": [
+            "#008A87",
+            "#6C4CF1",
+            "#B8C9DD",
+            "#DDE9FF",
+            "#E4F7F5",
+            "#E7F0FF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "39fc2d3ca353823980b90cd44a0e7a5ba42e03c97d17e1997221302596069e27"
+    },
+    {
+      "file": "02_gap_and_target.svg",
+      "path": "/Users/peng/大二下/实习实训/智能体设计与实现PPT/learning-path-deepagents_ppt169_20260721/svg_output/02_gap_and_target.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif"
+        ],
+        "text_elements": 28,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#6C4CF1",
+            "#B75B09",
+            "#B8C9DD",
+            "#DDE9FF",
+            "#E7F0FF",
+            "#F2C89A",
+            "#FCE2C6",
+            "#FFF7EE"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "eb20af27585eec7f2353c80d0f96998f26d3b8d14f3322c18d867a83bd53024a"
+    },
+    {
+      "file": "03_architecture.svg",
+      "path": "/Users/peng/大二下/实习实训/智能体设计与实现PPT/learning-path-deepagents_ppt169_20260721/svg_output/03_architecture.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "fonts": [
+          "Menlo, Consolas, monospace",
+          "Microsoft YaHei, Arial, sans-serif"
+        ],
+        "text_elements": 28,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#008A87",
+            "#2A3E58",
+            "#6C4CF1",
+            "#8AD9D5",
+            "#A8E1DE",
+            "#B8C9DD",
+            "#CBBFFF",
+            "#DDE9FF",
+            "#E4F7F5",
+            "#F1EDFF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "2003401640dd6292bcb1e536e4030e9da171e24fd83480ffea4404a1b86dbf4e"
+    },
+    {
+      "file": "04_agent_assembly.svg",
+      "path": "/Users/peng/大二下/实习实训/智能体设计与实现PPT/learning-path-deepagents_ppt169_20260721/svg_output/04_agent_assembly.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "fonts": [
+          "Menlo, Consolas, monospace",
+          "Microsoft YaHei, Arial, sans-serif"
+        ],
+        "text_elements": 28,
+        "tspan_elements": 8,
+        "contextual_values": {
+          "colors": [
+            "#008A87",
+            "#20334D",
+            "#40536B",
+            "#6AB0FF",
+            "#6C4CF1",
+            "#8AD9D5",
+            "#B8C9DD",
+            "#CBBFFF",
+            "#E4F7F5",
+            "#F2C94C"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "d4fb09d4803d40cee7bdfbd305e36d6dc02cf63f0fdb746fa1ac6b5d2e551ee9"
+    },
+    {
+      "file": "05_toolchain_trace.svg",
+      "path": "/Users/peng/大二下/实习实训/智能体设计与实现PPT/learning-path-deepagents_ppt169_20260721/svg_output/05_toolchain_trace.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif"
+        ],
+        "text_elements": 24,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#6C4CF1",
+            "#B8C9DD",
+            "#E7F0FF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "6bcd36f6a4ddf8109fc92afd5a5e4d1a4f927a43859ec8710a4b400f99860bfd"
+    },
+    {
+      "file": "06_memory_model.svg",
+      "path": "/Users/peng/大二下/实习实训/智能体设计与实现PPT/learning-path-deepagents_ppt169_20260721/svg_output/06_memory_model.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "fonts": [
+          "Menlo, Consolas, monospace",
+          "Microsoft YaHei, Arial, sans-serif"
+        ],
+        "text_elements": 20,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#008A87",
+            "#8AD9D5",
+            "#9AB9E8",
+            "#A8E1DE",
+            "#B8C9DD",
+            "#BBD1F2",
+            "#D8FFFC",
+            "#DDE9FF",
+            "#E4F7F5",
+            "#E7F0FF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "5cc7c9c6c0ee0034da97f870559efa173487c0effdd1eec1ae98ea7346a675d1"
+    },
+    {
+      "file": "07_first_session.svg",
+      "path": "/Users/peng/大二下/实习实训/智能体设计与实现PPT/learning-path-deepagents_ppt169_20260721/svg_output/07_first_session.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif"
+        ],
+        "text_elements": 31,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#008A87",
+            "#40536B",
+            "#6C4CF1",
+            "#9FC2FF",
+            "#B8C9DD",
+            "#E4F7F5"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "5367e4a0f544521f31bb217a75538f2b54fb02eaf752ec2c3437547b1c8a700f"
+    },
+    {
+      "file": "08_cross_session.svg",
+      "path": "/Users/peng/大二下/实习实训/智能体设计与实现PPT/learning-path-deepagents_ppt169_20260721/svg_output/08_cross_session.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif"
+        ],
+        "text_elements": 15,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#008A87",
+            "#6C4CF1",
+            "#B8C9DD",
+            "#E4F7F5"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "640ea22a45762899187a5f6de569019f73676a15b7ce5e3d73044f69a6c82451"
+    },
+    {
+      "file": "09_verification.svg",
+      "path": "/Users/peng/大二下/实习实训/智能体设计与实现PPT/learning-path-deepagents_ppt169_20260721/svg_output/09_verification.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "fonts": [
+          "Menlo, Consolas, monospace",
+          "Microsoft YaHei, Arial, sans-serif"
+        ],
+        "text_elements": 23,
+        "tspan_elements": 2,
+        "contextual_values": {
+          "colors": [
+            "#40536B",
+            "#8AD9D5",
+            "#9FC2FF",
+            "#B75B09",
+            "#B8C9DD",
+            "#F2C89A",
+            "#FFF7EE"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "2b00d9c16093ef048a8ee19b3c86c9cb76e06837955e164f4cde5591f5a00de4"
+    },
+    {
+      "file": "10_closing.svg",
+      "path": "/Users/peng/大二下/实习实训/智能体设计与实现PPT/learning-path-deepagents_ppt169_20260721/svg_output/10_closing.svg",
+      "exists": true,
+      "errors": [],
+      "warnings": [],
+      "info": {
+        "viewbox": "0 0 1280 720",
+        "fonts": [
+          "Microsoft YaHei, Arial, sans-serif"
+        ],
+        "text_elements": 16,
+        "tspan_elements": 0,
+        "contextual_values": {
+          "colors": [
+            "#6C4CF1",
+            "#B8C9DD",
+            "#E4F7F5",
+            "#E7F0FF"
+          ]
+        }
+      },
+      "passed": true,
+      "source_sha256": "829ed0f2d209c8e46c2ad31f07290c7f3986ca90d823175eac37d74fb0ca7230"
+    }
+  ]
+}

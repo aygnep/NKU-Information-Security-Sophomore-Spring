@@ -1,0 +1,239 @@
+moonClll
+Code
+
+Issues
+
+aigc_services
+1
+
+Type / to search
+
+Pull requests
+
+Agents
+
+Actions
+
+Projects
+
+Security and quality
+
+Insights
+
+Feature/add agent worker #2
+Merged
+
+Code
+
+moonClll merged 5 commits into moonClll:main from aygnep:feature/add-agent-worker
+
+Conversation
+
+Commits
+
+1
+
+Checks
+
+5
+
+Files changed
+
+0
+
+last month
+
+10
+
++1,434 -2
+
+aygnep commented on Apr 26
+
+Reviewers
+
+Contributor
+
+No reviews
+
+新增 scripts/agent_worker.py，负责 agent 侧的 prompt 构建逻辑。
+Assignees
+
+做了什么
+
+No one assigned
+
+定义 SYSTEM_PROMPT：learning path 设计师 persona，包含 5 条设计原则
+
+Labels
+
+定义 LEARNING_PATH_SCHEMA：精确对应后端 LearningNode 字段的输出格式约束
+
+None yet
+
+定义 NODE_TYPE_GUIDE：5 种节点类型（lesson/checkpoint/practice/resource/other）的语义说明
+BASE_POLICY：强制 checkpoint 间隔、practice 覆盖、字段格式规范
+
+Projects
+
+FEEDBACK_POLICY：根据 feedback_rating 动态调整重⽣成策略
+
+None yet
+
+唯⼀公开接⼝ build_prompt_messages(claim) 供 worker runner 调⽤
+
+Milestone
+No milestone
+
+Development
+
+Peng and others added 5 commits 2 months ago
+
+add agent worker
+
+f781a13
+
+Successfully merging this pull request may close these
+issues.
+None yet
+
+4d0aa35
+
+更新prompt
+
+Notifications
+chore: add .DS_Store to .gitignore and untrack existing ones
+
+18910e6
+
+feat: add AI agent worker
+
+2f842aa
+
+docs: translate AI contract to Chinese
+
+857089b
+
+Customize
+Unsubscribe
+
+You’re receiving notifications because you authored the
+thread.
+
+2 participants
+
+aygnep commented last month
+
+Contributor
+
+Author
+
+新增功能
+
+Allow edits by maintainers
+
+新增 AI runner：循环调⽤后端 /backend/tasks/claim 领取任务。
+新增 prompt builder：把⽤户问题、 question_meta_json 、可选 context_json 、反馈信息组装成学习路径⽣成
+prompt。
+新增 mock/real 双模式：
+AI_MODE=mock ：本地联调⽤固定学习路径，不请求真实模型。
+AI_MODE=real ：调⽤ vivo chat completions，需要环境变量⾥的 VIVO_APP_KEY 。
+
+新增任务⼼跳：处理任务时定期调⽤ /backend/tasks/{task_id}/heartbeat 。
+新增成功回调：把 learning_path 通过 /callbacks/model-answer 写回后端。
+新增失败回调：超时、限流、上游错误、⾮法 JSON 等会调⽤ /callbacks/model-failure ，避免任务⼀直卡在
+running。
+新增 mock 链路冒烟测试：验证“提交问题 -> runner 处理 -> 前端轮询拿到 answer_ready=true ”。
+改了哪些⽂件
+⽂件
+
+变化
+
+.env.example
+
+增加 AI worker 配置项： AI_MODE 、 VIVO_APP_KEY 、 AI_MODEL 、
+timeout/retry/poll 等
+
+.gitignore
+
+增加 .DS_Store 、 dev_local_run.sh
+
+AI_CONTRACT.md
+
+新增中⽂ AI/后端对接契约
+
+README.md
+
+增加 AI runner 启动⽅式、mock/real 模式说明、冒烟测试流程
+
+api.md
+
+补充前端提交问题、轮询结果、AI claim、成功/失败回调样例
+
+requirements.txt
+
+新增/替换为 cryptography==47.0.0
+
+scripts/agent_worker.py
+
+新增 prompt 构建模块
+
+scripts/llm_client.py
+
+新增 LLM 客户端，⽀持 mock 和 vivo real 模式
+
+scripts/runner.py
+
+新增 worker 主循环：claim、heartbeat、LLM、callback
+
+scripts/runner_mock_flow_smoke_test.py
+
+新增端到端 mock 冒烟测试
+
+moonClll merged commit 2f9a921 into moonClll:main last month
+
+Revert
+
+Pull request successfully merged and closed
+
+Delete branch
+
+You're all set — the feature/add-agent-worker branch can be safely deleted. If you wish, you can
+also delete this fork of moonClll/aigc_services in the settings.
+
+Add a comment
+Write
+
+Preview
+
+Add your comment here...
+
+Markdown is supported
+
+Paste, drop, or click to add files
+
+Comment
+Remember, contributions to this repository should follow our GitHub Community Guidelines.
+
+ProTip! Add comments to specific lines under Files changed.
+
+© 2026 GitHub, Inc.
+
+Terms
+
+Privacy
+
+Security
+
+Status
+
+Community
+
+Docs
+
+Contact
+
+Manage cookies
+
+Do not share my personal information
+
+

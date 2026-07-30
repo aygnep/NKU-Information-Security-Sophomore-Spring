@@ -1,0 +1,264 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\begin{document}
+
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\newcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+
+% 封面
+\title{{\Huge 《软件安全》实验报告{\large\linebreak\\}}{\Large 实验名称：LAB3\linebreak\linebreak}}
+\author{\\
+姓\ 名: \underline{\hspace{3cm}}\\
+学\ 号: \underline{\hspace{3cm}}\\
+班\ 级: \underline{\hspace{3cm}}\\\\
+软件安全实验\\
+}
+\date{\today}
+\maketitle
+\newpage
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+
+
+
+\textbf{堆溢出 Dword Shoot 攻击实验}
+
+
+\section{实验要求：}
+
+以教材第四章示例 4-4 为基础，在 VC6 / VC IDE 中调试堆管理过程，观察空闲链表 \texttt{Freelist} 在 \texttt{Unlink} 节点时的前向指针与后向指针变化，理解堆溢出漏洞场景下 \texttt{Dword Shoot} 攻击的原理。
+
+
+\section{实验过程：}
+
+\subsection{一、实验原理与环境准备}
+
+本实验基于 Windows 堆管理机制展开。程序通过 \texttt{HeapCreate} 创建一块自主管理的堆区，再连续申请多个小堆块，随后按特定顺序释放部分堆块，使它们进入同一条空闲双向链表中。最后重新申请相同大小的堆块，观察该空闲堆块从链表中摘除时，\texttt{flink} 和 \texttt{blink} 指针是如何被写回相应地址的。
+
+实验源码如下：
+
+\begin{maccode}[代码]{c}
+#include <windows.h>
+main()
+{
+    HLOCAL h1, h2, h3, h4, h5, h6;
+    HANDLE hp;
+    hp = HeapCreate(0, 0x1000, 0x10000);      // 创建自主管理的堆
+    h1 = HeapAlloc(hp, HEAP_ZERO_MEMORY, 8);
+    h2 = HeapAlloc(hp, HEAP_ZERO_MEMORY, 8);
+    h3 = HeapAlloc(hp, HEAP_ZERO_MEMORY, 8);
+    h4 = HeapAlloc(hp, HEAP_ZERO_MEMORY, 8);
+    h5 = HeapAlloc(hp, HEAP_ZERO_MEMORY, 8);
+    h6 = HeapAlloc(hp, HEAP_ZERO_MEMORY, 8);
+
+    _asm int 3                                 // 手动触发中断，便于调试
+
+    HeapFree(hp, 0, h1);
+    HeapFree(hp, 0, h3);
+    HeapFree(hp, 0, h5);
+
+    h1 = HeapAlloc(hp, HEAP_ZERO_MEMORY, 8);
+
+    return 0;
+}
+\end{maccode}
+
+这里每次申请的块身大小是 8 字节，加上块首后实际对应 16 字节堆块，因此这几个被释放的堆块都会进入同一个大小类别的空闲链表，即 \texttt{Freelist[2]}。之所以释放 \texttt{h1}、\texttt{h3}、\texttt{h5} 这样的奇数堆块，是为了避免相邻空闲块发生合并，从而方便观察链表的独立变化过程。
+
+\textbf{【图片占位：VC6 中输入并编译实验源码截图】}
+
+\textbf{【图片占位：在调试位置插入 int 3 并启动调试的截图】}
+
+
+\subsection{二、连续申请堆块后的初始布局}
+
+程序启动后，先创建大小为 \texttt{0x1000} 的堆区，随后连续申请 6 个块身大小为 8 字节的堆块。由于每个堆块的实际管理单元为 16 字节，因此在内存中可以视为 6 个连续的小堆块 \texttt{h1} 到 \texttt{h6}。
+
+在这一阶段，所有堆块都处于已分配状态，还未进入空闲链表。为了后续跟踪方便，可以先记录 \texttt{h1} 的块身地址，再向前回退 8 字节定位到它的块首。
+
+例如，若观察到 \texttt{h1} 的块身地址为 \texttt{0x003A0688}，则其块首地址为：
+
+\begin{maccode}[代码]{text}
+0x003A0688 - 0x8 = 0x003A0680
+\end{maccode}
+
+这一步为后续分析块首中的元数据、\texttt{flink} 和 \texttt{blink} 指针做准备。
+
+\textbf{【图片占位：6 个堆块连续分配后的内存布局截图】}
+
+
+\subsection{三、释放奇数堆块并观察 `Freelist[2]` 的变化}
+
+\subsubsection{3.1 释放 `h1` 后的链表状态}
+
+当执行 \texttt{HeapFree(hp, 0, h1)} 后，\texttt{h1} 对应的 16 字节空闲堆块会被插入 \texttt{Freelist[2]}。此时在 \texttt{h1} 块首之后的两个双字中，可以看到它的 \texttt{flink} 和 \texttt{blink} 都指向同一个地址。
+
+继续跟踪该地址后，可以发现它实际上就是 \texttt{Freelist[2]} 的表头地址。此时由于链表上只有一个空闲块，因此：
+
+1. \texttt{h1.flink = Freelist[2]}
+2. \texttt{h1.blink = Freelist[2]}
+3. \texttt{Freelist[2].flink = h1}
+4. \texttt{Freelist[2].blink = h1}
+
+也就是说，链表中暂时只挂接了 \texttt{h1} 这一个空闲节点。
+
+\textbf{【图片占位：释放 h1 后观察其块首与指针的截图】}
+
+\textbf{【图片占位：跳转到 Freelist[2] 地址后的截图】}
+
+\subsubsection{3.2 释放 `h3` 后的链表状态}
+
+继续执行 \texttt{HeapFree(hp, 0, h3)} 后，\texttt{h3} 被挂入同一条空闲链表。此时再次回到 \texttt{h1} 观察，可发现它的 \texttt{flink} 已不再直接指向 \texttt{Freelist[2]}，而是改为指向 \texttt{h3} 的块身地址。这说明链表已经扩展为两个节点。
+
+若进一步跳转到 \texttt{h3} 的块身地址，可以看到：
+
+1. \texttt{h3.flink} 指向 \texttt{Freelist[2]}
+2. \texttt{h3.blink} 指向 \texttt{h1}
+
+因此此时链表结构可表示为：
+
+\begin{maccode}[代码]{text}
+Freelist[2] <-> h1 <-> h3 <-> Freelist[2]
+\end{maccode}
+
+\textbf{【图片占位：释放 h3 后观察 h1 指针变化的截图】}
+
+\textbf{【图片占位：跳转到 h3 地址后观察 flink 和 blink 的截图】}
+
+\subsubsection{3.3 释放 `h5` 后的链表状态}
+
+当执行 \texttt{HeapFree(hp, 0, h5)} 后，\texttt{h5} 也进入 \texttt{Freelist[2]}。此时再观察 \texttt{h3}，会发现它的 \texttt{flink} 已改为指向 \texttt{h5}，而 \texttt{h5} 的 \texttt{blink} 则指回 \texttt{h3}，\texttt{h5} 的 \texttt{flink} 再连回 \texttt{Freelist[2]}。
+
+于是此时双向空闲链表的结构变为：
+
+\begin{maccode}[代码]{text}
+Freelist[2] <-> h1 <-> h3 <-> h5 <-> Freelist[2]
+\end{maccode}
+
+结合调试结果，可整理出此时几个关键节点的指针关系如下：
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{lll}
+    \toprule
+    节点 & flink & blink \\
+    \midrule
+    `Freelist[2]` & `h1` & `h5` \\
+    `h1` & `h3` & `Freelist[2]` \\
+    `h3` & `h5` & `h1` \\
+    `h5` & `Freelist[2]` & `h3` \\
+    \bottomrule
+    \end{tabular}
+\end{table}
+
+这一步是理解后续 \texttt{Unlink} 行为的核心，因为被摘链的第一个空闲块正是 \texttt{h1}。
+
+\textbf{【图片占位：释放 h5 后观察 h3 指针变化的截图】}
+
+\textbf{【图片占位：跳转到 h5 地址后观察双向指针的截图】}
+
+\textbf{【图片占位：释放 h1、h3、h5 后完整空闲链表结构截图】}
+
+
+\subsection{四、重新申请堆块并分析 `Unlink` / `Dword Shoot`}
+
+\subsubsection{4.1 重新申请 8 字节堆块}
+
+当前 \texttt{Freelist[2]} 中已有三个空闲堆块：\texttt{h1}、\texttt{h3}、\texttt{h5}。再次执行：
+
+\begin{maccode}[代码]{c}
+h1 = HeapAlloc(hp, HEAP_ZERO_MEMORY, 8);
+\end{maccode}
+
+由于申请的仍是 8 字节块身，对应 16 字节空闲块，因此系统会优先从 \texttt{Freelist[2]} 中摘取链表头部的第一个空闲堆块，也就是 \texttt{h1}。
+
+\subsubsection{4.2 摘链时发生的两次写入}
+
+\texttt{h1} 从双向空闲链表中被摘除时，系统需要维护相邻节点之间的连接关系。这一过程本质上会完成两次关键写操作：
+
+1. 将 \texttt{h1} 的前向指针值写入到 \texttt{h1} 的后向指针所指向的位置。
+2. 将 \texttt{h1} 的后向指针值写入到 \texttt{h1} 的前向指针所指向的位置。
+
+在本实验的具体链表关系中：
+
+1. \texttt{h1.blink = Freelist[2]}
+2. \texttt{h1.flink = h3}
+
+因此摘除 \texttt{h1} 后，可以观察到：
+
+1. \texttt{Freelist[2].flink} 被改写为 \texttt{h3}
+2. \texttt{h3.blink} 被改写为 \texttt{Freelist[2]}
+
+这正对应了双向链表 \texttt{Unlink} 的典型维护逻辑。若攻击者能提前通过堆溢出伪造空闲块中的 \texttt{flink} 与 \texttt{blink}，那么在摘链时，这两次写入就可能变成“向任意地址写入任意数据”的机会，这就是 \texttt{Dword Shoot} 攻击的核心原理。
+
+\textbf{【图片占位：重新申请 h1 前 Freelist[2] 状态截图】}
+
+\textbf{【图片占位：h1 被摘链后 Freelist[2].flink 改为 h3 的截图】}
+
+\textbf{【图片占位：h1 被摘链后 h3.blink 改为 Freelist[2] 的截图】}
+
+\subsubsection{4.3 `Dword Shoot` 攻击原理总结}
+
+所谓 \texttt{Dword Shoot}，可以理解为利用空闲堆块摘链时的指针回写机制，实现一次双字写入。攻击者若能控制即将被 \texttt{Unlink} 的空闲堆块中的 \texttt{flink} 与 \texttt{blink} 字段，就可以诱导程序在摘链时执行如下效果：
+
+\begin{maccode}[代码]{text}
+*[blink] = flink
+*[flink + 4] = blink
+\end{maccode}
+
+这样便有机会实现对关键内存位置的覆盖，例如函数指针、异常处理结构或其他控制流相关数据。虽然本实验主要是做机制观察，但其本质已经体现了经典 Windows 堆利用中“伪造空闲块元数据”的攻击思路。
+
+\textbf{【图片占位：Dword Shoot 攻击原理示意截图】}
+
+
+\subsection{五、实验结论}
+
+通过本实验可以看到，Windows 堆管理中的空闲链表维护并不是抽象过程，而是会直接对堆块中的双向指针执行真实的内存读写操作。只要攻击者能够通过堆溢出等方式破坏这些指针，就可能借助链表摘除动作，触发对任意地址的覆盖写入。
+
+因此，\texttt{Dword Shoot} 并不是独立产生的攻击，而是建立在以下事实之上：
+
+1. 空闲堆块包含可被程序信任的链表指针。
+2. \texttt{Unlink} 过程中会依据这些指针执行写操作。
+3. 一旦指针被伪造，就会把正常的堆管理流程转化为攻击性写内存行为。
+
+
+<div STYLE="page-break-after: always;"></div>
+
+\section{心得体会：}
+
+通过本次实验，我对 Windows 堆管理机制中的空闲链表组织方式有了更具体的理解。以前对 \texttt{flink}、\texttt{blink} 的认识主要停留在概念层面，而这次通过 OllyDBG 与 VC6 的调试观察，可以直接看到空闲堆块在插入和摘除链表时指针是如何变化的，这对理解堆溢出攻击非常重要。
+
+实验还让我认识到，很多经典漏洞利用并不需要复杂的代码执行技巧，而是建立在对底层数据结构更新过程的准确把握上。\texttt{Dword Shoot} 的关键不在“申请和释放堆块”本身，而在于利用摘链时发生的两次写操作。如果攻击者能够提前伪造空闲块中的前向和后向指针，就能把正常的链表维护过程转化为一次危险的内存写入。
+
+同时，这个实验也进一步强化了我的安全编程意识。无论是栈溢出还是堆溢出，本质上都说明程序一旦缺乏边界检查，就可能导致底层结构被破坏，并最终形成控制流劫持或任意地址写入等严重后果。后续还需要继续加强对堆布局、块合并、链表摘除和典型利用链的理解。
+
+
+\section{附录：需要填充的图片列表}
+
+1. VC6 中输入并编译实验源码截图
+2. 在调试位置插入 \texttt{int 3} 并启动调试的截图
+3. 6 个堆块连续分配后的内存布局截图
+4. 释放 \texttt{h1} 后观察其块首与指针的截图
+5. 跳转到 \texttt{Freelist[2]} 地址后的截图
+6. 释放 \texttt{h3} 后观察 \texttt{h1} 指针变化的截图
+7. 跳转到 \texttt{h3} 地址后观察 \texttt{flink} 和 \texttt{blink} 的截图
+8. 释放 \texttt{h5} 后观察 \texttt{h3} 指针变化的截图
+9. 跳转到 \texttt{h5} 地址后观察双向指针的截图
+10. 释放 \texttt{h1}、\texttt{h3}、\texttt{h5} 后完整空闲链表结构截图
+11. 重新申请 \texttt{h1} 前 \texttt{Freelist[2]} 状态截图
+12. \texttt{h1} 被摘链后 \texttt{Freelist[2].flink} 改为 \texttt{h3} 的截图
+13. \texttt{h1} 被摘链后 \texttt{h3.blink} 改为 \texttt{Freelist[2]} 的截图
+14. \texttt{Dword Shoot} 攻击原理示意截图
+
+
+\end{document}

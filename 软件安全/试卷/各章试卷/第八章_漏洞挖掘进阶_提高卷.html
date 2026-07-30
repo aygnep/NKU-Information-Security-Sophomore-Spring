@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第八章_漏洞挖掘进阶_提高卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第八章_漏洞挖掘进阶_提高卷</h1>
+</header>
+<h1 id="第八章-漏洞挖掘进阶---提高卷">第八章 漏洞挖掘进阶 - 提高卷</h1>
+<h2 id="一选择题每题3分共30分">一、选择题（每题3分，共30分）</h2>
+<ol type="1">
+<li><p>以下哪个是高级模糊测试框架？（ ） A. AFL++ B. LibFuzzer C.
+Honggfuzz D. 以上都是</p></li>
+<li><p>符号执行的路径爆炸问题可以通过以下哪种技术缓解？（ ） A. 路径剪枝
+B. 状态合并 C. 选择性符号执行 D. 以上都是</p></li>
+<li><p>以下哪个是高级污点分析技术？（ ） A. 流敏感分析 B. 上下文敏感分析
+C. 路径敏感分析 D. 以上都是</p></li>
+<li><p>Dr. Memory的主要功能是（ ） A. 内存错误检测 B. 性能分析 C.
+程序分析 D. 以上都是</p></li>
+<li><p>以下哪个是Intel Processor Trace的主要特点？（ ） A. 硬件支持 B.
+低开销 C. 高精度 D. 以上都是</p></li>
+<li><p>以下哪个是高级符号执行技术？（ ） A. 动态符号执行 B. 混合符号执行
+C. 并行符号执行 D. 以上都是</p></li>
+<li><p>QSYM的主要特点是（ ） A. 混合符号执行 B. 高性能 C. 与模糊测试集成
+D. 以上都是</p></li>
+<li><p>以下哪个是高级程序分析技术？（ ） A. 抽象解释 B. 模型检测 C.
+定理证明 D. 以上都是</p></li>
+<li><p>CodeQL的主要功能是（ ） A. 代码安全分析 B. 漏洞挖掘 C. 代码审计
+D. 以上都是</p></li>
+<li><p>以下哪个是高级漏洞挖掘方法？（ ） A. 机器学习辅助 B. 知识图谱辅助
+C. 形式化验证 D. 以上都是</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>AFL++是AFL的增强版本，支持更多优化技术。（ ）</p></li>
+<li><p>路径爆炸是符号执行的唯一挑战。（ ）</p></li>
+<li><p>流敏感分析可以提高污点分析的精度。（ ）</p></li>
+<li><p>Dr. Memory是开源的内存错误检测工具。（ ）</p></li>
+<li><p>Intel Processor Trace可以用于程序分析和漏洞挖掘。（ ）</p></li>
+<li><p>动态符号执行结合了具体执行和符号执行。（ ）</p></li>
+<li><p>QSYM是基于LLVM的混合符号执行引擎。（ ）</p></li>
+<li><p>抽象解释是一种形式化程序分析方法。（ ）</p></li>
+<li><p>CodeQL使用查询语言分析代码安全。（ ）</p></li>
+<li><p>机器学习可以完全替代传统漏洞挖掘方法。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请解释混合符号执行（Concolic
+Execution）的基本原理和优势。</p></li>
+<li><p>请说明Intel Processor
+Trace的工作原理和在漏洞挖掘中的应用。</p></li>
+<li><p>请介绍CodeQL的基本架构和使用方法。</p></li>
+</ol>
+<h2
+id="四综合论述题每题20分共20分">四、综合论述题（每题20分，共20分）</h2>
+<ol type="1">
+<li>请论述现代漏洞挖掘技术的发展趋势，包括自动化、智能化和形式化方法的应用。</li>
+</ol>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>D 2. D 3. D 4. D 5. D 6. D 7. D 8. D 9. D 10. D</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>√ 2. × 3. √ 4. √ 5. √ 6. √ 7. × 8. √ 9. √ 10. ×</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>混合符号执行基本原理和优势</strong>：
+<ul>
+<li><strong>基本原理</strong>：
+<ul>
+<li>结合具体执行和符号执行</li>
+<li>使用具体值执行程序，同时收集符号约束</li>
+<li>通过约束求解生成新的测试用例</li>
+</ul></li>
+<li><strong>优势</strong>：
+<ul>
+<li>避免路径爆炸问题</li>
+<li>提高执行效率</li>
+<li>更好地处理复杂程序</li>
+</ul></li>
+</ul></li>
+<li><strong>Intel Processor Trace工作原理和应用</strong>：
+<ul>
+<li><strong>工作原理</strong>：
+<ul>
+<li>使用硬件记录程序执行轨迹</li>
+<li>记录分支指令和跳转目标</li>
+<li>低开销，高精度</li>
+</ul></li>
+<li><strong>在漏洞挖掘中的应用</strong>：
+<ul>
+<li>代码覆盖率分析</li>
+<li>漏洞触发路径分析</li>
+<li>恶意软件行为分析</li>
+</ul></li>
+</ul></li>
+<li><strong>CodeQL基本架构和使用方法</strong>：
+<ul>
+<li><strong>基本架构</strong>：
+<ul>
+<li>代码数据库：存储代码的结构化表示</li>
+<li>查询引擎：执行QL查询</li>
+<li>查询库：预定义的安全查询</li>
+</ul></li>
+<li><strong>使用方法</strong>：
+<ul>
+<li>将代码导入CodeQL数据库</li>
+<li>编写或选择QL查询</li>
+<li>执行查询并分析结果</li>
+<li>修复发现的安全问题</li>
+</ul></li>
+</ul></li>
+</ol>
+<h3 id="四综合论述题">四、综合论述题</h3>
+<ol type="1">
+<li><p><strong>现代漏洞挖掘技术发展趋势</strong>：</p>
+<p><strong>自动化趋势</strong>：</p>
+<ul>
+<li>模糊测试技术的持续改进</li>
+<li>符号执行的实用化</li>
+<li>自动化漏洞利用生成</li>
+<li>持续集成中的安全测试</li>
+</ul>
+<p><strong>智能化趋势</strong>：</p>
+<ul>
+<li>机器学习辅助漏洞发现</li>
+<li>知识图谱辅助代码分析</li>
+<li>自然语言处理辅助漏洞报告分析</li>
+<li>智能测试用例生成</li>
+</ul>
+<p><strong>形式化方法应用</strong>：</p>
+<ul>
+<li>抽象解释的广泛应用</li>
+<li>模型检测的实用化</li>
+<li>定理证明的自动化</li>
+<li>形式化验证的集成</li>
+</ul>
+<p><strong>综合发展趋势</strong>：</p>
+<ul>
+<li>多种技术的融合</li>
+<li>工具链的集成</li>
+<li>云原生安全测试</li>
+<li>DevSecOps的普及</li>
+</ul></li>
+</ol>
+</body>
+</html>

@@ -1,0 +1,1432 @@
+# week8_SQL Advanced_handout_2024.pdf
+共 79 页
+
+
+## 第 1 页
+WWWeeeeeekkk888___HHHaaannndddooouuuttt
+DDDaaatttaaabbbaaassseee SSSyyysssttteeemmm---SSSQQQLLL AAAdddvvvaaannnccceeeddd
+《 week8_SQL Advanced_handout_2024 》 - 1/79⻚ -
+
+## 第 2 页
+DDDaaatttaaabbbaaassseee SSSyyysssttteeemmm---SSSQQQLLL AAAdddvvvaaannnccceeeddd---pppaaarrrttt 111
+《 week8_SQL Advanced_handout_2024 》 - 2/79⻚ -
+
+## 第 3 页
+MMMooorrreee SSSQQQLLL
+DDaattaabbaassee MMooddiifificcaattiioonn
+•
+AAsssseerrttiioonnss aanndd TTrriiggggeerrss
+•
+PPrroocceedduurreess SSttoorreedd iinn tthhee DDaattaabbaassee
+•
+VViieewwss,, IInnddeexx
+•
+PPrriivviilleeggeess,, GGrraanntt aanndd RReevvookkee
+•
+GGrraanntt DDiiaaggrraammss
+•
+《 week8_SQL Advanced_handout_2024 》 - 3/79⻚ -
+
+## 第 4 页
+DDDBBB MMMooodddiiififificccaaatttiiiooonnnsss
+MMooddiifificcaattiioonn == iinnsseerrtt,, ddeelleettee,, oorr uuppddaattee..
+•
+SSyynnttaaxx
+INSERT INTO rreellaattiioonn VALUES ((lliisstt ooff vvaalluueess));;
+• INSERT INTO VALUES
+• I I N N S S E E R R T T I I N N T T O O rreellaattiioonn ((ssuubbqquueerryy));;
+DELETE FROM rreellaattiioonn WHERE ccoonnddiittiioonn;;
+• DELETE FROM WHERE
+UPDATE rreellaattiioonn SET aassssiiggnnmmeennttss
+• UPDATE SET
+WHERE ccoonnddiittiioonn;;
+WHERE
+EExxaammppllee
+Likes(drinker, beer)
+Likes(drinker, beer)
+IInnsseerrtt tthhee ffaacctt tthhaatt SSaallllyy lliikkeess BBuudd..
+•
+I
+I
+N
+N
+S
+S
+E
+E
+R
+R
+T
+T
+I
+I
+N
+N
+T
+T
+O
+O LLiikkeess((ddrriinnkkeerr,, bbeeeerr))
+V
+V
+A
+A
+L
+LU
+U
+E
+E
+S S((''SSaallllyy'',, ''BBuudd''));;
+《 week8_SQL Advanced_handout_2024 》 - 4/79⻚ -
+
+## 第 5 页
+IIInnnssseeerrrtttiiiooonnn ooofff ttthhheee RRReeesssuuulllttt ooofff aaa QQQuuueeerrryyy
+INSERT INTO relation (subquery);
+INSERT INTO relation (subquery);
+EExxaammppllee
+FFrreeqquueennttss((ddrriinnkkeerr,, bbaarr))
+Create a table of all Sally's potential buddies, i.e., the
+• Create a table of all Sally's potential buddies, i.e., the
+people who frequent bars that Sally also frequents.
+people who frequent bars that Sally also frequents.
+CCRREEAATTEE TTAABBLLEE PPoottBBuuddddiieess((nnaammee cchhaarr((3300))));;
+IINNSSEERRTT IINNTTOO PPoottBBuuddddiieess
+((SSEELLEECCTT DDIISSTTIINNCCTT dd22..ddrriinnkkeerr
+FFRROOMM FFrreeqquueennttss dd11,, FFrreeqquueennttss dd22
+WWHHEERREE dd11..ddrriinnkkeerr == ''SSaallllyy'' AANNDD
+dd22..ddrriinnkkeerr <<>> ''SSaallllyy'' AANNDD
+dd11..bbaarr == dd22..bbaarr));;
+《 week8_SQL Advanced_handout_2024 》 - 5/79⻚ -
+
+## 第 6 页
+DDDeeellleeetttiiiooonnn
+DELETE FROM rreellaattiioonn WHERE ccoonnddiittiioonn;;
+DELETE FROM WHERE
+– DDeelleetteess aallll ttuupplleess ssaattiissffyyiinngg tthhee ccoonnddiittiioonn ffrroomm tthhee nnaammeedd rreellaattiioonn..
+EExxaammppllee
+Likes(drinker, beer)
+Likes(drinker, beer)
+Sally no longer likes Bud.
+• Sally no longer likes Bud.
+DELETE FROM Likes
+DELETE FROM Likes
+WHERE drinker = 'Sally' AND beer = 'Bud';
+WHERE drinker = 'Sally' AND beer = 'Bud';
+• M M a a k ke e t t h h e e L L i i k k e e s s r r e e l l a at ti i o o n n e e m m p p t t y y ..
+DELETE FROM Likes;
+DELETE FROM Likes;
+Different from DROP TABLE Likes;
+Different from DROP TABLE Likes;
+《 week8_SQL Advanced_handout_2024 》 - 6/79⻚ -
+
+## 第 7 页
+UUUpppdddaaattteeesss
+UPDATE rreellaattiioonn SET aassssiiggnnmmeennttss WHERE ccoonnddiittiioonn;;
+UPDATE SET WHERE
+EExxaammppllee
+Drinkers(name, addr, phone)
+Drinkers(name, addr, phone)
+Drinker Fred's phone number is 555-1212.
+• Drinker Fred's phone number is 555-1212.
+UPDATE Drinkers
+UPDATE Drinkers
+SET phone = '555-1212'
+SET phone = '555-1212'
+WHERE name = 'Fred';
+WHERE name = 'Fred';
+EExxaammppllee
+Sells(bar, beer, price)
+Sells(bar, beer, price)
+Make $4 the maximum price for beer.
+• Make $4 the maximum price for beer.
+UPDATE Sells
+UPDATE Sells
+SET price = 4.00
+SET price = 4.00
+WHERE price > 4.00;
+WHERE price > 4.00;
+《 week8_SQL Advanced_handout_2024 》 - 7/79⻚ -
+
+## 第 8 页
+SQL Assertions
+SSQQLL AAsssseerrttiioonnss
+Database-schema constraint.
+• Database-schema constraint.
+Not present in MySQL.
+• Not present in MySQL.
+Keep always true.
+• Keep always true.
+Checked whenever a mentioned relation
+• Checked whenever a mentioned relation
+changes. Change may be rejected.
+changes. Change may be rejected.
+Syntax:
+• Syntax:
+CREATE ASSERTION <name>
+CREATE ASSERTION <name>
+CHECK (<condition>);
+CHECK (<condition>);
+DROP ASSERTION <name>
+DROP ASSERTION <name>
+《 week8_SQL Advanced_handout_2024 》 - 8/79⻚ -
+
+## 第 9 页
+Example
+EExxaammppllee
+SSeellllss((bbaarr,, bbeeeerr,, pprriiccee))
+No bar may charge an avg. of more than $5 for
+• No bar may charge an avg. of more than $5 for
+beer.
+beer.
+CCRREEAATTEE AASSSSEERRTTIIOONN NNooRRiippooffffBBaarrss
+CCHHEECCKK ((NNOOTT EEXXIISSTTSS((
+CHECK (5.0>= ALL
+CHECK (5.0>= ALL
+SSEELLEECCTT bbaarr
+(SELECT AVG(price)
+(SELECT AVG(price)
+FFRROOMM SSeellllss FROM Sells
+FROM Sells
+GGRROOUUPP BBYY bbaarr G G R R O OU U P P B BY Y b b a a r r) ) ) )
+HHAAVVIINNGG 55..00 << AAVVGG((pprriiccee))))));;
+• CChheecckkeedd wwhheenneevveerr S Se el l l l s s cchhaannggeess..
+《 week8_SQL Advanced_handout_2024 》 - 9/79⻚ -
+
+## 第 10 页
+Example
+EExxaammppllee
+Bars(name, addr)
+Bars(name, addr)
+Drinkers(name, addr, phone)
+Drinkers(name, addr, phone)
+There cannot be more bars than drinkers.
+• There cannot be more bars than drinkers.
+CCRREEAATTEE AASSSSEERRTTIIOONN FFeewwBBaarr
+CCHHEECCKK(( ((SSEELLEECCTT CCOOUUNNTT((**)) FFRROOMM BBaarrss)) <<==
+((SSEELLEECCTT CCOOUUNNTT((**)) FFRROOMM DDrriinnkkeerrss))));;
+• Checked whenever Bars or Drinkers changes.
+Checked whenever Bars or Drinkers changes.
+《 week8_SQL Advanced_handout_2024 》 - 10/79⻚ -
+
+## 第 11 页
+Triggers
+TTrriiggggeerrss
+Often called event-condition-action rules.
+Often called event-condition-action rules.
+Event= a class of changes in the DB, e.g.,
+• Event = a class of changes in the DB, e.g.,
+insertion, deletion or update.
+insertion, deletion or update.
+Condition= a test as in a where-clause for
+• Condition = a test as in a where-clause for
+whether or not the trigger applies.
+whether or not the trigger applies.
+Action= one or more SQL statements.
+• Action = one or more SQL statements.
+Triggers vs Assertions:
+• Triggers vs Assertions:
+– A A s s s s e e r r t t i i o o n n i i s s a a b b o o o o l l e e a an n- - v v a al lu u e e d d S S Q Q L L e e x x p p r r e e s s s s i i o o n n
+that must be true at all times.
+that must be true at all times.
+– T T r r i i g g g g e e r r s s h h a a v v e e a ac c t t i i o o n n s s a a s s s s o o c c i i a a t t e e d d t t h h a a t t m m u u s s t t b b e e
+performed whenever the trigger event arises.
+performed whenever the trigger event arises.
+《 week8_SQL Advanced_handout_2024 》 - 11/79⻚ -
+
+## 第 12 页
+Example（（（MySQL version）））
+EExxaammppllee MMyySSQQLL vveerrssiioonn
+Sells(bar, beer, price); Beers(name, manf)
+Sells(bar, beer, price); Beers(name, manf)
+Whenever a new tuple is inserted into Sells:
+• Whenever a new tuple is inserted into Sells:
+– IIff tthhee bbeeeerr mmeennttiioonneedd iiss nnoott iinn BBeeeerrss,, tthheenn iinnsseerrtt iitt ((wwiitthh aa nnuullll
+mmaannuuffaaccttuurreerr))..
+ddeelliimmiitteerr ////
+CCRREEAATTEE TTRRIIGGGGEERR BBeeeerrTTrriigg h h t t t t p p s s: :/ / / / d d e ev v. . m m y y s s q q l l . . c c o o m m / / d d o o c c / / r r e e f f m m
+BBEEFFOORREE IINNSSEERRTT OONN SSeellllss FFOORR EEAACCHH RROOWW a an n / / 8 8 . . 0 0 / / e e n n / / t t r ri i g g g g e er r - - s s y y n n t t a a x x . . h h t t m ml l
+BBEEGGIINN
+IIFF NNEEWW..bbeeeerr nnoott iinn ((sseelleecctt nnaammee ffrroomm bbeeeerrss)) TTHHEENN
+IINNSSEERRTT IINNTTOO BBeeeerrss((nnaammee)) vvaalluueess((NNEEWW..bbeeeerr));;
+EENNDD IIFF;;
+EENNDD;; ////
+ddeelliimmiitteerr ;;
+Also, OLD.beer in case of delete.
+Also, OLD.beer in case of delete.
+《 week8_SQL Advanced_handout_2024 》 - 12/79⻚ -
+
+### 表格 1
+
+|  |  |
+|---|---|
+| MySQL version
+MMyySSQQLL vveerrssiioonn |  |
+
+## 第 13 页
+Some Options
+SSoommee OOppttiioonnss
+• BBEEFFOORREE ccaann bbee A A F F T T E E R R..
+• I I N N S S E ER R T T ccaann bbee D D E E L L E E T T E E oorr U U P P D D A A T T E E O O F F <<aattttrr>>..
+• CCoonnddiittiioonn iiss ooppttiioonnaall..
+《 week8_SQL Advanced_handout_2024 》 - 13/79⻚ -
+
+## 第 14 页
+Example
+EExxaammppllee
+Sells(bar, beer, price); RipoffBars(bar)
+Sells(bar, beer, price); RipoffBars(bar)
+Maintain a list of all the bars that raise their
+• Maintain a list of all the bars that raise their
+price for some beer by more than $1.
+price for some beer by more than $1.
+ddeelliimmiitteerr ////
+ccrreeaattee ttrriiggggeerr PPrriicceeTTrriigg
+AAFFTTEERR UUPPDDAATTEE OONN sseellllss
+FFOORR EEAACCHH RROOWW
+BBEEGGIINN
+IIFF NNEEWW..pprriiccee >> OOLLDD..pprriiccee++11 TTHHEENN
+IINNSSEERRTT IINNTTOO RRiippooffffBBaarrss vvaalluueess ((nneeww..bbaarr));;
+EENNDD IIFF;;
+EENNDD;; ////
+ddeelliimmiitteerr ;;
+《 week8_SQL Advanced_handout_2024 》 - 14/79⻚ -
+
+## 第 15 页
+Example
+EExxaammppllee
+Employee Workson
+Employee Workson
+将将职职员员号号码码11111111插插⼊⼊表表wwoorrkkssoonn的的新新⾏⾏中中
+IINNSSEERRTT IINNTTOO wwoorrkkssoonn VVAALLUUEESS((1111111111,, ''pp22'',,NNUULLLL,,NNUULLLL));;
+《 week8_SQL Advanced_handout_2024 》 - 15/79⻚ -
+
+## 第 16 页
+Example
+EExxaammppllee
+Employee Workson
+Employee Workson
+删删除除职职员员号号为为99003311的的⾏⾏
+DDEELLEETTEE FFRROOMM eemmppllooyyeeee WWHHEERREE eemmppnnoo==99003311;;
+《 week8_SQL Advanced_handout_2024 》 - 16/79⻚ -
+
+## 第 17 页
+Summary
+SSuummmmaarryy
+DDaattaabbaassee MMooddiifificcaattiioonn
+•
+AAsssseerrttiioonnss
+•
+TTrriiggggeerrss
+•
+《 week8_SQL Advanced_handout_2024 》 - 17/79⻚ -
+
+## 第 18 页
+多选题 1分
+互互动动交交流流⼀⼀——不不定定项项选选择择
+向向关关系系DDeeppaarrttmmeenntt((ddeeppttnnoo,,ddeeppttnnaammee,,llooccaattiioonn))插插⼊⼊信信息息：：宣宣传传部部dd44
+在在上上海海，，正正确确的的SSQQLL语语句句是是
+A
+IINNSSEERRTT IINNTTOO DDeeppaarrttmmeenntt VVaalluueess((''dd44'',,''宣宣传传部部'',,''上上海海''));;
+B IINNSSEERRTT IINNTTOO DDeeppaarrttmmeenntt((ddeeppttnnoo,,ddeeppttnnaammee,,llooccaattiioonn)) VVaalluueess((''dd44'',,''宣宣
+传传部部'',,''上上海海''));;
+C IINNSSEERRTT IINNTTOO DDeeppaarrttmmeenntt((llooccaattiioonn,,ddeeppttnnaammee,,ddeeppttnnoo)) VVaalluueess((''上上海海'',,''
+宣宣传传部部'',,''dd44''));;
+D
+IINNSSEERRTT IINNTTOO DDeeppaarrttmmeenntt VVaalluueess((''上上海海'',,''宣宣传传部部'',,''dd44''));;
+提交
+《 week8_SQL Advanced_handout_2024 》 - 18/79⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流⼀⼀——不不定定项项选选择择
+向向关关系系DDeeppaarrttmmeenntt((ddeeppttnnoo,,ddeeppttnnaammee,,llooccaattiioonn))插插⼊⼊信信息息：：宣宣传传部部dd44
+在在上上海海，，正正确确的的SSQQLL语语句句是是
+A
+IINNSSEERRTT IINNTTOO DDeeppaarrttmmeenntt VVaalluueess((''dd44'',,''宣宣传传部部'',,''上上海海''));;
+B IINNSSEERRTT IINNTTOO DDeeppaarrttmmeenntt((ddeeppttnnoo,,ddeeppttnnaammee,,llooccaattiioonn)) VVaalluueess((''dd44'',,''宣宣
+传传部部'',,''上上海海''));;
+C IINNSSEERRTT IINNTTOO DDeeppaarrttmmeenntt((llooccaattiioonn,,ddeeppttnnaammee,,ddeeppttnnoo)) VVaalluueess((''上上海海'',,''
+宣宣传传部部'',,''dd44''));;
+D
+IINNSSEERRTT IINNTTOO DDeeppaarrttmmeenntt VVaalluueess((''上上海海'',,''宣宣传传部部'',,''dd44''));;
+提交 |  |
+
+## 第 19 页
+主观题 10分
+互互动动交交流流⼆⼆
+刘刘国国⻛⻛不不再再参参与与⽹⽹络络布布线线项项⽬⽬
+E E m m p p l l o o y y e e e e W W o o r r k k s so o n n
+Project
+Project
+提交
+《 week8_SQL Advanced_handout_2024 》 - 19/79⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互动动交交流流⼆⼆
+刘刘国国⻛⻛不不再再参参与与⽹⽹络络布布线线项项⽬⽬
+E E m m p p l l o o y y e e e e W W o o r r k k s so o n n
+Project
+Project
+提交 |  |
+
+## 第 20 页
+讲讲解解
+E E m m p p l l o o y y e e e e P P r r o o j j e e c c t t W W o o r r k k s so o n n
+Employee
+Employee
+刘刘国国⻛⻛不不再再参参与与⽹⽹络络布布线线项项⽬⽬
+delete from workson
+delete from workson
+where empno=(select empno from employee where empname='刘刘国国⻛⻛')
+where empno=(select empno from employee where empname=' ')
+and projectno= (select projectno from project where projectname='⽹⽹络络布布线线');
+and projectno= (select projectno from project where projectname=' ');
+《 week8_SQL Advanced_handout_2024 》 - 20/79⻚ -
+
+## 第 21 页
+主观题 10分
+互互动动交交流流三三
+写写出出 对对于于样样本本数数据据库库表表pprroojjeecctt,,将将所所有有项项⽬⽬的的预预算算增增加加1155000000 的的
+SSQQLL语语句句
+Project
+Project
+提交
+《 week8_SQL Advanced_handout_2024 》 - 21/79⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互动动交交流流三三
+写写出出 对对于于样样本本数数据据库库表表pprroojjeecctt,,将将所所有有项项⽬⽬的的预预算算增增加加1155000000 的的
+SSQQLL语语句句
+Project
+Project
+提交 |  |
+
+## 第 22 页
+讲讲解解
+Project
+Project
+update project set
+update project set
+budget=budget+15000;
+budget=budget+15000;
+select* from project
+select* from project
+《 week8_SQL Advanced_handout_2024 》 - 22/79⻚ -
+
+## 第 23 页
+主观题 10分
+互互动动交交流流四四
+创创建建触触发发器器，，使使得得如如下下SSQQLL语语句句可可以以正正确确执执⾏⾏：：
+UUPPDDAATTEE wwoorrkkssoonn SSEETT eemmppnnoo==1111111111 WWHHEERREE eemmppnnoo==99003311；；
+Workson
+Workson
+Employee
+Employee
+提交
+《 week8_SQL Advanced_handout_2024 》 - 23/79⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互动动交交流流四四
+创创建建触触发发器器，，使使得得如如下下SSQQLL语语句句可可以以正正确确执执⾏⾏：：
+UUPPDDAATTEE wwoorrkkssoonn SSEETT eemmppnnoo==1111111111 WWHHEERREE eemmppnnoo==99003311；；
+Workson
+Workson
+Employee
+Employee
+提交 |  |
+
+## 第 24 页
+讲讲解解
+创创建建触触发发器器，，使使得得如如下下SSQQLL语语句句可可以以正正确确执执⾏⾏：：
+UUPPDDAATTEE wwoorrkkssoonn SSEETT eemmppnnoo==1111111111 WWHHEERREE eemmppnnoo==99003311；；
+Employee Workson
+Employee Workson
+《 week8_SQL Advanced_handout_2024 》 - 24/79⻚ -
+
+## 第 25 页
+主观题 10分
+互互动动交交流流五五
+是是否否可可以以使使⽤⽤触触发发器器⽀⽀持持如如下下操操作作？？如如果果能能，，简简述述如如何何设设计计触触发发
+器器。。如如果果触触发发器器⽆⽆法法实实现现，，是是否否能能⽤⽤其其他他⽅⽅式式⽀⽀持持如如下下SSQQLL语语句句正正
+确确执执⾏⾏？？
+修修改改表表employee中中
+employee
+Employee Workson
+Employee Workson
+的的职职员员号号为为9031
+9031
+相相对对应应的的⾏⾏
+UPDATE employee
+UPDATE employee
+SET empno=22222
+SET empno=22222
+WHERE empno=9031;
+WHERE empno=9031;
+提交
+《 week8_SQL Advanced_handout_2024 》 - 25/79⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互动动交交流流五五
+是是否否可可以以使使⽤⽤触触发发器器⽀⽀持持如如下下操操作作？？如如果果能能，，简简述述如如何何设设计计触触发发
+器器。。如如果果触触发发器器⽆⽆法法实实现现，，是是否否能能⽤⽤其其他他⽅⽅式式⽀⽀持持如如下下SSQQLL语语句句正正
+确确执执⾏⾏？？
+修修改改表表employee中中
+employee
+Employee Workson
+Employee Workson
+的的职职员员号号为为9031
+9031
+相相对对应应的的⾏⾏
+UPDATE employee
+UPDATE employee
+SET empno=22222
+SET empno=22222
+WHERE empno=9031;
+WHERE empno=9031;
+提交 |  |
+
+## 第 26 页
+DDDaaatttaaabbbaaassseee SSSyyysssttteeemmm---SSSQQQLLL AAAdddvvvaaannnccceeeddd---pppaaarrrttt 222
+《 week8_SQL Advanced_handout_2024 》 - 26/79⻚ -
+
+## 第 27 页
+SSStttooorrreeeddd RRRooouuutttiiinnneee
+AA ssttoorreedd rroouuttiinnee iiss eeiitthheerr aa pprroocceedduurree oorr aa ffuunnccttiioonn..
+•
+CCrreeaatteedd wwiitthh tthhee CCRREEAATTEE PPRROOCCEEDDUURREE aanndd CCRREEAATTEE
+•
+FFUUNNCCTTIIOONN ssttaatteemmeennttss..
+AA pprroocceedduurree iiss iinnvvookkeedd uussiinngg aa CCAALLLL ssttaatteemmeenntt..
+•
+AA ffuunnccttiioonn ccaann bbee ccaalllleedd ffrroomm iinnssiiddee aa ssttaatteemmeenntt jjuusstt
+•
+lliikkee aannyy ootthheerr ffuunnccttiioonn..
+《 week8_SQL Advanced_handout_2024 》 - 27/79⻚ -
+
+## 第 28 页
+SSStttooorrreeeddd PPPrrroooccceeeddduuurrreee
+《 week8_SQL Advanced_handout_2024 》 - 28/79⻚ -
+
+## 第 29 页
+SSStttooorrreeeddd FFFuuunnnccctttiiiooonnn
+《 week8_SQL Advanced_handout_2024 》 - 29/79⻚ -
+
+## 第 30 页
+LLLooocccaaalll vvvaaarrriiiaaabbbllleee
+• LLooccaall vvaarriiaabblleess ccaann bbee ddeeccllaarreedd wwiitthhiinn ssttoorreedd pprrooggrraammss ..
+• TToo pprroovviiddee aa ddeeffaauulltt vvaalluuee ffoorr aa vvaarriiaabbllee,, iinncclluuddee aa
+DDEEFFAAUULLTT ccllaauussee..
+• IIff tthhee DDEEFFAAUULLTT ccllaauussee iiss mmiissssiinngg,, tthhee iinniittiiaall vvaalluuee iiss NNUULLLL..
+《 week8_SQL Advanced_handout_2024 》 - 30/79⻚ -
+
+## 第 31 页
+SSStttooorrreeeddd PPPrrroooccceeeddduuurrreee
+《 week8_SQL Advanced_handout_2024 》 - 31/79⻚ -
+
+## 第 32 页
+触触触发发发器器器举举举例例例
+ccrreeaattee ttaabbllee aauuddiitt__bbuuddggeett
+((pprroojjeeccttnnoo cchhaarr((44)) nnuullll,,
+uusseerrnnaammee cchhaarr((1166)) nnuullll,,
+ttiimmee ddaatteettiimmee nnuullll,,
+bbuuddggeettoolldd flflooaatt nnuullll,,
+bbuuddggeettnneeww flflooaatt nnuullll))
+《 week8_SQL Advanced_handout_2024 》 - 32/79⻚ -
+
+## 第 33 页
+《 week8_SQL Advanced_handout_2024 》 - 33/79⻚ -
+
+## 第 34 页
+嵌嵌嵌⼊⼊⼊式式式 SSSQQQLLL(((eeemmmbbbeeeddddddeeeddd SSSQQQLLL)))
+• SSQQLL语语⾔⾔实实现现复复杂杂应应⽤⽤有有它它的的不不⾜⾜
+–
+查查询询来来计计算算⼀⼀个个数数n的的阶阶乘乘
+n
+–
+SQL不不能能把把它它的的输输出出直直接接转转化化为为图图形形形形式式
+SQL
+• 实实际际的的数数据据库库编编程程同同时时需需要要SSQQLL和和传传统统语语⾔⾔
+–
+在在⾼⾼级级语语⾔⾔中中出出现现的的SQL命命令令称称为为嵌嵌⼊⼊式式SQL
+SQL SQL
+–
+嵌嵌⼊⼊SQL的的⾼⾼级级语语⾔⾔称称为为宿宿主主语语⾔⾔(host language)
+SQL (host language)
+–
+例例如如，，C#通通过过ODBC接接⼝⼝进进⾏⾏数数据据库库访访问问，，JAVA通通过过
+C# ODBC JAVA
+JDBC接接⼝⼝进进⾏⾏数数据据库库访访问问
+JDBC
+《 week8_SQL Advanced_handout_2024 》 - 34/79⻚ -
+
+## 第 35 页
+建建建⽴⽴⽴视视视图图图
+视视图图是是从从⼀⼀个个或或⼏⼏个个基基本本表表（（或或视视图图））导导出出的的虚虚拟拟表表，，
+可可以以简简化化⽤⽤户户查查询询操操作作，，对对数数据据提提供供安安全全保保护护
+语语句句格格式式：：CCRREEAATTEE VVIIEEWW 视视图图名名[[((视视图图列列名名表表))]]
+AASS {{SSEELLEECCTT 语语句句}}
+[[WWIITTHH CCHHEECCKK OOPPTTIIOONN]]
+SSEELLEECCTT语语句句可可以以是是任任意意复复杂杂的的SSEELLEECCTT语语句句，，但但通通常常
+•
+不不允允许许含含有有OORRDDEERR BBYY⼦⼦句句
+视视图图列列名名表表或或者者全全部部省省略略或或者者全全部部指指定定
+•
+不不能能省省略略的的情情况况：：某某列列是是聚聚集集函函数数或或表表达达式式、、包包含含
+•
+同同名名列列、、重重命命名名
+《 week8_SQL Advanced_handout_2024 》 - 35/79⻚ -
+
+## 第 36 页
+建建建⽴⽴⽴视视视图图图举举举例例例
+wokrson(empno,projectno,job,enterdate)
+wokrson(empno,projectno,job,enterdate)
+执执⾏⾏CCRREEAATTEE VVIIEEWW语语
+•
+CCRREEAATTEE VVIIEEWW 职职员员 句句只只是是把把视视图图的的定定义义
+存存⼊⼊数数据据字字典典，，并并不不
+AASS SSEELLEECCTT eemmppnnoo,,pprroojjeeccttnnoo,,eenntteerrddaattee
+执执⾏⾏SSEELLEECCTT语语句句
+FFRROOMM wwoorrkkssoonn
+对对视视图图进进⾏⾏查查询询时时，，
+•
+才才按按视视图图的的定定义义从从基基
+WWHHEERREE jjoobb==''职职员员'';;
+本本表表中中查查出出数数据据
+CCRREEAATTEE VVIIEEWW vv__ccoouunntt((pprroojjeeccttnnoo,,ccoouunnttpprroojjeecctt))
+AASS SSEELLEECCTT pprroojjeeccttnnoo,,CCOOUUNNTT((**))
+FFRROOMM wwoorrkkssoonn
+GGRROOUUPP BBYY pprroojjeeccttnnoo;;
+《 week8_SQL Advanced_handout_2024 》 - 36/79⻚ -
+
+## 第 37 页
+视视视图图图的的的查查查询询询
+视视图图的的查查询询和和基基本本表表的的查查询询相相同同
+•
+SSEELLEECCTT **
+FFRROOMM vv__ccoouunntt
+WWHHEERREE ccoouunnttpprroojjeecctt<<33;;
+《 week8_SQL Advanced_handout_2024 》 - 37/79⻚ -
+
+## 第 38 页
+删删删除除除视视视图图图
+DDRROOPP VVIIEEWW vv__ccoouunntt
+•
+– 只只删删除除视视图图定定义义，，并并不不影影响响导导出出视视图图的的表表中中的的任任何何元元组组
+DDRROOPP TTAABBLLEE wwoorrkkssoonn
+•
+– 不不仅仅使使表表workson删删除除，，也也使使得得视视图图v_count不不可可⽤⽤
+workson v_count
+《 week8_SQL Advanced_handout_2024 》 - 38/79⻚ -
+
+## 第 39 页
+视视视图图图的的的更更更新新新
+不不是是所所有有视视图图都都允允许许更更新新（（⼀⼀般般要要求求单单个个基基本本表表导导出出））
+•
+转转变变为为⼀⼀个个等等价价的的对对基基本本表表的的更更新新
+•
+视视图图的的更更新新施施加加限限制制
+•
+CCRREEAATTEE VVIIEEWW vv__11999977__cchheecckk
+AASS SSEELLEECCTT eemmppnnoo,,pprroojjeeccttnnoo,,eenntteerrddaattee
+FFRROOMM wwoorrkkssoonn
+WWHHEERREE eenntteerrddaattee BBEETTWWEEEENN ''11999977--0011--0011'' AANNDD ''11999977--1122--3311''
+WWIITTHH CCHHEECCKK OOPPTTIIOONN;;
+IINNSSEERRTT IINNTTOO vv__11999977__cchheecckk
+VVAALLUUEESS((1188331166,,''pp11'',,''11999988--11--1155''))
+《 week8_SQL Advanced_handout_2024 》 - 39/79⻚ -
+
+## 第 40 页
+索索索引引引的的的建建建⽴⽴⽴与与与删删删除除除
+加加快快查查询询速速度度（（例例如如：：顺顺序序查查找找 vvss.. ⼆⼆叉叉树树查查找找））
+•
+CCRREEAATTEE IINNDDEEXX 索索引引名名 OONN 表表名名 ((列列名名表表));;
+•
+CCRREEAATTEE IINNDDEEXX ii__eemmppnnoo OONN wwoorrkkssoonn((eemmppnnoo));;
+CCRREEAATTEE IINNDDEEXX ii__ppjjnnoo__jjoobb OONN wwoorrkkssoonn((pprroojjeeccttnnoo,, jjoobb));;
+• DDRROOPP IINNDDEEXX 索索引引名名 OONN 表表名名
+DDRROOPP IINNDDEEXX ii__eemmppnnoo oonn wwoorrkkssoonn;;
+DDBBMMSS系系统统⾃⾃动动选选择择合合适适的的索索引引结结构构（（BB++树树、、HHAASSHH索索引引））进进
+⾏⾏索索引引创创建建，，不不需需要要⽤⽤户户显显式式指指定定
+索索引引⼀⼀经经创创建建，，就就由由系系统统负负责责使使⽤⽤和和维维护护，，不不需需⽤⽤户户⼲⼲预预
+《 week8_SQL Advanced_handout_2024 》 - 40/79⻚ -
+
+## 第 41 页
+创创创建建建索索索引引引的的的要要要点点点
+• 每每个个索索引引要要使使⽤⽤⼀⼀定定量量的的磁磁盘盘空空间间，，所所以以索索引引⻚⻚的的数数⽬⽬
+可可能能会会超超过过数数据据库库中中数数据据⻚⻚的的数数⽬⽬
+• 与与为为检检索索使使⽤⽤索索引引的的好好处处⽐⽐，，向向有有索索引引列列的的表表进进⾏⾏插插⼊⼊、、
+删删除除、、修修改改操操作作会会引引起起性性能能的的降降低低
+《 week8_SQL Advanced_handout_2024 》 - 41/79⻚ -
+
+## 第 42 页
+创创创建建建索索索引引引的的的⼀⼀⼀般般般建建建议议议
+• WWHHEERREE⼦⼦句句中中的的条条件件含含有有AANNDD操操作作符符，，最最好好创创
+建建⼀⼀个个多多属属性性索索引引；；
+• 在在连连接接操操作作的的情情况况下下，，建建议议对对每每个个连连接接列列创创建建
+索索引引
+《 week8_SQL Advanced_handout_2024 》 - 42/79⻚ -
+
+## 第 43 页
+SSSuuummmmmmaaarrryyy
+SSttoorreedd RRoouuttiinnee
+•
+VViieewwss
+•
+IInnddeexx
+•
+《 week8_SQL Advanced_handout_2024 》 - 43/79⻚ -
+
+## 第 44 页
+多选题 1分
+互互动动交交流流⼀⼀——不不定定项项选选择择
+MMyySSQQLL中中的的存存储储程程序序包包括括((选选择择两两项项))
+A
+SSttoorreedd RRoouuttiinnee
+B
+SSttoorreedd PPrroocceedduurree
+C
+SSttoorreedd FFuunnccttiioonn
+D
+PPeerrssiisstteenntt SSttoorreedd MMoodduulleess
+提交
+《 week8_SQL Advanced_handout_2024 》 - 44/79⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流⼀⼀——不不定定项项选选择择
+MMyySSQQLL中中的的存存储储程程序序包包括括((选选择择两两项项))
+A
+SSttoorreedd RRoouuttiinnee
+B
+SSttoorreedd PPrroocceedduurree
+C
+SSttoorreedd FFuunnccttiioonn
+D
+PPeerrssiisstteenntt SSttoorreedd MMoodduulleess
+提交 |  |
+
+## 第 45 页
+多选题 1分
+互互动动交交流流⼆⼆——不不定定项项选选择择
+以以下下属属于于⾼⾼级级编编程程语语⾔⾔的的数数据据库库接接⼝⼝的的是是
+A
+JJDDBBCC
+B
+OODDBBCC
+C
+DDBB AAPPII
+D
+EEmmbbeeddeedd SSQQLL
+提交
+《 week8_SQL Advanced_handout_2024 》 - 45/79⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流⼆⼆——不不定定项项选选择择
+以以下下属属于于⾼⾼级级编编程程语语⾔⾔的的数数据据库库接接⼝⼝的的是是
+A
+JJDDBBCC
+B
+OODDBBCC
+C
+DDBB AAPPII
+D
+EEmmbbeeddeedd SSQQLL
+提交 |  |
+
+## 第 46 页
+多选题 1分
+互互动动交交流流三三——不不定定项项选选择择
+以以下下说说法法正正确确的的是是
+A
+视视图图和和数数据据库库表表⼀⼀样样，，是是实实际际存存在在的的表表，，可可以以对对数数据据提提供供安安全全保保护护
+B
+在在创创建建视视图图时时，，必必须须包包含含SSEELLEECCTT语语句句
+C
+在在创创建建视视图图时时，，可可以以不不指指定定视视图图中中的的列列名名
+D
+在在创创建建视视图图时时，，可可以以指指定定⼀⼀部部分分视视图图中中的的列列名名
+提交
+《 week8_SQL Advanced_handout_2024 》 - 46/79⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流三三——不不定定项项选选择择
+以以下下说说法法正正确确的的是是
+A
+视视图图和和数数据据库库表表⼀⼀样样，，是是实实际际存存在在的的表表，，可可以以对对数数据据提提供供安安全全保保护护
+B
+在在创创建建视视图图时时，，必必须须包包含含SSEELLEECCTT语语句句
+C
+在在创创建建视视图图时时，，可可以以不不指指定定视视图图中中的的列列名名
+D
+在在创创建建视视图图时时，，可可以以指指定定⼀⼀部部分分视视图图中中的的列列名名
+提交 |  |
+
+## 第 47 页
+主观题 10分
+互互动动交交流流四四
+基基于于看看到到的的数数据据库库表表，，请请创创建建视视图图使使其其内内容容为为员员⼯⼯姓姓名名以以及及对对应应
+⼯⼯作作地地点点。。
+• D De e p p a a r r t t m me e n n t t • E E m m p p l l o o y y e e e e
+提交
+《 week8_SQL Advanced_handout_2024 》 - 47/79⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互动动交交流流四四
+基基于于看看到到的的数数据据库库表表，，请请创创建建视视图图使使其其内内容容为为员员⼯⼯姓姓名名以以及及对对应应
+⼯⼯作作地地点点。。
+• D De e p p a a r r t t m me e n n t t • E E m m p p l l o o y y e e e e
+提交 |  |
+
+## 第 48 页
+讲讲解解
+Department
+Department
+•
+创创建建视视图图使使其其内内容容为为员员⼯⼯姓姓名名及及
+对对应应⼯⼯作作地地点点。。
+CCRREEAATTEE VVIIEEWW eemm__llooccaattiioonn
+Employee
+Employee
+•
+AASS SSEELLEECCTT eemmppnnaammee,, llooccaattiioonn
+FFRROOMM eemmppllooyyeeee,,ddeeppaarrttmmeenntt
+wwhheerree eemmppllooyyeeee..ddeeppttnnoo==ddeeppaarrttmmeenntt..ddeeppttnnoo
+《 week8_SQL Advanced_handout_2024 》 - 48/79⻚ -
+
+## 第 49 页
+多选题 1分
+互互动动交交流流五五——不不定定项项选选择择
+对对于于刚刚才才创创建建⾃⾃DDeeppaarrttmmeenntt和和EEmmppllooyyeeee表表的的视视图图eemm__llooccaattiioonn，，以以下下
+说说法法正正确确的的是是
+A
+对对DDeeppaarrttmmeenntt表表的的更更改改⼀⼀定定会会影影响响视视图图eemm__llooccaattiioonn的的内内容容
+B
+对对EEmmppllooyyeeee表表eemmppnnaammee属属性性的的更更改改⼀⼀定定会会影影响响视视图图eemm__llooccaattiioonn的的内内容容
+C
+视视图图eemm__llooccaattiioonn是是可可更更新新的的视视图图
+D
+对对视视图图eemm__llooccaattiioonn的的更更改改会会影影响响DDeeppaarrttmmeenntt和和EEmmppllooyyeeee表表的的内内容容
+提交
+《 week8_SQL Advanced_handout_2024 》 - 49/79⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流五五——不不定定项项选选择择
+对对于于刚刚才才创创建建⾃⾃DDeeppaarrttmmeenntt和和EEmmppllooyyeeee表表的的视视图图eemm__llooccaattiioonn，，以以下下
+说说法法正正确确的的是是
+A
+对对DDeeppaarrttmmeenntt表表的的更更改改⼀⼀定定会会影影响响视视图图eemm__llooccaattiioonn的的内内容容
+B
+对对EEmmppllooyyeeee表表eemmppnnaammee属属性性的的更更改改⼀⼀定定会会影影响响视视图图eemm__llooccaattiioonn的的内内容容
+C
+视视图图eemm__llooccaattiioonn是是可可更更新新的的视视图图
+D
+对对视视图图eemm__llooccaattiioonn的的更更改改会会影影响响DDeeppaarrttmmeenntt和和EEmmppllooyyeeee表表的的内内容容
+提交 |  |
+
+## 第 50 页
+主观题 10分
+互互动动交交流流六六
+对对于于关关系系wwoorrkkssoonn((eemmppnnoo,,pprroojjeeccttnnoo,,jjoobb,,eenntteerrddaattee)),,创创建建⼀⼀个个由由
+主主键键属属性性构构成成的的索索引引的的SSQQLL语语句句是是
+提交
+《 week8_SQL Advanced_handout_2024 》 - 50/79⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互动动交交流流六六
+对对于于关关系系wwoorrkkssoonn((eemmppnnoo,,pprroojjeeccttnnoo,,jjoobb,,eenntteerrddaattee)),,创创建建⼀⼀个个由由
+主主键键属属性性构构成成的的索索引引的的SSQQLL语语句句是是
+提交 |  |
+
+## 第 51 页
+讲讲解解
+对对于于关关系系wwoorrkkssoonn((eemmppnnoo,,pprroojjeeccttnnoo,,jjoobb,,eenntteerrddaattee)),,创创建建⼀⼀个个由由
+主主键键属属性性构构成成的的索索引引的的SSQQLL语语句句是是
+CREATE INDEX KeyIndex ON workson (empno,projectno);
+CREATE INDEX KeyIndex ON workson (empno,projectno);
+《 week8_SQL Advanced_handout_2024 》 - 51/79⻚ -
+
+## 第 52 页
+SSSQQQLLL AAAuuuttthhhooorrriiizzzaaatttiiiooonnn
+PPrriivviilleeggeess
+GGrraanntt aanndd RReevvookkee
+GGrraanntt DDiiaaggrraammss
+《 week8_SQL Advanced_handout_2024 》 - 52/79⻚ -
+
+## 第 53 页
+PPPrrriiivvviiillleeegggeeesss --------- 111
+SSQQLL iiddeennttiififieess aa mmoorree ddeettaaiilleedd sseett ooff pprriivviilleeggeess oonn oobbjjeeccttss
+•
+((rreellaattiioonnss)) tthhaann tthhee ttyyppiiccaall fifillee ssyysstteemm..
+NNiinnee pprriivviilleeggeess iinn aallll,, ssoommee ooff wwhhiicchh ccaann bbee rreessttrriicctteedd ttoo
+•
+oonnee ccoolluummnn ooff oonnee rreellaattiioonn..
+《 week8_SQL Advanced_handout_2024 》 - 53/79⻚ -
+
+## 第 54 页
+PPPrrriiivvviiillleeegggeeesss --------- 222
+SSoommee iimmppoorrttaanntt pprriivviilleeggeess oonn aa rreellaattiioonn::
+•
+1. SELECT = right to query the relation.
+SELECT = right to query the relation.
+w MMaayy aappppllyy ttoo oonnllyy oonnee aattttrriibbuuttee..
+2. INSERT = right to insert tuples.
+INSERT = right to insert tuples.
+w MMaayy aappppllyy ttoo oonnllyy oonnee aattttrriibbuuttee..
+3. DELETE = right to delete tuples.
+DELETE = right to delete tuples.
+4. UPDATE = right to update tuples.
+UPDATE = right to update tuples.
+w MMaayy aappppllyy ttoo oonnllyy oonnee aattttrriibbuuttee..
+《 week8_SQL Advanced_handout_2024 》 - 54/79⻚ -
+
+## 第 55 页
+GGGrrraaannntttiiinnnggg PPPrrriiivvviiillleeegggeeesss
+YYoouu hhaavvee aallll ppoossssiibbllee pprriivviilleeggeess oonn tthhee
+•
+oobbjjeeccttss,, ssuucchh aass rreellaattiioonnss,, tthhaatt yyoouu ccrreeaattee..
+YYoouu mmaayy ggrraanntt pprriivviilleeggeess ttoo ootthheerr uusseerrss
+•
+((aauutthhoorriizzaattiioonn IIDD’’ss)),, iinncclluuddiinngg PPUUBBLLIICC..
+YYoouu mmaayy aallssoo ggrraanntt pprriivviilleeggeess WWIITTHH GGRRAANNTT
+•
+OOPPTTIIOONN,, wwhhiicchh lleettss tthhee ggrraanntteeee aallssoo ggrraanntt
+tthhiiss pprriivviilleeggee..
+《 week8_SQL Advanced_handout_2024 》 - 55/79⻚ -
+
+## 第 56 页
+TTThhheee GGGRRRAAANNNTTT SSStttaaattteeemmmeeennnttt
+TToo ggrraanntt pprriivviilleeggeess,, ssaayy::
+•
+GGRRAANNTT <<lliisstt ooff pprriivviilleeggeess>>
+OONN <<rreellaattiioonn oorr ootthheerr oobbjjeecctt>>
+TTOO <<lliisstt ooff aauutthhoorriizzaattiioonn IIDD’’ss>>;;
+IIff yyoouu wwaanntt tthhee rreecciippiieenntt((ss)) ttoo bbee aabbllee ttoo ppaassss tthhee
+•
+pprriivviilleeggee((ss)) ttoo ootthheerrss aadddd::
+WWIITTHH GGRRAANNTT OOPPTTIIOONN
+《 week8_SQL Advanced_handout_2024 》 - 56/79⻚ -
+
+## 第 57 页
+EEExxxaaammmpppllleee::: GGGRRRAAANNNTTT
+SSuuppppoossee yyoouu aarree tthhee oowwnneerr ooff SSeellllss.. YYoouu
+•
+mmaayy ssaayy::
+GRANT SELECT, UPDATE(price)
+GRANT SELECT, UPDATE(price)
+ON Sells
+ON Sells
+TO sally;
+TO sally;
+NNooww SSaallllyy hhaass tthhee rriigghhtt ttoo iissssuuee aannyy qquueerryy
+•
+oonn SSeellllss aanndd ccaann uuppddaattee tthhee pprriiccee
+ccoommppoonneenntt oonnllyy..
+《 week8_SQL Advanced_handout_2024 》 - 57/79⻚ -
+
+## 第 58 页
+EEExxxaaammmpppllleee::: GGGrrraaannnttt OOOppptttiiiooonnn
+SSuuppppoossee wwee aallssoo ggrraanntt::
+•
+GRANT UPDATE ON Sells TO sally
+GRANT UPDATE ON Sells TO sally
+WITH GRANT OPTION;
+WITH GRANT OPTION;
+NNooww,, SSaallllyy ccaann nnoott oonnllyy uuppddaattee aannyy
+•
+aattttrriibbuuttee ooff SSeellllss,, bbuutt ccaann ggrraanntt ttoo ootthheerrss
+tthhee pprriivviilleeggee UUPPDDAATTEE OONN SSeellllss..
+– Also, she can grant more specific privileges like
+Also, she can grant more specific privileges like
+UPDATE(price) ON Sells.
+UPDATE(price) ON Sells.
+《 week8_SQL Advanced_handout_2024 》 - 58/79⻚ -
+
+## 第 59 页
+RRReeevvvoookkkiiinnnggg PPPrrriiivvviiillleeegggeeesss
+RREEVVOOKKEE <<lliisstt ooff pprriivviilleeggeess>>
+OONN <<rreellaattiioonn oorr ootthheerr oobbjjeecctt>>
+FFRROOMM <<lliisstt ooff aauutthhoorriizzaattiioonn IIDD’’ss>>;;
+YYoouurr ggrraanntt ooff tthheessee pprriivviilleeggeess ccaann nnoo lloonnggeerr
+•
+bbee uusseedd bbyy tthheessee uusseerrss ttoo jjuussttiiffyy tthheeiirr uussee
+ooff tthhee pprriivviilleeggee..
+– BBuutt tthheeyy mmaayy ssttiillll hhaavvee tthhee pprriivviilleeggee bbeeccaauussee tthheeyy
+oobbttaaiinneedd iitt iinnddeeppeennddeennttllyy ffrroomm eellsseewwhheerree..
+《 week8_SQL Advanced_handout_2024 》 - 59/79⻚ -
+
+## 第 60 页
+RRREEEVVVOOOKKKEEE OOOppptttiiiooonnnsss
+WWee mmuusstt aappppeenndd ttoo tthhee RREEVVOOKKEE ssttaatteemmeenntt
+•
+eeiitthheerr::
+1. CASCADE. Now, any grants made by a
+CASCADE. Now, any grants made by a
+revoke are also not in force, no matter how
+revoke are also not in force, no matter how
+far the privilege was passed.
+far the privilege was passed.
+2. RESTRICT. If the privilege has been
+RESTRICT. If the privilege has been
+passed to others, the REVOKE fails as a
+passed to others, the REVOKE fails as a
+warning that something else must be done
+warning that something else must be done
+to ““chase the privilege down.””
+to chase the privilege down.
+《 week8_SQL Advanced_handout_2024 》 - 60/79⻚ -
+
+## 第 61 页
+GGGrrraaannnttt DDDiiiaaagggrrraaammmsss
+NNooddeess == uusseerr//pprriivviilleeggee//ooppttiioonn//iissOOwwnneerr??
+•
+–
+UUPPDDAATTEE OONN RR,, UUPPDDAATTEE((aa)) oonn RR,, aanndd UUPPDDAATTEE((bb))
+OONN RR lliivvee iinn ddiiffffeerreenntt nnooddeess..
+–
+SSEELLEECCTT OONN RR aanndd SSEELLEECCTT OONN RR WWIITTHH GGRRAANNTT
+OOPPTTIIOONN lliivvee iinn ddiiffffeerreenntt nnooddeess..
+EEddggee XX -->>YY mmeeaannss tthhaatt nnooddee XX wwaass uusseedd ttoo
+•
+ggrraanntt YY..
+《 week8_SQL Advanced_handout_2024 》 - 61/79⻚ -
+
+## 第 62 页
+NNNoootttaaatttiiiooonnn fffooorrr NNNooodddeeesss
+UUssee AAPP ffoorr tthhee nnooddee rreepprreesseennttiinngg
+•
+aauutthhoorriizzaattiioonn IIDD AA hhaavviinngg pprriivviilleeggee PP..
+– P P * * r r e e p p r r e e s s e e n n t t s s p p r r i i v v i i l l e e g g e e P P w w i i t t h h g g r r a a n n t t
+option.
+option.
+– P P * * * * r r e e p p r r e e s s e e n n t t s s t t h h e e s s o o u u r r c c e e o o f f t t h h e e p p r r i i v v i i l l e e g g e e
+P. That is, AP ** means A is the owner of
+P. That is, AP ** means A is the owner of
+the object on which P is a privilege.
+the object on which P is a privilege.
+• NNoottee **** iimmpplliieess ggrraanntt ooppttiioonn..
+《 week8_SQL Advanced_handout_2024 》 - 62/79⻚ -
+
+## 第 63 页
+MMMaaannniiipppuuulllaaatttiiinnnggg EEEdddgggeeesss --------- 111
+WWhheenn AA ggrraannttss PP ttoo BB,, wwee ddrraaww aann eeddggee ffrroomm
+•
+AAPP ** oorr AAPP **** ttoo BBPP..
+– Or to BP * if the grant is with grant option.
+Or to BP * if the grant is with grant option.
+IIff AA ggrraannttss aa ssuubbpprriivviilleeggee QQ ooff PP ((ssaayy
+•
+UUPPDDAATTEE((aa)) oonn RR wwhheenn PP iiss UUPPDDAATTEE OONN RR)) tthheenn
+tthhee eeddggee ggooeess ttoo BBQQ oorr BBQQ **,, iinnsstteeaadd..
+《 week8_SQL Advanced_handout_2024 》 - 63/79⻚ -
+
+## 第 64 页
+MMMaaannniiipppuuulllaaatttiiinnnggg EEEdddgggeeesss --------- 222
+FFuunnddaammeennttaall rruullee:: uusseerr CC hhaass pprriivviilleeggee QQ aass
+•
+lloonngg aass tthheerree iiss aa ppaatthh ffrroomm XXQQ **** ((tthhee oorriiggiinn
+ooff pprriivviilleeggee QQ )) ttoo CCQQ,, CCQQ **,, oorr CCQQ****..
+– Remember that XQ** could be CQ**.
+Remember that XQ** could be CQ**.
+《 week8_SQL Advanced_handout_2024 》 - 64/79⻚ -
+
+## 第 65 页
+MMMaaannniiipppuuulllaaatttiiinnnggg EEEdddgggeeesss --------- 333
+IIff AA rreevvookkeess PP ffrroomm BB wwiitthh tthhee CCAASSCCAADDEE
+•
+ooppttiioonn,, ddeelleettee tthhee eeddggee ffrroomm AAPP ttoo BBPP..
+IIff AA uusseess RREESSTTRRIICCTT,, aanndd tthheerree iiss aann eeddggee
+•
+ffrroomm BBPP ttoo aannyywwhheerree,, tthheenn rreejjeecctt tthhee
+rreevvooccaattiioonn aanndd mmaakkee nnoo cchhaannggee ttoo tthhee
+ggrraapphh..
+《 week8_SQL Advanced_handout_2024 》 - 65/79⻚ -
+
+## 第 66 页
+MMMaaannniiipppuuulllaaatttiiinnnggg EEEdddgggeeesss --------- 444
+HHaavviinngg rreevviisseedd tthhee eeddggeess,, wwee mmuusstt cchheecckk tthhaatt eeaacchh nnooddee
+•
+hhaass aa ppaatthh ffrroomm ssoommee **** nnooddee,, rreepprreesseennttiinngg oowwnneerrsshhiipp..
+AAnnyy nnooddee wwiitthh nnoo ssuucchh ppaatthh rreepprreesseennttss aa rreevvookkeedd pprriivviilleeggee
+•
+aanndd iiss ddeelleetteedd ffrroomm tthhee ddiiaaggrraamm..
+《 week8_SQL Advanced_handout_2024 》 - 66/79⻚ -
+
+## 第 67 页
+EEExxxaaammmpppllleee::: GGGrrraaannnttt DDDiiiaaagggrrraaammm
+AA:: GGRRAANNTT PP
+TTOO BB WWIITTHH
+BB:: GGRRAANNTT PP
+GGRRAANNTT OOPPTTIIOONN
+TTOO CC WWIITTHH
+GGRRAANNTT OOPPTTIIOONN
+AP** BP* CP*
+AP** BP* CP*
+AA oowwnnss tthhee
+CP
+oobbjjeecctt oonn CP
+wwhhiicchh PP iiss
+aa pprriivviilleeggee
+AA:: GGRRAANNTT PP
+TTOO CC
+《 week8_SQL Advanced_handout_2024 》 - 67/79⻚ -
+
+## 第 68 页
+EEExxxaaammmpppllleee::: GGGrrraaannnttt DDDiiiaaagggrrraaammm
+AA eexxeeccuutteess
+RREEVVOOKKEE PP FFRROOMM BB CCAASSCCAADDEE;;
+EEvveenn hhaadd
+CC ppaasssseedd PP
+ttoo BB,, bbootthh
+AP** BP* CP*
+AP** BP* CP*
+nnooddeess aarree
+ssttiillll ccuutt ooffff..
+CP
+CP
+NNoott oonnllyy ddooeess BB lloossee
+PP**,, bbuutt CC lloosseess PP**..
+DDeelleettee BBPP** aanndd CCPP**..
+HHoowweevveerr,, CC ssttiillll
+hhaass PP wwiitthhoouutt ggrraanntt
+ooppttiioonn bbeeccaauussee ooff
+tthhee ddiirreecctt ggrraanntt..
+《 week8_SQL Advanced_handout_2024 》 - 68/79⻚ -
+
+## 第 69 页
+SSSuuummmmmmaaarrryyy
+PPrriivviilleeggeess
+•
+GGrraanntt
+•
+RReevvookkee
+•
+GGrraanntt DDiiaaggrraamm
+•
+《 week8_SQL Advanced_handout_2024 》 - 69/79⻚ -
+
+## 第 70 页
+多选题 1分
+互互动动交交流流⼀⼀——不不定定项项选选择择
+SSQQLL中中的的权权限限包包括括
+A
+SSEELLEECCTT FFRROOMM
+B
+UUPPDDAATTEE
+C
+DDEELLEETTEE FFRROOMM
+D
+IINNSSEERRTT IINNTTOO
+提交
+《 week8_SQL Advanced_handout_2024 》 - 70/79⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流⼀⼀——不不定定项项选选择择
+SSQQLL中中的的权权限限包包括括
+A
+SSEELLEECCTT FFRROOMM
+B
+UUPPDDAATTEE
+C
+DDEELLEETTEE FFRROOMM
+D
+IINNSSEERRTT IINNTTOO
+提交 |  |
+
+## 第 71 页
+多选题 1分
+互互动动交交流流⼆⼆——不不定定项项选选择择
+在在SSQQLL语语⾔⾔中中，，使使⽤⽤权权的的授授予予使使⽤⽤命命令令
+A
+GGRRAANNTT
+B
+RREEVVOOKKEE
+C
+GGIIVVEE
+提交
+《 week8_SQL Advanced_handout_2024 》 - 71/79⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流⼆⼆——不不定定项项选选择择
+在在SSQQLL语语⾔⾔中中，，使使⽤⽤权权的的授授予予使使⽤⽤命命令令
+A
+GGRRAANNTT
+B
+RREEVVOOKKEE
+C
+GGIIVVEE
+提交 |  |
+
+## 第 72 页
+多选题 1分
+互互动动交交流流三三——不不定定项项选选择择
+假假如如关关系系SSeellllss((bbaarr,,bbeeeerr,,pprriiccee))的的拥拥有有者者执执⾏⾏如如下下SSQQLL语语句句：：
+GGRRAANNTT SSEELLEECCTT OONN SSeellllss TTOO SSaallllyy WWIITTHH GGRRAANNTT OOPPTTIIOONN;;
+GGRRAANNTT UUPPDDAATTEE OONN SSeellllss TTOO PPUUBBLLIICC;; 则则SSaallllyy
+A
+可可以以对对sseellllss表表进进⾏⾏查查询询
+B
+可可以以执执⾏⾏GGRRAANNTT SSEELLEECCTT((pprriiccee)) OONN SSeellllss TTOO PPUUBBLLIICC;;
+C
+可可以以对对sseellllss表表进进⾏⾏更更新新
+D
+可可以以执执⾏⾏GGRRAANNTT UUPPDDAATTEE((pprriiccee)) OONN SSeellllss TTOO PPUUBBLLIICC;;
+提交
+《 week8_SQL Advanced_handout_2024 》 - 72/79⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流三三——不不定定项项选选择择
+假假如如关关系系SSeellllss((bbaarr,,bbeeeerr,,pprriiccee))的的拥拥有有者者执执⾏⾏如如下下SSQQLL语语句句：：
+GGRRAANNTT SSEELLEECCTT OONN SSeellllss TTOO SSaallllyy WWIITTHH GGRRAANNTT OOPPTTIIOONN;;
+GGRRAANNTT UUPPDDAATTEE OONN SSeellllss TTOO PPUUBBLLIICC;; 则则SSaallllyy
+A
+可可以以对对sseellllss表表进进⾏⾏查查询询
+B
+可可以以执执⾏⾏GGRRAANNTT SSEELLEECCTT((pprriiccee)) OONN SSeellllss TTOO PPUUBBLLIICC;;
+C
+可可以以对对sseellllss表表进进⾏⾏更更新新
+D
+可可以以执执⾏⾏GGRRAANNTT UUPPDDAATTEE((pprriiccee)) OONN SSeellllss TTOO PPUUBBLLIICC;;
+提交 |  |
+
+## 第 73 页
+多选题 1分
+互互动动交交流流四四——不不定定项项选选择择
+假假如如关关系系SSeellllss((bbaarr,,bbeeeerr,,pprriiccee))的的拥拥有有者者BBeellllaa执执⾏⾏过过如如下下SSQQLL语语句句：：
+GGRRAANNTT SSEELLEECCTT OONN SSeellllss TTOO SSaallllyy WWIITTHH GGRRAANNTT OOPPTTIIOONN;;
+若若BBeellllaa想想要要执执⾏⾏SSQQLL语语句句 RREEVVOOKKEE SSEELLEECCTT OONN SSeellllss FFRROOMM SSaallllyy;; 则则
+A
+如如果果SSaallllyy已已经经将将SSEELLEECCTT权权限限授授予予他他⼈⼈，，则则权权限限全全部部被被收收回回
+B
+如如果果SSaallllyy已已经经将将SSEELLEECCTT权权限限授授予予他他⼈⼈，，则则此此SSQQLL语语句句不不被被执执⾏⾏
+如如果果SSaallllyy没没有有将将SSEELLEECCTT权权限限授授予予他他⼈⼈，，则则SSaallllyy的的SSEELLEECCTT
+C
+权权限限被被收收回回
+D
+这这是是错错误误的的SSQQLL语语句句
+提交
+《 week8_SQL Advanced_handout_2024 》 - 73/79⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流四四——不不定定项项选选择择
+假假如如关关系系SSeellllss((bbaarr,,bbeeeerr,,pprriiccee))的的拥拥有有者者BBeellllaa执执⾏⾏过过如如下下SSQQLL语语句句：：
+GGRRAANNTT SSEELLEECCTT OONN SSeellllss TTOO SSaallllyy WWIITTHH GGRRAANNTT OOPPTTIIOONN;;
+若若BBeellllaa想想要要执执⾏⾏SSQQLL语语句句 RREEVVOOKKEE SSEELLEECCTT OONN SSeellllss FFRROOMM SSaallllyy;; 则则
+A
+如如果果SSaallllyy已已经经将将SSEELLEECCTT权权限限授授予予他他⼈⼈，，则则权权限限全全部部被被收收回回
+B
+如如果果SSaallllyy已已经经将将SSEELLEECCTT权权限限授授予予他他⼈⼈，，则则此此SSQQLL语语句句不不被被执执⾏⾏
+如如果果SSaallllyy没没有有将将SSEELLEECCTT权权限限授授予予他他⼈⼈，，则则SSaallllyy的的SSEELLEECCTT
+C
+权权限限被被收收回回
+D
+这这是是错错误误的的SSQQLL语语句句
+提交 |  |
+
+## 第 74 页
+单选题 1分
+互互动动交交流流五五
+IInniittiiaallllyy,, uusseerr AA iiss tthhee oowwnneerr ooff rreellaattiioonn RR,, aanndd nnoo ootthheerr uusseerr hhoollddss pprriivviilleeggeess oonn RR.. TThhee
+ffoolllloowwiinngg aarree eexxeeccuutteedd::
+bbyy AA:: GGRRAANNTT UUPPDDAATTEE OONN RR TTOO BB
+bbyy AA:: GGRRAANNTT UUPPDDAATTEE((aa)) OONN RR TTOO CC WWIITTHH GGRRAANNTT OOPPTTIIOONN
+bbyy CC:: GGRRAANNTT UUPPDDAATTEE((aa)) OONN RR TTOO BB WWIITTHH GGRRAANNTT OOPPTTIIOONN
+bbyy AA:: RREEVVOOKKEE UUPPDDAATTEE((aa)) OONN RR FFRROOMM CC CCAASSCCAADDEE
+WWhhiicchh ooff tthhee ffoolllloowwiinngg bbeesstt ddeessccrriibbeess tthhee ssttaattuuss ooff BB''ss pprriivviilleeggeess oonn RR??
+A
+BB ccaann uuppddaattee aannyy aattttrriibbuuttee ooff RR eexxcceepptt aa bbuutt ccaannnnoott ggrraanntt tthhaatt pprriivviilleeggee..
+B
+BB hhaass nnoo pprriivviilleeggeess oonn RR aanndd ccaannnnoott ggrraanntt aannyy..
+C BB ccaann uuppddaattee aannyy aattttrriibbuuttee ooff RR eexxcceepptt aa,, bbuutt ccaann ggrraanntt ootthheerrss tthhee pprriivviilleeggee
+ttoo uuppddaattee RR::aa ..
+D
+BB ccaann ppeerrffoorrmm aannyy uuppddaattee oonn RR bbuutt ccaannnnoott ggrraanntt tthhaatt pprriivviilleeggee.. 提交
+《 week8_SQL Advanced_handout_2024 》 - 74/79⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流五五
+IInniittiiaallllyy,, uusseerr AA iiss tthhee oowwnneerr ooff rreellaattiioonn RR,, aanndd nnoo ootthheerr uusseerr hhoollddss pprriivviilleeggeess oonn RR.. TThhee
+ffoolllloowwiinngg aarree eexxeeccuutteedd::
+bbyy AA:: GGRRAANNTT UUPPDDAATTEE OONN RR TTOO BB
+bbyy AA:: GGRRAANNTT UUPPDDAATTEE((aa)) OONN RR TTOO CC WWIITTHH GGRRAANNTT OOPPTTIIOONN
+bbyy CC:: GGRRAANNTT UUPPDDAATTEE((aa)) OONN RR TTOO BB WWIITTHH GGRRAANNTT OOPPTTIIOONN
+bbyy AA:: RREEVVOOKKEE UUPPDDAATTEE((aa)) OONN RR FFRROOMM CC CCAASSCCAADDEE
+WWhhiicchh ooff tthhee ffoolllloowwiinngg bbeesstt ddeessccrriibbeess tthhee ssttaattuuss ooff BB''ss pprriivviilleeggeess oonn RR??
+A
+BB ccaann uuppddaattee aannyy aattttrriibbuuttee ooff RR eexxcceepptt aa bbuutt ccaannnnoott ggrraanntt tthhaatt pprriivviilleeggee..
+B
+BB hhaass nnoo pprriivviilleeggeess oonn RR aanndd ccaannnnoott ggrraanntt aannyy..
+C BB ccaann uuppddaattee aannyy aattttrriibbuuttee ooff RR eexxcceepptt aa,, bbuutt ccaann ggrraanntt ootthheerrss tthhee pprriivviilleeggee
+ttoo uuppddaattee RR::aa ..
+D
+BB ccaann ppeerrffoorrmm aannyy uuppddaattee oonn RR bbuutt ccaannnnoott ggrraanntt tthhaatt pprriivviilleeggee.. 提交 |  |
+
+## 第 75 页
+讲讲解解
+Initially, user A is the owner of
+Initially, user A is the owner of
+AA
+r r e el la at t i i o on n R R , , a a n n d d n n o o o ot t h h e er r u us se er r UUPPDDAATTEE
+OONN RR****
+holds privileges on R. The
+holds privileges on R. The
+following are executed:
+following are executed:
+by A: GRANT UPDATE ON R TO B
+by A: GRANT UPDATE ON R TO B
+by A: GRANT UPDATE(a) ON R TO C
+by A: GRANT UPDATE(a) ON R TO C
+WITH GRANT OPTION
+WITH GRANT OPTION
+by C: GRANT UPDATE(a) ON R TO B
+by C: GRANT UPDATE(a) ON R TO B
+WITH GRANT OPTION
+WITH GRANT OPTION
+by A: REVOKE UPDATE(a) ON R
+by A: REVOKE UPDATE(a) ON R
+FROM C CASCADE
+FROM C CASCADE
+《 week8_SQL Advanced_handout_2024 》 - 75/79⻚ -
+
+## 第 76 页
+单选题 1分
+互互动动交交流流六六
+A DDaavvee hhaass tthhee SSEELLEECCTT
+CCoonnssiiddeerr aa ddaattaabbaassee wwiitthh rreellaattiioonn RR aanndd uusseerrss AAlliiccee,, BBoobb,, OONN RR pprriivviilleeggee,, bbuutt
+CCaarrooll,, aanndd DDaavvee.. AAlliiccee oowwnnss rreellaattiioonn RR.. TThhee ffoolllloowwiinngg wwiitthhoouutt tthhee ggrraanntt ooppttiioonn..
+sseeqquueennccee ooff ooppeerraattiioonnss ttaakkeess ppllaaccee::
+AAlliiccee:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO BBoobb WWIITTHH GGRRAANNTT OOPPTTIIOONN DDaavvee hhaass tthhee SSEELLEECCTT
+B
+OONN RR pprriivviilleeggee wwiitthh tthhee
+AAlliiccee:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO CCaarrooll WWIITTHH GGRRAANNTT OOPPTTIIOONN
+ggrraanntt ooppttiioonn..
+CCaarrooll:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO BBoobb WWIITTHH GGRRAANNTT OOPPTTIIOONN
+BBoobb:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO DDaavvee WWIITTHH GGRRAANNTT OOPPTTIIOONN
+C DDaavvee ddooeess nnoott hhaavvee tthhee
+CCaarrooll:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO DDaavvee
+SSEELLEECCTT OONN RR pprriivviilleeggee..
+DDaavvee:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO CCaarrooll WWIITTHH GGRRAANNTT OOPPTTIIOONN
+AAlliiccee:: RREEVVOOKKEE SSEELLEECCTT OONN RR FFRROOMM BBoobb CCAASSCCAADDEE
+DDaavvee hhaass tthhee ggrraanntt ooppttiioonn ffoorr
+D
+tthhee SSEELLEECCTT OONN RR pprriivviilleeggee,,
+AAfftteerr tthheessee ssttaatteemmeennttss aarree eexxeeccuutteedd,, wwhhiicchh ooff tthhee ffoolllloowwiinngg bbuutt ddooeess nnoott hhaavvee tthhee
+ssttaatteemmeennttss iiss ttrruuee?? pprriivviilleeggee iittsseellff..
+提交
+《 week8_SQL Advanced_handout_2024 》 - 76/79⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流六六
+A DDaavvee hhaass tthhee SSEELLEECCTT
+CCoonnssiiddeerr aa ddaattaabbaassee wwiitthh rreellaattiioonn RR aanndd uusseerrss AAlliiccee,, BBoobb,, OONN RR pprriivviilleeggee,, bbuutt
+CCaarrooll,, aanndd DDaavvee.. AAlliiccee oowwnnss rreellaattiioonn RR.. TThhee ffoolllloowwiinngg wwiitthhoouutt tthhee ggrraanntt ooppttiioonn..
+sseeqquueennccee ooff ooppeerraattiioonnss ttaakkeess ppllaaccee::
+AAlliiccee:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO BBoobb WWIITTHH GGRRAANNTT OOPPTTIIOONN DDaavvee hhaass tthhee SSEELLEECCTT
+B
+OONN RR pprriivviilleeggee wwiitthh tthhee
+AAlliiccee:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO CCaarrooll WWIITTHH GGRRAANNTT OOPPTTIIOONN
+ggrraanntt ooppttiioonn..
+CCaarrooll:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO BBoobb WWIITTHH GGRRAANNTT OOPPTTIIOONN
+BBoobb:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO DDaavvee WWIITTHH GGRRAANNTT OOPPTTIIOONN
+C DDaavvee ddooeess nnoott hhaavvee tthhee
+CCaarrooll:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO DDaavvee
+SSEELLEECCTT OONN RR pprriivviilleeggee..
+DDaavvee:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO CCaarrooll WWIITTHH GGRRAANNTT OOPPTTIIOONN
+AAlliiccee:: RREEVVOOKKEE SSEELLEECCTT OONN RR FFRROOMM BBoobb CCAASSCCAADDEE
+DDaavvee hhaass tthhee ggrraanntt ooppttiioonn ffoorr
+D
+tthhee SSEELLEECCTT OONN RR pprriivviilleeggee,,
+AAfftteerr tthheessee ssttaatteemmeennttss aarree eexxeeccuutteedd,, wwhhiicchh ooff tthhee ffoolllloowwiinngg bbuutt ddooeess nnoott hhaavvee tthhee
+ssttaatteemmeennttss iiss ttrruuee?? pprriivviilleeggee iittsseellff..
+提交 |  |
+
+## 第 77 页
+讲讲解解
+AAlliiccee
+CCoonnssiiddeerr aa ddaattaabbaassee wwiitthh rreellaattiioonn RR aanndd uusseerrss AAlliiccee,, BBoobb,, SSEELLEECCTT
+CCaarrooll,, aanndd DDaavvee.. AAlliiccee oowwnnss rreellaattiioonn RR.. TThhee ffoolllloowwiinngg OONN RR****
+sseeqquueennccee ooff ooppeerraattiioonnss ttaakkeess ppllaaccee::
+AAlliiccee:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO BBoobb WWIITTHH GGRRAANNTT OOPPTTIIOONN
+AAlliiccee:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO CCaarrooll WWIITTHH GGRRAANNTT OOPPTTIIOONN
+CCaarrooll:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO BBoobb WWIITTHH GGRRAANNTT OOPPTTIIOONN
+BBoobb:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO DDaavvee WWIITTHH GGRRAANNTT OOPPTTIIOONN
+CCaarrooll:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO DDaavvee
+DDaavvee:: GGRRAANNTT SSEELLEECCTT OONN RR TTOO CCaarrooll WWIITTHH GGRRAANNTT OOPPTTIIOONN
+AAlliiccee:: RREEVVOOKKEE SSEELLEECCTT OONN RR FFRROOMM BBoobb CCAASSCCAADDEE
+《 week8_SQL Advanced_handout_2024 》 - 77/79⻚ -
+
+## 第 78 页
+主观题 10分
+互互动动交交流流七七
+假假设设AA是是权权限限pp所所涉涉关关系系的的属属主主，，则则
+以以上上步步骤骤后后的的授授权权图图是是什什么么样样⼦⼦？？
+提交
+《 week8_SQL Advanced_handout_2024 》 - 78/79⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互动动交交流流七七
+假假设设AA是是权权限限pp所所涉涉关关系系的的属属主主，，则则
+以以上上步步骤骤后后的的授授权权图图是是什什么么样样⼦⼦？？
+提交 |  |
+
+## 第 79 页
+讲讲解解
+• 11 AA GGRRAANNTT pp TTOO BB WWIITTHH GGRRAANNTT OOPPTTIIOONN
+• 22 AA GGRRAANNTT pp TTOO CC
+• 33 BB GGRRAANNTT pp TTOO DD WWIITTHH GGRRAANNTT OOPPTTIIOONN
+• 44 DD GGRRAANNTT pp TTOO BB,, CC,, EE WWIITTHH GGRRAANNTT OOPPTTIIOONN
+• 55 BB RREEVVOOKKEE pp FFRROOMM DD CCAASSCCAADDEE
+• 66 AA RREEVVOOKKEE pp FFRROOMM CC CCAASSCCAADDEE
+AA BB
+pp**** pp**
+《 week8_SQL Advanced_handout_2024 》 - 79/79⻚ -

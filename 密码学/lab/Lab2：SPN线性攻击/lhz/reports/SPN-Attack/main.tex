@@ -1,0 +1,659 @@
+\documentclass[a4paper]{article}
+
+\input{style/ch_xelatex.tex}
+\input{style/scala.tex}
+
+\graphicspath{ {images/} }
+\usepackage{ctex}
+\usepackage{graphicx}
+\usepackage{color,framed}%文本框
+\usepackage{listings}
+\usepackage{caption}
+
+\usepackage{hyperref}
+\hypersetup{hidelinks,
+	colorlinks=true,
+	allcolors=black,
+	pdfstartview=Fit,
+	breaklinks=true}
+
+
+\usepackage{amssymb}
+\usepackage{enumerate}
+\usepackage{xcolor}
+\usepackage{bm} 
+\usepackage{lastpage}%获得总页数
+\usepackage{fancyhdr}
+\usepackage{tabularx}  
+\usepackage{geometry}
+\usepackage{minted}
+\usepackage{graphics}
+\usepackage{subfigure}
+\usepackage{float}
+\usepackage{pdfpages}
+\usepackage{pgfplots}
+\pgfplotsset{width=10cm,compat=1.9}
+\usepackage{multirow}
+\usepackage{footnote}
+\usepackage{booktabs}
+\usepackage{listings}
+
+%-----------------------伪代码------------------
+\usepackage{algorithm}  
+\usepackage{algorithmicx}  
+\usepackage{algpseudocode}  
+\floatname{algorithm}{Algorithm}  
+\renewcommand{\algorithmicrequire}{\textbf{Input:}}  
+\renewcommand{\algorithmicensure}{\textbf{Output:}} 
+\usepackage{lipsum}  
+\makeatletter
+\newenvironment{breakablealgorithm}
+  {% \begin{breakablealgorithm}
+  \begin{center}
+     \refstepcounter{algorithm}% New algorithm
+     \hrule height.8pt depth0pt \kern2pt% \@fs@pre for \@fs@ruled
+     \renewcommand{\caption}[2][\relax]{% Make a new \caption
+      {\raggedright\textbf{\ALG@name~\thealgorithm} ##2\par}%
+      \ifx\relax##1\relax % #1 is \relax
+         \addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##2}%
+      \else % #1 is not \relax
+         \addcontentsline{loa}{algorithm}{\protect\numberline{\thealgorithm}##1}%
+      \fi
+      \kern2pt\hrule\kern2pt
+     }
+  }{% \end{breakablealgorithm}
+     \kern2pt\hrule\relax% \@fs@post for \@fs@ruled
+  \end{center}
+  }
+\makeatother
+%------------------------代码-------------------
+\RequirePackage{listings}
+\RequirePackage{xcolor}
+\definecolor{dkgreen}{rgb}{0,0.6,0}
+\definecolor{gray}{rgb}{0.5,0.5,0.5}
+\definecolor{mauve}{rgb}{0.58,0,0.82}
+\lstset{
+	numbers=left,  
+	frame=tb,
+	aboveskip=3mm,
+	belowskip=3mm,
+	showstringspaces=false,
+	columns=flexible,
+	framerule=1pt,
+	rulecolor=\color{gray!35},
+	backgroundcolor=\color{gray!5},
+	basicstyle={\ttfamily},
+	numberstyle=\tiny\color{gray},
+	keywordstyle=\color{blue},
+	commentstyle=\color{dkgreen},
+	stringstyle=\color{mauve},
+	breaklines=true,
+	breakatwhitespace=true,
+	tabsize=3,
+}
+
+%-------------------------页面边距--------------
+\geometry{a4paper,left=2.3cm,right=2.3cm,top=2.7cm,bottom=2.7cm}
+%-------------------------页眉页脚--------------
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\lhead{\kaishu 密码学课程作业}
+\chead{SPN线性密码分析\&SM4差分密码分析}
+\rhead{2211044 {\CJKfontspec{simkai.ttf} 陆皓喆}}%加粗\bfseries 
+\lfoot{}
+\cfoot{\thepage}
+\rfoot{}
+\renewcommand{\headrulewidth}{0.1pt}  
+\renewcommand{\footrulewidth}{0pt}%去掉横线
+\newcommand{\HRule}{\rule{\linewidth}{0.5mm}}%标题横线
+\newcommand{\HRulegrossa}{\rule{\linewidth}{1.2mm}}
+\setlength{\textfloatsep}{10mm}%设置图片的前后间距
+%--------------------文档内容--------------------
+
+\begin{document}
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\renewcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献} 
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+
+%-------------------------封面----------------
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{NKU.png}\\[1cm]
+    \vspace{20mm}
+        \textsc{\Huge \kaishu{\textbf{南开大学}} }\\[0.9cm]
+        \textsc{\huge \kaishu{\textbf{计算机学院和网络空间安全学院}}}\\[0.9cm]
+        \textsc{\Large \textbf{《密码学》课程作业}}\\[0.8cm]
+        \HRule \\[0.9cm]
+        { \LARGE \bfseries SPN线性密码分析\&SM4差分密码分析}\\[0.4cm]
+        \HRule \\[2.0cm]
+
+    \vspace{\fill}
+
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ {{\CJKfontspec{simkai.ttf} 陆皓喆}}}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{学号\ :\ 2211044}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 苏明}}\\[0.5cm]
+    
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\renewcommand {\thefigure}{\thesection{}.\arabic{figure}}%图片按章标号
+\renewcommand{\figurename}{图}
+\renewcommand{\contentsname}{目录}  
+\cfoot{\thepage\ of \pageref{LastPage}}%当前页 of 总页数
+
+
+\newpage
+\tableofcontents
+
+\newpage
+\section{实验要求}
+\begin{enumerate}
+    \item 请利用线性密码分析确定SPN分组加密算法的(轮)密钥；
+    \item 请计算国密分组加密算法SM4的SBox差分分布表。
+\end{enumerate}
+
+\section{github仓库}
+本次实验的有关代码和文件，都已经上传至我的个人github中。
+
+您可以通过访问\textbf{\href{https://github.com/Luhaozhhhe/Cryptography}{此链接}}来查阅我的代码文件。
+
+
+\section{实验原理}
+\subsection{线性密码分析}
+SPN线性密码分析是一种基于S盒逼近的方法，已知明文和密文，分析出对应的密钥。此方法可以分析出最后一轮的16位密钥值，虽然课本上只提供了分析其中八位的伪代码，但是我们经过分析之后，得出了剩下八位的分析过程，进而完成了对整个密钥的破解。
+总体的流程为：
+\begin{itemize}
+    \item 通过上一次实验中所使用的SPN生成代码，随机生成8000对明文密文对；
+    \item 构造出一个固定的表达式；
+    \item 通过构建的表达式和前面所生成的明文密文对，来构建对应的线性逼近表；
+    \item 选取线性逼近表中偏差最大的作为输出，即可得到对应的密钥值；
+    \item 重复做两次上述操作，即可获得全部的16位密钥值。
+    
+\end{itemize}
+
+对于本次实验，我们构建的第一轮表达式与课本上所提供的一致，为：
+$$
+z_{1}=x_{5} \oplus x_{7} \oplus x_{8} \oplus u_{6}^{4} \oplus u_{8}^{4} \oplus u_{14}^{4} \oplus u_{16}^{4}
+$$
+
+通过查阅资料和分析，我们可以得到另外两组的密钥所对应的表达式为：
+$$
+z_{2}=x_{1} \oplus x_{2} \oplus x_{4} \oplus u_{1}^{4} \oplus u_{5}^{4} \oplus u_{9}^{4} \oplus u_{13}^{4} 
+$$
+$$
+z_{3}=x_{9} \oplus x_{10} \oplus x_{12} \oplus u_{3}^{4} \oplus u_{7}^{4} \oplus u_{11}^{4} \oplus u_{15}^{4}
+$$
+$$
+z^{final}=z_{2}+z_{3}
+$$
+
+
+
+\subsection{差分密码分析}
+差分密码分析（Differential Cryptanalysis）是一种密码分析方法，旨在通过观察密码算法在不同输入差分下产生的输出差分，来推断出密码算法的密钥信息。
+
+差分密码分析的基本原理是利用输入差分对输出结果的影响来推断出密钥信息。具体来说，攻击者通过控制明文的差分，观察密文的差分变化，从而得到密钥的一些信息。这种方法的关键在于寻找输入差分和输出差分之间的关联，以便从中提取出有用的信息。
+
+本次实验，我们需要求解出SM4的差分分布表，所以我们只需要对其分布情况进行求解，并不需要进行差分攻击。那就变得很简单了，我们根据课本上所提供的方法便可以很快完成对应的任务。
+
+具体的算法为：
+$$
+N_{D}\left(x^{\prime}, y^{\prime}\right)=\left|\left\{\left(x, x^{*}\right)\in\Delta\left(x^{\prime}\right):\pi_{S}(x)\oplus\pi_{S}\left(x^{*}\right)=y^{\prime}\right\}\right|
+$$
+
+\section{Question1}
+本问题中，我们主要使用上一次实验所编写的SPN脚本来生成本次实验所需要的明文密文对，然后使用线性分析攻击算法来实现对16位全体密钥的破解。下面我对代码做一下详细的分析。
+
+首先分析一下Random\_Generate\_Key\_Pairs.py脚本。\textbf{该脚本主要完成了8000对明文密文对的随机生成，并且将生成结果存储到了pairs.txt中。}具体的代码由于过长，我将其放在了附录1中，此处主要做一下核心代码部分的分析。
+
+\begin{lstlisting}[language=python]
+def generate_random_binary_string(length=16, times=1):
+    binary_strings = []  # 创建一个空列表来存储生成的二进制字符串
+    for _ in range(times):  # 循环指定的次数
+        binary_strings.append(''.join(random.choice('01') for _ in range(length)))
+    return binary_strings
+\end{lstlisting}
+
+该段代码实现了01二进制数的随机生成，规定了长度为16，times表示我们需要生成的对数，我们在程序中的最前面也申明了对数为8000对。
+
+\begin{lstlisting}[language=python]
+exe_file_path = "./SPN.exe"
+
+def SPN_Process(times=1):
+    processing_strings = []
+    for i in range(times):
+        temp_data = subprocess.run([exe_file_path], input=binary_strings_list[i].encode(), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        processing_strings.append(temp_data.stdout.decode().strip())
+    return processing_strings
+\end{lstlisting}
+
+这段代码，我首先使用了上次实验中所编写的C++文件生成了对应的exe可执行文件，然后使用python中的subprocess库对其进行了调用运算。
+
+然后，我们使用在前面所生成的8000个随机明文数，通过SPN\_process函数的运算，将输出的密文结果存储到了processing\_strings\_list中，\textbf{这样我们就拥有了两个长度为8000的列表，分别为我们生成的明文和所计算出的密文。}
+
+\begin{lstlisting}[language=python]
+with open("./data/pairs.txt", "w") as file:
+    for original,encrypted in zip(binary_strings_list,processing_strings_list):
+        file.write(original + "\n")
+        file.write(encrypted + "\n")
+\end{lstlisting}
+
+然后我们将两个列表的值写入pairs.txt中即可，明文密文对所在的文件的格式为：明文1、密文1、明文2、密文2......
+
+这样我们的明文密文对的生成过程就完成了，运行py程序，得到结果如图\ref{生成8000对明文密文对}所示。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figure/生成8000对明文密文对.png}
+    \caption{生成8000对明文密文对}
+    \label{生成8000对明文密文对}
+\end{figure}
+
+打开pairs.txt文件查看，发现确实写入了16000行数据(如图\ref{pairs.txt中生成的内容}所示)。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{figure/pairs.txt中生成的内容.png}
+    \caption{pairs.txt中生成的内容}
+    \label{pairs.txt中生成的内容}
+\end{figure}
+
+\textbf{我们成功生成了8000对明文密文对，并且将其存储在了pairs.txt中。}
+
+
+下面，我们就要进行相应的线性密码分析了。对应的python脚本由于长度问题，我将其放在了附录2中，此处仅仅对其进行关键部分代码的分析。
+
+\begin{lstlisting}[language=python]
+def solve_reverse_s_box(s_box):
+    reverse_box=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+    for i in range(len(s_box)):
+        reverse_box[s_box[i]]=i
+    return reverse_box
+\end{lstlisting}
+
+solve\_reverse\_s\_box函数主要完成了对S盒求逆的操作。操作比较简单，此处不再赘述。
+
+然后，我们完成了对代码所需要的列表的初始化操作，并打开pairs.txt文件，分别读取对应的明文和密文，存入original列表和encrypted列表中。
+
+然后，开始我们的核心部分代码——线性攻击。我们主要分为两个步骤对其进行攻击，首先根据课本上的伪代码，对其中的八位进行攻击；然后根据所构建的另一个表达式，完成剩下八位的攻击。最后，将分析结果输出。
+
+首先分析一下第一次攻击。
+\begin{lstlisting}[language=python]
+def Linear_Attack_First(original,encrypted): #攻击课本中的八位密钥
+    for i in range(8000):
+        original_temp=original[i]
+        encrypted_temp=encrypted[i]
+        original_temp = original_temp.replace('\n', '').replace('\r', '')
+        encrypted_temp = encrypted_temp.replace('\n', '').replace('\r', '')
+        encrypted_test2=int(encrypted_temp[4:8],2)
+        encrypted_test4=int(encrypted_temp[12:],2)
+        x=[None]+[int(i) for i in original_temp]
+        for i in range(16):
+            for j in range(16):
+                u2 = [int(i) for i in format(reverse_pai_s[i ^ encrypted_test2], '04b')]
+                u4 = [int(i) for i in format(reverse_pai_s[j ^ encrypted_test4], '04b')] 
+                u = [None] * 5 + u2 + [None] * 4 + u4
+                z = x[5] ^ x[7] ^ x[8] ^ u[6] ^ u[8] ^ u[14] ^ u[16]
+                if z&1==0:
+                    count_list[i][j]=count_list[i][j]+1;
+
+    for i in range(16):
+        for j in range(16):
+            count_list[i][j]=count_list[i][j]-4000
+            if count_list[i][j]<0:
+                count_list[i][j]=-count_list[i][j]   
+        
+    temp1=0
+    temp2=0
+    count_max=0
+    for i in range(16):
+        for j in range(16):
+            if count_list[i][j]>count_max:
+                count_max=count_list[i][j]
+                temp1=i
+                temp2=j
+
+    return [temp1,temp2]
+\end{lstlisting}
+
+首先，我们分8000次来完成对count的计数累加。本次读取的encrypted\_test2为5-8位密钥，encrypted\_test4为最后四位密钥。x就是将我们的初始明文填充之后的结果。然后，通过for循环遍历16*16数组的每一个位置，通过S盒逆运算，将得到的值u2和u4存入列表u中，然后按照课本所提供的表达式进行计算即可，得到z，通过判断z是否为0，如果是0的话就将count的值加一。
+
+然后，通过运算，count减去8000的一半，再取绝对值。最后找出最大的那个，也就是偏差最大的，也就是我们所需要的部分密钥了！
+
+另外的第二次攻击大体上与第一次攻击类似，我分析一下不同之处。
+\begin{lstlisting}[language=python]
+    result1=Linear_Attack_First(original,encrypted)[0]
+    result2=Linear_Attack_First(original,encrypted)[1]
+\end{lstlisting}
+
+此处代码的含义是，将第一次分析的结果，直接在第二次分析中使用，分别为result1和result2。
+\begin{lstlisting}[language=python]
+    encrypted_test1=int(encrypted_temp[:4],2)
+    encrypted_test2=int(encrypted_temp[4:8],2)
+    encrypted_test3=int(encrypted_temp[8:12],2)
+    encrypted_test4=int(encrypted_temp[12:],2)
+\end{lstlisting}
+
+此处，我们需要将四组密文数据均读入。
+\begin{lstlisting}[language=python]
+u = [None] + [int(i) for i in format(reverse_pai_s[i ^ encrypted_test1], '04b') + \
+                    format(reverse_pai_s[result1 ^ encrypted_test2], '04b') + \
+                    format(reverse_pai_s[j ^ encrypted_test3], '04b') + \
+                    format(reverse_pai_s[result2 ^ encrypted_test4], '04b')]
+z=x[1] ^ x[2] ^ x[4] ^ u[1] ^ u[5] ^ u[9] ^ u[13]
+if z&1==0:
+    count_list_first[i][j]=count_list_first[i][j]+1
+z = x[9] ^ x[10] ^ x[12] ^ u[3] ^ u[7] ^ u[11] ^ u[15]
+if z&1==0:
+    count_list_second[i][j]=count_list_second[i][j]+1
+\end{lstlisting}
+
+此处，我们通过此处的数据以及前一轮分析的结果构造出列表u，然后首先计算z1，叠加z1；再计算z2，同样叠加z2。最后，我们判断z是否为0，去对应的计算count的值。
+
+最后，我们需要取的值，为两个count之和偏差最大的横纵坐标的值。
+
+两轮分析都结束后，我们只需要将分析结果转为二进制字符串进行输出即可。我们测试了不同的10组密钥，每组密钥测试了5轮，攻击成功率为90\%以上。下面仅展示某一次测试时的结果。
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figure/线性攻击结果.png}
+    \caption{线性攻击结果}
+    \label{线性攻击结果}
+\end{figure}
+
+我们通过运行py脚本进行测试，得到了对应的密钥1101011000111111，这和我们在SPN生成脚本中所使用的密钥的后16位(第五轮)相同(如图\ref{SPN生成中使用的key}所示)。这说明我们的攻击成功了！
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\linewidth]{figure/SPN生成中使用的key.png}
+    \caption{SPN生成中使用的key}
+    \label{SPN生成中使用的key}
+\end{figure}
+
+
+
+\section{Question2}
+本部分我们需要求解SM4表的差分分布表，实际上这只是差分攻击的第一步，因此我们只需要编写几行代码就可以完成对其的求解。我将完整代码放到了附录3中，此处挑一些核心代码做一下说明。
+
+\begin{lstlisting}
+for i in range(len(s_box)):
+    for j in range(len(s_box)):
+        s_box_diff[j^i][s_box[j]^s_box[i]]=s_box_diff[j^i][s_box[j]^s_box[i]]+1
+\end{lstlisting}
+
+该部分代码，我们完成了对256*256的差分分布的遍历，对于每一个差分值都进行计算，运算规则为：遍历256*256的矩阵，对于横坐标为{j}\textasciicircum {i}和纵坐标为{s\_box[j]}\textasciicircum{s\_box[i]}的位置进行加一操作，全部循环一轮即可。
+
+然后我们对整个s\_box\_diff的矩阵进行输出，输出到csv文件中，就完成了本题的解答。本题的输出为一个256*256的矩阵，由于内容过于庞大，我将其放在了文件夹中，就不在此处展示了。
+
+
+
+
+
+\section{附录1:Random\_Generate\_Key\_Pairs.py}
+\begin{lstlisting}[language=python]
+import random
+import subprocess
+
+counts=8000
+
+# 生成了16位的二进制数
+def generate_random_binary_string(length=16, times=1):
+    binary_strings = []  # 创建一个空列表来存储生成的二进制字符串
+    for _ in range(times):  # 循环指定的次数
+        binary_strings.append(''.join(random.choice('01') for _ in range(length)))
+    return binary_strings
+
+# 使用函数生成n个长度为16的随机二进制字符串
+binary_strings_list = generate_random_binary_string(16, times=counts)
+
+# 规定生成密钥的可执行文件路径
+exe_file_path = "./SPN.exe"
+
+def SPN_Process(times=1):
+    processing_strings = []
+    for i in range(times):
+        temp_data = subprocess.run([exe_file_path], input=binary_strings_list[i].encode(), stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        processing_strings.append(temp_data.stdout.decode().strip())
+    return processing_strings
+
+# 确保传递给SPN_Process的times参数与binary_strings_list中的元素数量相匹配
+processing_strings_list = SPN_Process(len(binary_strings_list))
+
+# 打印列表的内容
+for original, encrypted in zip(binary_strings_list, processing_strings_list):
+    print(original)
+    print(encrypted)
+
+#将8000对明文密文写入pairs.txt中
+with open("./data/pairs.txt", "w") as file:
+    for original,encrypted in zip(binary_strings_list,processing_strings_list):
+        file.write(original + "\n")
+        file.write(encrypted + "\n")
+
+print("Successfully generate the original number and the encrypted number!")
+\end{lstlisting}
+
+
+
+\section{附录2:Linear\_Attack.py}
+\begin{lstlisting}[language=python]
+pai_s=[14,4,13,1,2,15,11,8,3,10,6,12,5,9,0,7]
+l = 4
+m = 4
+Nr = 4
+
+#define some functions
+def solve_reverse_s_box(s_box):
+    reverse_box=[0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0]
+    for i in range(len(s_box)):
+        reverse_box[s_box[i]]=i
+    return reverse_box
+
+#init the s box
+reverse_pai_s=solve_reverse_s_box(pai_s)
+pairs_num=8000  #用于攻击的随机生成密钥对数量
+
+count_list = [[0 for _ in range(16)] for _ in range(16)] #初始化count数组
+
+original=[0 for _ in range(8000)]
+encrypted=[0 for _ in range(8000)]
+
+# 打开文件并读取内容
+with open('data/pairs.txt', 'r') as file:
+    lines = file.readlines()  # 读取所有行
+
+# 将两行一对分组
+for i in range(0, len(lines), 2):
+    original[i//2]=lines[i]
+    encrypted[i//2]=lines[i+1]
+
+def Linear_Attack_First(original,encrypted): #攻击课本中的八位密钥
+    for i in range(8000):
+        original_temp=original[i]
+        encrypted_temp=encrypted[i]
+        original_temp = original_temp.replace('\n', '').replace('\r', '')
+        encrypted_temp = encrypted_temp.replace('\n', '').replace('\r', '')
+        encrypted_test2=int(encrypted_temp[4:8],2)
+        encrypted_test4=int(encrypted_temp[12:],2)
+        x=[None]+[int(i) for i in original_temp]
+        for i in range(16):
+            for j in range(16):
+                u2 = [int(i) for i in format(reverse_pai_s[i ^ encrypted_test2], '04b')]
+                u4 = [int(i) for i in format(reverse_pai_s[j ^ encrypted_test4], '04b')] 
+                u = [None] * 5 + u2 + [None] * 4 + u4
+                z = x[5] ^ x[7] ^ x[8] ^ u[6] ^ u[8] ^ u[14] ^ u[16]
+                if z&1==0:
+                    count_list[i][j]=count_list[i][j]+1;
+
+    for i in range(16):
+        for j in range(16):
+            count_list[i][j]=count_list[i][j]-4000
+            if count_list[i][j]<0:
+                count_list[i][j]=-count_list[i][j]   
+        
+    temp1=0
+    temp2=0
+    count_max=0
+    for i in range(16):
+        for j in range(16):
+            if count_list[i][j]>count_max:
+                count_max=count_list[i][j]
+                temp1=i
+                temp2=j
+
+    return [temp1,temp2]
+
+count_list_first = [[0 for _ in range(16)] for _ in range(16)] 
+count_list_second = [[0 for _ in range(16)] for _ in range(16)] 
+count_list_all=[[0 for _ in range(16)] for _ in range(16)] 
+
+def Linear_Attack_Second(original,encrypted):
+    result1=Linear_Attack_First(original,encrypted)[0]
+    result2=Linear_Attack_First(original,encrypted)[1]
+    for i in range(8000):
+        original_temp=original[i]
+        encrypted_temp=encrypted[i]
+        original_temp = original_temp.replace('\n', '').replace('\r', '')
+        encrypted_temp = encrypted_temp.replace('\n', '').replace('\r', '')
+        encrypted_test1=int(encrypted_temp[:4],2)
+        encrypted_test2=int(encrypted_temp[4:8],2)
+        encrypted_test3=int(encrypted_temp[8:12],2)
+        encrypted_test4=int(encrypted_temp[12:],2)
+        x=[None]+[int(i) for i in original_temp]
+
+        for i in range(16):
+            for j in range(16):
+                u = [None] + [int(i) for i in format(reverse_pai_s[i ^ encrypted_test1], '04b') + \
+                                              format(reverse_pai_s[result1 ^ encrypted_test2], '04b') + \
+                                              format(reverse_pai_s[j ^ encrypted_test3], '04b') + \
+                                              format(reverse_pai_s[result2 ^ encrypted_test4], '04b')]
+                z=x[1] ^ x[2] ^ x[4] ^ u[1] ^ u[5] ^ u[9] ^ u[13]
+                if z&1==0:
+                    count_list_first[i][j]=count_list_first[i][j]+1
+                z = x[9] ^ x[10] ^ x[12] ^ u[3] ^ u[7] ^ u[11] ^ u[15]
+                if z&1==0:
+                    count_list_second[i][j]=count_list_second[i][j]+1
+                
+    for i in range(16):
+        for j in range(16):
+            count_list_first[i][j]=count_list_first[i][j]-4000
+            if count_list_first[i][j]<0:
+                count_list_first[i][j]=-count_list_first[i][j] 
+    
+    for i in range(16):
+        for j in range(16):
+            count_list_second[i][j]=count_list_second[i][j]-4000
+            if count_list_second[i][j]<0:
+                count_list_second[i][j]=-count_list_second[i][j] 
+
+    for i in range(16):
+        for j in range(16):
+            count_list_all[i][j]=count_list_first[i][j]+count_list_second[i][j]
+                
+    temp3=0
+    temp4=0
+    count_max=0
+    for i in range(16):
+        for j in range(16):
+            if count_list_all[i][j]>count_max:
+                count_max=count_list_all[i][j]
+                temp3=i
+                temp4=j
+    
+    return [temp3,temp4]
+
+result_list1=Linear_Attack_First(original,encrypted)
+result_list2=Linear_Attack_Second(original,encrypted)
+
+
+def Dec_To_Bin(a):
+    match a:
+        case 0:
+            return "0000"
+        case 1:
+            return "0001"
+        case 2:
+            return "0010"
+        case 3:
+            return "0011"
+        case 4:
+            return "0100"
+        case 5:
+            return "0101"
+        case 6:
+            return "0110"
+        case 7:
+            return "0111"
+        case 8:
+            return "1000"
+        case 9:
+            return "1001"
+        case 10:
+            return "1010"
+        case 11:
+            return "1011"
+        case 12:
+            return "1100"
+        case 13:
+            return "1101"
+        case 14:
+            return "1110"
+        case 15:
+            return "1111" 
+
+result1=Dec_To_Bin(result_list1[0])
+result2=Dec_To_Bin(result_list1[1])
+result3=Dec_To_Bin(result_list2[0])
+result4=Dec_To_Bin(result_list2[1])
+
+final_result=result3+result1+result4+result2
+
+print(final_result)
+
+
+
+\end{lstlisting}
+
+\section{附录3:Differential\_Attack.py}
+\begin{lstlisting}[language=python]
+import csv
+s_box=[
+    0xd6, 0x90, 0xe9, 0xfe, 0xcc, 0xe1, 0x3d, 0xb7, 0x16, 0xb6, 0x14, 0xc2, 0x28, 0xfb, 0x2c, 0x05,
+    0x2b, 0x67, 0x9a, 0x76, 0x2a, 0xbe, 0x04, 0xc3, 0xaa, 0x44, 0x13, 0x26, 0x49, 0x86, 0x06, 0x99,
+    0x9c, 0x42, 0x50, 0xf4, 0x91, 0xef, 0x98, 0x7a, 0x33, 0x54, 0x0b, 0x43, 0xed, 0xcf, 0xac, 0x62,
+    0xe4, 0xb3, 0x1c, 0xa9, 0xc9, 0x08, 0xe8, 0x95, 0x80, 0xdf, 0x94, 0xfa, 0x75, 0x8f, 0x3f, 0xa6,
+    0x47, 0x07, 0xa7, 0xfc, 0xf3, 0x73, 0x17, 0xba, 0x83, 0x59, 0x3c, 0x19, 0xe6, 0x85, 0x4f, 0xa8,
+    0x68, 0x6b, 0x81, 0xb2, 0x71, 0x64, 0xda, 0x8b, 0xf8, 0xeb, 0x0f, 0x4b, 0x70, 0x56, 0x9d, 0x35,
+    0x1e, 0x24, 0x0e, 0x5e, 0x63, 0x58, 0xd1, 0xa2, 0x25, 0x22, 0x7c, 0x3b, 0x01, 0x21, 0x78, 0x87,
+    0xd4, 0x00, 0x46, 0x57, 0x9f, 0xd3, 0x27, 0x52, 0x4c, 0x36, 0x02, 0xe7, 0xa0, 0xc4, 0xc8, 0x9e,
+    0xea, 0xbf, 0x8a, 0xd2, 0x40, 0xc7, 0x38, 0xb5, 0xa3, 0xf7, 0xf2, 0xce, 0xf9, 0x61, 0x15, 0xa1,
+    0xe0, 0xae, 0x5d, 0xa4, 0x9b, 0x34, 0x1a, 0x55, 0xad, 0x93, 0x32, 0x30, 0xf5, 0x8c, 0xb1, 0xe3,
+    0x1d, 0xf6, 0xe2, 0x2e, 0x82, 0x66, 0xca, 0x60, 0xc0, 0x29, 0x23, 0xab, 0x0d, 0x53, 0x4e, 0x6f,
+    0xd5, 0xdb, 0x37, 0x45, 0xde, 0xfd, 0x8e, 0x2f, 0x03, 0xff, 0x6a, 0x72, 0x6d, 0x6c, 0x5b, 0x51,
+    0x8d, 0x1b, 0xaf, 0x92, 0xbb, 0xdd, 0xbc, 0x7f, 0x11, 0xd9, 0x5c, 0x41, 0x1f, 0x10, 0x5a, 0xd8,
+    0x0a, 0xc1, 0x31, 0x88, 0xa5, 0xcd, 0x7b, 0xbd, 0x2d, 0x74, 0xd0, 0x12, 0xb8, 0xe5, 0xb4, 0xb0,
+    0x89, 0x69, 0x97, 0x4a, 0x0c, 0x96, 0x77, 0x7e, 0x65, 0xb9, 0xf1, 0x09, 0xc5, 0x6e, 0xc6, 0x84,
+    0x18, 0xf0, 0x7d, 0xec, 0x3a, 0xdc, 0x4d, 0x20, 0x79, 0xee, 0x5f, 0x3e, 0xd7, 0xcb, 0x39, 0x48
+]
+
+s_box_diff = [[0 for _ in range(len(s_box))] for _ in range(len(s_box))] 
+
+
+for i in range(len(s_box)):
+    for j in range(len(s_box)):
+        s_box_diff[j^i][s_box[j]^s_box[i]]=s_box_diff[j^i][s_box[j]^s_box[i]]+1
+
+
+with open('result/s_box_diff.csv', 'w', newline='') as csvfile:
+    writer = csv.writer(csvfile)
+    for i in range(len(s_box)):
+        row = [s_box_diff[i][j] for j in range(len(s_box))]
+        writer.writerow(row)
+\end{lstlisting}
+
+\end{document}

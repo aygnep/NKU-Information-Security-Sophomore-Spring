@@ -1,0 +1,66 @@
+%% yibin.sty
+%% Created by Yibin Liu, updated for minted + tcolorbox
+%% All rights reserved. Unauthorized modification is prohibited.
+
+% 基础设置
+\newcommand{\HRule}{\rule{\textwidth}{0.5mm}} 
+
+\usepackage[fontset=fandol]{ctex} % 中文支持
+\usepackage{xcolor} % 颜色支持
+\usepackage{graphicx} % 图片支持
+\usepackage{amsmath, amssymb} % 数学公式支持
+\usepackage[colorlinks=false, linktoc=all, hidelinks]{hyperref} % 超链接支持
+\usepackage{caption} % 图表标题支持
+\usepackage{subcaption} % 子图支持
+\usepackage{float} % 控制图表浮动位置
+\usepackage{booktabs} % 表格支持
+\usepackage{geometry} % 页面布局
+% \usepackage{algorithm} % 算法环境支持
+% \usepackage{algpseudocode} % 算法伪代码支持
+\usepackage{array} % 增强的表格功能
+\usepackage{multirow} % 表格中的多行单元格
+% \usepackage{siunitx} % 单位对齐，特别适合科学表格
+% \usepackage{pgfplots} % 绘制图形
+%\usepackage{tikz} % 绘制复杂图形
+% \usepackage{diagbox} % 表格中的斜线表头
+% \usepackage{adjustbox} % 调整图表大小
+% \usepackage{mathtools} % 增强数学公式支持
+% \usepackage{amsfonts}
+% \usepackage{bm}
+% 方案四：tcolorbox + minted (极致高亮 + 苹果风代码框)
+\usepackage[cache=false]{minted}
+\usepackage[minted, skins, breakable, xparse]{tcolorbox}
+
+% 柔和的代码框（无行号 · 浅灰背景 · 轻阴影）
+\newtcblisting{maccode}[2][]{
+  listing engine=minted,
+  minted language=#2,
+  minted style=xcode,
+  minted options={breaklines, fontsize=\small, linenos=false},
+  enhanced,
+  breakable,
+  colback=black!2,        % 极浅灰底
+  colframe=black!25,      % 柔和边框
+  coltitle=white,
+  title=\ifstrempty{#1}{}{\hfill#1\hfill},
+  fonttitle=\sffamily\small,
+  colbacktitle=black!45,  % 浅灰标题栏
+  boxrule=1pt,
+  arc=4pt,
+  outer arc=4pt,
+  drop shadow=black!15,   % 淡阴影
+  listing only,
+  left=4mm,
+  top=4mm,
+  bottom=4mm,
+  overlay={
+    \fill[red!80!black]    (frame.north west) ++(5.5mm,-3.8mm) circle (1.1mm);
+    \fill[yellow!85!black] (frame.north west) ++(9.0mm,-3.8mm) circle (1.1mm);
+    \fill[green!65!black]  (frame.north west) ++(12.5mm,-3.8mm) circle (1.1mm);
+  }
+}
+% 替换掉原来的 myblock 和 lstset 设置，使用更现代的设计
+
+% 删除了引起页眉冗余的 fancyhdr 设定，恢复为文章默认干净排版
+\usetikzlibrary{positioning,3d,decorations.pathreplacing}
+\geometry{left=3cm, right=3cm, top=2.5cm, bottom=2.5cm} % 页面边距设置

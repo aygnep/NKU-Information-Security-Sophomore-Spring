@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}触发器添加 - Clash Royale 卡牌管理系统{% endblock %}
+
+{% block content %}
+<section class="panel">
+    <h2>触发器控制下的添加</h2>
+    <p>向 <code>ownership</code> 表插入玩家拥有卡牌记录，由触发器检查 <code>quantity</code> 和 <code>current_level</code>。</p>
+    <form method="post" class="form-grid">
+        <label for="player_id">玩家</label>
+        <select id="player_id" name="player_id" required>
+            {% for player in players %}
+                <option value="{{ player.player_id }}">{{ player.player_id }} - {{ player.nickname }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="card_id">卡牌</label>
+        <select id="card_id" name="card_id" required>
+            {% for card in cards %}
+                <option value="{{ card.card_id }}">{{ card.card_id }} - {{ card.card_name }}（{{ card.card_type }}）</option>
+            {% endfor %}
+        </select>
+
+        <label for="current_level">当前等级</label>
+        <input id="current_level" name="current_level" type="number" min="0" value="1" required>
+
+        <label for="quantity">拥有数量</label>
+        <input id="quantity" name="quantity" type="number" value="1" required>
+
+        <div></div>
+        <button type="submit">添加记录</button>
+    </form>
+    <p class="hint">失败演示可输入 <code>quantity = 0</code> 或 <code>current_level = 0</code>。</p>
+</section>
+{% endblock %}

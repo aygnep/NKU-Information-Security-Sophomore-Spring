@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" data-pptx-page-role="content" font-family="Microsoft YaHei, Arial, sans-serif">
+  <rect id="background" data-pptx-role="background" x="0" y="0" width="1280" height="720" fill="#F4F7FB"/>
+
+  <g id="header" data-pptx-bounds="60 44 1160 78">
+    <text x="60" y="82" font-size="36" font-weight="700" fill="#132238">新会话不是重新开始：历史偏好进入机器学习路径</text>
+    <text x="60" y="114" font-size="16" fill="#6D7F95">新的 conversation_id 命中同一 learner_id，并迁移上一次的学习方法</text>
+  </g>
+
+  <g id="memory-hit-screenshot" data-pptx-bounds="60 148 556 180">
+    <rect x="60" y="148" width="556" height="180" rx="18" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1"/>
+    <image href="../images/02_memory_hit_section.png" x="72" y="160" width="532" height="144" preserveAspectRatio="xMidYMid meet"/>
+    <text x="72" y="320" font-size="14" fill="#6D7F95">证据 1 · 新会话命中历史记录，累计记忆变为 2</text>
+  </g>
+
+  <g id="transfer-logic" data-pptx-bounds="60 352 556 286">
+    <line x1="88" y1="382" x2="88" y2="566" stroke="#B8C9DD" stroke-width="3"/>
+
+    <circle cx="88" cy="382" r="20" fill="#176BFF"/>
+    <text x="88" y="389" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">1</text>
+    <text x="124" y="376" font-size="18" font-weight="700" fill="#132238">读取新输入</text>
+    <text x="124" y="405" font-size="15" fill="#6D7F95">机器学习入门 · 有 Python 基础 · 4 小时/周 × 8 周</text>
+
+    <circle cx="88" cy="466" r="20" fill="#00A9A5"/>
+    <text x="88" y="473" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">2</text>
+    <text x="124" y="460" font-size="18" font-weight="700" fill="#132238">召回历史方法</text>
+    <text x="124" y="489" font-size="15" fill="#6D7F95">Python 目标 + 项目实践偏好，作为本次衔接信息</text>
+
+    <circle cx="88" cy="550" r="20" fill="#6C4CF1"/>
+    <text x="88" y="557" text-anchor="middle" font-size="14" font-weight="700" fill="#FFFFFF">3</text>
+    <text x="124" y="544" font-size="18" font-weight="700" fill="#132238">进入新路径</text>
+    <text x="124" y="573" font-size="15" fill="#6D7F95">阶段 1 明确复用上次 8 周 Python 学习方法</text>
+
+    <rect x="60" y="602" width="556" height="36" rx="18" fill="#E4F7F5"/>
+    <text x="82" y="626" font-size="15" font-weight="700" fill="#008A87">跨会话个性化 = 新目标 + 旧经验，而不是复制旧计划</text>
+  </g>
+
+  <g id="validated-path-screenshot" data-pptx-bounds="654 148 566 530">
+    <rect x="654" y="148" width="566" height="530" rx="18" fill="#FFFFFF" stroke="#D8E2EE" stroke-width="1"/>
+    <image href="../images/02_validated_path.png" x="682" y="160" width="510" height="508" preserveAspectRatio="xMidYMid meet"/>
+    <rect x="682" y="160" width="510" height="508" rx="10" fill="none" stroke="#D8E2EE" stroke-width="1"/>
+  </g>
+
+  <g id="footer" data-pptx-role="footer" data-pptx-bounds="60 684 1160 18">
+    <text x="60" y="698" font-size="14" fill="#6D7F95">用例二 · 新会话命中历史并生成机器学习路径</text>
+    <text x="1220" y="698" text-anchor="end" font-size="14" fill="#6D7F95">08</text>
+  </g>
+</svg>

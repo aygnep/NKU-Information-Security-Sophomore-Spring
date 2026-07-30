@@ -1,0 +1,1532 @@
+# 06：第四章 其他常见漏洞.pdf
+共 47 页
+
+
+## 第 1 页
+软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期
+
+### 表格 1
+
+|  |
+|---|
+| 软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期 |
+
+## 第 2 页
+第四章 其他常见漏洞
+q知识点五：格式化字符串漏洞
+q知识点六：整数溢出漏洞
+q知识点七：攻击C++虚函数
+q知识点八：其他类型漏洞
+
+### 表格 1
+
+|  |
+|---|
+| 第四章 其他常见漏洞
+q知识点五：格式化字符串漏洞
+q知识点六：整数溢出漏洞
+q知识点七：攻击C++虚函数
+q知识点八：其他类型漏洞 |
+
+## 第 3 页
+知识点五
+格式化字符串漏洞
+
+### 表格 1
+
+|  |
+|---|
+| 知识点五
+格式化字符串漏洞 |
+
+## 第 4 页
+华为多款路由器和交换机产品处理部分命令时存在
+F5 BIG - IP 是美国 F5 公司一款集成多种功能的应用交付平台。奇安信
+一个格式化字符串漏洞。通过认证的攻击者利用漏
+Cert 监测到，其 iControl SOAP 接口（iControlPortal.cgi）中存在格式
+洞可以导致设备拒绝服务。
+化字符串漏洞。经过身份认证的远程攻击者通过在 GET 请求参数中插入格式
+化字符串（如 %s 或 %n），可使得 iControl SOAP CGI 进程崩溃，甚至有
+可能执行任意代码。
+4
+https://www.iotsec-zone.com/article/368 https://www.huawei.com/cn/psirt/security-advisories/2016/huawei-sa-20160824-01-vrp-cn
+
+### 表格 1
+
+|  |
+|---|
+| 华为多款路由器和交换机产品处理部分命令时存在
+F5 BIG - IP 是美国 F5 公司一款集成多种功能的应用交付平台。奇安信
+一个格式化字符串漏洞。通过认证的攻击者利用漏
+Cert 监测到，其 iControl SOAP 接口（iControlPortal.cgi）中存在格式
+洞可以导致设备拒绝服务。
+化字符串漏洞。经过身份认证的远程攻击者通过在 GET 请求参数中插入格式
+化字符串（如 %s 或 %n），可使得 iControl SOAP CGI 进程崩溃，甚至有
+可能执行任意代码。
+4
+https://www.iotsec-zone.com/article/368 https://www.huawei.com/cn/psirt/security-advisories/2016/huawei-sa-20160824-01-vrp-cn |
+
+## 第 5 页
+格式化字符串定义
+1.
+格式化串漏洞和普通的栈溢出有相似之处，但又有所不同，都是利用了程序员的疏忽大意来改变程序运行的
+正常流程。首先，什么是格式化字符串呢，print()、fprint()等*print()系列的函数可以按照一定的格式
+将数据进行输出，举个最简单的例子：
+printf("My Name is: %s", "bingtangguan")
+执行该函数后将返回字符串：My Name is：
+bingtangguan
+该printf函数的第一个参数就是格式化字符串，
+它来告诉程序将数据以什么格式输出。
+5
+
+### 表格 1
+
+|  |
+|---|
+| 格式化字符串定义
+1.
+格式化串漏洞和普通的栈溢出有相似之处，但又有所不同，都是利用了程序员的疏忽大意来改变程序运行的
+正常流程。首先，什么是格式化字符串呢，print()、fprint()等*print()系列的函数可以按照一定的格式
+将数据进行输出，举个最简单的例子：
+printf("My Name is: %s", "bingtangguan")
+执行该函数后将返回字符串：My Name is：
+bingtangguan
+该printf函数的第一个参数就是格式化字符串，
+它来告诉程序将数据以什么格式输出。
+5 |
+
+## 第 6 页
+函数
+printf()
+printf()函数的一般形式为：printf(“format”, 输出表列)，
+format的结构为：%[标志][输出最小宽度][.精度][长度]类型
+其中类型有以下常见的几种：
+• ％d整型输出，％ld长整型输出
+• ％o以八进制数形式输出整数
+• ％x以十六进制数形式输出整数
+• ％u以十进制数输出unsigned型数据(无符号数)
+• ％c用来输出一个字符
+• ％s用来输出一个字符串
+• ％f用来输出实数，以小数形式输出
+控制format参数之后结合printf()函
+数特性就可以进行相应攻击。
+6
+
+### 表格 1
+
+|  |
+|---|
+| 函数
+printf()
+printf()函数的一般形式为：printf(“format”, 输出表列)，
+format的结构为：%[标志][输出最小宽度][.精度][长度]类型
+其中类型有以下常见的几种：
+• ％d整型输出，％ld长整型输出
+• ％o以八进制数形式输出整数
+• ％x以十六进制数形式输出整数
+• ％u以十进制数输出unsigned型数据(无符号数)
+• ％c用来输出一个字符
+• ％s用来输出一个字符串
+• ％f用来输出实数，以小数形式输出
+控制format参数之后结合printf()函
+数特性就可以进行相应攻击。
+6 |
+
+## 第 7 页
+格式化字符串漏洞的利用 数据泄露
+2. —
+特性一：格式化函数允许可变参数
+C语言中的格式化函数（*printf族函数，包括
+printf，fprintf，sprintf，snprintf等）允许可变
+参数，它根据传入的格式化字符串获知可变参数的个
+如果调用这些函数时，给出了格式
+数和类型，并依据格式化符号进行参数的输出。
+化符号串，但没有提供实际对应参
+数时，这些函数会将格式化字符串
+后面的多个栈中的内容取出作为参
+数，并根据格式化符号将其输出。
+当格式化符号为%x时以16进制的形式输出堆栈的内容，
+为%s时则输出对应地址所指向的字符串。
+7
+
+### 表格 1
+
+|  |
+|---|
+| 格式化字符串漏洞的利用 数据泄露
+2. —
+特性一：格式化函数允许可变参数
+C语言中的格式化函数（*printf族函数，包括
+printf，fprintf，sprintf，snprintf等）允许可变
+参数，它根据传入的格式化字符串获知可变参数的个
+如果调用这些函数时，给出了格式
+数和类型，并依据格式化符号进行参数的输出。
+化符号串，但没有提供实际对应参
+数时，这些函数会将格式化字符串
+后面的多个栈中的内容取出作为参
+数，并根据格式化符号将其输出。
+当格式化符号为%x时以16进制的形式输出堆栈的内容，
+为%s时则输出对应地址所指向的字符串。
+7 |
+
+## 第 8 页
+格式化字符串漏洞的利用 数据泄露
+2. —
+下面以下述程序样本为例，分析格式化字符串溢出的原理。
+void formatstring_func1(char *buf)
+当printf(buf)执行且buf为“%x%x…%x”
+{
+时，printf会从栈上读取数据来匹配%x格
+char mark[] = “ABCD”;
+式说明符。如果在mark数组所在的栈区域
+printf(buf); 之后的内存布局满足一定条件，随着%x个
+数的不断增加，最终读取到mark数组存储
+}
+的内存区域时，就有可能会以十六进制形
+式输出“ABCD”对应的 ASCII 码值（A的
+ASCII 码是41，B是42，C是43，D是
+调用时如果传入“%x%x…%x”，则
+44），在printf以%x（十六进制）格式打
+printf会打印出堆栈中的内容，不断增
+印时，会输出41 42 43 44等相关表示
+加%x的个数会逐渐显示堆栈中高地址的
+ABCD字符对应十六进制值的内容。
+数据，从而导致堆栈中的数据泄漏。
+8
+
+### 表格 1
+
+|  |
+|---|
+| 格式化字符串漏洞的利用 数据泄露
+2. —
+下面以下述程序样本为例，分析格式化字符串溢出的原理。
+void formatstring_func1(char *buf)
+当printf(buf)执行且buf为“%x%x…%x”
+{
+时，printf会从栈上读取数据来匹配%x格
+char mark[] = “ABCD”;
+式说明符。如果在mark数组所在的栈区域
+printf(buf); 之后的内存布局满足一定条件，随着%x个
+数的不断增加，最终读取到mark数组存储
+}
+的内存区域时，就有可能会以十六进制形
+式输出“ABCD”对应的 ASCII 码值（A的
+ASCII 码是41，B是42，C是43，D是
+调用时如果传入“%x%x…%x”，则
+44），在printf以%x（十六进制）格式打
+printf会打印出堆栈中的内容，不断增
+印时，会输出41 42 43 44等相关表示
+加%x的个数会逐渐显示堆栈中高地址的
+ABCD字符对应十六进制值的内容。
+数据，从而导致堆栈中的数据泄漏。
+8 |
+
+## 第 9 页
+泄露内存数据
+#include <stdio.h> 编译之后运行（Debug模式）： test 1 2 3
+int main(void)
+增加一个printf()的format参数，改为：
+{
+printf("%s %d %d %d %x\n",buf,a,b,c)，
+int a=1,b=2,c=3;
+编译后运行（Debug模式）：
+char buf[]="test"; test 1 2 3 12C62E
+printf("%s %d %d %d\n",buf,a,b,c);
+为什么输出了一个12C62E？
+return 0;
+原因：函数调用，是要参数入栈的；printf函数会到入栈的参数位置去取参数；在
+}
+没有给出%x的参数的时候，将自动将栈区参数的下一个地址作为参数输入。
+9
+
+### 表格 1
+
+|  |
+|---|
+| 泄露内存数据
+#include <stdio.h> 编译之后运行（Debug模式）： test 1 2 3
+int main(void)
+增加一个printf()的format参数，改为：
+{
+printf("%s %d %d %d %x\n",buf,a,b,c)，
+int a=1,b=2,c=3;
+编译后运行（Debug模式）：
+char buf[]="test"; test 1 2 3 12C62E
+printf("%s %d %d %d\n",buf,a,b,c);
+为什么输出了一个12C62E？
+return 0;
+原因：函数调用，是要参数入栈的；printf函数会到入栈的参数位置去取参数；在
+}
+没有给出%x的参数的时候，将自动将栈区参数的下一个地址作为参数输入。
+9 |
+
+## 第 10 页
+读取任意内存地址的数据
+#include <stdio.h> 编译后运行（Release模式）并输入：
+int main(int arc, char *argv[]) AAAA%x%x%x%x
+{
+char str[200];
+我们成功读到了AAAA：AAAA18FE84BB40603041414141
+fgets(str,200,stdin);
+（0x41就是ASCII的字母A的值）。
+printf(str);
+return 0;
+思考：这个41414141是怎么读到的？
+}
+10
+
+### 表格 1
+
+|  |
+|---|
+| 读取任意内存地址的数据
+#include <stdio.h> 编译后运行（Release模式）并输入：
+int main(int arc, char *argv[]) AAAA%x%x%x%x
+{
+char str[200];
+我们成功读到了AAAA：AAAA18FE84BB40603041414141
+fgets(str,200,stdin);
+（0x41就是ASCII的字母A的值）。
+printf(str);
+return 0;
+思考：这个41414141是怎么读到的？
+}
+10 |
+
+## 第 11 页
+读取任意内存地址的数据
+#include <stdio.h>
+int main(int arc, char *argv[])
+{
+char str[200];
+fgets(str,200,stdin);
+printf(str);
+return 0;
+}
+执行printf(str)语句的
+时候，对比Debug模式和
+Relase模式的栈帧结构：
+11
+
+### 表格 1
+
+|  |
+|---|
+| 读取任意内存地址的数据
+#include <stdio.h>
+int main(int arc, char *argv[])
+{
+char str[200];
+fgets(str,200,stdin);
+printf(str);
+return 0;
+}
+执行printf(str)语句的
+时候，对比Debug模式和
+Relase模式的栈帧结构：
+11 |
+
+## 第 12 页
+课堂练习 （单选题 分）
+1 - 1
+Ø char str[200]; fgets(str,200,stdin); printf(str); 如果我们输入
+AAAA%x%x%x%x返回结果为AAAA18FE84BB40603041414141那么输入
+AAAA%x%x%x%s时，通过%s读到的数据为？
+读到数值AAAA
+A
+读到数值0x41414141
+B
+从地址0x41414141上读到字符串
+C
+从地址0x41414141上读到整数
+D
+12
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+1 - 1
+Ø char str[200]; fgets(str,200,stdin); printf(str); 如果我们输入
+AAAA%x%x%x%x返回结果为AAAA18FE84BB40603041414141那么输入
+AAAA%x%x%x%s时，通过%s读到的数据为？
+读到数值AAAA
+A
+读到数值0x41414141
+B
+从地址0x41414141上读到字符串
+C
+从地址0x41414141上读到整数
+D
+12 |
+
+## 第 13 页
+格式化字符串漏洞的利用 数据写入
+3. —
+特性二：利用%n格式符写入数据
+更危险的是格式化符号%n，它的作用是将
+格式化函数输出字符串的长度，写入函数
+参数指定的位置。
+%n不向printf传递格式化信息，而是令printf把
+自己到该点已打出的字符总数放到相应变元指向
+的整形变量中，比如：
+printf(“Jamsa%n”, &first_count)
+将向整型变量first_count处写入整数5。
+13
+
+### 表格 1
+
+|  |
+|---|
+| 格式化字符串漏洞的利用 数据写入
+3. —
+特性二：利用%n格式符写入数据
+更危险的是格式化符号%n，它的作用是将
+格式化函数输出字符串的长度，写入函数
+参数指定的位置。
+%n不向printf传递格式化信息，而是令printf把
+自己到该点已打出的字符总数放到相应变元指向
+的整形变量中，比如：
+printf(“Jamsa%n”, &first_count)
+将向整型变量first_count处写入整数5。
+13 |
+
+## 第 14 页
+函数
+Sprintf
+Sprintf函数的作用是把格式化的数据写入某个字符串缓冲区。
+函数原型为：int sprintf( char *buffer, const char *format, [ argument] … );
+观察如下程序（Release模式）：
+int formatstring_func2(int argc, char *argv[])
+{
+char buffer[100];
+sprintf(buffer, argv[1]);
+}
+如果调用这段程序时用”aaaabbbbcc%n”作为命令行参数，将会怎么样？
+14
+
+### 表格 1
+
+|  |
+|---|
+| 函数
+Sprintf
+Sprintf函数的作用是把格式化的数据写入某个字符串缓冲区。
+函数原型为：int sprintf( char *buffer, const char *format, [ argument] … );
+观察如下程序（Release模式）：
+int formatstring_func2(int argc, char *argv[])
+{
+char buffer[100];
+sprintf(buffer, argv[1]);
+}
+如果调用这段程序时用”aaaabbbbcc%n”作为命令行参数，将会怎么样？
+14 |
+
+## 第 15 页
+函数
+Sprintf
+结果：数值10就会被写入地址为0x61616161（aaaa）的内存单元。
+“aaaabbbbcc”写入buffer； 从堆栈中取下一个参数，并将其当作
+整数指针使用，由于调用sprintf时没
+有传入下一个参数，因而buffer中的
+前四个字节被当作参数，这样已输出
+字串的长度10就被写入内存地址
+0x61616161处。
+通过这种格式化字符串的利用方式，可以实现向任意内存写入任意数值。
+15
+
+### 表格 1
+
+|  |
+|---|
+| 函数
+Sprintf
+结果：数值10就会被写入地址为0x61616161（aaaa）的内存单元。
+“aaaabbbbcc”写入buffer； 从堆栈中取下一个参数，并将其当作
+整数指针使用，由于调用sprintf时没
+有传入下一个参数，因而buffer中的
+前四个字节被当作参数，这样已输出
+字串的长度10就被写入内存地址
+0x61616161处。
+通过这种格式化字符串的利用方式，可以实现向任意内存写入任意数值。
+15 |
+
+## 第 16 页
+特性三：自定义打印字符串宽度
+实验：利用%n格式化符号和自定义打印字符串宽度，写入某内存地址任意数据
+#include <stdio.h>
+运行：
+main()
+Before: num = 66666666
+{ 66666666
+After: num = 8
+int num=66666666;
+现在我们已经知道可以利用%n向内存中写入
+printf("Before: num = %d\n", num);
+值，如果我们写的值(比如一个返回地址）
+printf("%d%n\n", num, &num);
+非常大，怎么来构造这样的值？
+printf("After: num = %d\n", num);
+}
+16
+
+### 表格 1
+
+|  |
+|---|
+| 特性三：自定义打印字符串宽度
+实验：利用%n格式化符号和自定义打印字符串宽度，写入某内存地址任意数据
+#include <stdio.h>
+运行：
+main()
+Before: num = 66666666
+{ 66666666
+After: num = 8
+int num=66666666;
+现在我们已经知道可以利用%n向内存中写入
+printf("Before: num = %d\n", num);
+值，如果我们写的值(比如一个返回地址）
+printf("%d%n\n", num, &num);
+非常大，怎么来构造这样的值？
+printf("After: num = %d\n", num);
+}
+16 |
+
+## 第 17 页
+特性三：自定义打印字符串宽度
+关于打印字符串宽度的问题，在格式符中间加上一个十进制整数来表示输出的最少位数，若实际位数多于定
+义的宽度，则按实际位数输出，若实际位数少于定义的宽度则补以空格或0。
+我们把上一段代码做一下修改并看一下效果：
+#include <stdio.h>
+运行：
+main()
+Before: num = 66666666
+{ 66666666
+After: num = 100
+int num=66666666;
+我们也可以使用%02333d这种形式。在打印
+printf("Before: num = %d\n", num);
+数值右侧用0补齐不足位数的方式来补齐，
+printf("%100d%n\n", num, &num);
+而不是空格。
+printf("After: num = %d\n", num);
+}
+17
+
+### 表格 1
+
+|  |
+|---|
+| 特性三：自定义打印字符串宽度
+关于打印字符串宽度的问题，在格式符中间加上一个十进制整数来表示输出的最少位数，若实际位数多于定
+义的宽度，则按实际位数输出，若实际位数少于定义的宽度则补以空格或0。
+我们把上一段代码做一下修改并看一下效果：
+#include <stdio.h>
+运行：
+main()
+Before: num = 66666666
+{ 66666666
+After: num = 100
+int num=66666666;
+我们也可以使用%02333d这种形式。在打印
+printf("Before: num = %d\n", num);
+数值右侧用0补齐不足位数的方式来补齐，
+printf("%100d%n\n", num, &num);
+而不是空格。
+printf("After: num = %d\n", num);
+}
+17 |
+
+## 第 18 页
+课堂练习 （单选题 分）
+2 - 1
+Ø 能写入数据的格式化符号是？
+%x
+A
+%n
+B
+%m
+C
+%s
+D
+18
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+2 - 1
+Ø 能写入数据的格式化符号是？
+%x
+A
+%n
+B
+%m
+C
+%s
+D
+18 |
+
+## 第 19 页
+知识点六
+整数溢出漏洞
+
+### 表格 1
+
+|  |
+|---|
+| 知识点六
+整数溢出漏洞 |
+
+## 第 20 页
+Linux 内核 AF_PACKET 原生套接字的漏洞。在
+Windows NTFS 文件系统的漏洞。由于存在整数溢出，攻击者在对 NTFS 分
+net/packet/af_packet.c 中，处理 AF_PACKET 时存在整数
+区具有写权限的情况下，可构造恶意数据执行本地权限提升攻击，最终获取
+溢出漏洞，可通过它进行权限提升，受影响的 Linux 发行版
+服务器最高权限。
+包括 Ubuntu Bionic（18.04）及后续版本、Debian 9/10、
+CentOS 8/RHEL 8 等。
+20
+https://bbs.kanxue.com/thread-268705.htm https://help.aliyun.com/zh/ecs/vulnerability-announcement-or-linux-kernel-vulnerability
+
+### 表格 1
+
+|  |
+|---|
+| Linux 内核 AF_PACKET 原生套接字的漏洞。在
+Windows NTFS 文件系统的漏洞。由于存在整数溢出，攻击者在对 NTFS 分
+net/packet/af_packet.c 中，处理 AF_PACKET 时存在整数
+区具有写权限的情况下，可构造恶意数据执行本地权限提升攻击，最终获取
+溢出漏洞，可通过它进行权限提升，受影响的 Linux 发行版
+服务器最高权限。
+包括 Ubuntu Bionic（18.04）及后续版本、Debian 9/10、
+CentOS 8/RHEL 8 等。
+20
+https://bbs.kanxue.com/thread-268705.htm https://help.aliyun.com/zh/ecs/vulnerability-announcement-or-linux-kernel-vulnerability |
+
+## 第 21 页
+（ ）整数溢出
+1
+高级程序语言中，整数分为无符号数和
+有符号数两类，其中有符号负整数最高
+位为1，正整数最高位为0，无符号整数
+则无此限制。常见的整数类型有8位、16
+位、32位以及64位等，对应的每种类型
+整数都包含一定的范围。当对整数进行
+加、乘等运算时，计算的结果如果大于
+该类型的整数所表示的范围时，就会发
+生整数溢出。
+21
+
+### 表格 1
+
+|  |
+|---|
+| （ ）整数溢出
+1
+高级程序语言中，整数分为无符号数和
+有符号数两类，其中有符号负整数最高
+位为1，正整数最高位为0，无符号整数
+则无此限制。常见的整数类型有8位、16
+位、32位以及64位等，对应的每种类型
+整数都包含一定的范围。当对整数进行
+加、乘等运算时，计算的结果如果大于
+该类型的整数所表示的范围时，就会发
+生整数溢出。
+21 |
+
+## 第 22 页
+（ ）整数溢出
+1
+根据溢出原理的不同，整数溢出可以分为以下三类：
+22
+
+### 表格 1
+
+|  |
+|---|
+| （ ）整数溢出
+1
+根据溢出原理的不同，整数溢出可以分为以下三类：
+22 |
+
+## 第 23 页
+（ ）整数溢出示例
+2
+整数溢出的样例可通过下面的代码了解。
+char* integer_overflow(int* data,
+该函数将用户输入的数据拷贝到新的缓冲区，并
+unsigned int len){
+在最后写入结尾符0。如果攻击者将0xFFFFFFFF
+unsigned int size = len + 1;
+作为参数传入len，当计算size时会发生整数溢
+char *buffer = (char*)malloc(size);
+出，malloc会分配大小为0的内存块（将得到有效
+if(!buffer)
+地址），后面执行memcpy时会发生堆溢出。
+return NULL;
+memcpy(buffer, data, len);
+buffer[len]=’\’;
+整数溢出一般不能被单独利用，而是用来绕过目
+return buffer;
+标程序中的条件检测，进而实现其他攻击。
+}
+23
+
+### 表格 1
+
+|  |
+|---|
+| （ ）整数溢出示例
+2
+整数溢出的样例可通过下面的代码了解。
+char* integer_overflow(int* data,
+该函数将用户输入的数据拷贝到新的缓冲区，并
+unsigned int len){
+在最后写入结尾符0。如果攻击者将0xFFFFFFFF
+unsigned int size = len + 1;
+作为参数传入len，当计算size时会发生整数溢
+char *buffer = (char*)malloc(size);
+出，malloc会分配大小为0的内存块（将得到有效
+if(!buffer)
+地址），后面执行memcpy时会发生堆溢出。
+return NULL;
+memcpy(buffer, data, len);
+buffer[len]=’\’;
+整数溢出一般不能被单独利用，而是用来绕过目
+return buffer;
+标程序中的条件检测，进而实现其他攻击。
+}
+23 |
+
+## 第 24 页
+思考：如何实现fuc_ptr
+（ ）整数溢出示例
+3
+的覆盖，改变程序执行？
+#include<iostream> int main() {
+#include<windows.h> void (*fuc_ptr)() = func;
+#include<shellapi.h> char info[MAX_INFO];
+#include<stdio.h> char info1[30000]; char info2[30000];
+#include<stdlib.h> freopen("input.txt","r",stdin);
+#define MAX_INFO 32767 cin.getline(info1,30000,' '); short型整数表示范围为
+-32768~32767，当
+using namespace std; cin.getline(info2,30000,' ');
+len1+len2超过了short
+void func() { short len1 = strlen(info1);
+型整数的最大范围后会
+ShellExecute(NULL,"open","notepad",NULL,NULL,SW_SHOW); short len2 = strlen(info2);
+变为一个负数，将满足
+//打开记事本 short all_len = len1 + len2; all_len<MAX_INFO的判
+断条件，进而进入if的
+} if(all_len<MAX_INFO) {
+分支语句。于是继续执
+void func1() { strcpy(info,info1);
+行if语句的时候，将
+ShellExecute(NULL,"open","calc",NULL,NULL,SW_SHOW); strcat(info,info2); }
+info1与info2的内容都
+//打开计算器 fuc_ptr(); 写进info中。
+} return 0;}
+24
+
+### 表格 1
+
+|  |
+|---|
+| 思考：如何实现fuc_ptr
+（ ）整数溢出示例
+3
+的覆盖，改变程序执行？
+#include<iostream> int main() {
+#include<windows.h> void (*fuc_ptr)() = func;
+#include<shellapi.h> char info[MAX_INFO];
+#include<stdio.h> char info1[30000]; char info2[30000];
+#include<stdlib.h> freopen("input.txt","r",stdin);
+#define MAX_INFO 32767 cin.getline(info1,30000,' '); short型整数表示范围为
+-32768~32767，当
+using namespace std; cin.getline(info2,30000,' ');
+len1+len2超过了short
+void func() { short len1 = strlen(info1);
+型整数的最大范围后会
+ShellExecute(NULL,"open","notepad",NULL,NULL,SW_SHOW); short len2 = strlen(info2);
+变为一个负数，将满足
+//打开记事本 short all_len = len1 + len2; all_len<MAX_INFO的判
+断条件，进而进入if的
+} if(all_len<MAX_INFO) {
+分支语句。于是继续执
+void func1() { strcpy(info,info1);
+行if语句的时候，将
+ShellExecute(NULL,"open","calc",NULL,NULL,SW_SHOW); strcat(info,info2); }
+info1与info2的内容都
+//打开计算器 fuc_ptr(); 写进info中。
+} return 0;}
+24 |
+
+## 第 25 页
+知识点七
+攻击C++虚函数
+
+### 表格 1
+
+|  |
+|---|
+| 知识点七
+攻击C++虚函数 |
+
+## 第 26 页
+Vmware Workstation 中的漏洞，出现在 drag - and -
+Vmware 虚拟机逃逸漏洞，存在于 Vmware Workstation 12.5.5 以前版本的
+drop 和 copy - and - paste 机制中，影响了特定版本的
+drag - and - drop 函数和 copy - and - paste 函数中。攻击者可通过精
+Vmware 产品，允许攻击者实现虚拟机逃逸，获取宿主机的控
+心构造数据，利用该漏洞实现从虚拟机到宿主机的代码执行，从而突破虚拟
+制权。
+机的安全隔离，对宿主机造成危害。
+26
+https://bbs.kanxue.com/thread-248384.htm https://avd.aliyun.com/detail?id=AVD-2016-7461
+
+### 表格 1
+
+|  |
+|---|
+| Vmware Workstation 中的漏洞，出现在 drag - and -
+Vmware 虚拟机逃逸漏洞，存在于 Vmware Workstation 12.5.5 以前版本的
+drop 和 copy - and - paste 机制中，影响了特定版本的
+drag - and - drop 函数和 copy - and - paste 函数中。攻击者可通过精
+Vmware 产品，允许攻击者实现虚拟机逃逸，获取宿主机的控
+心构造数据，利用该漏洞实现从虚拟机到宿主机的代码执行，从而突破虚拟
+制权。
+机的安全隔离，对宿主机造成危害。
+26
+https://bbs.kanxue.com/thread-248384.htm https://avd.aliyun.com/detail?id=AVD-2016-7461 |
+
+## 第 27 页
+面向对象语言的漏洞
+C++
+• 多态是面向对象的一个重要特性，
+在C++中，这个特性主要靠对虚函
+数的动态调用来实现。
+• C++类的成员函数声明时，若使用
+关键字virtual进行修饰，则被称
+为虚函数。
+• 虚函数的入口地址被统一保存在虚
+表（Vtable）中。
+• 对象在使用虚函数时，先通过虚表
+指针找到虚表，然后从虚表中取出
+最终的函数入口地址进行调用。
+27
+
+### 表格 1
+
+|  |
+|---|
+| 面向对象语言的漏洞
+C++
+• 多态是面向对象的一个重要特性，
+在C++中，这个特性主要靠对虚函
+数的动态调用来实现。
+• C++类的成员函数声明时，若使用
+关键字virtual进行修饰，则被称
+为虚函数。
+• 虚函数的入口地址被统一保存在虚
+表（Vtable）中。
+• 对象在使用虚函数时，先通过虚表
+指针找到虚表，然后从虚表中取出
+最终的函数入口地址进行调用。
+27 |
+
+## 第 28 页
+攻击虚函数
+对象使用虚函数时通过（1）调用虚表指针找到虚表；（2）从虚表中取出最终的函数入口地址进行调用。
+如果虚表里存储的虚函数指针被篡改，程序调用虚函数的时候就会执行篡
+改后的指定地址的shellcode，就会发动虚函数攻击。
+通过下述代码来复现虚函数攻击。
+28
+
+### 表格 1
+
+|  |
+|---|
+| 攻击虚函数
+对象使用虚函数时通过（1）调用虚表指针找到虚表；（2）从虚表中取出最终的函数入口地址进行调用。
+如果虚表里存储的虚函数指针被篡改，程序调用虚函数的时候就会执行篡
+改后的指定地址的shellcode，就会发动虚函数攻击。
+通过下述代码来复现虚函数攻击。
+28 |
+
+## 第 29 页
+char shellcode[] =“\xFC\x68\x6A…..\xA4\x8B\x42\x00”;
+得到虚表指针：为虚表指针位于对象
+class Failwest {
+public: overflow成员变量char buf[200]之
+char buf[200];
+前，程序中通过
+virtual void test(void) {
+cout<<"Class Vtable::test()"<<endl; p_vtable=overflow.buf-4定位到这个
+};
+指针。
+};
+Failwest overflow, *p;
+void main(void) { 这是我们能利用的缓冲区，这意味
+char *p_vtable;
+着，恶意代码shellcode被存储到了
+p_vtable = overflow.buf – 4;
+overflow.buf位置。
+int len = strlen(shellcode);
+__asm int 3; //人为增加一个断点
+p_vtable[0] = 0x54;
+p_vtable[1] = 0x8c;
+我们希望通过调用test虚函数的时
+p_vtable[2] = 0x42;
+候，跳转到这个位置去执行恶意代
+p_vtable[3] = 0x00;
+strcpy(overflow.buf, shellcode);
+码。但是，怎么让调用test虚函数的
+p = &overflow;
+时候，通过虚表指针找到的虚函数指
+p->test();
+} 针就是我们期待的目标呢？
+29
+
+### 表格 1
+
+|  |
+|---|
+| char shellcode[] =“\xFC\x68\x6A…..\xA4\x8B\x42\x00”;
+得到虚表指针：为虚表指针位于对象
+class Failwest {
+public: overflow成员变量char buf[200]之
+char buf[200];
+前，程序中通过
+virtual void test(void) {
+cout<<"Class Vtable::test()"<<endl; p_vtable=overflow.buf-4定位到这个
+};
+指针。
+};
+Failwest overflow, *p;
+void main(void) { 这是我们能利用的缓冲区，这意味
+char *p_vtable;
+着，恶意代码shellcode被存储到了
+p_vtable = overflow.buf – 4;
+overflow.buf位置。
+int len = strlen(shellcode);
+__asm int 3; //人为增加一个断点
+p_vtable[0] = 0x54;
+p_vtable[1] = 0x8c;
+我们希望通过调用test虚函数的时
+p_vtable[2] = 0x42;
+候，跳转到这个位置去执行恶意代
+p_vtable[3] = 0x00;
+strcpy(overflow.buf, shellcode);
+码。但是，怎么让调用test虚函数的
+p = &overflow;
+时候，通过虚表指针找到的虚函数指
+p->test();
+} 针就是我们期待的目标呢？
+29 |
+
+## 第 30 页
+char shellcode[] =“\xFC\x68\x6A…..\xA4\x8B\x42\x00”;
+攻击策略
+class Failwest {
+public:
+充分利用overflow.buf这个缓冲区：
+char buf[200];
+virtual void test(void) { overflow.buf的地址为0x00428ba4，
+cout<<"Class Vtable::test()"<<endl;
+其倒数第四个字节开始地址为
+};
+0x00428c54。Strlen里最后一个字符
+};
+Failwest overflow, *p; 低地址 vt-test 0x00428ba4-4
+是0x00，需要加上。
+void main(void) {
+0x00428ba4
+char *p_vtable;
+p_vtable = overflow.buf – 4; 1. 修改虚表地址：将对象overflow的
+int len = strlen(shellcode);
+虚表地址修改为数组shellcode的倒数
+__asm int 3; //人为增加一个断点
+第四个字节开始地址。
+p_vtable[0] = 0x54;
+buff
+p_vtable[1] = 0x8c;
+2. 修改虚函数指针：修改数组
+p_vtable[2] = 0x42;
+shellcode最后4位（虚表）来指向
+p_vtable[3] = 0x00;
+strcpy(overflow.buf, shellcode);
+overflow.buf的内存地址，即让虚函
+0x00428c54
+p = &overflow;
+高地址 数指针指向保存shellcode的
+p->test();
+} overflow.buf区域。
+30
+
+### 表格 1
+
+|  |
+|---|
+| char shellcode[] =“\xFC\x68\x6A…..\xA4\x8B\x42\x00”;
+攻击策略
+class Failwest {
+public:
+充分利用overflow.buf这个缓冲区：
+char buf[200];
+virtual void test(void) { overflow.buf的地址为0x00428ba4，
+cout<<"Class Vtable::test()"<<endl;
+其倒数第四个字节开始地址为
+};
+0x00428c54。Strlen里最后一个字符
+};
+Failwest overflow, *p; 低地址 vt-test 0x00428ba4-4
+是0x00，需要加上。
+void main(void) {
+0x00428ba4
+char *p_vtable;
+p_vtable = overflow.buf – 4; 1. 修改虚表地址：将对象overflow的
+int len = strlen(shellcode);
+虚表地址修改为数组shellcode的倒数
+__asm int 3; //人为增加一个断点
+第四个字节开始地址。
+p_vtable[0] = 0x54;
+buff
+p_vtable[1] = 0x8c;
+2. 修改虚函数指针：修改数组
+p_vtable[2] = 0x42;
+shellcode最后4位（虚表）来指向
+p_vtable[3] = 0x00;
+strcpy(overflow.buf, shellcode);
+overflow.buf的内存地址，即让虚函
+0x00428c54
+p = &overflow;
+高地址 数指针指向保存shellcode的
+p->test();
+} overflow.buf区域。
+30 |
+
+### 表格 2
+
+| vt-test |
+|---|
+| buff |
+
+## 第 31 页
+char shellcode[] =“\xFC\x68\x6A…..\xA4\x8B\x42\x00”;
+class Failwest {
+public:
+char buf[200];
+virtual void test(void) {
+cout<<"Class Vtable::test()"<<endl;
+};
+低地址 vt-test 0x00428ba4-4 低地址 vt-test 0x00428ba4-4 à p_vtable
+};
+Failwest overflow, *p; 0x00428ba4 0x00428ba4
+void main(void) {
+char *p_vtable;
+p_vtable = overflow.buf – 4;
+int len = strlen(shellcode);
+__asm int 3; //人为增加一个断点 buff code
+p_vtable[0] = 0x54;
+p_vtable[1] = 0x8c;
+p_vtable[2] = 0x42;
+p_vtable[3] = 0x00; 0x00428c54 0x00428c54. à 虚表
+strcpy(overflow.buf, shellcode); 高地址 高地址
+p = &overflow;
+p->test();
+}
+31
+
+### 表格 1
+
+|  |
+|---|
+| char shellcode[] =“\xFC\x68\x6A…..\xA4\x8B\x42\x00”;
+class Failwest {
+public:
+char buf[200];
+virtual void test(void) {
+cout<<"Class Vtable::test()"<<endl;
+};
+低地址 vt-test 0x00428ba4-4 低地址 vt-test 0x00428ba4-4 à p_vtable
+};
+Failwest overflow, *p; 0x00428ba4 0x00428ba4
+void main(void) {
+char *p_vtable;
+p_vtable = overflow.buf – 4;
+int len = strlen(shellcode);
+__asm int 3; //人为增加一个断点 buff code
+p_vtable[0] = 0x54;
+p_vtable[1] = 0x8c;
+p_vtable[2] = 0x42;
+p_vtable[3] = 0x00; 0x00428c54 0x00428c54. à 虚表
+strcpy(overflow.buf, shellcode); 高地址 高地址
+p = &overflow;
+p->test();
+}
+31 |
+
+### 表格 2
+
+| vt-test |
+|---|
+| buff |
+
+### 表格 3
+
+| vt-test |
+|---|
+| code |
+
+## 第 32 页
+VC IDE，进行实际调试的时候，在语句“p->test();”处转入反汇编，继续单步调试，
+可以看到攻击成功，弹出failwest的对话框：
+32
+
+### 表格 1
+
+|  |
+|---|
+| VC IDE，进行实际调试的时候，在语句“p->test();”处转入反汇编，继续单步调试，
+可以看到攻击成功，弹出failwest的对话框：
+32 |
+
+## 第 33 页
+课堂练习 （单选题 分）
+3 - 1
+Ø 虚表指针保存在？
+静态数据区
+A
+对象的内存空间
+B
+类的声明区
+C
+对象的虚函数区
+D
+33
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （单选题 分）
+3 - 1
+Ø 虚表指针保存在？
+静态数据区
+A
+对象的内存空间
+B
+类的声明区
+C
+对象的虚函数区
+D
+33 |
+
+## 第 34 页
+知识点八
+其他类型漏洞
+
+### 表格 1
+
+|  |
+|---|
+| 知识点八
+其他类型漏洞 |
+
+## 第 35 页
+GitLab企业版（EE）中越权调用漏洞。该漏洞是
+Ivanti Endpoint Manager SQL注入漏洞(CVE-2024-50330)，在 Ivanti EPM
+CVE-2023-3932的绕过，具有低权限的攻击者可在未
+的代理门户中，存在一个SQL注入漏洞。该漏洞允许远程未经身份验证的攻击
+经用户同意情况下，滥用扫描执行策略运行
+者执行远程代码，从而控制受影响的系统，造成敏感信息泄露甚至获取系统
+pipelines任务。成功利用该漏洞攻击者可能会访问
+权限等危害。
+敏感信息、操纵用户数据，造成数据泄露。
+35
+https://www.secrss.com/articles/72325 https://blog.nsfocus.net/gitlabcve-2023-5009/
+
+### 表格 1
+
+|  |
+|---|
+| GitLab企业版（EE）中越权调用漏洞。该漏洞是
+Ivanti Endpoint Manager SQL注入漏洞(CVE-2024-50330)，在 Ivanti EPM
+CVE-2023-3932的绕过，具有低权限的攻击者可在未
+的代理门户中，存在一个SQL注入漏洞。该漏洞允许远程未经身份验证的攻击
+经用户同意情况下，滥用扫描执行策略运行
+者执行远程代码，从而控制受影响的系统，造成敏感信息泄露甚至获取系统
+pipelines任务。成功利用该漏洞攻击者可能会访问
+权限等危害。
+敏感信息、操纵用户数据，造成数据泄露。
+35
+https://www.secrss.com/articles/72325 https://blog.nsfocus.net/gitlabcve-2023-5009/ |
+
+## 第 36 页
+注入类漏洞
+1.
+注入类攻击都具备一个共同的特点：来自外部的输入数据被当作代码或非预期的指令、数据被执行，从而将
+威胁引入到软件或者系统。
+根据应用程序的工作方式，将代码注入分为
+两大类：
+• 二进制代码注入，即将计算机可以执行执
+行的二进制代码注入到其他应用程序的执
+行代码中。由于程序中某些缺陷导致程序
+的控制器被劫持，使得外部代码获得执行
+机会，从而实现特定的攻击目的；
+• 脚本注入，即通过特定的脚本解释类程序
+提交可被解释执行的数据。由于应用在输
+入的过滤上存在缺陷，导致注入的脚本数
+据被执行。
+36
+
+### 表格 1
+
+|  |
+|---|
+| 注入类漏洞
+1.
+注入类攻击都具备一个共同的特点：来自外部的输入数据被当作代码或非预期的指令、数据被执行，从而将
+威胁引入到软件或者系统。
+根据应用程序的工作方式，将代码注入分为
+两大类：
+• 二进制代码注入，即将计算机可以执行执
+行的二进制代码注入到其他应用程序的执
+行代码中。由于程序中某些缺陷导致程序
+的控制器被劫持，使得外部代码获得执行
+机会，从而实现特定的攻击目的；
+• 脚本注入，即通过特定的脚本解释类程序
+提交可被解释执行的数据。由于应用在输
+入的过滤上存在缺陷，导致注入的脚本数
+据被执行。
+36 |
+
+## 第 37 页
+（ ） 注入
+1 SQL
+SQL（Structured query language，结构化查询语言）是操作数据库数据的结构化查询语言，用于读取、更
+新、增加或删除数据库中保存的信息。应用程序通过SQL语言来完成后台数据库中的数据的增加、删除、修
+改和查询。
+SQL注入是将Web页面的原URL、表单域或数据包输入的参数，修改拼接成SQL语句，传
+递给Web服务器，进而传给数据库服务器以执行数据库命令。
+如果Web应用程序的开发人员对用户所输入的数据不进行过滤或验证就直接传输给数
+据库，就可能导致拼接的异常SQL语句被执行，获取对数据库的信息以及提权，发生
+SQL注入攻击。
+37
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 注入
+1 SQL
+SQL（Structured query language，结构化查询语言）是操作数据库数据的结构化查询语言，用于读取、更
+新、增加或删除数据库中保存的信息。应用程序通过SQL语言来完成后台数据库中的数据的增加、删除、修
+改和查询。
+SQL注入是将Web页面的原URL、表单域或数据包输入的参数，修改拼接成SQL语句，传
+递给Web服务器，进而传给数据库服务器以执行数据库命令。
+如果Web应用程序的开发人员对用户所输入的数据不进行过滤或验证就直接传输给数
+据库，就可能导致拼接的异常SQL语句被执行，获取对数据库的信息以及提权，发生
+SQL注入攻击。
+37 |
+
+## 第 38 页
+（ ） 注入
+1 SQL
+strKeyword = Request[“keyword”];
+sqlQuery = “SELECT * FROM Articles WHERE Keywords LIKE ‘%” +strKeyword+ “%’ ”;
+Hack’; DROP TABLE Aritcles; --
+SELECT * FROM Aritcles WHERE Keywords LIKE ‘%hack’; DROP TABLE Aritcles; --%’
+--是注释符，结果是以中间的分号为标志分成两个部分，执行完 “SELECT * FROM Aritcles WHERE
+Keywords LIKE ‘%hack’”后，将执行” DROP TABLE Aritcles;”
+38
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 注入
+1 SQL
+strKeyword = Request[“keyword”];
+sqlQuery = “SELECT * FROM Articles WHERE Keywords LIKE ‘%” +strKeyword+ “%’ ”;
+Hack’; DROP TABLE Aritcles; --
+SELECT * FROM Aritcles WHERE Keywords LIKE ‘%hack’; DROP TABLE Aritcles; --%’
+--是注释符，结果是以中间的分号为标志分成两个部分，执行完 “SELECT * FROM Aritcles WHERE
+Keywords LIKE ‘%hack’”后，将执行” DROP TABLE Aritcles;”
+38 |
+
+## 第 39 页
+（ ）操作系统命令注入
+2
+操作系统命令注入攻击（OS Command Injection）是指通过Web应用，执行非法的操作系统
+命令达到攻击的目的。大多数Web服务器都能够使用内置的API与服务器的操作系统进行几乎
+任何必需的交互，比如PHP中的system、exec和ASP中的wscript类函数。如果正确使用，这
+些API可以丰富Web应用的功能。
+但是，如果应用程序向操作系统命令程序传送用户提交的输入，而且没有对输入进行
+过滤和检测，就可能遭受命令注入攻击。
+许多定制和非定制web应用程序中都存在这种命令注入缺陷。在为企业服务器或防火
+墙、打印机和路由器之类的设备提供管理界面的应用程序中，这类缺陷尤其普遍。
+39
+
+### 表格 1
+
+|  |
+|---|
+| （ ）操作系统命令注入
+2
+操作系统命令注入攻击（OS Command Injection）是指通过Web应用，执行非法的操作系统
+命令达到攻击的目的。大多数Web服务器都能够使用内置的API与服务器的操作系统进行几乎
+任何必需的交互，比如PHP中的system、exec和ASP中的wscript类函数。如果正确使用，这
+些API可以丰富Web应用的功能。
+但是，如果应用程序向操作系统命令程序传送用户提交的输入，而且没有对输入进行
+过滤和检测，就可能遭受命令注入攻击。
+许多定制和非定制web应用程序中都存在这种命令注入缺陷。在为企业服务器或防火
+墙、打印机和路由器之类的设备提供管理界面的应用程序中，这类缺陷尤其普遍。
+39 |
+
+## 第 40 页
+（ ） 脚本语言注入
+3 Web
+常用的ASP/PHP/JSP等web脚本解释语言支持动态执行在运行时生成的代码这种特点，可以帮
+助开发者根据各种数据和条件动态修改程序代码，这对于开发人员来说是有利的，但这也隐
+藏着巨大的风险。
+这种类型的漏洞主要来自两个方面：
+（1）合并了用户提交数据的代码的动态执行。攻击者
+通过提交精心设计输入，使得合并用户提交数据后的代
+码蕴含设定的非正常业务逻辑来实施特定攻击。
+（2）根据用户提交的数据指定的代码文件的动态包
+含。多数脚本语言都支持使用包含文件（include
+file），这种功能允许开发者把可重复使用的代码插入
+到单个文件中，在需要的时候再将它们包含到相关代码
+文件中。如果攻击者能修改这个文件中的代码，就让受
+此攻击的应用执行攻击者的代码。
+40
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 脚本语言注入
+3 Web
+常用的ASP/PHP/JSP等web脚本解释语言支持动态执行在运行时生成的代码这种特点，可以帮
+助开发者根据各种数据和条件动态修改程序代码，这对于开发人员来说是有利的，但这也隐
+藏着巨大的风险。
+这种类型的漏洞主要来自两个方面：
+（1）合并了用户提交数据的代码的动态执行。攻击者
+通过提交精心设计输入，使得合并用户提交数据后的代
+码蕴含设定的非正常业务逻辑来实施特定攻击。
+（2）根据用户提交的数据指定的代码文件的动态包
+含。多数脚本语言都支持使用包含文件（include
+file），这种功能允许开发者把可重复使用的代码插入
+到单个文件中，在需要的时候再将它们包含到相关代码
+文件中。如果攻击者能修改这个文件中的代码，就让受
+此攻击的应用执行攻击者的代码。
+40 |
+
+## 第 41 页
+（ ） 注入
+4 SOAP
+SOAP（Simple Object Access Protocol，简单对象访问协议），是一个简单的基于XML的协
+议，它让应用程序跨HTTP进行信息交换。它主要用在Web服务中，通过浏览器访问的Web应用
+程序常常使用SOAP在后端应用程序组件之间进行通信。
+由于XML也是一种解释型语言，因此SOAP也易于遭受代
+码注入攻击。XML元素通过元字符<>和/以语法形式表
+示。如果用户提交的数据中包含这些字符，并被直接插
+入到SOAP消息中，攻击者就能够破坏消息的结构，进而
+破坏应用程序的逻辑或造成其他不利影响。
+41
+
+### 表格 1
+
+|  |
+|---|
+| （ ） 注入
+4 SOAP
+SOAP（Simple Object Access Protocol，简单对象访问协议），是一个简单的基于XML的协
+议，它让应用程序跨HTTP进行信息交换。它主要用在Web服务中，通过浏览器访问的Web应用
+程序常常使用SOAP在后端应用程序组件之间进行通信。
+由于XML也是一种解释型语言，因此SOAP也易于遭受代
+码注入攻击。XML元素通过元字符<>和/以语法形式表
+示。如果用户提交的数据中包含这些字符，并被直接插
+入到SOAP消息中，攻击者就能够破坏消息的结构，进而
+破坏应用程序的逻辑或造成其他不利影响。
+41 |
+
+## 第 42 页
+权限类漏洞
+2.
+绝大多数系统，都具备基于用户角色的访问控制功能，根据不同用户对其权限加以区分。但攻击者为了访问
+受限资源或使用额外功能，会利用系统存在的缺陷或漏洞，进行自身角色的权限提升或权限扩展。
+权限越权又可以分为两种：水平越权与垂直越权。
+42
+
+### 表格 1
+
+|  |
+|---|
+| 权限类漏洞
+2.
+绝大多数系统，都具备基于用户角色的访问控制功能，根据不同用户对其权限加以区分。但攻击者为了访问
+受限资源或使用额外功能，会利用系统存在的缺陷或漏洞，进行自身角色的权限提升或权限扩展。
+权限越权又可以分为两种：水平越权与垂直越权。
+42 |
+
+## 第 43 页
+（ ）水平越权
+1
+水平越权就是相同级别（权限）的用户或者同一
+角色的不同用户之间，可以越权访问、修改或者
+删除的非法操作。如果出现此类漏洞，那么将可
+能会造成大批量数据泄露，严重的甚至会造成用
+户信息被恶意篡改。水平权限漏洞一般出现在一
+个用户对象关联多个其他对象（个人资料、修改
+密码，订单信息，等）、并且要实现对关联对象
+的CURD的时候。
+比如，当web应用程序接收到用户请求时，没有判
+断数据的所属人，或者在判断数据所属人时是从
+用户提交的参数中获取了userid，导致攻击者可
+以自行修改userid修改不属于自己的数据。
+43
+
+### 表格 1
+
+|  |
+|---|
+| （ ）水平越权
+1
+水平越权就是相同级别（权限）的用户或者同一
+角色的不同用户之间，可以越权访问、修改或者
+删除的非法操作。如果出现此类漏洞，那么将可
+能会造成大批量数据泄露，严重的甚至会造成用
+户信息被恶意篡改。水平权限漏洞一般出现在一
+个用户对象关联多个其他对象（个人资料、修改
+密码，订单信息，等）、并且要实现对关联对象
+的CURD的时候。
+比如，当web应用程序接收到用户请求时，没有判
+断数据的所属人，或者在判断数据所属人时是从
+用户提交的参数中获取了userid，导致攻击者可
+以自行修改userid修改不属于自己的数据。
+43 |
+
+## 第 44 页
+（ ）垂直越权
+2
+垂直越权又被分为向上越权与向下越权。
+向上越权是指一个低权限用户或者根本没权
+限也可以做高权限用户相同的事情；向下越
+权是一个高级别用户可以访问一个低级别的
+用户信息。
+比如，在web应用中，如果后台应用没有做
+权限控制，或仅仅在菜单、按钮上做了权限
+控制，导致恶意用户只要猜测其他管理页面
+的URL或者敏感的参数信息，就可以访问或
+控制其他角色拥有的数据或页面，达到权限
+提升的目的。
+44
+
+### 表格 1
+
+|  |
+|---|
+| （ ）垂直越权
+2
+垂直越权又被分为向上越权与向下越权。
+向上越权是指一个低权限用户或者根本没权
+限也可以做高权限用户相同的事情；向下越
+权是一个高级别用户可以访问一个低级别的
+用户信息。
+比如，在web应用中，如果后台应用没有做
+权限控制，或仅仅在菜单、按钮上做了权限
+控制，导致恶意用户只要猜测其他管理页面
+的URL或者敏感的参数信息，就可以访问或
+控制其他角色拥有的数据或页面，达到权限
+提升的目的。
+44 |
+
+## 第 45 页
+课堂练习 （多选题 分）
+4 - 1
+Ø SOAP协议存在注入的原因包括？
+XML是解释性语言
+A
+网络协议被截获
+B
+缺乏对XML消息的恶意输入等的检查
+C
+应用程序被劫持
+D
+45
+
+### 表格 1
+
+|  |
+|---|
+| 课堂练习 （多选题 分）
+4 - 1
+Ø SOAP协议存在注入的原因包括？
+XML是解释性语言
+A
+网络协议被截获
+B
+缺乏对XML消息的恶意输入等的检查
+C
+应用程序被劫持
+D
+45 |
+
+## 第 46 页
+作业四：格式化字符串漏洞（附件题 分）
+- 100
+Ø 题目：以第四章示例4-7代码，完成任意地址的数据获取，观察Release模式
+和Debug模式的差异，并进行总结。
+Ø 提示：请使用“实验报告模板.docx”。
+Ø DDL：一周（下周二中午12:00:00）
+Ø 津南实验楼A区204
+46
+
+### 表格 1
+
+|  |
+|---|
+| 作业四：格式化字符串漏洞（附件题 分）
+- 100
+Ø 题目：以第四章示例4-7代码，完成任意地址的数据获取，观察Release模式
+和Debug模式的差异，并进行总结。
+Ø 提示：请使用“实验报告模板.docx”。
+Ø DDL：一周（下周二中午12:00:00）
+Ø 津南实验楼A区204
+46 |
+
+## 第 47 页
+软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期
+
+### 表格 1
+
+|  |
+|---|
+| 软件安全
+Software Security
+李想
+lixiang@nankai.edu.cn
+南开大学密码与网络空间安全学院
+2025-2026学年第二学期 |

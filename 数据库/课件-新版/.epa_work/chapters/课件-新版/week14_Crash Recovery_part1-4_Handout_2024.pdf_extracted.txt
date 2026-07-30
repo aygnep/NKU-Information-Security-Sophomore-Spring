@@ -1,0 +1,3586 @@
+# week14_Crash Recovery_part1-4_Handout_2024.pdf
+共 86 页
+
+
+## 第 1 页
+Week14_Course
+WWeeeekk1144__CCoouurrssee
+Database System
+DDaattaabbaassee SSyysstteemm
+Crash Recovery part1-4
+CCrraasshh RReeccoovveerryy ppaarrtt11--44
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 1/86⻚ -
+
+## 第 2 页
+Crash Recovery
+CCrraasshh RReeccoovveerryy
+Transactions and Crash Recovery
+• Transactions and Crash Recovery
+•
+UUnnddoo llooggggiinngg
+•
+RReeddoo llooggggiinngg
+•
+UUnnddoo//RReeddoo llooggggiinngg
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 2/86⻚ -
+
+## 第 3 页
+Week14_Course
+WWeeeekk1144__CCoouurrssee
+Database System_Crash Recovery part1
+DDaattaabbaassee SSyysstteemm__CCrraasshh RReeccoovveerryy ppaarrtt11
+Transactions and Crash Recovery
+TTrraannssaaccttiioonnss aanndd CCrraasshh RReeccoovveerryy
+课课课前前前预预预习习习
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 3/86⻚ -
+
+## 第 4 页
+Transaction Management Overview
+Transaction Management Overview
+Major consern so far:
+•• MMaajjoorr ccoonnsseerrnn ssoo ffaarr::
+How to manipulate database efficiently?
+–– HHooww ttoo mmaanniippuullaattee ddaattaabbaassee eeffffiicciieennttllyy??
+Now shift focus to:
+•• NNooww sshhiifftt ffooccuuss ttoo::
+How to ensure correctness of database manipulation?
+–– HHooww ttoo eennssuurree ccoorrrreeccttnneessss ooff ddaattaabbaassee mmaanniippuullaattiioonn??
+Concurrency Control
+•• CCoonnccuurrrreennccyy CCoonnttrrooll
+––P P Pr r ro o ov v vi i id d de e e c c co o or r rr r re e ec c ct t t a a an n nd d d h h hi i ig g gh h hl l ly y y a a av v va a ai i il l la a ab b bl l le e e d d da a at t ta a a a a ac c cc c ce e es s ss s s i i in n n
+the presence of concurrent access by many users
+tthhee pprreesseennccee ooff ccoonnccuurrrreenntt aacccceessss bbyy mmaannyy uusseerrss
+Recovery
+•• RReeccoovveerryy
+––E E En n ns s su u ur r re e es s s d d da a at t ta a ab b ba a as s se e e i i is s s f f fa a au u ul l lt t t t t to o ol l le e er r ra a an n nt t t, , , a a an n nd d d n n no o ot t t
+corrupted by software, system or media failure
+ccoorrrruupptteedd bbyy ssooffttwwaarree,, ssyysstteemm oorr mmeeddiiaa ffaaiilluurree
+––2 2 24 4 4x x x7 7 7 a a ac c cc c ce e es s ss s s t t to o o m m mi i is s ss s si i io o on n n c c cr r ri i it t ti i ic c ca a al l l d d da a at t ta a a
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 4/86⻚ -
+
+### 表格 1
+
+| Provide
+PPrroovviiddee | correct
+ccoorrrreecctt | and
+aanndd | highly available
+hhiigghhllyy aavvaaiillaabbllee | data access in
+ddaattaa aacccceessss iinn |
+|---|---|---|---|---|
+| the presence of concurrent access by many users
+tthhee pprreesseennccee ooff ccoonnccuurrrreenntt aacccceessss bbyy mmaannyy uusseerrss |  |  |  |  |
+
+### 表格 2
+
+| Ensures database is
+EEnnssuurreess ddaattaabbaassee iiss | fault tolerant
+ffaauulltt ttoolleerraanntt | ,
+,, | and not
+aanndd nnoott |
+|---|---|---|---|
+| corrupted by software, system or media failure
+ccoorrrruupptteedd bbyy ssooffttwwaarree,, ssyysstteemm oorr mmeeddiiaa ffaaiilluurree |  |  |  |
+| 24x7 access to mission critical data
+2244xx77 aacccceessss ttoo mmiissssiioonn ccrriittiiccaall ddaattaa |  |  |  |
+
+## 第 5 页
+Transactions
+Transactions
+A transaction is the DBMS’’s abstract view of a user program
+A transaction is the DBMS s abstract view of a user program
+- - A A s s e e q q u u e e n n c c e e o o f f r r e e a a d d s s a an nd d w wr ri i t t e e s s o o f f d d a a t t a a b b a a s s e e o o b b j j e e c c t t s s . .
+- Unit of work that must commit or abort as an atomic unit
+- Unit of work that must commit or abort as an atomic unit
+In ““ad-hoc”” SQL:
+• In ad-hoc SQL: DDEELLEETTEE FFRROOMM wwoorrkkssoonn
+WWHHEERREE eemmppnnoo== ''1100110022''
+–
+Default: each statement = one transaction
+Default: each statement = one transaction
+In a program:
+SSEELLEECCTT ** FFRROOMM wwoorrkkssoonn
+• In a program:
+SSTTAARRTT TTRRAANNSSAACCTTIIOONN
+START TRANSACTION
+START TRANSACTION
+DDEELLEETTEE FFRROOMM wwoorrkkssoonn
+[ [ S SQ QL L s s t t a a t t e e m m e e n n t t s s ] ] WWHHEERREE eemmppnnoo == ''1100110022''
+SSEELLEECCTT ** FFRROOMM wwoorrkkssoonn
+COMMIT or ROLLBACK (=ABORT)
+COMMIT or ROLLBACK (=ABORT)
+CCOOMMMMIITT [[RROOLLLLBBAACCKK]]
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 5/86⻚ -
+
+## 第 6 页
+Concrete Motivation
+CCoonnccrreettee MMoottiivvaattiioonn
+CClliieenntt 11:: SSTTAARRTT TTRRAANNSSAACCTTIIOONN
+Client 1: START TRANSACTION
+CClliieenntt 11::
+Client 1:
+UUPPDDAATTEE PPrroodduucctt
+UPDATE Product
+UUPPDDAATTEE PPrroodduucctt
+UPDATE Product
+SSEETT PPrriiccee == PPrriiccee –– 11..9999
+SET Price = Price – 1.99
+SSEETT PPrriiccee == PPrriiccee –– 11..9999
+SET Price = Price – 1.99 WWHHEERREE ppnnaammee == ‘‘GGiizzmmoo’’
+WHERE pname = ‘Gizmo’
+WW W HH H EE E RR R EE E pp p nn n aa a mm m ee e == = ‘‘ ‘ GG G ii i zz z mm m oo o ’’ ’ CC C OO O MM M MM M IITT IT
+RReevviisseedd
+CClliieenntt 22:: SSTTAARRTT TTRRAANNSSAACCTTIIOONN
+CClliieenntt 22:: CCooddee Client 2: START TRANSACTION
+Client 2:
+UUPPDDAATTEE PPrroodduucctt
+UPDATE Product
+UUPPDDAATTEE PPrroodduucctt
+UPDATE Product
+SSEETT PPrriiccee == PPrriiccee**00..55
+SET Price = Price*0.5
+SSEETT PPrriiccee == PPrriiccee**00..55
+SET Price = Price*0.5
+WWHHEERREE ppnnaammee==‘‘GGiizzmmoo’’
+WHERE pname=‘Gizmo’
+WWHHEERREE ppnnaammee==‘‘GGiizzmmoo’’
+WHERE pname=‘Gizmo’ CCOOMMMMIITT
+COMMIT
+TTwwoo mmaannaaggeerrss aatttteemmpptt ttoo ddiissccoouunntt pprroodduuccttss..
+Now it works like a charm
+NNooww iitt wwoorrkkss lliikkee aa cchhaarrmm
+WWhhaatt ccoouulldd ggoo wwrroonngg??
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 6/86⻚ -
+
+### 表格 1
+
+| CClliieenntt 11:: SSTTAARRTT TTRRAANNSSAACCTTIIOONN
+Client 1: START TRANSACTION
+UUPPDDAATTEE PPrroodduucctt
+UPDATE Product
+SSEETT PPrriiccee == PPrriiccee –– 11..9999
+SET Price = Price – 1.99
+WWHHEERREE ppnnaammee == ‘‘GGiizzmmoo’’
+WHERE pname = ‘Gizmo’
+CCOOMMMMIITT
+COMMIT
+CClliieenntt 22:: SSTTAARRTT TTRRAANNSSAACCTTIIOONN
+Client 2: START TRANSACTION
+UUPPDDAATTEE PPrroodduucctt
+UPDATE Product
+SSEETT PPrriiccee == PPrriiccee**00..55
+SET Price = Price*0.5
+WWHHEERREE ppnnaammee==‘‘GGiizzmmoo’’
+WHERE pname=‘Gizmo’
+CCOOMMMMIITT
+COMMIT |
+|---|
+| Now it works like a charm
+NNooww iitt wwoorrkkss lliikkee aa cchhaarrmm |
+
+### 表格 2
+
+| CClliieenntt 11::
+Client 1: | SSTTAARRTT TTRRAANNSSAACCTTIIOONN
+START TRANSACTION |
+|---|---|
+
+### 表格 3
+
+| UUPPDDAATTEE
+UPDATE | PPrroodduucctt
+Product |
+|---|---|
+
+### 表格 4
+
+| UUPPDDAATTEE
+UPDATE | PPrroodduucctt
+Product |
+|---|---|
+
+### 表格 5
+
+| SSEETT
+SET | PPrriiccee == PPrriiccee
+Price = Price |  |  | 11..9999
+1.99 |  |  |
+|---|---|---|---|---|---|---|
+|  |  |  | – |  |  |  |
+|  |  |  |  |  |  |  |
+| WWHHEERREE pp
+WHERE |  | nnaammee ==
+pname = | ‘‘GG
+‘ |  | ’’
+’ |  |
+| CCOOMMMMIITT
+COMMIT |  |  |  |  |  |  |
+
+### 表格 6
+
+| WWHHEERREE
+WHERE | ppnnaammee ==
+pname = | ‘‘GG
+‘ |
+|---|---|---|
+
+### 表格 7
+
+| ’’
+’ |  |
+|---|---|
+
+### 表格 8
+
+| CClliieenntt 22::
+Client 2: | SSTTAARRTT TTRRAANNSSAACCTTIIOONN
+START TRANSACTION |
+|---|---|
+
+### 表格 9
+
+| UUPPDDAATTEE
+UPDATE | PPrroodduucctt
+Product |
+|---|---|
+
+### 表格 10
+
+| UUPPDDAATTEE
+UPDATE | PPrroodduucctt
+Product |
+|---|---|
+
+### 表格 11
+
+| SSEETT
+SET | PPrriiccee == PPrriiccee**00..55
+Price = Price*0.5 |
+|---|---|
+
+### 表格 12
+
+| SSEETT
+SET | PPrriiccee == PPrriiccee**00..55
+Price = Price*0.5 |
+|---|---|
+
+### 表格 13
+
+| WWHHEERREE pp
+WHERE | nnaammee==‘‘GG
+pname=‘ | ‘‘GG
+‘ | iizzmmoo’’
+Gizmo’ | ’’
+o’ |
+|---|---|---|---|---|
+
+### 表格 14
+
+| WWHHEERREE
+WHERE | ppnnaammee==‘‘
+pname=‘ | ‘‘
+‘ | GG |
+|---|---|---|---|
+
+### 表格 15
+
+| ’’
+’ |  |
+|---|---|
+
+## 第 7 页
+MMuullttiippllee uusseerrss:: mmuullttiippllee ssttaatteemmeennttss
+CClliieenntt 11::
+Client 1:
+WWhhaatt’’ss wwrroonngg ??
+IINNSSEERRTT IINNTTOO SSmmaallllPPrroodduucctt((nnaammee,, pprriiccee))
+INSERT INTO SmallProduct(name, price)
+SSEELLEECCTT ppnnaammee,, pprriiccee
+SELECT pname, price
+FFRROOMM PPrroodduucctt
+FROM Product
+WW W HH H EE E RR R EE E pp p rr r iicc ic ee e << < == = 00 0 ..99 .9 99 9 C C r r a a s sh h ! !
+DDEELLEETTEE PPrroodduucctt
+DELETE Product
+WWHHEERREE pprriiccee <<==00..9999
+WHERE price <=0.99
+CClliieenntt 22:: SSTTAARRTT TTRRAANNSSAACCTTIIOONN
+Client 2:
+SSEELLEECCTT ccoouunntt((**))
+SELECT count(*)
+FFRROOMM PPrroodduucctt
+FROM Product
+CCOOMMMMIITT oorr RROOLLLLBBAACCKK
+SSEELLEECCTT ccoouunntt((**))
+SELECT count(*)
+FFRROOMM SSmmaallllPPrroodduucctt
+FROM SmallProduct
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 7/86⻚ -
+
+### 表格 1
+
+| IINNSSEERRTT IINNTTOO
+INSERT INTO |  |  | SSmmaallllPPrroodduucctt((nnaammee,, pprriiccee))
+SmallProduct(name, price) |
+|---|---|---|---|
+|  | SSEELLEECCTT
+SELECT |  | ppnnaammee,, pprriiccee
+pname, price |
+|  |  | FFRROOMM
+FROM | PPrroodduucctt
+Product |
+
+### 表格 2
+
+| WWHHEERREE
+WHERE | pprriiccee <<== 00..9999
+price <= 0.99 |
+|---|---|
+
+### 表格 3
+
+| DDEELLEETTEE
+DELETE | PPrroodduucctt
+Product |
+|---|---|
+
+### 表格 4
+
+| WWHHEERREE
+WHERE | pprriiccee <<==00..9999
+price <=0.99 |
+|---|---|
+
+### 表格 5
+
+| SSEELLEECCTT
+SELECT |  | ccoouunntt((**))
+count(*) |
+|---|---|---|
+|  | FFRROOMM
+FROM | PPrroodduucctt
+Product |
+
+### 表格 6
+
+| SSEELLEECCTT cc
+SELECT c |  | oouunntt((**))
+ount(*) |
+|---|---|---|
+| FFRROOMM
+FROM | SSmmaallllPPrroodduucctt
+SmallProduct |  |
+
+## 第 8 页
+ACID properties of Transaction Executions
+AACCIIDD pprrooppeerrttiieess ooff TTrraannssaaccttiioonn EExxeeccuuttiioonnss
+A
+ AA t t o o m mi i c c i i t t y y ( ( 原原⼦⼦性性 ) ) : : A A l l l l a a c c t t i i o o n n s s i i n n t t h h e e t t r r a a n n s s a a c c t t i i o o n n h h a a p p p p e e n n , , o o r r n n o o n n e e
+happen.
+happen.
+C
+ CC o o n n s s i i s s t t e e n n c c y y ( (⼀⼀致致性性 ) ) : : : : I I f f e e a a c c h h t t r r a an n s s a a c c t t i i o o n n i i s s c c o o n n s s i i s s t t e e n n t t , , a a n n d d t t h h e e
+DB starts consistent, it ends up consistent.
+DB starts consistent, it ends up consistent.
+I
+ II s s o o l l a a t t i i o o n n ( ( 隔隔离离性性 ) ) : : : : E E x x e e c c u u t t i i o o n n o of f o on n e e t t r r a a n n s s a a c c t t i i o o n n i i s s i i s s o o l l a a t t e e d d f f r r o o m m
+that of other transactions.
+that of other transactions.
+D
+ DD u u r ra ab b i il l i i t t y y ( ( 持持久久性性 ) ) : : : : I I f f a a t t r r a an n s sa ac c t t i i o o n n c c o om mm m i i t t s s , , i i t t s s e e f f f f e e c c t t s s p p e e r r s s i i s s t t . .
+Allows concurrency and recovery!
+Allows concurrency and recovery!
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 8/86⻚ -
+
+## 第 9 页
+Structure of a DBMS
+SSttrruuccttuurree ooff aa DDBBMMSS
+CCoonnccuurrrreennccyy ccoonnttrrooll
+QQuueerryy OOppttiimmiizzaattiioonn
+aanndd EExxeeccuuttiioonn
+RReellaattiioonnaall OOppeerraattoorrss
+A
+These layers must
+AA
+t
+t
+o
+o
+m
+m
+i
+i
+c
+c
+i
+i
+t
+t
+y
+y
+FFiilleess aanndd AAcccceessss MMeetthhooddss These layers must
+C
+c
+co
+o
+n
+n
+s
+s
+i
+i
+d
+d
+e
+e
+r
+r
+c
+c
+o
+o
+n
+n
+c
+c
+u
+u
+r
+r
+r
+r
+e
+e
+n
+n
+c
+c
+y
+y
+CC
+o
+on
+ns
+si
+i
+s
+s
+t
+t
+e
+e
+n
+n
+c
+c
+y
+y
+BBuuffffeerr MMaannaaggeemmeenntt c co o n n t t r ro o l l a an n d d r re ec c o o v v e e r r y y I
+II
+s
+so
+o
+l
+l
+a
+a
+t
+t
+i
+i
+o
+o
+n
+n
+(Transaction, Lock,
+(Transaction, Lock,
+DDiisskk SSppaaccee MMaannaaggeemmeenntt D
+Recovery Managers)
+DD
+u
+u
+r
+r
+a
+a
+b
+b
+i
+i
+l
+l
+i
+i
+t
+t
+y
+y
+Recovery Managers)
+DDBB CCrraasshh RReeccoovveerryy
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 9/86⻚ -
+
+## 第 10 页
+IInntteeggrriittyy oorr ccoorrrreeccttnneessss ooff ddaattaa
+IInntteeggrriittyy oorr ccoorrrreeccttnneessss ooff ddaattaa
+Would like data to be ““accurate”” or ““correct”” at all times
+• Would like data to be accurate or correct at all times
+EMP
+EMP
+数数据据完完整整性性（（DDaattaa IInntteeggrriittyy））：：
+Name Age 数数据据的的精精确确性性（（AAccccuurraaccyy）） 和和可可
+Name Age
+White 52
+White 52 靠靠性性（（RReelliiaabbiilliittyy）），，数数据据语语义义的的
+Green 3421
+Green 3421
+Gray 1
+Gray 1 正正确确性性（（CCoorrrreeccttnneessss））
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 10/86⻚ -
+
+### 表格 1
+
+| Name
+Name | Age
+Age |
+|---|---|
+| White
+White
+Green
+Green
+Gray
+Gray | 52
+52
+3421
+3421
+1
+1 |
+
+## 第 11 页
+IInntteeggrriittyy oorr ccoonnssiisstteennccyy ccoonnssttrraaiinnttss
+IInntteeggrriittyy oorr ccoonnssiisstteennccyy ccoonnssttrraaiinnttss
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 11/86⻚ -
+
+## 第 12 页
+DDeeffiinniittiioonn::
+DDeeffiinniittiioonn::
+Consistent state: satisfies all constraints
+• Consistent state: satisfies all constraints
+Consistent DB: DB in a consistent state
+• Consistent DB: DB in a consistent state
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 12/86⻚ -
+
+## 第 13 页
+. . .
+. . .
+. . .
+. . .
+a 50 150 150
+a 50 150 150
+2
+2
+. . .
+. . .
+. . .
+. . .
+TOT
+TOT 1000 1000 1100
+1000 1000 1100
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 13/86⻚ -
+
+### 表格 1
+
+| .
+.
+.
+. |
+|---|
+| 50
+50 |
+|  |
+| .
+.
+.
+. |
+| 1000
+1000 |
+
+### 表格 2
+
+| .
+.
+.
+. |
+|---|
+| 150
+150 |
+|  |
+| .
+.
+.
+. |
+| 1000
+1000 |
+
+### 表格 3
+
+| .
+.
+.
+. |
+|---|
+| 150
+150 |
+|  |
+| .
+.
+.
+. |
+| 1100
+1100 |
+
+## 第 14 页
+C Co o n n s s i i s s t t e e n n t t D D B B T T C Co o n n s s i i s s t t e e n n t t D D B B ’’
+SQL: each query or modification statement
+SQL: each query or modification statement
+Embedded SQL: Sequence of DB operations
+Embedded SQL: Sequence of DB operations
+up to COMMIT or ROLLBACK ("abort")
+up to COMMIT or ROLLBACK ("abort")
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 14/86⻚ -
+
+## 第 15 页
+How can constraints be violated?
+HHooww ccaann ccoonnssttrraaiinnttss bbee vviioollaatteedd??
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 15/86⻚ -
+
+## 第 16 页
+CCoonntteexxtt ooff ffaaiilluurree mmooddeell
+CCoonntteexxtt ooff ffaaiilluurree mmooddeell
+processor
+CPU processor
+CPU
+memory disk
+memory disk
+M M D D
+-- vvoollaattiillee,, -- nnoonnvvoollaattiillee
+ddiissaappppeeaarrss wwhheenn
+ppoowweerr ooffff
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 16/86⻚ -
+
+## 第 17 页
+IInntteerraaccttiinngg AAddddrreessss SSppaacceess::
+IInntteerraaccttiinngg AAddddrreessss SSppaacceess::
+Storage hierarchy
+Storage hierarchy
+Memory Disk
+Memory Disk
+R R e ea a d d ( ( x x , , t t ) ) I I n n p p u u t t ( ( x x ) )
+t t x x x
+x
+Write(x,t)
+Write(x,t) Output(x)
+Output(x)
+IInnppuutt ((xx)):: bblloocckk wwiitthh xx ffrroomm ddiisskk ttoo bbuuffffeerr
+OOuuttppuutt ((xx)):: bblloocckk wwiitthh xx ffrroomm bbuuffffeerr ttoo ddiisskk
+RReeaadd ((xx,,tt)):: ttrraannssaaccttiioonn vvaarriiaabbllee tt::== XX;; ((PPeerrffoorrmmss IInnppuutt((xx)) iiff nneeeeddeedd))
+WWrriittee ((xx,,tt)):: XX ((iinn bbuuffffeerr)) ::== tt
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 17/86⻚ -
+
+### 表格 1
+
+| IInntteerraaccttiinngg AAddddrreessss SSppaacceess::
+IInntteerraaccttiinngg AAddddrreessss SSppaacceess:: |
+|---|
+|  |
+
+## 第 18 页
+Note on "database elements" X:
+NNoottee oonn ""ddaattaabbaassee eelleemmeennttss"" XX::
+• A A n n y y t t h h i i n n g g t t h h a a t t c c a a n n h h a a v v e e v v a a l l u u e e a a n n d d b b e e a a c c c c e e s s s s e e d d o o f f
+modified by transactions:
+modified by transactions:
+–
+a relation (or extent of an object class)
+a relation (or extent of an object class)
+–
+a disk block
+a disk block
+–
+a record
+a record
+• E E a a s s i i e e s s t t t t o o u u s s e e b b l l o o c c k k s s a a s s d d a a t t a a b b a a s s e e e e l l e e m m e e n n t t s s
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 18/86⻚ -
+
+## 第 19 页
+KKeeyy pprroobblleemm Unfinished transaction
+KKeeyy pprroobblleemm UUnnffiinniisshheedd ttrraannssaaccttiioonn
+((**))
+s
+s
+i
+im
+mp
+p
+l
+l
+i
+i
+f
+f
+i
+i
+c
+c
+a
+a
+t
+t
+i
+i
+o
+o
+n
+n
+;
+;
+a
+a
+m
+m
+o
+o
+r
+r
+e
+e
+r
+r
+e
+e
+a
+a
+l
+l
+i
+i
+s
+s
+t
+t
+i
+i
+c
+c
+e
+e
+x
+x
+a
+a
+m
+m
+p
+p
+l
+l
+e
+e
+:
+:
+t
+t
+h
+h
+e
+e
+sum of loan balances = the total debt of a
+sum of loan balances = the total debt of a
+bank
+bank
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 19/86⻚ -
+
+## 第 20 页
+failure! --> A != B
+failure! > A != B
+16
+A: 8 16
+A: 8 A A: : 8 8 1 1 6 6
+B: 8 16
+B: 8 16 B: 8
+B: 8
+memory
+memory disk
+disk
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 20/86⻚ -
+
+## 第 21 页
+Summary ––– Transaction and CR
+SSuummmmaarryy TTrraannssaaccttiioonn aanndd CCRR
+• Transaction
+Transaction
+–
+Atomicity ，，Consistency ，，Isolation ，，Durability
+AAtomicity CConsistency IIsolation DDurability
+• Crash Recovery
+Crash Recovery
+–
+数数据据完完整整性性（（DDaattaa IInntteeggrriittyy））
+–
+数数据据库库⼀⼀致致性性（（CCoonnssiisstteenntt DDBB））
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 21/86⻚ -
+
+## 第 22 页
+单选题 1分
+互互动动交交流流⼀⼀
+数数据据库库事事务务中中包包括括的的操操作作要要么么都都做做，，要要么么都都不不做做，，这这是是事事务务的的什什么么特特性性？？
+A
+原原⼦⼦性性（（AAttoommiicciittyy））
+B
+⼀⼀致致性性（（CCoonnssiisstteennccyy））
+C
+隔隔离离性性（（IIssoollaattiioonn））
+D
+持持久久性性（（DDuurraabbiilliittyy））
+提交
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 22/86⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流⼀⼀
+数数据据库库事事务务中中包包括括的的操操作作要要么么都都做做，，要要么么都都不不做做，，这这是是事事务务的的什什么么特特性性？？
+A
+原原⼦⼦性性（（AAttoommiicciittyy））
+B
+⼀⼀致致性性（（CCoonnssiisstteennccyy））
+C
+隔隔离离性性（（IIssoollaattiioonn））
+D
+持持久久性性（（DDuurraabbiilliittyy））
+提交 |  |
+
+## 第 23 页
+单选题 1分
+互互动动交交流流⼆⼆
+在在数数据据库库中中，，当当⼀⼀个个事事务务提提交交之之后后，，数数据据库库状状态态永永远远的的发发⽣⽣了了改改变变，，这这是是事事
+务务的的什什么么特特性性？？
+A
+原原⼦⼦性性（（AAttoommiicciittyy））
+B
+⼀⼀致致性性（（CCoonnssiisstteennccyy））
+C
+隔隔离离性性（（IIssoollaattiioonn））
+D
+持持久久性性（（DDuurraabbiilliittyy）） 提交
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 23/86⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流⼆⼆
+在在数数据据库库中中，，当当⼀⼀个个事事务务提提交交之之后后，，数数据据库库状状态态永永远远的的发发⽣⽣了了改改变变，，这这是是事事
+务务的的什什么么特特性性？？
+A
+原原⼦⼦性性（（AAttoommiicciittyy））
+B
+⼀⼀致致性性（（CCoonnssiisstteennccyy））
+C
+隔隔离离性性（（IIssoollaattiioonn））
+D
+持持久久性性（（DDuurraabbiilliittyy）） 提交 |  |
+
+## 第 24 页
+单选题 1分
+互互动动交交流流三三
+在在数数据据库库中中，，⼀⼀个个事事务务的的执执⾏⾏不不能能被被其其他他事事务务⼲⼲扰扰，，这这是是事事务务的的什什么么特特性性？？
+A
+原原⼦⼦性性（（AAttoommiicciittyy））
+B
+⼀⼀致致性性（（CCoonnssiisstteennccyy））
+C
+隔隔离离性性（（IIssoollaattiioonn））
+D
+持持久久性性（（DDuurraabbiilliittyy）） 提交
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 24/86⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流三三
+在在数数据据库库中中，，⼀⼀个个事事务务的的执执⾏⾏不不能能被被其其他他事事务务⼲⼲扰扰，，这这是是事事务务的的什什么么特特性性？？
+A
+原原⼦⼦性性（（AAttoommiicciittyy））
+B
+⼀⼀致致性性（（CCoonnssiisstteennccyy））
+C
+隔隔离离性性（（IIssoollaattiioonn））
+D
+持持久久性性（（DDuurraabbiilliittyy）） 提交 |  |
+
+## 第 25 页
+多选题 1分
+互互动动交交流流四四
+数数据据库库事事务务的的四四⼤⼤特特性性（（AACCIIDD））包包括括：：
+E
+A 完完整整性性（（IInntteeggrriittyy））
+绝绝对对性性（（AAbbssoolluutteellyy））
+F
+B 隔隔离离性性（（IIssoollaattiioonn））
+原原⼦⼦性性（（AAttoommiicciittyy））
+C G 发发展展性性（（DDeevveellooppmmeenntt））
+并并发发性性（（CCoonnccuurrrreennccyy））
+H
+D 持持久久性性（（DDuurraabbiilliittyy））
+⼀⼀致致性性（（CCoonnssiisstteennccyy））
+提交
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 25/86⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流四四
+数数据据库库事事务务的的四四⼤⼤特特性性（（AACCIIDD））包包括括：：
+E
+A 完完整整性性（（IInntteeggrriittyy））
+绝绝对对性性（（AAbbssoolluutteellyy））
+F
+B 隔隔离离性性（（IIssoollaattiioonn））
+原原⼦⼦性性（（AAttoommiicciittyy））
+C G 发发展展性性（（DDeevveellooppmmeenntt））
+并并发发性性（（CCoonnccuurrrreennccyy））
+H
+D 持持久久性性（（DDuurraabbiilliittyy））
+⼀⼀致致性性（（CCoonnssiisstteennccyy））
+提交 |  |
+
+## 第 26 页
+多选题 1分
+互互动动交交流流五五-不不定定项项选选组组题题
+-
+以以下下哪哪个个命命令令表表示示事事务务的的结结束束？？
+A TTrraannssaaccttiioonn
+B CCoommmmiitt
+C RRoollllbbaacckk
+D EEnndd TTrraannssaaccttiioonn
+提交
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 26/86⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互动动交交流流五五-不不定定项项选选组组题题
+-
+以以下下哪哪个个命命令令表表示示事事务务的的结结束束？？
+A TTrraannssaaccttiioonn
+B CCoommmmiitt
+C RRoollllbbaacckk
+D EEnndd TTrraannssaaccttiioonn
+提交 |  |
+
+## 第 27 页
+Week14_Course
+WWeeeekk1144__CCoouurrssee
+Database System_Crash Recovery part2
+DDaattaabbaassee SSyysstteemm__CCrraasshh RReeccoovveerryy ppaarrtt22
+Undo Logging 课课课堂堂堂讲讲讲授授授
+UUnnddoo LLooggggiinngg
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 27/86⻚ -
+
+## 第 28 页
+本本本周周周课课课要要要剖剖剖析析析和和和解解解决决决三三三个个个问问问题题题
+WWhhyy ddaattaabbaassee ssyysstteemm nneeeeddss ccrraasshh rreeccoovveerryy tteecchhnnoollooggyy??
+课课
+前前
+预预
+WWhhaatt iiss tthhee ccoorree tteecchhnniiqquuee ooff ccrraasshh rreeccoovveerryy??
+习习
+HHooww ttoo rreeaalliizzee ccrraasshh rreeccoovveerryy ooff ddaattaabbaassee ssyysstteemm??
+课课堂堂讲讲授授
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 28/86⻚ -
+
+## 第 29 页
+预预预习习习知知知识识识回回回顾顾顾
+WWhhyy ddaattaabbaassee ssyysstteemm nneeeeddss ccrraasshh rreeccoovveerryy tteecchhnnoollooggyy??
+Database system may crash
+Database system may crash
+due to software, hardware, computer virus and other failures
+due to software, hardware, computer virus and other failures
+rreeccoovveerryy
+T T h h e e s s t t o o r r e e d d d d a a t t a a i i s s c c o o r r r r u u p p t t e e d d R Re es s u u m m e e d d a a t t a a t t o o c c o o r r r r e e c c t t s s t t a a t t e e
+数数据据库库存存储储错错误误的的数数据据、、丢丢失失数数据据、、数数据据不不⼀⼀致致
+.. ..
+a
+a ..
+.. ..
+22
+..
+5500 115500 115500
+T
+T
+.. .. ..
+.. .. ..
+11000000 11000000 TTOOTT11110000
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 29/86⻚ -
+
+### 表格 1
+
+| ..
+.. |
+|---|
+| 5500 |
+| . |
+| .
+.. |
+| 11000000 |
+
+### 表格 2
+
+| ..
+.. |
+|---|
+| 115500 |
+| . |
+| .
+.. |
+| 11000000 |
+
+### 表格 3
+
+| a ..
+a
+22
+.. |
+|---|
+| 115500 |
+| . |
+| .
+.. |
+| OOTT11110000 |
+
+## 第 30 页
+预预预习习习知知知识识识回回回顾顾顾
+WWhhaatt iiss tthhee ccoorree tteecchhnniiqquuee ooff ccrraasshh rreeccoovveerryy??
+CCoorrrreecctt ssttaattee：：
+R R e e s s u u m m e e d d a a t t a a t t o o ccoorrrreecctt ssttaattee  数数据据的的精精确确性性((AAccccuurraaccyy))
+数数据据的的可可靠靠性性((RReelliiaabbiilliittyy))
+
+数数据据语语义义的的正正确确性性((CCoorrrreeccttnneessss))
+
+术术语语：：数数据据完完整整性性（（DDaattaa IInntteeggrriittyy））
+C Co o n n s s i i s s t t e e n n t t D D B B T C Co o n n s s i i s s t t e e n n t t D D B B ’’
+T
+Crash Recovery Transaction Recovery
+Crash Recovery Transaction Recovery
+ccoorree tteecchhnniiqquuee
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 30/86⻚ -
+
+## 第 31 页
+How to realize crash recovery of database system?
+HHooww ttoo rreeaalliizzee ccrraasshh rreeccoovveerryy ooff ddaattaabbaassee ssyysstteemm??
+UUnnddoo llooggggiinngg
+•
+•
+RReeddoo llooggggiinngg
+•
+UUnnddoo//RReeddoo llooggggiinngg
+redo
+undo redo
+undo
+. . .
+. . .
+. . .
+a . . .
+a 50 150 150
+T
+22 50 150 150
+T . . .
+. . .
+. . .
+. . .
+1000 1000 1100
+TTOOTT 1000 1000 1100
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 31/86⻚ -
+
+### 表格 1
+
+| .
+.
+. |
+|---|
+| .
+50 |
+| 50 |
+| . |
+| .
+. |
+| .
+1000 |
+| 1000 |
+
+### 表格 2
+
+| .
+.
+. |
+|---|
+| .
+150 |
+| 150 |
+| . |
+| .
+. |
+| .
+1000 |
+| 1000 |
+
+### 表格 3
+
+| .
+.
+. |
+|---|
+| .
+150 |
+| 150 |
+| . |
+| .
+. |
+| .
+1100 |
+| 1100 |
+
+## 第 32 页
+Crash Recovery
+CCrraasshh RReeccoovveerryy
+Transactions and Crash Recovery
+• Transactions and Crash Recovery
+•
+UUnnddoo llooggggiinngg
+•
+RReeddoo llooggggiinngg
+•
+UUnnddoo//RReeddoo llooggggiinngg
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 32/86⻚ -
+
+## 第 33 页
+Need atomicity: either execute all
+• Need atomicity: either execute all
+actions of a transaction or none at all
+actions of a transaction or none at all
+One solution: undo logging
+One solution: undo logging (immediate modification)
+(immediate modification)
+L L o o g g : : s s e e q q u u e e n n c c e e o o f f l l o o g g r r e e c c o o r r d d s s , , r r e e c c o o r r d d i i n n g g a a c c t t i i o o n n s s o o f f t t r r a a n n s s a a c ct t i i o o n n s s T T ii: :
+<T , start>: transaction has begun
+<T ii, start>: transaction has begun
+<T , commit>: completed succesfully
+<T ii, commit>: completed succesfully
+<T , abort>: could not complete succesfully
+<T ii, abort>: could not complete succesfully
+<T , X, v>: T has updated element X, whose old value was v
+<T ii, X, v>: T ii has updated element X, whose old value was v
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 33/86⻚ -
+
+## 第 34 页
+Undo logging
+Undo logging
+(Immediate modification)
+(Immediate modification)
+c c o o n ns st tr ra a i i n n t t: : A A = = B B
+A:8 A:8
+A:8 A:8
+B:8 B:8
+B:8 B:8
+disk
+disk log
+log
+memory
+memory
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 34/86⻚ -
+
+## 第 35 页
+Undo logging
+Undo logging
+(Immediate modification)
+(Immediate modification)
+c c o o n ns st tr ra a i i n n t t: : A A = = B B
+<T1, start>
+<T1, start>
+<T1, A, 8>
+<T1, A, 8>
+16
+A A: : 8 8 16 A A: : 8 8 1 1 6 6 < < T T 1 1 , , B B , , 8 8 > >
+B B: : 8 8 1 1 6 6 B B : : 8 8 1 1 6 6 < < T T 1 1 , , c c o o m m m m i i t t > >
+disk
+disk log
+log
+memory
+memory
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 35/86⻚ -
+
+## 第 36 页
+OOnnee ““““ccoommpplliiccaattiioonn””””
+OOnnee ccoommpplliiccaattiioonn
+Log is first written in memory
+• Log is first written in memory
+Not written to disk on every action
+• Not written to disk on every action
+mmeemmoorryy DDBB
+A A: : 8 8 A A: : 8 8
+B B: : 8 8 B B: : 8 8
+Log:
+Log:
+<
+<
+T
+T
+11 ,
+,
+s
+s t
+t
+a
+a
+r
+r
+t
+t
+>
+>
+LLoogg
+<T , A, 8>
+<T 11, A, 8>
+<T , B, 8>
+<T 11, B, 8>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 36/86⻚ -
+
+### 表格 1
+
+|  | ”””” |
+|---|---|
+| ccoommpplliiccaattiioonn
+ccoommpplliiccaattiioonn |  |
+|  |  |
+
+## 第 37 页
+OOnnee ““““ccoommpplliiccaattiioonn””””
+OOnnee ccoommpplliiccaattiioonn
+Log is first written in memory
+• Log is first written in memory
+Not written to disk on every action
+• Not written to disk on every action
+mmeemmoorryy
+A A: : 8 8 1 1 6 6
+A A: : 8 8 1 1 6 6 B B: : 8 8
+DDBB
+B B A AD D S S T T A A T T E E
+B B: : 8 8 1 1 6 6 # # 1 1
+L
+L
+o
+o
+g
+g
+:
+: LLoogg
+<T ,start>
+<T 11,start>
+<T , A, 8>
+<T 11, A, 8>
+<T , B, 8>
+<T 11, B, 8>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 37/86⻚ -
+
+### 表格 1
+
+|  | ”””” |
+|---|---|
+| ccoommpplliiccaattiioonn
+ccoommpplliiccaattiioonn |  |
+|  |  |
+
+## 第 38 页
+OOnnee ““““ccoommpplliiccaattiioonn””””
+OOnnee ccoommpplliiccaattiioonn
+Log is first written in memory
+• Log is first written in memory
+Not written to disk on every action
+• Not written to disk on every action
+mmeemmoorryy
+A A: : 8 8 1 1 6 6
+A A: : 8 8 1 1 6 6 B B: : 8 8
+DDBB
+B B A AD D S S T T A A T T E E
+B B: : 8 8 1 1 6 6 # # 2 2
+L L o o g g : : LLoogg
+<T ,start>
+<T 11,start>
+<T , A, 8>
+<T 11, A, 8>
+<
+<
+T
+T
+1
+1
+,
+,
+B
+B
+,
+,
+8
+8
+>
+>
+<T , B, 8>
+<T 11, B, 8>
+<
+<
+T
+T
+1
+1
+,
+,
+c
+c
+o
+o
+m
+m
+m
+m
+i
+i
+t
+t
+>
+>
+<T , commit>
+<T 11, commit>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 38/86⻚ -
+
+### 表格 1
+
+|  | ”””” |
+|---|---|
+| ccoommpplliiccaattiioonn
+ccoommpplliiccaattiioonn |  |
+|  |  |
+
+## 第 39 页
+UUnnddoo llooggggiinngg rruulleess
+UUnnddoo llooggggiinngg rruulleess
+(1) Generate an undo log record for every update action
+(1) Generate an undo log record for every update action
+(with the old value)
+(with the old value)
+(2) Before modifying element X on disk, any log
+(2) Before modifying element X on disk, any log
+records for X must be flushed to disk (write-ahead
+records for X must be flushed to disk (write-ahead
+logging)
+logging)
+(3) All WRITEs of transaction T must be OUTPUT to disk
+(3) All WRITEs of transaction T must be OUTPUT to disk
+before <T, commit> is flushed to log
+before <T, commit> is flushed to log
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 39/86⻚ -
+
+## 第 40 页
+RReeccoovveerryy rruulleess:: Undo logging
+RReeccoovveerryy rruulleess:: UUnnddoo llooggggiinngg
+For every Ti with <Ti, start> in log:
+• For every Ti with <Ti, start> in log:
+- If <Ti,commit> or <Ti,abort>
+- If <Ti,commit> or <Ti,abort>
+in log, do nothing
+in log, do nothing
+- Else For all <Ti, X, v> in log:
+- Else For all <Ti, X, v> in log:
+write (X, v)
+write (X, v)
+output (X )
+output (X )
+Write <Ti, abort> to log
+Write <Ti, abort> to log
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 40/86⻚ -
+
+### 表格 1
+
+| RReeccoovveerryy rruulleess::
+RReeccoovveerryy rruulleess:: |
+|---|
+|  |
+
+## 第 41 页
+Recovery with Undo logging
+Recovery with Undo logging
+c c o o n ns st tr ra a i i n n t t: : A A = = B B
+log
+log
+DB on disk
+DB on disk
+A A: : 1 1 0 0 1 1 1 1 < < T T 1 1 , , s s t t a a r r t t > >
+<T1, A, 10>
+B:10 <T1, A, 10>
+B:10
+<T2, start>
+<T2, start>
+<T2, A, 11>
+<T2, A, 11>
+CRASH =>
+CRASH =>
+A should be restored to 10, not 11
+A should be restored to 10, not 11
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 41/86⻚ -
+
+## 第 42 页
+UUnnddoo llooggggiinngg RReeccoovveerryy :: (more precisely)
+UUnnddoo llooggggiinngg RReeccoovveerryy :: ((mmoorree pprreecciisseellyy))
+Undo log:
+Undo log:
+A: C:
+A: C:
+<START T>; B: D:
+<START T>; B: D:
+<T,A,10>;
+<T,A,10>;
+S ={ }
+S ={ }
+<START U>;
+<START U>;
+<U,B,20>;
+<U,B,20>;
+<T,C,30>;
+<T,C,30>;
+<U,D,40>;
+<U,D,40>;
+<COMMIT U>;
+<COMMIT U>;
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 42/86⻚ -
+
+### 表格 1
+
+| UUnnddoo llooggggiinngg RReeccoovveerryy ::
+UUnnddoo llooggggiinngg RReeccoovveerryy :: |
+|---|
+|  |
+
+## 第 43 页
+UUnnddoo llooggggiinngg RReeccoovveerryy :: (more precisely)
+UUnnddoo llooggggiinngg RReeccoovveerryy :: ((mmoorree pprreecciisseellyy))
+Undo log:
+Undo log:
+A A: : C C : : E E : :
+<START T>;
+<START T>;
+B: D:
+B: D:
+<T,A,10>;
+<T,A,10>;
+<START U>;
+<START U>;
+S ={ }
+S ={ }
+<U,B,20>;
+<U,B,20>;
+<T,C,30>;
+<T,C,30>;
+<U,D,40>;
+<U,D,40>;
+<COMMIT U>;
+<COMMIT U>;
+<T,E,50>;
+<T,E,50>;
+<COMMIT T>.
+<COMMIT T>.
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 43/86⻚ -
+
+### 表格 1
+
+| UUnnddoo llooggggiinngg RReeccoovveerryy ::
+UUnnddoo llooggggiinngg RReeccoovveerryy :: |
+|---|
+|  |
+
+## 第 44 页
+Summary - undo logging
+SSuummmmaarryy -- uunnddoo llooggggiinngg
+Undo⽇⽇志志是是如如何何记记录录的的？？
+• Undo
+– 所所有有修修改改数数据据库库元元素素的的操操作作都都要要按按顺顺序序记记录录⽇⽇志志⽂⽂件件，，⽇⽇志志记记录录记记旧旧值值
+– 修修改改磁磁盘盘数数据据库库元元素素之之前前，，⼀⼀定定要要先先将将修修改改元元素素的的⽇⽇志志记记录录输输出出到到磁磁盘盘
+⽇⽇志志⽂⽂件件⾥⾥
+– 事事务务修修改改数数据据库库的的所所有有操操作作完完成成后后，，再再将将Commit写写出出到到磁磁盘盘的的⽇⽇志志⽂⽂
+Commit
+件件⾥⾥
+Undo⽇⽇志志是是如如何何恢恢复复数数据据库库的的？？
+• Undo
+– 查查找找⽇⽇志志⽂⽂件件中中没没有有结结束束标标记记（（commit或或abort））的的事事务务，，从从后后向向前前扫扫
+commit abort
+描描⽇⽇志志，，进进⾏⾏回回滚滚
+– 回回滚滚完完成成后后，，需需要要在在⽇⽇志志⽂⽂件件添添加加<T,Abort>记记录录
+<T,Abort>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 44/86⻚ -
+
+## 第 45 页
+填空题 3分
+互互动动交交流流⼀⼀
+Consider a system that uses pure undo logging. After a system
+Consider a system that uses pure undo logging. After a system
+crash, we find the following log entries on disk:
+crash, we find the following log entries on disk:
+<START T1>; <T1,A,5>; <START T2>; <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<START T1>; <T1,A,5>; <START T2>; <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<T2,C,8>;<COMMIT T2>; <START T3>; <T3,A,10>; <START T4>;
+<T2,C,8>;<COMMIT T2>; <START T3>; <T3,A,10>; <START T4>;
+<T4,A,11>, <T3,C,7>;<T4,B,22>
+<T4,A,11>, <T3,C,7>;<T4,B,22>
+The last four actions in the schedule were incrementing each
+The last four actions in the schedule were incrementing each
+object by 1(e.g.<T4,A,11> was updating A to 12).
+object by 1(e.g.<T4,A,11> was updating A to 12).
+If finished the system recovery, what are the values on disk for each
+If finished the system recovery, what are the values on disk for each
+of the database elements A, B and C?
+of the database elements A, B and C?
+提交
+A: [填填空空1] B: [填填空空2] C: [填填空空3]
+A: [ 1] B: [ 2] C: [ 3]
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 45/86⻚ -
+
+### 表格 1
+
+|  | 填空题 3分 |
+|---|---|
+| 互互动动交交流流⼀⼀
+Consider a system that uses pure undo logging. After a system
+Consider a system that uses pure undo logging. After a system
+crash, we find the following log entries on disk:
+crash, we find the following log entries on disk:
+<START T1>; <T1,A,5>; <START T2>; <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<START T1>; <T1,A,5>; <START T2>; <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<T2,C,8>;<COMMIT T2>; <START T3>; <T3,A,10>; <START T4>;
+<T2,C,8>;<COMMIT T2>; <START T3>; <T3,A,10>; <START T4>;
+<T4,A,11>, <T3,C,7>;<T4,B,22>
+<T4,A,11>, <T3,C,7>;<T4,B,22>
+The last four actions in the schedule were incrementing each
+The last four actions in the schedule were incrementing each
+object by 1(e.g.<T4,A,11> was updating A to 12).
+object by 1(e.g.<T4,A,11> was updating A to 12).
+If finished the system recovery, what are the values on disk for each
+If finished the system recovery, what are the values on disk for each
+of the database elements A, B and C?
+of the database elements A, B and C?
+提交
+A: [填填空空1] B: [填填空空2] C: [填填空空3]
+A: [ 1] B: [ 2] C: [ 3] |  |
+
+## 第 46 页
+单选题 1分
+互互动动交交流流⼆⼆
+Consider a system that uses pure undo What are the all of the
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree uunnddoo What are the all of the
+l l l o oog g gg g gi i in n ng g g. . . A A Af f ft t te e er r r a a a s s sy y ys s st t te e em m m c c cr r ra a as s sh h h, , , w w we e e f f fi i in n nd d d p p o o s s s s i i b b l l e e v v a a l l u u e e s s o o n n d d i i s s k k f f o o r r
+t t th h he e e f f fo o ol l ll l lo o ow w wi i in n ng g g l l lo o og g g e e en n nt t tr r ri i ie e es s s o o on n n d d di i is s sk k k: : : e e a a c c h h o o f f t t h h e e d d a a t t a a b b a a s s e e
+elements A?
+elements A?
+<START T1>; <T1,A,5>; <START T2>;
+<<SSTTAARRTT TT11>>;; <<TT11,,AA,,55>>;; <<SSTTAARRTT TT22>>;;
+<T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;; A 55,, 1100,, 1111,, 1122
+<T2,C,8>;<COMMIT T2>; <START T3>;
+<<TT22,,CC,,88>>;;<<CCOOMMMMIITT TT22>>;; <<SSTTAARRTT TT33>>;;
+< < <T T T3 3 3, , ,A A A, , ,1 1 10 0 0> > >; ; ; < < <S S ST T TA A AR R RT T T T T T4 4 4> > >; ; ; < < <T T T4 4 4, , ,A A A, , ,1 1 11 1 1> > >, , , B 1100,, 1111,, 1122
+<T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>>
+C
+1111,, 1122
+The last four actions in the schedule
+TThhee llaasstt ffoouurr aaccttiioonnss iinn tthhee sscchheedduullee
+w w w e ee r rr e ee i ii n nnc c cr r re e em m me e en n nt t ti i in n ng g g e e ea a ac c ch h h o o ob b bj j je e ec c ct t t b b by y y D 1122 提交
+1(e.g.<T4,A,11> was updating A to 12).
+11((ee..gg..<<TT44,,AA,,1111>> wwaass uuppddaattiinngg AA ttoo 1122))..
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 46/86⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流⼆⼆
+Consider a system that uses pure undo What are the all of the
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree uunnddoo What are the all of the
+l l l o oog g gg g gi i in n ng g g. . . A A Af f ft t te e er r r a a a s s sy y ys s st t te e em m m c c cr r ra a as s sh h h, , , w w we e e f f fi i in n nd d d p p o o s s s s i i b b l l e e v v a a l l u u e e s s o o n n d d i i s s k k f f o o r r
+t t th h he e e f f fo o ol l ll l lo o ow w wi i in n ng g g l l lo o og g g e e en n nt t tr r ri i ie e es s s o o on n n d d di i is s sk k k: : : e e a a c c h h o o f f t t h h e e d d a a t t a a b b a a s s e e
+elements A?
+elements A?
+<START T1>; <T1,A,5>; <START T2>;
+<<SSTTAARRTT TT11>>;; <<TT11,,AA,,55>>;; <<SSTTAARRTT TT22>>;;
+<T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;; A 55,, 1100,, 1111,, 1122
+<T2,C,8>;<COMMIT T2>; <START T3>;
+<<TT22,,CC,,88>>;;<<CCOOMMMMIITT TT22>>;; <<SSTTAARRTT TT33>>;;
+< < <T T T3 3 3, , ,A A A, , ,1 1 10 0 0> > >; ; ; < < <S S ST T TA A AR R RT T T T T T4 4 4> > >; ; ; < < <T T T4 4 4, , ,A A A, , ,1 1 11 1 1> > >, , , B 1100,, 1111,, 1122
+<T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>>
+C
+1111,, 1122
+The last four actions in the schedule
+TThhee llaasstt ffoouurr aaccttiioonnss iinn tthhee sscchheedduullee
+w w w e ee r rr e ee i ii n nnc c cr r re e em m me e en n nt t ti i in n ng g g e e ea a ac c ch h h o o ob b bj j je e ec c ct t t b b by y y D 1122 提交
+1(e.g.<T4,A,11> was updating A to 12).
+11((ee..gg..<<TT44,,AA,,1111>> wwaass uuppddaattiinngg AA ttoo 1122)).. |  |
+
+### 表格 2
+
+| logging. After a system crash, we find
+llooggggiinngg.. AAfftteerr aa ssyysstteemm ccrraasshh,, wwee ffiinndd |
+|---|
+| the following log entries on disk:
+tthhee ffoolllloowwiinngg lloogg eennttrriieess oonn ddiisskk:: |
+
+### 表格 3
+
+| <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;; |
+|---|
+| <T2,C,8>;<COMMIT T2>; <START T3>;
+<<TT22,,CC,,88>>;;<<CCOOMMMMIITT TT22>>;; <<SSTTAARRTT TT33>>;; |
+| <T3,A,10>; <START T4>; <T4,A,11>,
+<<TT33,,AA,,1100>>;; <<SSTTAARRTT TT44>>;; <<TT44,,AA,,1111>>,, |
+| <T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>> |
+
+### 表格 4
+
+| were incrementing each object by
+wweerree iinnccrreemmeennttiinngg eeaacchh oobbjjeecctt bbyy |
+|---|
+| 1(e.g.<T4,A,11> was updating A to 12).
+11((ee..gg..<<TT44,,AA,,1111>> wwaass uuppddaattiinngg AA ttoo 1122)).. |
+
+## 第 47 页
+单选题 1分
+互互动动交交流流三三
+Consider a system that uses pure undo What are the all of the
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree uunnddoo What are the all of the
+l l l o oog g gg g gi i in n ng g g. . . A A Af f ft t te e er r r a a a s s sy y ys s st t te e em m m c c cr r ra a as s sh h h, , , w w we e e f f fi i in n nd d d p p o o s s s s i i b b l l e e v v a a l l u u e e s s o o n n d d i i s s k k f f o o r r
+t t th h he e e f f fo o ol l ll l lo o ow w wi i in n ng g g l l lo o og g g e e en n nt t tr r ri i ie e es s s o o on n n d d di i is s sk k k: : : e e a a c c h h o o f f t t h h e e d d a a t t a a b b a a s s e e
+elements B?
+elements B?
+<START T1>; <T1,A,5>; <START T2>;
+<<SSTTAARRTT TT11>>;; <<TT11,,AA,,55>>;; <<SSTTAARRTT TT22>>;;
+<T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;; A 11,, 1111,, 2222,, 2233
+<T2,C,8>;<COMMIT T2>; <START T3>;
+<<TT22,,CC,,88>>;;<<CCOOMMMMIITT TT22>>;; <<SSTTAARRTT TT33>>;;
+< < <T T T3 3 3, , ,A A A, , ,1 1 10 0 0> > >; ; ; < < <S S ST T TA A AR R RT T T T T T4 4 4> > >; ; ; < < <T T T4 4 4, , ,A A A, , ,1 1 11 1 1> > >, , , B 1111,, 2222,, 2233
+<T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>>
+C
+2222,, 2233
+The last four actions in the schedule
+TThhee llaasstt ffoouurr aaccttiioonnss iinn tthhee sscchheedduullee
+w w w e ee r rr e ee i ii n nnc c cr r re e em m me e en n nt t ti i in n ng g g e e ea a ac c ch h h o o ob b bj j je e ec c ct t t b b by y y D 2233 提交
+1(e.g.<T4,A,11> was updating A to 12).
+11((ee..gg..<<TT44,,AA,,1111>> wwaass uuppddaattiinngg AA ttoo 1122))..
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 47/86⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流三三
+Consider a system that uses pure undo What are the all of the
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree uunnddoo What are the all of the
+l l l o oog g gg g gi i in n ng g g. . . A A Af f ft t te e er r r a a a s s sy y ys s st t te e em m m c c cr r ra a as s sh h h, , , w w we e e f f fi i in n nd d d p p o o s s s s i i b b l l e e v v a a l l u u e e s s o o n n d d i i s s k k f f o o r r
+t t th h he e e f f fo o ol l ll l lo o ow w wi i in n ng g g l l lo o og g g e e en n nt t tr r ri i ie e es s s o o on n n d d di i is s sk k k: : : e e a a c c h h o o f f t t h h e e d d a a t t a a b b a a s s e e
+elements B?
+elements B?
+<START T1>; <T1,A,5>; <START T2>;
+<<SSTTAARRTT TT11>>;; <<TT11,,AA,,55>>;; <<SSTTAARRTT TT22>>;;
+<T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;; A 11,, 1111,, 2222,, 2233
+<T2,C,8>;<COMMIT T2>; <START T3>;
+<<TT22,,CC,,88>>;;<<CCOOMMMMIITT TT22>>;; <<SSTTAARRTT TT33>>;;
+< < <T T T3 3 3, , ,A A A, , ,1 1 10 0 0> > >; ; ; < < <S S ST T TA A AR R RT T T T T T4 4 4> > >; ; ; < < <T T T4 4 4, , ,A A A, , ,1 1 11 1 1> > >, , , B 1111,, 2222,, 2233
+<T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>>
+C
+2222,, 2233
+The last four actions in the schedule
+TThhee llaasstt ffoouurr aaccttiioonnss iinn tthhee sscchheedduullee
+w w w e ee r rr e ee i ii n nnc c cr r re e em m me e en n nt t ti i in n ng g g e e ea a ac c ch h h o o ob b bj j je e ec c ct t t b b by y y D 2233 提交
+1(e.g.<T4,A,11> was updating A to 12).
+11((ee..gg..<<TT44,,AA,,1111>> wwaass uuppddaattiinngg AA ttoo 1122)).. |  |
+
+### 表格 2
+
+| logging. After a system crash, we find
+llooggggiinngg.. AAfftteerr aa ssyysstteemm ccrraasshh,, wwee ffiinndd |
+|---|
+| the following log entries on disk:
+tthhee ffoolllloowwiinngg lloogg eennttrriieess oonn ddiisskk:: |
+
+### 表格 3
+
+| <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;; |
+|---|
+| <T2,C,8>;<COMMIT T2>; <START T3>;
+<<TT22,,CC,,88>>;;<<CCOOMMMMIITT TT22>>;; <<SSTTAARRTT TT33>>;; |
+| <T3,A,10>; <START T4>; <T4,A,11>,
+<<TT33,,AA,,1100>>;; <<SSTTAARRTT TT44>>;; <<TT44,,AA,,1111>>,, |
+| <T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>> |
+
+### 表格 4
+
+| were incrementing each object by
+wweerree iinnccrreemmeennttiinngg eeaacchh oobbjjeecctt bbyy |
+|---|
+| 1(e.g.<T4,A,11> was updating A to 12).
+11((ee..gg..<<TT44,,AA,,1111>> wwaass uuppddaattiinngg AA ttoo 1122)).. |
+
+## 第 48 页
+单选题 1分
+互互动动交交流流四四
+Consider a system that uses pure undo What are the all of the
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree uunnddoo What are the all of the
+l l l o oog g gg g gi i in n ng g g. . . A A Af f ft t te e er r r a a a s s sy y ys s st t te e em m m c c cr r ra a as s sh h h, , , w w we e e f f fi i in n nd d d p p o o s s s s i i b b l l e e v v a a l l u u e e s s o o n n d d i i s s k k f f o o r r
+t t th h he e e f f fo o ol l ll l lo o ow w wi i in n ng g g l l lo o og g g e e en n nt t tr r ri i ie e es s s o o on n n d d di i is s sk k k: : : e e a a c c h h o o f f t t h h e e d d a a t t a a b b a a s s e e
+elements C?
+elements C?
+<START T1>; <T1,A,5>; <START T2>;
+<<SSTTAARRTT TT11>>;; <<TT11,,AA,,55>>;; <<SSTTAARRTT TT22>>;;
+<T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;; A 88,, 77
+<T2,C,8>;<COMMIT T2>; <START T3>;
+<<TT22,,CC,,88>>;;<<CCOOMMMMIITT TT22>>;; <<SSTTAARRTT TT33>>;;
+< < <T T T3 3 3, , ,A A A, , ,1 1 10 0 0> > >; ; ; < < <S S ST T TA A AR R RT T T T T T4 4 4> > >; ; ; < < <T T T4 4 4, , ,A A A, , ,1 1 11 1 1> > >, , , B 88
+<T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>>
+C 提交
+77
+The last four actions in the schedule
+TThhee llaasstt ffoouurr aaccttiioonnss iinn tthhee sscchheedduullee
+w w w e ee r rr e ee i ii n nnc c cr r re e em m me e en n nt t ti i in n ng g g e e ea a ac c ch h h o o ob b bj j je e ec c ct t t b b by y y D 以以上上都都不不是是
+1(e.g.<T4,A,11> was updating A to 12).
+11((ee..gg..<<TT44,,AA,,1111>> wwaass uuppddaattiinngg AA ttoo 1122))..
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 48/86⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流四四
+Consider a system that uses pure undo What are the all of the
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree uunnddoo What are the all of the
+l l l o oog g gg g gi i in n ng g g. . . A A Af f ft t te e er r r a a a s s sy y ys s st t te e em m m c c cr r ra a as s sh h h, , , w w we e e f f fi i in n nd d d p p o o s s s s i i b b l l e e v v a a l l u u e e s s o o n n d d i i s s k k f f o o r r
+t t th h he e e f f fo o ol l ll l lo o ow w wi i in n ng g g l l lo o og g g e e en n nt t tr r ri i ie e es s s o o on n n d d di i is s sk k k: : : e e a a c c h h o o f f t t h h e e d d a a t t a a b b a a s s e e
+elements C?
+elements C?
+<START T1>; <T1,A,5>; <START T2>;
+<<SSTTAARRTT TT11>>;; <<TT11,,AA,,55>>;; <<SSTTAARRTT TT22>>;;
+<T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;; A 88,, 77
+<T2,C,8>;<COMMIT T2>; <START T3>;
+<<TT22,,CC,,88>>;;<<CCOOMMMMIITT TT22>>;; <<SSTTAARRTT TT33>>;;
+< < <T T T3 3 3, , ,A A A, , ,1 1 10 0 0> > >; ; ; < < <S S ST T TA A AR R RT T T T T T4 4 4> > >; ; ; < < <T T T4 4 4, , ,A A A, , ,1 1 11 1 1> > >, , , B 88
+<T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>>
+C 提交
+77
+The last four actions in the schedule
+TThhee llaasstt ffoouurr aaccttiioonnss iinn tthhee sscchheedduullee
+w w w e ee r rr e ee i ii n nnc c cr r re e em m me e en n nt t ti i in n ng g g e e ea a ac c ch h h o o ob b bj j je e ec c ct t t b b by y y D 以以上上都都不不是是
+1(e.g.<T4,A,11> was updating A to 12).
+11((ee..gg..<<TT44,,AA,,1111>> wwaass uuppddaattiinngg AA ttoo 1122)).. |  |
+
+### 表格 2
+
+| logging. After a system crash, we find
+llooggggiinngg.. AAfftteerr aa ssyysstteemm ccrraasshh,, wwee ffiinndd |
+|---|
+| the following log entries on disk:
+tthhee ffoolllloowwiinngg lloogg eennttrriieess oonn ddiisskk:: |
+
+### 表格 3
+
+| <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;; |
+|---|
+| <T2,C,8>;<COMMIT T2>; <START T3>;
+<<TT22,,CC,,88>>;;<<CCOOMMMMIITT TT22>>;; <<SSTTAARRTT TT33>>;; |
+| <T3,A,10>; <START T4>; <T4,A,11>,
+<<TT33,,AA,,1100>>;; <<SSTTAARRTT TT44>>;; <<TT44,,AA,,1111>>,, |
+| <T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>> |
+
+### 表格 4
+
+| were incrementing each object by
+wweerree iinnccrreemmeennttiinngg eeaacchh oobbjjeecctt bbyy |
+|---|
+| 1(e.g.<T4,A,11> was updating A to 12).
+11((ee..gg..<<TT44,,AA,,1111>> wwaass uuppddaattiinngg AA ttoo 1122)).. |
+
+## 第 49 页
+Week14_Course
+WWeeeekk1144__CCoouurrssee
+Database System_Crash Recovery part3
+DDaattaabbaassee SSyysstteemm__CCrraasshh RReeccoovveerryy ppaarrtt33
+Redo Logging
+RReeddoo LLooggggiinngg
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 49/86⻚ -
+
+## 第 50 页
+Crash Recovery
+CCrraasshh RReeccoovveerryy
+Transactions and Crash Recovery
+• Transactions and Crash Recovery
+•
+UUnnddoo llooggggiinngg
+•
+RReeddoo llooggggiinngg
+•
+UUnnddoo//RReeddoo llooggggiinngg
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 50/86⻚ -
+
+## 第 51 页
+RReeddoo llooggggiinngg rruulleess
+RReeddoo llooggggiinngg rruulleess
+( ( 1 1 ) ) F F o o r r e e v v e e r r y y d d i i s s k k u u p p d d a a t t e e , , g g e e n n e e r r a a t t e e a a r r e e d d o o l l o o g g
+record (with new value)
+record (with new value)
+(2) Before modifying DB element X on disk, all log
+(2) Before modifying DB element X on disk, all log
+records for the transaction that (including
+records for the transaction that (including
+COMMIT) must be flushed to disk
+COMMIT) must be flushed to disk
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 51/86⻚ -
+
+## 第 52 页
+RReeccoovveerryy rruulleess:: Redo logging
+RReeccoovveerryy rruulleess:: RReeddoo llooggggiinngg
+For every Ti with <Ti, commit> in log:
+• For every Ti with <Ti, commit> in log:
+For all <Ti, X, v> in log:
+– For all <Ti, X, v> in log:
+Write(X, v)
+Write(X, v)
+Output(X)
+Output(X)
+This time, the last updates should remain in effect
+This time, the last updates should remain in effect
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 52/86⻚ -
+
+### 表格 1
+
+| RReeccoovveerryy rruulleess::
+RReeccoovveerryy rruulleess:: |
+|---|
+|  |
+
+## 第 53 页
+RReeccoovveerryy wwiitthh RReeddoo LLooggggiinngg::
+RReeccoovveerryy wwiitthh RReeddoo LLooggggiinngg::
+(
+(
+(m
+m
+mo
+o
+or
+r
+re
+e
+e p
+p
+pr
+r
+re
+e
+ec
+c
+ci
+i
+is
+s
+se
+e
+el
+l
+ly
+y
+y)
+)
+)
+Redo log:
+Redo log:
+A: C:
+A: C:
+<START T>; B: D:
+<START T>; B: D:
+<T,A,10>;
+<T,A,10>;
+S ={ }
+S ={ }
+<START U>;
+<START U>;
+<U,B,20>;
+<U,B,20>;
+<T,C,30>;
+<T,C,30>;
+<U,D,40>;
+<U,D,40>;
+<COMMIT U>;
+<COMMIT U>;
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 53/86⻚ -
+
+### 表格 1
+
+| RReeccoovveerryy wwiitthh RReeddoo LLooggggiinngg::
+RReeccoovveerryy wwiitthh RReeddoo LLooggggiinngg:: |
+|---|
+|  |
+
+## 第 54 页
+RReeccoovveerryy wwiitthh RReeddoo LLooggggiinngg::
+RReeccoovveerryy wwiitthh RReeddoo LLooggggiinngg::
+(
+(
+(m
+m
+mo
+o
+or
+r
+re
+e
+e p
+p
+pr
+r
+re
+e
+ec
+c
+ci
+i
+is
+s
+se
+e
+el
+l
+ly
+y
+y)
+)
+)
+Redo log:
+Redo log:
+A A: : C C : : E E : :
+<START T>;
+<START T>;
+B: D:
+B: D:
+<T,A,10>;
+<T,A,10>;
+<START U>;
+<START U>;
+S ={ }
+S ={ }
+<U,B,20>;
+<U,B,20>;
+<T,C,30>;
+<T,C,30>;
+<U,D,40>;
+<U,D,40>;
+<COMMIT U>;
+<COMMIT U>;
+<T,E,50>;
+<T,E,50>;
+<COMMIT T>.
+<COMMIT T>.
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 54/86⻚ -
+
+### 表格 1
+
+| RReeccoovveerryy wwiitthh RReeddoo LLooggggiinngg::
+RReeccoovveerryy wwiitthh RReeddoo LLooggggiinngg:: |
+|---|
+|  |
+
+## 第 55 页
+SSLLOOWW !!
+SSLLOOWW !!
+RReeccoovveerryy iiss vveerryy,, vveerryy
+RReeccoovveerryy iiss vveerryy,, vveerryy
+Redo log:
+Redo log:
+... ... ...
+... ... ...
+FFiirrsstt TT11 wwrroottee AA,,BB LLaasstt C Cr ra as s h h
+RReeccoorrdd CCoommmmiitttteedd aa yyeeaarr aaggoo RReeccoorrdd
+((11 yyeeaarr aaggoo)) ---->> SSTTIILLLL,, NNeeeedd ttoo rreeddoo aafftteerr ccrraasshh!!!!
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 55/86⻚ -
+
+### 表格 1
+
+|  | SSLLOOWW !!
+SSLLOOWW !! |
+|---|---|
+| RReeccoovveerryy iiss vveerryy,, vveerryy
+RReeccoovveerryy iiss vveerryy,, vveerryy |  |
+|  |  |
+
+## 第 56 页
+SSoolluuttiioonn:: Checkpointing
+SSoolluuttiioonn:: CChheecckkppooiinnttiinngg (for rreeddoo--llooggggiinngg, simple version)
+((ffoorr rreeddoo--llooggggiinngg,, ssiimmppllee vveerrssiioonn))
+Redo log:
+Redo log:
+Periodically:
+Periodically:
+<START T>;
+<START T>;
+(1) Stop accepting new transactions
+(1) Stop accepting new transactions
+<T,A,10>;
+<T,A,10>;
+( ( 2 2 ) ) W W a a i it t a a l l l l t t r r a a n n s s a a c c t t i i o o n n s s t t o o f f i i n n i i s s h h ( ( c c o o m m m m i i t t / / a a b b o o r r t t ) ) < <S S T TA A R R T T U U > >; ;
+<U,B,20>;
+<U,B,20>;
+(3) Flush all log records to disk (log)
+(3) Flush all log records to disk (log)
+<U,D,40>;
+<U,D,40>;
+(4) Flush all buffers to disk (DB)
+(4) Flush all buffers to disk (DB) <COMMIT U>;
+<COMMIT U>;
+<T,E,50>;
+<T,E,50>;
+(5) Write & flush a <CKPT> record on disk (log)
+(5) Write & flush a <CKPT> record on disk (log)
+<CKPT>
+<CKPT>
+(6) Resume transaction processing
+(6) Resume transaction processing <T,C,32>;
+<T,C,32>;
+<COMMIT T>.
+<COMMIT T>.
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 56/86⻚ -
+
+### 表格 1
+
+| (for
+((ffoorr | rreeddoo--llooggggiinngg
+rreeddoo--llooggggiinngg | ,
+,, | simple version)
+ssiimmppllee vveerrssiioonn)) |
+|---|---|---|---|
+|  |  |  |  |
+
+## 第 57 页
+Example: what to do at recovery?
+EExxaammppllee:: wwhhaatt ttoo ddoo aatt rreeccoovveerryy??
+Redo log (on disk):
+Redo log (on disk):
+Crash
+Crash
+... ... ... ... ... ...
+... ... ... ... ... ...
+Result of transactions
+RReessuulltt ooff ttrraannssaaccttiioonnss
+-> Redo
+-->> RReeddoo
+completed prior to the
+ccoommpplleetteedd pprriioorr ttoo tthhee
+write(B, 17)
+wwrriittee((BB,, 1177))
+checkpoint are stored
+cchheecckkppooiinntt aarree ssttoorreedd
+output(B)
+oouuttppuutt((BB))
+permanently on disk
+ppeerrmmaanneennttllyy oonn ddiisskk
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 57/86⻚ -
+
+### 表格 1
+
+| Result of transactions
+RReessuulltt ooff ttrraannssaaccttiioonnss |
+|---|
+| completed prior to the
+ccoommpplleetteedd pprriioorr ttoo tthhee |
+| checkpoint are stored
+cchheecckkppooiinntt aarree ssttoorreedd |
+| permanently on disk
+ppeerrmmaanneennttllyy oonn ddiisskk |
+
+### 表格 2
+
+| write(B, 17)
+wwrriittee((BB,, 1177)) |
+|---|
+| output(B)
+oouuttppuutt((BB)) |
+
+## 第 58 页
+Summary - redo logging
+SSuummmmaarryy -- rreeddoo llooggggiinngg
+• Redo⽇⽇志志是是如如何何记记录录的的？？
+Redo
+–
+所所有有修修改改数数据据库库元元素素的的操操作作都都要要按按顺顺序序记记录录⽇⽇志志⽂⽂件件，，⽇⽇志志记记录录记记新新值值
+–
+先先将将Commit写写出出到到磁磁盘盘的的⽇⽇志志⽂⽂件件⾥⾥之之后后，，再再去去修修改改数数据据库库中中的的元元素素
+Commit
+• Redo⽇⽇志志是是如如何何恢恢复复数数据据库库的的？？
+Redo
+–
+查查找找⽇⽇志志⽂⽂件件中中带带有有结结束束标标记记（（commit））的的事事务务，，从从前前向向后后扫扫描描⽇⽇志志，，
+commit
+对对事事务务进进⾏⾏重重新新执执⾏⾏
+• 静静态态检检查查点点机机制制、、带带有有检检查查点点的的恢恢复复策策略略
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 58/86⻚ -
+
+## 第 59 页
+填空题 3分
+互互动动交交流流⼀⼀
+Consider a system that uses pure redo logging. The initial database
+Consider a system that uses pure redo logging. The initial database
+state was A=0,B=1,C=2. After a system crash, we find the
+state was A=0,B=1,C=2. After a system crash, we find the
+following log entries on disk:
+following log entries on disk:
+<START T1>; <T1,A,5>; <START T2>; <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<START T1>; <T1,A,5>; <START T2>; <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<T2,C,8>;<COMMIT T2>; <<CCKKPPTT>>,, <START T3>; <T3,A,10>; <START T4>;
+<T2,C,8>;<COMMIT T2>; <START T3>; <T3,A,10>; <START T4>;
+<T4,A,11>, <T3,C,7>;<T4,B,22>
+<T4,A,11>, <T3,C,7>;<T4,B,22>
+If finished the system recovery, what are the values on disk for each
+If finished the system recovery, what are the values on disk for each
+of the database elements A, B and C?
+of the database elements A, B and C?
+A A : : [ [填填空空 1 1 ] ] B B : : [ [填填空空 2 2 ] ] C C: : [ [填填空空 3 3 ] ] 提交
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 59/86⻚ -
+
+### 表格 1
+
+|  | 填空题 3分 |
+|---|---|
+| 互互动动交交流流⼀⼀
+Consider a system that uses pure redo logging. The initial database
+Consider a system that uses pure redo logging. The initial database
+state was A=0,B=1,C=2. After a system crash, we find the
+state was A=0,B=1,C=2. After a system crash, we find the
+following log entries on disk:
+following log entries on disk:
+<START T1>; <T1,A,5>; <START T2>; <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<START T1>; <T1,A,5>; <START T2>; <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<T2,C,8>;<COMMIT T2>; <<CCKKPPTT>>,, <START T3>; <T3,A,10>; <START T4>;
+<T2,C,8>;<COMMIT T2>; <START T3>; <T3,A,10>; <START T4>;
+<T4,A,11>, <T3,C,7>;<T4,B,22>
+<T4,A,11>, <T3,C,7>;<T4,B,22>
+If finished the system recovery, what are the values on disk for each
+If finished the system recovery, what are the values on disk for each
+of the database elements A, B and C?
+of the database elements A, B and C?
+A A : : [ [填填空空 1 1 ] ] B B : : [ [填填空空 2 2 ] ] C C: : [ [填填空空 3 3 ] ] 提交 |  |
+
+## 第 60 页
+单选题 1分
+互互动动交交流流⼆⼆
+What are the all of the
+What are the all of the
+Consider a system that uses pure redo
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree rreeddoo
+possible values on disk for
+possible values on disk for
+logging. The initial database state
+llooggggiinngg.. TThhee iinniittiiaall ddaattaabbaassee ssttaattee
+each of the database
+each of the database
+was A=0,B=1,C=2. After a system
+wwaass AA==00,,BB==11,,CC==22.. AAfftteerr aa ssyysstteemm
+elements A?
+elements A?
+crash, we find the following log
+ccrraasshh,, wwee ffiinndd tthhee ffoolllloowwiinngg lloogg
+entries on disk:
+eennttrriieess oonn ddiisskk::
+A 00,, 55,, 1100,,1111
+<START T1>; <T1,A,5>; <START T2>; B
+<<SSTTAARRTT TT11>>;; <<TT11,,AA,,55>>;; <<SSTTAARRTT TT22>>;; 00
+<T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;;
+C
+<
+<
+<T
+T
+T2
+2
+2,
+,
+,C
+C
+C,
+,
+,8
+8
+8>
+>
+>;
+;
+;<
+<
+<C
+C
+CO
+O
+OM
+M
+MM
+M
+MI
+I
+IT
+T
+T T
+T
+T2
+2
+2>
+>
+>;
+;
+;
+<<<CCCKKKPPPTTT>>>,,,
+<
+<
+<S
+S
+ST
+T
+TA
+A
+AR
+R
+RT
+T
+T
+55
+T3>; <T3,A,10>; <START T4>; <T4,A,11>,
+TT33>>;; <<TT33,,AA,,1100>>;; <<SSTTAARRTT TT44>>;; <<TT44,,AA,,1111>>,,
+D
+00,, 55 提交
+<T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 60/86⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流⼆⼆
+What are the all of the
+What are the all of the
+Consider a system that uses pure redo
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree rreeddoo
+possible values on disk for
+possible values on disk for
+logging. The initial database state
+llooggggiinngg.. TThhee iinniittiiaall ddaattaabbaassee ssttaattee
+each of the database
+each of the database
+was A=0,B=1,C=2. After a system
+wwaass AA==00,,BB==11,,CC==22.. AAfftteerr aa ssyysstteemm
+elements A?
+elements A?
+crash, we find the following log
+ccrraasshh,, wwee ffiinndd tthhee ffoolllloowwiinngg lloogg
+entries on disk:
+eennttrriieess oonn ddiisskk::
+A 00,, 55,, 1100,,1111
+<START T1>; <T1,A,5>; <START T2>; B
+<<SSTTAARRTT TT11>>;; <<TT11,,AA,,55>>;; <<SSTTAARRTT TT22>>;; 00
+<T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;;
+C
+< T 2 , C , 8 > ; < C O M M I T T 2 > ; <<<CCCKKKPPPTTT>>>,,, < S T A R T 55
+< <T T2 2, ,C C, ,8 8> >; ;< <C CO OM MM MI IT T T T2 2> >; ; < <S ST TA AR RT T
+T3>; <T3,A,10>; <START T4>; <T4,A,11>,
+TT33>>;; <<TT33,,AA,,1100>>;; <<SSTTAARRTT TT44>>;; <<TT44,,AA,,1111>>,,
+D
+00,, 55 提交
+<T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>> |  |
+
+### 表格 2
+
+| Consider a system that uses pure
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree | redo
+rreeddoo |
+|---|---|
+
+### 表格 3
+
+| logging
+llooggggiinngg | .
+. | The initial database state
+. TThhee iinniittiiaall ddaattaabbaassee ssttaattee |
+|---|---|---|
+| was A=0,B=1,C=2. After a system
+wwaass AA==00,,BB==11,,CC==22.. AAfftteerr aa ssyysstteemm |  |  |
+| crash, we find the following log
+ccrraasshh,, wwee ffiinndd tthhee ffoolllloowwiinngg lloogg |  |  |
+| entries on disk:
+eennttrriieess oonn ddiisskk:: |  |  |
+
+### 表格 4
+
+| <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;; |  |  |  |  |
+|---|---|---|---|---|
+| <T2,C,8>;<COMMIT T2>;
+<<TT22,,CC,,88>>;;<<CCOOMMMMIITT TT22>>;; | <<<CCCKKKPPPTTT>>>,,, |  |  | <START
+<<SSTTAARRTT |
+|  |  |  |  |  |
+| T3>; <T3,A,10>; <START T4>; <T4,A,11>,
+TT33>>;; <<TT33,,AA,,1100>>;; <<SSTTAARRTT TT44>>;; <<TT44,,AA,,1111>>,, |  |  |  |  |
+| <T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>> |  |  |  |  |
+
+## 第 61 页
+单选题 1分
+互互动动交交流流三三
+What are the all of the
+What are the all of the
+Consider a system that uses pure redo
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree rreeddoo
+possible values on disk for
+possible values on disk for
+logging. The initial database state
+llooggggiinngg.. TThhee iinniittiiaall ddaattaabbaassee ssttaattee
+each of the database
+each of the database
+was A=0,B=1,C=2. After a system
+wwaass AA==00,,BB==11,,CC==22.. AAfftteerr aa ssyysstteemm
+elements B?
+elements B?
+crash, we find the following log
+ccrraasshh,, wwee ffiinndd tthhee ffoolllloowwiinngg lloogg
+entries on disk:
+eennttrriieess oonn ddiisskk::
+A 11,, 1111,, 2222
+<START T1>; <T1,A,5>; <START T2>; B
+<<SSTTAARRTT TT11>>;; <<TT11,,AA,,55>>;; <<SSTTAARRTT TT22>>;; 11,, 1111
+<T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;;
+C
+<
+<
+<T
+T
+T2
+2
+2,
+,
+,C
+C
+C,
+,
+,8
+8
+8>
+>
+>;
+;
+;<
+<
+<C
+C
+CO
+O
+OM
+M
+MM
+M
+MI
+I
+IT
+T
+T T
+T
+T2
+2
+2>
+>
+>;
+;
+;
+<<<CCCKKKPPPTTT>>>,,,
+<
+<
+<S
+S
+ST
+T
+TA
+A
+AR
+R
+RT
+T
+T
+11
+T3>; <T3,A,10>; <START T4>; <T4,A,11>,
+TT33>>;; <<TT33,,AA,,1100>>;; <<SSTTAARRTT TT44>>;; <<TT44,,AA,,1111>>,,
+D
+1111 提交
+<T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 61/86⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流三三
+What are the all of the
+What are the all of the
+Consider a system that uses pure redo
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree rreeddoo
+possible values on disk for
+possible values on disk for
+logging. The initial database state
+llooggggiinngg.. TThhee iinniittiiaall ddaattaabbaassee ssttaattee
+each of the database
+each of the database
+was A=0,B=1,C=2. After a system
+wwaass AA==00,,BB==11,,CC==22.. AAfftteerr aa ssyysstteemm
+elements B?
+elements B?
+crash, we find the following log
+ccrraasshh,, wwee ffiinndd tthhee ffoolllloowwiinngg lloogg
+entries on disk:
+eennttrriieess oonn ddiisskk::
+A 11,, 1111,, 2222
+<START T1>; <T1,A,5>; <START T2>; B
+<<SSTTAARRTT TT11>>;; <<TT11,,AA,,55>>;; <<SSTTAARRTT TT22>>;; 11,, 1111
+<T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;;
+C
+< T 2 , C , 8 > ; < C O M M I T T 2 > ; <<<CCCKKKPPPTTT>>>,,, < S T A R T 11
+< <T T2 2, ,C C, ,8 8> >; ;< <C CO OM MM MI IT T T T2 2> >; ; < <S ST TA AR RT T
+T3>; <T3,A,10>; <START T4>; <T4,A,11>,
+TT33>>;; <<TT33,,AA,,1100>>;; <<SSTTAARRTT TT44>>;; <<TT44,,AA,,1111>>,,
+D
+1111 提交
+<T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>> |  |
+
+### 表格 2
+
+| Consider a system that uses pure
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree | redo
+rreeddoo |
+|---|---|
+
+### 表格 3
+
+| logging
+llooggggiinngg | .
+. | The initial database state
+. TThhee iinniittiiaall ddaattaabbaassee ssttaattee |
+|---|---|---|
+| was A=0,B=1,C=2. After a system
+wwaass AA==00,,BB==11,,CC==22.. AAfftteerr aa ssyysstteemm |  |  |
+| crash, we find the following log
+ccrraasshh,, wwee ffiinndd tthhee ffoolllloowwiinngg lloogg |  |  |
+| entries on disk:
+eennttrriieess oonn ddiisskk:: |  |  |
+
+### 表格 4
+
+| <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;; |  |  |  |  |
+|---|---|---|---|---|
+| <T2,C,8>;<COMMIT T2>;
+<<TT22,,CC,,88>>;;<<CCOOMMMMIITT TT22>>;; | <<<CCCKKKPPPTTT>>>,,, |  |  | <START
+<<SSTTAARRTT |
+|  |  |  |  |  |
+| T3>; <T3,A,10>; <START T4>; <T4,A,11>,
+TT33>>;; <<TT33,,AA,,1100>>;; <<SSTTAARRTT TT44>>;; <<TT44,,AA,,1111>>,, |  |  |  |  |
+| <T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>> |  |  |  |  |
+
+## 第 62 页
+单选题 1分
+互互动动交交流流四四
+What are the all of the
+What are the all of the
+Consider a system that uses pure redo
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree rreeddoo
+possible values on disk for
+possible values on disk for
+logging. The initial database state
+llooggggiinngg.. TThhee iinniittiiaall ddaattaabbaassee ssttaattee
+each of the database
+each of the database
+was A=0,B=1,C=2. After a system
+wwaass AA==00,,BB==11,,CC==22.. AAfftteerr aa ssyysstteemm
+elements B?
+elements B?
+crash, we find the following log
+ccrraasshh,, wwee ffiinndd tthhee ffoolllloowwiinngg lloogg
+entries on disk:
+eennttrriieess oonn ddiisskk::
+A 11,, 1111,, 2222
+<START T1>; <T1,A,5>; <START T2>; B
+<<SSTTAARRTT TT11>>;; <<TT11,,AA,,55>>;; <<SSTTAARRTT TT22>>;; 11,, 1111
+<T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;;
+C
+<
+<
+<T
+T
+T2
+2
+2,
+,
+,C
+C
+C,
+,
+,8
+8
+8>
+>
+>;
+;
+;<
+<
+<C
+C
+CO
+O
+OM
+M
+MM
+M
+MI
+I
+IT
+T
+T T
+T
+T2
+2
+2>
+>
+>;
+;
+;
+<<<CCCKKKPPPTTT>>>,,,
+<
+<
+<S
+S
+ST
+T
+TA
+A
+AR
+R
+RT
+T
+T
+11
+T3>; <T3,A,10>; <START T4>; <T4,A,11>,
+TT33>>;; <<TT33,,AA,,1100>>;; <<SSTTAARRTT TT44>>;; <<TT44,,AA,,1111>>,,
+D
+1111 提交
+<T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 62/86⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流四四
+What are the all of the
+What are the all of the
+Consider a system that uses pure redo
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree rreeddoo
+possible values on disk for
+possible values on disk for
+logging. The initial database state
+llooggggiinngg.. TThhee iinniittiiaall ddaattaabbaassee ssttaattee
+each of the database
+each of the database
+was A=0,B=1,C=2. After a system
+wwaass AA==00,,BB==11,,CC==22.. AAfftteerr aa ssyysstteemm
+elements B?
+elements B?
+crash, we find the following log
+ccrraasshh,, wwee ffiinndd tthhee ffoolllloowwiinngg lloogg
+entries on disk:
+eennttrriieess oonn ddiisskk::
+A 11,, 1111,, 2222
+<START T1>; <T1,A,5>; <START T2>; B
+<<SSTTAARRTT TT11>>;; <<TT11,,AA,,55>>;; <<SSTTAARRTT TT22>>;; 11,, 1111
+<T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;;
+C
+< T 2 , C , 8 > ; < C O M M I T T 2 > ; <<<CCCKKKPPPTTT>>>,,, < S T A R T 11
+< <T T2 2, ,C C, ,8 8> >; ;< <C CO OM MM MI IT T T T2 2> >; ; < <S ST TA AR RT T
+T3>; <T3,A,10>; <START T4>; <T4,A,11>,
+TT33>>;; <<TT33,,AA,,1100>>;; <<SSTTAARRTT TT44>>;; <<TT44,,AA,,1111>>,,
+D
+1111 提交
+<T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>> |  |
+
+### 表格 2
+
+| Consider a system that uses pure
+CCoonnssiiddeerr aa ssyysstteemm tthhaatt uusseess ppuurree | redo
+rreeddoo |
+|---|---|
+
+### 表格 3
+
+| logging
+llooggggiinngg | .
+. | The initial database state
+. TThhee iinniittiiaall ddaattaabbaassee ssttaattee |
+|---|---|---|
+| was A=0,B=1,C=2. After a system
+wwaass AA==00,,BB==11,,CC==22.. AAfftteerr aa ssyysstteemm |  |  |
+| crash, we find the following log
+ccrraasshh,, wwee ffiinndd tthhee ffoolllloowwiinngg lloogg |  |  |
+| entries on disk:
+eennttrriieess oonn ddiisskk:: |  |  |
+
+### 表格 4
+
+| <T1,B,1>; <COMMITT1>; <T2,B,11>;
+<<TT11,,BB,,11>>;; <<CCOOMMMMIITTTT11>>;; <<TT22,,BB,,1111>>;; |  |  |
+|---|---|---|
+| <T2,C,8>;<COMMIT T2>;
+<<TT22,,CC,,88>>;;<<CCOOMMMMIITT TT22>>;; | <<<CCCKKKPPPTTT>>>,,, | <START
+<<SSTTAARRTT |
+| T3>; <T3,A,10>; <START T4>; <T4,A,11>,
+TT33>>;; <<TT33,,AA,,1100>>;; <<SSTTAARRTT TT44>>;; <<TT44,,AA,,1111>>,, |  |  |
+| <T3,C,7>;<T4,B,22>
+<<TT33,,CC,,77>>;;<<TT44,,BB,,2222>> |  |  |
+
+## 第 63 页
+Week14_Course
+WWeeeekk1144__CCoouurrssee
+Database System_Crash Recovery part4
+DDaattaabbaassee SSyysstteemm__CCrraasshh RReeccoovveerryy ppaarrtt44
+Undo/Redo Logging
+UUnnddoo//RReeddoo LLooggggiinngg
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 63/86⻚ -
+
+## 第 64 页
+Crash Recovery
+CCrraasshh RReeccoovveerryy
+Transactions and Crash Recovery
+• Transactions and Crash Recovery
+•
+UUnnddoo llooggggiinngg
+•
+RReeddoo llooggggiinngg
+•
+UUnnddoo//RReeddoo llooggggiinngg
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 64/86⻚ -
+
+## 第 65 页
+DDrraawwbbaacckkss::
+DDrraawwbbaacckkss::
+Undo logging:
+• Undo logging:
+– System forced to update disk at the end of transactions
+System forced to update disk at the end of transactions
+(may increase disk I/O)
+(may increase disk I/O)
+Redo logging:
+• Redo logging:
+– need to keep all modified blocks in memory until commit
+need to keep all modified blocks in memory until commit
+(may lead to shortage of buffer pool)
+(may lead to shortage of buffer pool)
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 65/86⻚ -
+
+## 第 66 页
+SSoolluuttiioonn:: Undo/redo logging!
+SSoolluuttiioonn:: UUnnddoo//rreeddoo llooggggiinngg!!
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 66/86⻚ -
+
+## 第 67 页
+RRuulleess ffoorr uunnddoo//rreeddoo llooggggiinngg
+RRuulleess ffoorr uunnddoo//rreeddoo llooggggiinngg
+(1) Log record <Ti, X, old, new> flushed to
+(1) Log record <Ti, X, old, new> flushed to
+disk before writing X to disk
+disk before writing X to disk
+(2) Flush the log at commit
+(2) Flush the log at commit
+– Element X can be written to disk either before or after
+Element X can be written to disk either before or after
+the commit of Ti
+the commit of Ti
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 67/86⻚ -
+
+## 第 68 页
+EExxaammppllee -- UUnnddoo//RReeddoo llooggggiinngg
+EExxaammppllee -- UUnnddoo//RReeddoo llooggggiinngg
+A: 8
+A: 8
+B: 8
+B: 8
+A: 8
+A: 8
+Log：：
+Log
+B: 8
+B: 8
+DB
+DB
+LOG
+LOG
+memory
+memory
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 68/86⻚ -
+
+## 第 69 页
+Undo/Redo Recovery Policy
+UUnnddoo//RReeddoo RReeccoovveerryy PPoolliiccyy
+To recover from a crash,
+• To recover from a crash,
+–
+redo updates by any committed transactions
+redo updates by any committed transactions
+(in forward-order, earliest first)
+(in forward-order, earliest first)
+–
+undo updates by any incomplete transactions
+undo updates by any incomplete transactions
+(in backward-order, latest first)
+(in backward-order, latest first)
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 69/86⻚ -
+
+## 第 70 页
+Example - Undo/Redo Recovery
+EExxaammppllee -- UUnnddoo//RReeddoo RReeccoovveerryy
+Log：：
+Log
+<START T1>
+<<SSTTAARRTT TT11>>
+A: C:
+A: C:
+<T1, A, 4, 5>
+<<TT11,, AA,, 44,, 55>>
+B: D:
+B: D:
+<START T2>
+<<SSTTAARRTT TT22>>
+<COMMIT T1>
+<<CCOOMMMMIITT TT11>>
+<T2, B, 9, 10>
+<<TT22,, BB,, 99,, 1100>>
+<T2, C, 14, 15>
+<<TT22,, CC,, 1144,, 1155>>
+<START T3>
+<<SSTTAARRTT TT33>>
+<T3, D, 19, 20>
+<<TT33,, DD,, 1199,, 2200>>
+<COMMIT T3>
+<<CCOOMMMMIITT TT33>>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 70/86⻚ -
+
+## 第 71 页
+Problem with Simple Checkpointing
+PPrroobblleemm wwiitthh SSiimmppllee CChheecckkppooiinnttiinngg
+• S S i i m m p p l l e e c c h h e e c c k k p p o o i i n n t t i i n n g g s s t t o o p p s s t t h h e e s s y y s s t t e e m m f f r r o o m m a a c c c c e e p p t t i i n n g g
+new transactions
+new transactions
+-> system effectively shuts down
+-> system effectively shuts down
+• S S o o l l u u t t i i o o n n : : " " n n o o n n q q u u i i e e s s c c e e n n t t " " c c h h e e c c k k p p o o i i n n t t i i n n g g
+– a a c c c c e e p p t t s s n n e e w w t t r r a a n n s s a a c c t t i i o o n n s s d d u u r r i i n n g g a a c c h h e e c c k k p p o o i i n n t t
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 71/86⻚ -
+
+## 第 72 页
+Nonquiescent Checkpointing
+NNoonnqquuiieesscceenntt CChheecckkppooiinnttiinngg
+Slightly different for various logging policies
+• Slightly different for various logging policies
+Rules for undo/redo logging:
+• Rules for undo/redo logging:
+–
+WWrriittee lloogg rreeccoorrdd ((aanndd fflluusshh lloogg))
+<<SSTTAARRTT CCKKPPTT TT11,, ……,, TTkk>>,,
+wwhheerree TT11,, ……,, TTkk aarree tthhee aaccttiivvee ttrraannssaaccttiioonnss
+–
+FFlluusshh ttoo ddiisskk aallll ddiirrttyy bbuuffffeerrss wwhhiicchh ccoonnttaaiinn cchhaannggeedd ddaattaabbaassee eelleemmeennttss
+((CCoorrrreessppoonnddiinngg lloogg rreeccoorrddss ffiirrsstt!!))
+==>> EEffffeecctt ooff wwrriitteess pprriioorr ttoo tthhee cchhkkpptt mmaaddee ppeerrmmaanneenntt
+–
+WWrriittee && fflluusshh lloogg rreeccoorrdd
+<<EENNDD CCKKPPTT>>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 72/86⻚ -
+
+## 第 73 页
+NNoonn--qquuiieesscceenntt cchheecckkppooiinntt
+NNoonn--qquuiieesscceenntt cchheecckkppooiinntt
+L
+L
+O O
+...
+<<SSttaarrtt cckkpptt
+...
+< < e e n n d d
+.
+.
+.
+.
+.
+.
+... ...
+G
+TTii,,TT22,,……>>
+c
+ck
+k
+p
+p
+t
+t
+>
+>
+G
+for
+for
+undo dirty buffer
+undo dirty buffer
+pool pages
+pool pages
+flushed
+flushed
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 73/86⻚ -
+
+### 表格 1
+
+| NNoonn--qquuiieesscceenntt cchheecckkppooiinntt
+NNoonn--qquuiieesscceenntt cchheecckkppooiinntt |
+|---|
+|  |
+
+## 第 74 页
+EExxaammpplleess what to do at recovery time?
+EExxaammpplleess wwhhaatt ttoo ddoo aatt rreeccoovveerryy ttiimmee??
+nnoo TT11 ccoommmmiitt
+L
+L
+O O < < T T 11, , X X , , C Ck k p p t t C Ck k p p t t < < T T 11, , Y Y , ,
+... ... ... ...
+... ... ... ...
+G
+a a , , a a ' ' > > T T 11 e en n d d b b , , b b ' ' > >
+G
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 74/86⻚ -
+
+### 表格 1
+
+| EExxaammpplleess
+EExxaammpplleess |
+|---|
+|  |
+
+### 表格 2
+
+| ...
+... | <
+< | T , X,
+T 11, X,
+a, a'>
+a, a'> | ...
+... | Ckpt
+Ckpt
+T
+T 11 | ...
+... | Ckpt
+Ckpt
+end
+end | ...
+... | <T ,Y,
+<T 11,Y,
+b, b'>
+b, b'> |
+|---|---|---|---|---|---|---|---|---|
+
+## 第 75 页
+Example
+EExxaammppllee
+L
+L
+O
+O T T ckpt- T T
+T 11 cckkpptt--ss T 11 ckpt- T 11 T 11
+... ... ... ... ... ... ...
+... ... ... ... ... ... ...
+G G a a T T 11 b b e en n d d c c c cm mt t
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 75/86⻚ -
+
+### 表格 1
+
+| ...
+... | T
+T 11
+a
+a | ...
+... |  | cckkpptt--
+T
+T 11 | ss
+.
+. | ..
+.. | T
+T 11
+b
+b | ...
+... | ckpt
+ckpt
+end
+end | -
+-
+.
+. | ..
+.. | T
+T 11
+c
+c | ...
+... | T
+T 11
+cmt
+cmt | ...
+... |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+
+## 第 76 页
+RReeccoovveerryy pprroocceessss::
+RReeccoovveerryy pprroocceessss::
+bbaacckkwwaarrdd ppaassss
+ssttaarrtt
+cchheecckk-- ffoorrwwaarrdd ppaassss
+ppooiinntt
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 76/86⻚ -
+
+### 表格 1
+
+| RReeccoovveerryy pprroocceessss::
+RReeccoovveerryy pprroocceessss:: |
+|---|
+|  |
+
+## 第 77 页
+<START T1>
+<<SSTTAARRTT TT11>>
+<T1,A,4,5>
+<<TT11,,AA,,44,,55>>
+<START T2>
+<<SSTTAARRTT TT22>>
+检检查查点点插插⼊⼊⽇⽇志志的的过过程程：：
+<COMMIT T1>
+<<CCOOMMMMIITT TT11>>
+<T2,B,9,10>
+<<TT22,,BB,,99,,1100>>
+<START CKPT(T2)>
+<<SSTTAARRTT CCKKPPTT((TT22))>>
+根根据据⽇⽇志志恢恢复复数数据据库库的的过过程程
+<T2,C,14,15>
+<<TT22,,CC,,1144,,1155>>
+<START T3>
+<<SSTTAARRTT TT33>>
+<T3,D,19,20>
+<<TT33,,DD,,1199,,2200>>
+带带有有检检查查点点的的⽇⽇志志记记录录过过程程：：
+<END CKPT>
+<<EENNDD CCKKPPTT>>
+<COMMIT T2>
+<<CCOOMMMMIITT TT22>>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 77/86⻚ -
+
+## 第 78 页
+WWhheenn ccaann wwee ddiissccaarrdd tthhee lloogg??
+WWhheenn ccaann wwee ddiissccaarrdd tthhee lloogg??
+ddbb
+llaasstt
+cchheecckk--
+lloogg nneeeeddeedd
+dduummpp ppooiinntt
+uunnddoo
+ttiimmee
+nnoott nneeeeddeedd ffoorr
+mmeeddiiaa rreeccoovveerryy
+nnoott nneeeeddeedd ffoorr uunnddoo
+aafftteerr ssyysstteemm ffaaiilluurree
+nnoott nneeeeddeedd ffoorr
+rreeddoo aafftteerr ssyysstteemm ffaaiilluurree
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 78/86⻚ -
+
+## 第 79 页
+Summary ––– Undo/Redo logging
+SSuummmmaarryy UUnnddoo//RReeddoo llooggggiinngg
+• Undo/Redo⽇⽇志志是是如如何何记记录录的的？？
+Undo/Redo
+–
+事事务务对对数数据据库库元元素素的的修修改改⼀⼀定定要要先先记记⽇⽇志志后后修修改改数数据据库库，，⽇⽇志志要要记记录录事事
+务务对对数数据据库库元元素素修修改改之之前前的的旧旧值值和和修修改改之之后后的的新新值值
+• Undo/Redo⽇⽇志志是是如如何何恢恢复复数数据据库库的的？？
+Undo/Redo
+–
+对对没没有有完完成成的的事事务务，，从从后后向向前前扫扫描描⽇⽇志志，，⽤⽤旧旧值值更更改改数数据据库库；；对对commit
+commit
+的的事事务务，，从从前前向向后后扫扫描描⽇⽇志志，，⽤⽤新新值值更更数数据据库库;
+;
+• 动动态态检检查查点点的的插插⼊⼊机机制制和和恢恢复复策策略略
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 79/86⻚ -
+
+## 第 80 页
+填空题 3分
+互互动动交交流流⼀⼀
+Consider a system that uses undo-
+Consider a system that uses undo-
+redo logging. After a system crash, we
+redo logging. After a system crash, we IIff fifinniisshheedd tthhee ssyysstteemm
+f f i i n n d d t t h h e e f f o o l l l l o o w w i i n n g g l l o o g g e e n n t t r r i i e e s s o o n n d d i i s s k k : : rreeccoovveerryy,, wwhhaatt aarree tthhee
+vvaalluueess oonn ddiisskk ffoorr eeaacchh ooff
+< <S S T TA A R R T T T T 1 1 > > < < C C O O M M M M I I T T T T 2 2 > >
+<T1,A,5,0> tthhee ddaattaabbaassee eelleemmeennttss AA,,
+<T1,A,5,0> <END CKPT>
+<END CKPT>
+<START T2> BB aanndd CC??
+<START T2> <START T3>
+<START T3>
+<T1,B,1,2>
+<T1,B,1,2>
+<T3,A,0,10>
+<T3,A,0,10>
+<COMMIT T1> AA:: [[填填空空11]]
+<COMMIT T1>
+<START T4>
+<START T4>
+<T2,B,2,3>
+<T2,B,2,3>
+<T4,A,10,11> BB:: [[填填空空22]]
+<T4,A,10,11>
+<START CKPT(T2)>
+<START CKPT(T2)>
+<T3,C,9,7>
+<T3,C,9,7>
+< <T T2 2 , , C C , , 8 8 , , 9 9 > > CC:: [[填填空空33]] 提交
+<T4,B,3,22>
+<T4,B,3,22>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 80/86⻚ -
+
+### 表格 1
+
+|  | 填空题 3分 |
+|---|---|
+| 互互动动交交流流⼀⼀
+Consider a system that uses undo-
+Consider a system that uses undo-
+redo logging. After a system crash, we
+redo logging. After a system crash, we IIff fifinniisshheedd tthhee ssyysstteemm
+f f i i n n d d t t h h e e f f o o l l l l o o w w i i n n g g l l o o g g e e n n t t r r i i e e s s o o n n d d i i s s k k : : rreeccoovveerryy,, wwhhaatt aarree tthhee
+vvaalluueess oonn ddiisskk ffoorr eeaacchh ooff
+< <S S T TA A R R T T T T 1 1 > > < < C C O O M M M M I I T T T T 2 2 > >
+<T1,A,5,0> tthhee ddaattaabbaassee eelleemmeennttss AA,,
+<T1,A,5,0> <END CKPT>
+<END CKPT>
+<START T2> BB aanndd CC??
+<START T2> <START T3>
+<START T3>
+<T1,B,1,2>
+<T1,B,1,2>
+<T3,A,0,10>
+<T3,A,0,10>
+<COMMIT T1> AA:: [[填填空空11]]
+<COMMIT T1>
+<START T4>
+<START T4>
+<T2,B,2,3>
+<T2,B,2,3>
+<T4,A,10,11> BB:: [[填填空空22]]
+<T4,A,10,11>
+<START CKPT(T2)>
+<START CKPT(T2)>
+<T3,C,9,7>
+<T3,C,9,7>
+< <T T2 2 , , C C , , 8 8 , , 9 9 > > CC:: [[填填空空33]] 提交
+<T4,B,3,22>
+<T4,B,3,22> |  |
+
+## 第 81 页
+单选题 1分
+互互动动交交流流⼆⼆
+What are the all of the
+Consider a system that uses undo-redo What are the all of the
+Consider a system that uses undo-redo
+possible values on disk for
+logging. After a system crash, we find possible values on disk for
+logging. After a system crash, we find
+each of the database
+the following log entries on disk: each of the database
+the following log entries on disk:
+elements A?
+elements A?
+< <S S T TA A R R T T T T 1 1 > > < < C C O O M M M M I I T T T T 2 2 > >
+<T1,A,5,0>
+<T1,A,5,0> <END CKPT>
+<END CKPT>
+A 55,,00,,1100,,1111
+<START T2>
+<START T2> <START T3>
+<START T3>
+<T1,B,1,2>
+<T1,B,1,2>
+<T3,A,0,10> B
+<T3,A,0,10> 00,,1100,,1111
+<COMMIT T1>
+<COMMIT T1>
+<START T4>
+<START T4>
+<T2,B,2,3>
+<T2,B,2,3> C
+1100,,1111
+<T4,A,10,11>
+<T4,A,10,11>
+<START CKPT(T2)>
+<START CKPT(T2)>
+<T3,C,9,7>
+<T3,C,9,7> D
+< <T T2 2 , , C C , , 8 8 , , 9 9 > > 1111 提交
+<T4,B,3,22>
+<T4,B,3,22>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 81/86⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流⼆⼆
+What are the all of the
+Consider a system that uses undo-redo What are the all of the
+Consider a system that uses undo-redo
+possible values on disk for
+logging. After a system crash, we find possible values on disk for
+logging. After a system crash, we find
+each of the database
+the following log entries on disk: each of the database
+the following log entries on disk:
+elements A?
+elements A?
+< <S S T TA A R R T T T T 1 1 > > < < C C O O M M M M I I T T T T 2 2 > >
+<T1,A,5,0>
+<T1,A,5,0> <END CKPT>
+<END CKPT>
+A 55,,00,,1100,,1111
+<START T2>
+<START T2> <START T3>
+<START T3>
+<T1,B,1,2>
+<T1,B,1,2>
+<T3,A,0,10> B
+<T3,A,0,10> 00,,1100,,1111
+<COMMIT T1>
+<COMMIT T1>
+<START T4>
+<START T4>
+<T2,B,2,3>
+<T2,B,2,3> C
+1100,,1111
+<T4,A,10,11>
+<T4,A,10,11>
+<START CKPT(T2)>
+<START CKPT(T2)>
+<T3,C,9,7>
+<T3,C,9,7> D
+< <T T2 2 , , C C , , 8 8 , , 9 9 > > 1111 提交
+<T4,B,3,22>
+<T4,B,3,22> |  |
+
+## 第 82 页
+单选题 1分
+互互动动交交流流⼆⼆
+What are the all of the
+Consider a system that uses undo-redo What are the all of the
+Consider a system that uses undo-redo
+possible values on disk for
+logging. After a system crash, we find possible values on disk for
+logging. After a system crash, we find
+each of the database
+the following log entries on disk: each of the database
+the following log entries on disk:
+elements A?
+elements A?
+< <S S T TA A R R T T T T 1 1 > > < < C C O O M M M M I I T T T T 2 2 > >
+<T1,A,5,0>
+<T1,A,5,0> <END CKPT>
+<END CKPT>
+A 55,,00,,1100,,1111
+<START T2>
+<START T2> <START T3>
+<START T3>
+<T1,B,1,2>
+<T1,B,1,2>
+<T3,A,0,10> B
+<T3,A,0,10> 00,,1100,,1111
+<COMMIT T1>
+<COMMIT T1>
+<START T4>
+<START T4>
+<T2,B,2,3>
+<T2,B,2,3> C
+1100,,1111
+<T4,A,10,11>
+<T4,A,10,11>
+<START CKPT(T2)>
+<START CKPT(T2)>
+<T3,C,9,7>
+<T3,C,9,7> D
+< <T T2 2 , , C C , , 8 8 , , 9 9 > > 1111 提交
+<T4,B,3,22>
+<T4,B,3,22>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 82/86⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流⼆⼆
+What are the all of the
+Consider a system that uses undo-redo What are the all of the
+Consider a system that uses undo-redo
+possible values on disk for
+logging. After a system crash, we find possible values on disk for
+logging. After a system crash, we find
+each of the database
+the following log entries on disk: each of the database
+the following log entries on disk:
+elements A?
+elements A?
+< <S S T TA A R R T T T T 1 1 > > < < C C O O M M M M I I T T T T 2 2 > >
+<T1,A,5,0>
+<T1,A,5,0> <END CKPT>
+<END CKPT>
+A 55,,00,,1100,,1111
+<START T2>
+<START T2> <START T3>
+<START T3>
+<T1,B,1,2>
+<T1,B,1,2>
+<T3,A,0,10> B
+<T3,A,0,10> 00,,1100,,1111
+<COMMIT T1>
+<COMMIT T1>
+<START T4>
+<START T4>
+<T2,B,2,3>
+<T2,B,2,3> C
+1100,,1111
+<T4,A,10,11>
+<T4,A,10,11>
+<START CKPT(T2)>
+<START CKPT(T2)>
+<T3,C,9,7>
+<T3,C,9,7> D
+< <T T2 2 , , C C , , 8 8 , , 9 9 > > 1111 提交
+<T4,B,3,22>
+<T4,B,3,22> |  |
+
+## 第 83 页
+单选题 1分
+互互动动交交流流三三
+What are the all of the
+Consider a system that uses undo-redo What are the all of the
+Consider a system that uses undo-redo
+possible values on disk for
+logging. After a system crash, we find possible values on disk for
+logging. After a system crash, we find
+each of the database
+the following log entries on disk: each of the database
+the following log entries on disk:
+elements B?
+elements B?
+<COMMIT T2>
+<COMMIT T2>
+<START T1>
+<START T1>
+<END CKPT>
+<T1,A,5,0> <END CKPT>
+<T1,A,5,0>
+A 11,,22,,33,,2222
+<START T2> < < S ST TA AR RT T T T 3 3 > >
+<START T2>
+< <T T1 1 , , B B , , 1 1 , , 2 2 > > < < T T 3 3, , A A , , 0 0 , , 1 1 0 0 > > B
+22,,33,,2222
+< <C C O OM M M M I I T T T T 1 1 > > < < S ST TA AR RT T T T 4 4 > >
+< <T T2 2 , , B B , , 2 2 , , 3 3 > > < < T T 4 4, , A A , , 1 1 0 0 , , 1 1 1 1 > > C 33,,2222
+<START CKPT(T2)>
+<START CKPT(T2)> <T3,C,9,7>
+<T3,C,9,7>
+D
+2222 提交
+<T2,C,8,9>
+<T2,C,8,9>
+<T4,B,3,22>
+<T4,B,3,22>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 83/86⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流三三
+What are the all of the
+Consider a system that uses undo-redo What are the all of the
+Consider a system that uses undo-redo
+possible values on disk for
+logging. After a system crash, we find possible values on disk for
+logging. After a system crash, we find
+each of the database
+the following log entries on disk: each of the database
+the following log entries on disk:
+elements B?
+elements B?
+<COMMIT T2>
+<COMMIT T2>
+<START T1>
+<START T1>
+<END CKPT>
+<T1,A,5,0> <END CKPT>
+<T1,A,5,0>
+A 11,,22,,33,,2222
+<START T2> < < S ST TA AR RT T T T 3 3 > >
+<START T2>
+< <T T1 1 , , B B , , 1 1 , , 2 2 > > < < T T 3 3, , A A , , 0 0 , , 1 1 0 0 > > B
+22,,33,,2222
+< <C C O OM M M M I I T T T T 1 1 > > < < S ST TA AR RT T T T 4 4 > >
+< <T T2 2 , , B B , , 2 2 , , 3 3 > > < < T T 4 4, , A A , , 1 1 0 0 , , 1 1 1 1 > > C 33,,2222
+<START CKPT(T2)>
+<START CKPT(T2)> <T3,C,9,7>
+<T3,C,9,7>
+D
+2222 提交
+<T2,C,8,9>
+<T2,C,8,9>
+<T4,B,3,22>
+<T4,B,3,22> |  |
+
+## 第 84 页
+单选题 1分
+互互动动交交流流四四
+What are the all of the
+Consider a system that uses undo-redo What are the all of the
+Consider a system that uses undo-redo
+possible values on disk for
+logging. After a system crash, we find the possible values on disk for
+logging. After a system crash, we find the
+each of the database
+following log entries on disk: each of the database
+following log entries on disk:
+elements C?
+elements C?
+< <S S T TA A R R T T T T 1 1 > > < < C C O O M M M M I I T T T T 2 2 > >
+<T1,A,5,0> <END CKPT>
+<T1,A,5,0> <END CKPT>
+A 88,, 99,, 77
+< <S S T TA A R R T T T T 2 2 > > < < S ST TA AR RT T T T 3 3 > >
+< <T T1 1 , , B B , , 1 1 , , 2 2 > > < < T T 3 3, , A A , , 0 0 , , 1 1 0 0 > > B 99,, 77
+<COMMIT T1>
+<COMMIT T1>
+<START T4>
+<START T4>
+提交
+< <T T2 2 , , B B , , 2 2 , , 3 3 > > C 77
+<T4,A,10,11>
+<T4,A,10,11>
+<START CKPT(T2)>
+<START CKPT(T2)>
+< < T T 3 3, , C C , , 9 9 , ,7 7 > > D
+以以上上都都不不正正确确
+<T2,C,8,9>
+<T2,C,8,9>
+<T4,B,3,22>
+<T4,B,3,22>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 84/86⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互动动交交流流四四
+What are the all of the
+Consider a system that uses undo-redo What are the all of the
+Consider a system that uses undo-redo
+possible values on disk for
+logging. After a system crash, we find the possible values on disk for
+logging. After a system crash, we find the
+each of the database
+following log entries on disk: each of the database
+following log entries on disk:
+elements C?
+elements C?
+< <S S T TA A R R T T T T 1 1 > > < < C C O O M M M M I I T T T T 2 2 > >
+<T1,A,5,0> <END CKPT>
+<T1,A,5,0> <END CKPT>
+A 88,, 99,, 77
+< <S S T TA A R R T T T T 2 2 > > < < S ST TA AR RT T T T 3 3 > >
+< <T T1 1 , , B B , , 1 1 , , 2 2 > > < < T T 3 3, , A A , , 0 0 , , 1 1 0 0 > > B 99,, 77
+<COMMIT T1>
+<COMMIT T1>
+<START T4>
+<START T4>
+提交
+< <T T2 2 , , B B , , 2 2 , , 3 3 > > C 77
+<T4,A,10,11>
+<T4,A,10,11>
+<START CKPT(T2)>
+<START CKPT(T2)>
+< < T T 3 3, , C C , , 9 9 , ,7 7 > > D
+以以上上都都不不正正确确
+<T2,C,8,9>
+<T2,C,8,9>
+<T4,B,3,22>
+<T4,B,3,22> |  |
+
+## 第 85 页
+填空题 2分
+互互动动交交流流五五
+Consider a system that uses undo-
+Consider a system that uses undo-
+redo logging. After a system crash, we
+redo logging. After a system crash, we
+f f i i n n d d t t h h e e f f o o l l l l o o w w i i n n g g l l o o g g e e n n t t r r i i e e s s o o n n d d i i s s k k : : W Wh h i i c c h h , , i i f f a a n n y y, , t t r r a a n n s s a a c c t t i i o on n s s
+will need to be redone and
+will need to be redone and
+< <S S T TA A R R T T T T 1 1 > > < < C C O O M M M M I I T T T T 2 2 > >
+< <T T1 1 , , A A , , 5 5 , , 0 0 > > <END CKPT> u u n n d d o o n n e e i i n n t t h h e e r r e e c c o o v v e e r r y y
+<END CKPT>
+< <S S T TA A R R T T T T 2 2 > > <START T3> p p r r o o c c e e s s s s ? ?
+<START T3>
+<T1,B,1,2>
+<T1,B,1,2>
+<T3,A,0,10>
+<T3,A,0,10>
+<COMMIT T1>
+<COMMIT T1> Transactions to Redo: [[填填空空11]]
+<START T4> Transactions to Redo:
+<START T4>
+<T2,B,2,3>
+<T2,B,2,3>
+<T4,A,10,11>
+<T4,A,10,11>
+<START CKPT(T2)> Transaction to Undo: [[填填空空22]]
+<START CKPT(T2)> Transaction to Undo:
+<T3,C,9,7>
+<T3,C,9,7>
+<T2,C,8,9>
+<T2,C,8,9> 提交
+<T4,B,3,22>
+<T4,B,3,22>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 85/86⻚ -
+
+### 表格 1
+
+|  | 填空题 2分 |
+|---|---|
+| 互互动动交交流流五五
+Consider a system that uses undo-
+Consider a system that uses undo-
+redo logging. After a system crash, we
+redo logging. After a system crash, we
+f f i i n n d d t t h h e e f f o o l l l l o o w w i i n n g g l l o o g g e e n n t t r r i i e e s s o o n n d d i i s s k k : : W Wh h i i c c h h , , i i f f a a n n y y, , t t r r a a n n s s a a c c t t i i o on n s s
+will need to be redone and
+will need to be redone and
+< <S S T TA A R R T T T T 1 1 > > < < C C O O M M M M I I T T T T 2 2 > >
+< <T T1 1 , , A A , , 5 5 , , 0 0 > > <END CKPT> u u n n d d o o n n e e i i n n t t h h e e r r e e c c o o v v e e r r y y
+<END CKPT>
+< <S S T TA A R R T T T T 2 2 > > <START T3> p p r r o o c c e e s s s s ? ?
+<START T3>
+<T1,B,1,2>
+<T1,B,1,2>
+<T3,A,0,10>
+<T3,A,0,10>
+<COMMIT T1>
+<COMMIT T1> Transactions to Redo: [[填填空空11]]
+<START T4> Transactions to Redo:
+<START T4>
+<T2,B,2,3>
+<T2,B,2,3>
+<T4,A,10,11>
+<T4,A,10,11>
+<START CKPT(T2)> Transaction to Undo: [[填填空空22]]
+<START CKPT(T2)> Transaction to Undo:
+<T3,C,9,7>
+<T3,C,9,7>
+<T2,C,8,9>
+<T2,C,8,9> 提交
+<T4,B,3,22>
+<T4,B,3,22> |  |
+
+## 第 86 页
+思思考考题题
+Consider a system that uses undo-
+Consider a system that uses undo-
+redo logging. After a system crash, we
+redo logging. After a system crash, we
+find the following log entries on disk:
+find the following log entries on disk:
+< <S S T TA A R R T T T T 1 1 > > < < C C O O M M M M I I T T T T 2 2 > >
+How would your answers
+<T1,A,5,0> How would your answers
+<T1,A,5,0> <END CKPT>
+<END CKPT>
+<START T2>
+<START T2> < < S ST TA AR RT T T T 3 3 > > a a b b o o v v e e i i f f < < E E N N D D C C K K P P T T > > w w e e r r e e
+<T1,B,1,2>
+<T1,B,1,2>
+<T3,A,0,10>
+<T3,A,0,10>
+< <C C O OM M M M I I T T T T 1 1 > > n n o o t t p p r r e e s s e e n n t t i i n n t t h h e e l l o o g g ? ?
+<START T4>
+<START T4>
+<T2,B,2,3>
+<T2,B,2,3>
+<T4,A,10,11>
+<T4,A,10,11>
+<START CKPT(T2)>
+<START CKPT(T2)>
+<T3,C,9,7>
+<T3,C,9,7>
+<T2,C,8,9>
+<T2,C,8,9>
+<T4,B,3,22>
+<T4,B,3,22>
+《 week14_Crash Recovery_part1-4_Handout_2024 》 - 86/86⻚ -

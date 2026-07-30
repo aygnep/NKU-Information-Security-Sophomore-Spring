@@ -1,0 +1,7 @@
+check(4'b0010, 32'hffff_ffff, 32'h0000_0001, 32'h0000_0001); // slt: -1 < 1
+check(4'b0010, 32'h7fff_ffff, 32'h8000_0000, 32'h0000_0000); // slt: +max > -min
+check(4'b0010, 32'h8000_0000, 32'h7fff_ffff, 32'h0000_0001); // slt overflow edge
+
+check(4'b0011, 32'hffff_ffff, 32'h0000_0001, 32'h0000_0000); // sltu
+check(4'b0011, 32'h0000_0001, 32'hffff_ffff, 32'h0000_0001); // sltu
+check(4'b0011, 32'h0000_0000, 32'h0000_0000, 32'h0000_0000); // sltu equal

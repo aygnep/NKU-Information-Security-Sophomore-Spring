@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第十二章_WEB渗透实战进阶_基础卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第十二章_WEB渗透实战进阶_基础卷</h1>
+</header>
+<h1 id="第十二章-web渗透实战进阶---基础卷">第十二章 WEB渗透实战进阶 -
+基础卷</h1>
+<h2 id="一选择题每题2分共20分">一、选择题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>以下哪个是WEB渗透进阶技术？（ ） A. 逻辑漏洞利用 B. 权限提升 C.
+横向移动 D. 以上都是</p></li>
+<li><p>以下哪个是逻辑漏洞的常见类型？（ ） A. 越权访问 B. 支付逻辑漏洞
+C. 验证码绕过 D. 以上都是</p></li>
+<li><p>以下哪个是权限提升的常用方法？（ ） A. 垂直权限提升 B.
+水平权限提升 C. 两者都是 D. 两者都不是</p></li>
+<li><p>以下哪个是横向移动的常用技术？（ ） A. Pass the Hash B. Pass the
+Ticket C. PsExec D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透的持久化技术？（ ） A. Webshell B. 后门 C.
+隧道技术 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透的隐蔽技术？（ ） A. 流量加密 B. 日志清理 C.
+进程隐藏 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透的内网渗透技术？（ ） A. 代理和隧道 B. 端口转发
+C. 内网扫描 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透的数据提取技术？（ ） A. 数据库导出 B. 文件下载
+C. DNS外带 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透的漏洞利用链？（ ） A. 多个漏洞组合利用 B.
+单个漏洞利用 C. 自动化利用 D. 以上都是</p></li>
+<li><p>以下哪个是WEB渗透的实战案例分析？（ ） A. 真实漏洞案例 C. CTF题目
+B. 渗透测试案例 D. 以上都是</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>逻辑漏洞通常比技术漏洞更难发现。（ ）</p></li>
+<li><p>越权访问是常见的逻辑漏洞类型。（ ）</p></li>
+<li><p>垂直权限提升是指获取更高权限。（ ）</p></li>
+<li><p>横向移动是指在同一网络中移动。（ ）</p></li>
+<li><p>Webshell是常用的持久化技术。（ ）</p></li>
+<li><p>流量加密可以隐藏攻击痕迹。（ ）</p></li>
+<li><p>代理和隧道技术用于内网渗透。（ ）</p></li>
+<li><p>DNS外带可以用于数据提取。（ ）</p></li>
+<li><p>漏洞利用链可以提高攻击成功率。（ ）</p></li>
+<li><p>实战案例分析对WEB渗透学习很重要。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请简述逻辑漏洞的常见类型和利用方法。</p></li>
+<li><p>请解释横向移动的基本原理和常用技术。</p></li>
+<li><p>请说明WEB渗透中常用的持久化和隐蔽技术。</p></li>
+</ol>
+<h2 id="四论述题每题15分共30分">四、论述题（每题15分，共30分）</h2>
+<ol type="1">
+<li><p>请论述WEB渗透测试中漏洞利用链的构建方法和应用场景。</p></li>
+<li><p>请分析WEB渗透测试的实战技巧和注意事项。</p></li>
+</ol>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>D 2. D 3. C 4. D 5. D 6. D 7. D 8. D 9. A 10. D</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>√ 2. √ 3. √ 4. √ 5. √ 6. √ 7. √ 8. √ 9. √ 10. √</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>逻辑漏洞常见类型和利用方法</strong>：
+<ul>
+<li><strong>常见类型</strong>：
+<ul>
+<li>越权访问：水平越权、垂直越权</li>
+<li>支付逻辑漏洞：价格篡改、数量篡改</li>
+<li>验证码绕过：重放攻击、识别绕过</li>
+<li>密码重置漏洞：逻辑缺陷</li>
+</ul></li>
+<li><strong>利用方法</strong>：
+<ul>
+<li>参数篡改</li>
+<li>会话劫持</li>
+<li>重放攻击</li>
+<li>绕过验证逻辑</li>
+</ul></li>
+</ul></li>
+<li><strong>横向移动基本原理和技术</strong>：
+<ul>
+<li><strong>基本原理</strong>：
+<ul>
+<li>利用已获取的凭据</li>
+<li>在内网中移动</li>
+<li>获取更多系统权限</li>
+</ul></li>
+<li><strong>常用技术</strong>：
+<ul>
+<li>Pass the Hash：传递哈希值</li>
+<li>Pass the Ticket：传递票据</li>
+<li>PsExec：远程执行</li>
+<li>WMI：Windows管理工具</li>
+</ul></li>
+</ul></li>
+<li><strong>持久化和隐蔽技术</strong>：
+<ul>
+<li><strong>持久化技术</strong>：
+<ul>
+<li>Webshell：上传后门文件</li>
+<li>后门程序：系统后门</li>
+<li>计划任务：定时执行</li>
+<li>注册表：自启动项</li>
+</ul></li>
+<li><strong>隐蔽技术</strong>：
+<ul>
+<li>流量加密：加密通信</li>
+<li>日志清理：删除日志</li>
+<li>进程隐藏：隐藏进程</li>
+<li>文件隐藏：隐藏文件</li>
+</ul></li>
+</ul></li>
+</ol>
+<h3 id="四论述题">四、论述题</h3>
+<ol type="1">
+<li><p><strong>漏洞利用链的构建方法和应用场景</strong>：</p>
+<p><strong>构建方法</strong>：</p>
+<ul>
+<li>漏洞识别：发现多个漏洞</li>
+<li>漏洞分析：分析漏洞关联性</li>
+<li>链条设计：设计利用顺序</li>
+<li>工具集成：集成利用工具</li>
+<li>测试验证：验证利用效果</li>
+</ul>
+<p><strong>应用场景</strong>：</p>
+<ul>
+<li>突破边界防护</li>
+<li>获取初始权限</li>
+<li>权限提升</li>
+<li>横向移动</li>
+<li>数据提取</li>
+</ul></li>
+<li><p><strong>WEB渗透实战技巧和注意事项</strong>：</p>
+<p><strong>实战技巧</strong>：</p>
+<ul>
+<li>信息收集要全面</li>
+<li>漏洞利用要精准</li>
+<li>隐藏痕迹要彻底</li>
+<li>持久化要隐蔽</li>
+<li>数据提取要安全</li>
+</ul>
+<p><strong>注意事项</strong>：</p>
+<ul>
+<li>获得授权</li>
+<li>遵守法律</li>
+<li>保护数据</li>
+<li>记录过程</li>
+<li>及时报告</li>
+</ul></li>
+</ol>
+</body>
+</html>

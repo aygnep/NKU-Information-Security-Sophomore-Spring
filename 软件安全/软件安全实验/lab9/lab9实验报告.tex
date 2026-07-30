@@ -1,0 +1,431 @@
+\documentclass[a4paper]{article}
+\usepackage{yibin}
+
+\begin{document}
+
+\renewcommand{\contentsname}{目\ 录}
+\renewcommand{\appendixname}{附录}
+\newcommand{\appendixpagename}{附录}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\figurename}{图}
+\renewcommand{\tablename}{表}
+\renewcommand{\today}{\number\year 年 \number\month 月 \number\day 日}
+
+% 封面
+
+\begin{titlepage}
+    \begin{center}
+    \includegraphics[width=0.8\textwidth]{images/NKU.png}\\[1cm]
+    \textsc{\Huge \kaishu{\textbf{南\ \ \ \ \ \ 开\ \ \ \ \ \ 大\ \ \ \ \ \ 学}} }\\[0.9cm]
+    \textsc{\huge \kaishu{\textbf{密码与网络空间安全学院}}}\\[0.5cm]
+    \textsc{\Large \textbf{《软件安全》实验报告}}\\[0.8cm]
+    \HRule \\[0.9cm]
+    { \LARGE \bfseries Angr 应用实例}\\[0.4cm]
+    \HRule \\[2.0cm]
+    \centering
+    \textsc{\LARGE \kaishu{姓名\ :\ 彭亚滨}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{年级\ :\ 2024级}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{专业\ :\ 信息安全}}\\[0.5cm]
+    \textsc{\LARGE \kaishu{指导教师\ :\ 李想}}\\[0.5cm]
+    \vfill
+    {\Large \today}
+    \end{center}
+\end{titlepage}
+
+\begin{center}
+\tableofcontents\label{c}
+\end{center}
+\newpage
+
+
+
+
+\textbf{Angr 应用实例}
+
+
+\section{实验要求}
+
+根据教材第 8.4.3 节，复现 \texttt{sym-write} 示例的两种 angr 求解方法，并结合实验过程探讨 angr 的基本使用方式以及它在实际问题中的应用场景。
+
+
+\section{实验过程}
+
+\subsection{实验目标与环境准备}
+
+本实验的目标是利用 angr 对一个简单二进制程序进行符号执行，通过构造符号变量并探索满足目标输出的执行路径，自动求出输入条件。实验重点是复现 \texttt{sym-write} 示例的两种求解方法，并理解 angr 中项目创建、状态初始化、模拟管理器、路径搜索与约束求解等核心概念。
+
+实验开始前，需要准备 Python3 与 angr。若本机已安装 Python3，可直接通过 \texttt{pip} 安装 angr：
+
+\begin{maccode}[代码]{bash}
+pip install angr
+\end{maccode}
+
+或：
+
+\begin{maccode}[代码]{bash}
+pip3 install angr
+\end{maccode}
+
+由于 macOS 系统使用 externally-managed Python 环境，需要先创建虚拟环境再安装：
+
+\begin{maccode}[代码]{bash}
+python3 -m venv venv
+source venv/bin/activate
+pip install angr
+\end{maccode}
+
+安装完成后，可以在 Python 环境中测试导入：
+
+\begin{maccode}[代码]{python}
+import angr
+print(angr.__version__)
+\end{maccode}
+
+若导入无报错，则说明 angr 安装成功。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/1-version.png}
+    \caption{成功导入 angr 并打印版本号}
+\end{figure}
+
+为了获取 \texttt{sym-write} 示例代码，还可以参考 angr 官方示例仓库：
+
+\begin{maccode}[代码]{text}
+https://github.com/angr/angr-doc
+\end{maccode}
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/official-docs.png}
+    \caption{访问 angr 官方文档与示例仓库}
+\end{figure}
+
+
+\subsection{准备待分析程序}
+
+实验使用的示例程序 \texttt{issue.c} 如下：
+
+\begin{maccode}[代码]{c}
+#include <stdio.h>
+
+char u = 0;
+
+int main(void)
+{
+    int i, bits[2] = {0, 0};
+    for (i = 0; i < 8; i++)
+    {
+        bits[(u & (1 << i)) != 0]++;
+    }
+    if (bits[0] == bits[1])
+    {
+        printf("you win!");
+    }
+    else
+    {
+        printf("you lose!");
+    }
+    return 0;
+}
+\end{maccode}
+
+程序的逻辑是统计变量 \texttt{u} 的二进制表示中 0 位和 1 位的数量。如果二者数量相等，则输出 \texttt{you win!}，否则输出 \texttt{you lose!}。因此我们的目标就是让 angr 自动求出所有满足“0 和 1 数量相同”的 \texttt{u} 值。
+
+需要注意的是，本实验示例中变量 \texttt{u} 存储在程序的数据区，因此 angr 脚本中需要知道 \texttt{u} 的地址。如果二进制是在不同平台、不同编译方式下生成的，那么数据段地址可能不同，直接套用示例地址可能会失败。因此实验中最好使用与示例匹配的二进制文件，或者自行重新定位符号地址。
+
+在 macOS ARM64 平台上，使用以下命令编译：
+
+\begin{maccode}[代码]{bash}
+gcc -o issue issue.c
+\end{maccode}
+
+编译后可以使用 \texttt{file} 命令确认文件类型：
+
+\begin{maccode}[代码]{bash}
+file issue
+\end{maccode}
+
+输出显示 \texttt{Mach-O 64-bit executable arm64}。
+
+\subsection{复现求解方法一}
+
+\subsubsection{求解脚本}
+
+第一种方法采用 \texttt{entry\_state()} 初始化程序入口状态，通过检查标准输出中是否出现 \texttt{win} 或 \texttt{lose} 来决定路径搜索目标。在 macOS ARM64 平台上，需要使用正确的地址 \texttt{0x100008000}（变量 \texttt{u} 的地址）。示例脚本 \texttt{solve\_macos.py} 如下：
+
+\begin{maccode}[代码]{python}
+#!/usr/bin/env python3
+
+import angr
+import claripy
+
+def main():
+    p = angr.Project('./issue', load_options={"auto_load_libs": False})
+
+    state = p.factory.entry_state(
+        add_options={angr.options.SYMBOLIC_WRITE_ADDRESSES}
+    )
+
+    u = claripy.BVS("u", 8)
+    state.memory.store(0x100008000, u)
+
+    sm = p.factory.simulation_manager(state)
+
+    def correct(state):
+        try:
+            return b'win' in state.posix.dumps(1)
+        except:
+            return False
+
+    def wrong(state):
+        try:
+            return b'lose' in state.posix.dumps(1)
+        except:
+            return False
+
+    sm.explore(find=correct, avoid=wrong)
+
+    return sm.found[0].solver.eval_upto(u, 256)
+
+def test():
+    good = set()
+    for u in range(256):
+        bits = [0, 0]
+        for i in range(8):
+            bits[u & (1 << i) != 0] += 1
+        if bits[0] == bits[1]:
+            good.add(u)
+
+    res = main()
+    print(f"Found {len(res)} solutions")
+    print(f"Expected {len(good)} solutions")
+    print(f"Match: {set(res) == good}")
+    return set(res) == good
+
+if __name__ == '__main__':
+    result = main()
+    print(f"Solutions: {repr(result)}")
+    test()
+\end{maccode}
+
+运行后，可以得到一组满足条件的 \texttt{u} 值，而不是单个解。实验结果输出 70 个解，并验证与预期一致。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/2-solve.py.png}
+    \caption{运行方法一脚本得到多个解并验证结果}
+\end{figure}
+
+\subsubsection{方法一原理分析}
+
+第一种方法的关键步骤如下：
+
+1. \textbf{创建项目}
+使用 \texttt{angr.Project('./issue', load\_options={"auto\_load\_libs": False})} 加载目标二进制。其中 \texttt{auto\_load\_libs=False} 用于避免自动装载大量依赖库，从而减少符号执行过程中的干扰。
+
+2. \textbf{初始化状态}
+使用 \texttt{entry\_state()} 从程序入口构造一个初始状态，这表示 angr 将从程序正常入口开始模拟执行。
+
+3. \textbf{符号化变量}
+使用 \texttt{claripy.BVS("u", 8)} 创建一个 8 位符号变量，并通过 \texttt{state.memory.store()} 把它写入 \texttt{u} 在内存中的地址。
+
+4. \textbf{创建模拟管理器}
+\texttt{simulation\_manager} 负责管理执行过程中衍生出的不同状态，并支持按条件搜索目标路径。
+
+5. \textbf{定义 find / avoid 条件}
+这里通过 \texttt{state.posix.dumps(1)} 读取标准输出，若输出中包含 \texttt{win}，则认为到达目标路径；若输出中包含 \texttt{lose}，则应避免该路径。
+
+6. \textbf{调用 \texttt{explore()}}
+让 angr 自动探索，直到找到满足目标条件的状态。
+
+7. \textbf{求解结果}
+使用 \texttt{eval\_upto(u, 256)} 提取尽可能多的满足条件的解，因此最终得到的是一组结果。
+
+此外，这种写法也可以改成使用地址条件进行搜索，例如：
+
+\begin{maccode}[代码]{python}
+sm.explore(find=0x80484e3, avoid=0x80484f5)
+\end{maccode}
+
+其含义是：找到执行到“win”分支地址的状态，避开“lose”分支地址。
+
+
+\subsection{复现求解方法二}
+
+\subsubsection{求解脚本}
+
+第二种方法使用 \texttt{blank\_state()} 指定程序起始地址，并通过 \texttt{hook} 替换某条指令，同时只求一个解。在 macOS ARM64 平台上，需要使用正确的地址。示例脚本 \texttt{solve2\_macos\_hook.py} 如下：
+
+\begin{maccode}[代码]{python}
+#!/usr/bin/env python3
+
+import angr
+import claripy
+
+def hook_clear_register(state):
+    # 演示 hook 的使用：将 w0 寄存器清零
+    state.regs.w0 = 0
+
+p = angr.Project("./issue", load_options={"auto_load_libs": False})
+
+# hook 0x100000514 处的指令 (str wzr, [sp, #0xc])
+p.hook(addr=0x100000514, hook=hook_clear_register, length=4)
+
+state = p.factory.entry_state(
+    add_options={"SYMBOLIC_WRITE_ADDRESSES"}
+)
+
+u = claripy.BVS("u", 8)
+state.memory.store(0x100008000, u)
+
+sm = p.factory.simulation_manager(state)
+
+def correct(state):
+    try:
+        return b'win' in state.posix.dumps(1)
+    except:
+        return False
+
+sm.explore(find=correct)
+
+st = sm.found[0]
+result = st.solver.eval(u)
+print(f"Solution: {result}")
+print(f"Binary: {bin(result)}")
+\end{maccode}
+
+运行后，通常只会输出一个合法解，例如 \texttt{15}（二进制 \texttt{0b1111}）。
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.92\textwidth]{images/3-HOOK.png}
+    \caption{运行方法二脚本得到单个解}
+\end{figure}
+
+\subsubsection{方法二原理分析}
+
+第二种方法与第一种方法相比，有三个明显区别：
+
+1. \textbf{使用 Hook}
+在 \texttt{0x100000514} 处对原指令进行 hook，用 \texttt{hook\_clear\_register} 替代原来的 \texttt{str wzr, [sp, \#0xc]}。这类做法在真实分析中常用于替换复杂系统调用、库函数或某些不必要细节，以提升符号执行效率。
+
+2. \textbf{使用 \texttt{entry\_state()} 配合 hook}
+虽然本示例仍使用 \texttt{entry\_state()}，但通过 hook 可以优化执行路径。在更复杂的场景中，可以使用 \texttt{blank\_state(addr=...)} 指定从程序中间某个地址开始执行，直接跳到与目标分析相关的代码区域，减少不必要的路径展开。
+
+3. \textbf{只求一个解}
+最后使用 \texttt{eval(u)} 而不是 \texttt{eval\_upto()}，因此 angr 只返回一个满足约束的解，而不是全部可能解。
+
+由于 \texttt{win} 与 \texttt{lose} 分支在该程序中互斥，因此只指定一个 \texttt{find} 地址就足够，不一定需要再明确给出 \texttt{avoid} 条件。
+
+
+\subsection{两种方法的比较}
+
+两种 angr 求解方式都能完成 \texttt{sym-write} 示例，但适用场景略有不同：
+
+\begin{table}[H]
+    \centering
+    \resizebox{\textwidth}{!}{
+    \begin{tabular}{lllll}
+    \toprule
+    方法 & 状态初始化 & 搜索条件 & 求解方式 & 特点 \\
+    \midrule
+    方法一 & \texttt{entry\_state()} & 输出字符串或 \texttt{find/avoid} & \texttt{eval\_upto()} & 从入口完整分析，结果更全面，可获得多个解 \\
+    方法二 & \texttt{entry\_state()} + hook & 指定目标地址 & \texttt{eval()} & 可配合 hook 优化执行速度，只求一个解，效率更高 \\
+    \bottomrule
+    \end{tabular}
+    }
+\end{table}
+
+方法一更适合教学和完整路径理解，因为它从程序入口开始，还展示了如何根据输出内容定义“成功状态”和“失败状态”。方法二更接近实际优化场景，可以通过 hook 减少执行开销，适合分析更复杂目标。在本实验中，两种方法都使用 \texttt{entry\_state()} 初始化，但方法二通过 hook 替换了部分指令，展示了 angr 的灵活性。
+
+
+\subsection{angr 的基本使用框架}
+
+结合本实验，可以把 angr 的基本使用过程总结为以下框架：
+
+\begin{maccode}[代码]{python}
+import angr
+import claripy
+
+# 1. 加载目标程序
+project = angr.Project("path/to/binary", load_options={"auto_load_libs": False})
+
+# 2. 构造初始执行状态
+state = project.factory.entry_state(
+    add_options={angr.options.SYMBOLIC_WRITE_ADDRESSES}
+)
+
+# 3. 创建符号变量并存储到内存
+u = claripy.BVS("u", 8)
+state.memory.store(0x100008000, u)
+
+# 4. 创建模拟管理器
+simgr = project.factory.simulation_manager(state)
+
+# 5. 定义目标路径和应避开的路径
+def correct(state):
+    try:
+        return b'win' in state.posix.dumps(1)
+    except:
+        return False
+
+# 6. 探索并求解
+simgr.explore(find=correct)
+
+if simgr.found:
+    found_state = simgr.found[0]
+    print(found_state.solver.eval(u))
+\end{maccode}
+
+这个框架中最关键的部分包括：
+
+1. 加载目标程序。
+2. 构造初始执行状态。
+3. 创建符号变量并存储到内存。
+4. 创建模拟管理器。
+5. 定义目标路径和应避开的路径。
+6. 使用求解器从到达目标状态的路径中恢复输入。
+
+angr 的主体思想就是：把程序中的某些输入视为符号变量，让程序在符号层面运行，通过路径约束逐步收集“到达目标状态所需满足的条件”，最后再交给求解器还原出具体输入。
+
+
+\subsection{angr 在实际问题中的应用}
+
+angr 不仅能用于课本示例，还可用于很多实际问题，例如：
+
+1. \textbf{输入验证破解}
+对于密码校验类程序，可以通过探索“输出 Correct”之类的目标路径，自动求出满足条件的输入。
+
+2. \textbf{漏洞触发路径分析}
+对某段可能存在漏洞的代码，angr 可以帮助寻找能够到达该代码段的输入条件。
+
+3. \textbf{自动化漏洞利用辅助}
+结合内存建模、路径约束和控制流分析，可以辅助构造更精确的 exploit 输入。
+
+4. \textbf{CFG 静态结构分析}
+可借助 \texttt{CFGFast()}、\texttt{CFGAccurate()} 等分析构建控制流图，辅助理解程序结构。
+
+5. \textbf{CTF 与逆向工程}
+angr 在二进制逆向、自动解题、路径分析和输入恢复方面都很常见，尤其适合那些“需要找到特定输入才能走到某个分支”的题目。
+
+从本质上说，angr 的价值就在于把大量手工推导的工作自动化，让程序自己“带着符号输入跑一遍”，然后由求解器给出满足目标条件的具体结果。
+
+
+\subsection{实验总结}
+
+通过本实验，成功复现了 \texttt{sym-write} 示例的两种 angr 求解方法，并验证了 angr 在符号执行与约束求解方面的能力。实验表明，只要正确构造初始状态、符号变量以及搜索目标，angr 就可以自动帮助分析程序路径并还原满足条件的输入。
+
+同时，通过比较两种方法，也进一步理解了 angr 中 \texttt{entry\_state()}、\texttt{blank\_state()}、\texttt{hook()}、\texttt{explore()}、\texttt{eval()} 和 \texttt{eval\_upto()} 等常用接口的作用，以及它们在不同分析场景中的适用性。
+
+
+\section{心得体会}
+
+通过本次实验，我对 angr 这一符号执行框架有了较系统的认识。以前对于“符号执行”的理解更多停留在概念层面，而这次通过 \texttt{sym-write} 示例的复现，可以清楚看到 angr 是如何把一个普通变量变成符号变量、如何沿着不同路径收集约束、以及如何最终求解出具体输入的。
+
+本实验中最重要的收获，是理解了 angr 的分析过程并不是“暴力枚举所有输入”，而是通过路径约束与求解器配合，只探索对目标有意义的执行路径。这种方式比手工逆向和穷举更高效，也更适合用来处理二进制程序中的输入校验、路径到达和漏洞触发类问题。
+
+另外，通过比较两种求解方式，也让我理解了 angr 的灵活性。既可以从入口完整模拟，也可以从中间地址切入；既可以用输出字符串判断成功，也可以直接用地址判断；还可以通过 hook 替换复杂逻辑来优化执行效率。这些思路对后续处理更复杂的 CTF 或二进制分析任务会很有帮助。
+
+
+\end{document}

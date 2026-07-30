@@ -1,0 +1,1553 @@
+# Week12-Relational Algebra_handout_2024.pdf
+共 84 页
+
+
+## 第 1 页
+Database System-Relational Algebra
+DDaattaabbaassee SSyysstteemm--RReellaattiioonnaall AAllggeebbrraa
+Week12-Course
+WWeeeekk1122--CCoouurrssee
+《 Week12-Relational Algebra_handout_2024 》 - 1/84⻚ -
+
+## 第 2 页
+Database System-Relational Algebra-part1
+DDaattaabbaassee SSyysstteemm--RReellaattiioonnaall AAllggeebbrraa--ppaarrtt11
+《 Week12-Relational Algebra_handout_2024 》 - 2/84⻚ -
+
+## 第 3 页
+关关关系系系查查查询询询语语语⾔⾔⾔
+(Relational Query Languages )
+((RReellaattiioonnaall QQuueerryy LLaanngguuaaggeess ))
+Formal: Relational Algebra, Relational
+• Formal: Relational Algebra, Relational
+Calculus, Datalog
+Calculus, Datalog
+• P P r ra a c c t t i i c c a a l l : : S S Q Q L L , , Q Q U U E EL L , , Q Q B B E E ( ( Q Q u u e e r r y y- - b b y y - -
+Example)
+Example)
+• W Wh h a a t t i i s s a a r re e l la at ti i o o n n a a l l q q u u e e r r y y ? ?
+– I I n n p p u u t t : : a a n n u u m m b b e e r r o o f f r r e e l la at t i i o o n n s s i i n n y y o o u u r r d d a a t t a a b b a a s s e e
+– O O u u t t p p u u t t : : o o n n e e r r e e l la at t i i o o n n a a s s t t h h e e a a n n s s w w e e r r
+《 Week12-Relational Algebra_handout_2024 》 - 3/84⻚ -
+
+### 表格 1
+
+| (
+(( |  | Relational Query Languages
+RReellaattiioonnaall QQuueerryy LLaanngguuaaggeess | )
+)) |
+|---|---|---|---|
+
+## 第 4 页
+关关关系系系代代代数数数
+（（（Relational Algebra）））
+RReellaattiioonnaall AAllggeebbrraa
+Union, intersection, and difference
+• Union, intersection, and difference
+Selection: picking certain rows.
+• Selection: picking certain rows.
+• P P r r o o j j e e c c t t i i o o n n : : p p i i c c k k i i n n g g c c e e r r t t a a i i n n c c o o l l u u m m n n s s . .
+Products and joins: compositions of
+• Products and joins: compositions of
+relations.
+relations.
+Renaming of relations and attributes.
+• Renaming of relations and attributes.
+《 Week12-Relational Algebra_handout_2024 》 - 4/84⻚ -
+
+### 表格 1
+
+|  |  |  |  |
+|---|---|---|---|
+|  |  | Relational Algebra
+RReellaattiioonnaall AAllggeebbrraa |  |
+
+## 第 5 页
+Basic Set Operations
+BBaassiicc SSeett OOppeerraattiioonnss
+Union
+• Union
+R := R ∪∪ RR
+R := R
+11 22
+Intersection
+• Intersection
+R := R ∩∩ RR
+R := R
+11 22
+Difference
+• Difference
+R := R -- RR
+R := R
+11 22
+Operands must have the same schema
+• Operands must have the same schema
+《 Week12-Relational Algebra_handout_2024 》 - 5/84⻚ -
+
+## 第 6 页
+Product
+PPrroodduucctt
+Pair each tuple t1 of R1 with each tuple t2 of
+– Pair each tuple t1 of R1 with each tuple t2 of
+R2.
+R2.
+Concatenation t1t2 is a tuple of R3.
+– Concatenation t1t2 is a tuple of R3.
+Schema of R3 is the attributes of R1 and then
+– Schema of R3 is the attributes of R1 and then
+R2, in order.
+R2, in order.
+But beware attribute A of the same name in R1
+– But beware attribute A of the same name in R1
+and R2: use R1.A and R2.A.
+and R2: use R1.A and R2.A.
+《 Week12-Relational Algebra_handout_2024 》 - 6/84⻚ -
+
+## 第 7 页
+Example
+EExxaammppllee
+R∪∪S( A B C )
+R S( A B C )
+2 5 7
+2 5 7
+2 6 9
+2 6 9
+3 3 6 6 7 7 R R∩∩ S S ( ( A A B B C C ) )
+2 2 8 8 9 9 2 2 6 6 9 9
+3 6 7
+3 6 7
+《 Week12-Relational Algebra_handout_2024 》 - 7/84⻚ -
+
+## 第 8 页
+Selection
+SSeelleeccttiioonn
+C is a condition (as in ““if””
+– C is a condition (as in if
+statements) that refers to attributes
+statements) that refers to attributes
+of R2.
+of R2.
+R1 is all those tuples of R2 that
+– R1 is all those tuples of R2 that
+satisfy C.
+satisfy C.
+《 Week12-Relational Algebra_handout_2024 》 - 8/84⻚ -
+
+## 第 9 页
+The Example of Selection
+TThhee EExxaammppllee ooff SSeelleeccttiioonn
+Sells
+Sells
+bar beer price
+bar beer price
+Joe’’s Bud 2.50
+Joe s Bud 2.50
+Joe’’s Miller 2.75
+Joe s Miller 2.75
+Sue’’s Bud 2.50
+Sue s Bud 2.50
+Sue’’s Miller 3.00
+Sue s Miller 3.00
+bar beer price
+bar beer price
+Joe’’s Bud 2.50
+Joe s Bud 2.50
+Joe’’s Miller 2.75
+Joe s Miller 2.75
+《 Week12-Relational Algebra_handout_2024 》 - 9/84⻚ -
+
+## 第 10 页
+Select Operation ––– Example
+SSeelleecctt OOppeerraattiioonn EExxaammppllee
+• R Re el la at t i i o o n n r r AA BB CC DD
+11 77
+55 77
+1122 33
+2233 1100
+AA BB CC DD
+11 77
+2233 1100
+《 Week12-Relational Algebra_handout_2024 》 - 10/84⻚ -
+
+### 表格 1
+
+| AA | BB | CC | DD |
+|---|---|---|---|
+|  |  | 11
+55
+1122
+2233 | 77
+77
+33
+1100 |
+
+### 表格 2
+
+| AA | BB | CC | DD |
+|---|---|---|---|
+|  |  | 11
+2233 | 77
+1100 |
+
+## 第 11 页
+Composition of Operations
+CCoommppoossiittiioonn ooff OOppeerraattiioonnss
+r r s s
+AA BB CC DD EE AA BB CC DD EE
+11 1100 aa
+11 1100 aa
+AA BB CC DD EE
+22 1100 aa
+11 1100 aa
+2200 bb 11 2200 bb 11 1100 aa
+1100 bb 11 1100 bb 22 1100 aa
+22 1100 aa 22 2200 bb
+22 1100 aa
+22 2200 bb
+22 1100 bb
+《 Week12-Relational Algebra_handout_2024 》 - 11/84⻚ -
+
+### 表格 1
+
+| AA | BB |
+|---|---|
+|  | 11
+22 |
+
+### 表格 2
+
+| CC | DD | EE |
+|---|---|---|
+|  | 1100
+1100
+2200
+1100 | aa
+aa
+bb
+bb |
+
+### 表格 3
+
+| AA | BB | CC | DD | EE |
+|---|---|---|---|---|
+|  | 11
+11
+11
+11
+22
+22
+22
+22 |  | 1100
+1100
+2200
+1100
+1100
+1100
+2200
+1100 | aa
+aa
+bb
+bb
+aa
+aa
+bb
+bb |
+
+### 表格 4
+
+| AA | BB | CC | DD | EE |
+|---|---|---|---|---|
+
+## 第 12 页
+Projection
+PPrroojjeeccttiioonn
+L is a list of attributes from the schema of R2.
+– L is a list of attributes from the schema of R2.
+R1 is constructed by looking at each tuple of
+– R1 is constructed by looking at each tuple of
+R2, extracting the attributes on list L, in the
+R2, extracting the attributes on list L, in the
+order specified, and creating from those
+order specified, and creating from those
+components a tuple for R1.
+components a tuple for R1.
+Eliminate duplicate tuples, if any.
+– Eliminate duplicate tuples, if any.
+《 Week12-Relational Algebra_handout_2024 》 - 12/84⻚ -
+
+## 第 13 页
+The Example of Projection
+TThhee EExxaammppllee ooff PPrroojjeeccttiioonn
+Sells
+Sells
+bar beer price
+bar beer price
+Joe’’s Bud 2.50
+Joe s Bud 2.50
+Joe’’s Miller 2.75
+Joe s Miller 2.75
+Sue’’s Bud 2.50
+Sue s Bud 2.50
+Sue’’s Miller 3.00
+Sue s Miller 3.00
+《 Week12-Relational Algebra_handout_2024 》 - 13/84⻚ -
+
+## 第 14 页
+Theta-Join
+TThheettaa--JJooiinn
+CC
+《 Week12-Relational Algebra_handout_2024 》 - 14/84⻚ -
+
+## 第 15 页
+Sells( bar, beer, price ) Bars( name, addr )
+Sells( bar, beer, price ) Bars( name, addr )
+Joe’’s Bud 2.50 Joe’’s Maple St.
+Joe s Bud 2.50 Joe s Maple St.
+Joe’’s Miller 2.75 Sue’’s River Rd.
+Joe s Miller 2.75 Sue s River Rd.
+Sue’’s Bud 2.50
+Sue s Bud 2.50
+Sue’’s Coors3.00
+Sue s Coors3.00
+BarInfo := Sells Bars
+BarInfo := Sells Bars
+SSeellllss..bbaarr == BBaarrss..nnaammee
+bar, beer, price, name, addr
+bar, beer, price, name, addr
+Joe’’s Bud 2.50 Joe’’s Maple St.
+Joe s Bud 2.50 Joe s Maple St.
+Joe’’s Bud 2.50 Sue’’s River Rd
+Joe s Bud 2.50 Sue s River Rd
+Joe’’s Miller 2.75 Joe’’s Maple St.
+Joe s Miller 2.75 Joe s Maple St.
+Joe’’s Miller 2.75 Sue’’s River Rd.
+Joe s Miller 2.75 Sue s River Rd.
+Sue’’s Bud 2.50 Joe’’s Maple St.
+Sue s Bud 2.50 Joe s Maple St.
+Sue’’s Bud 2.50 Sue’’s River Rd.
+Sue s Bud 2.50 Sue s River Rd.
+Sue’’s Coors3.00 Joe’’s Maple St.
+Sue s Coors3.00 Joe s Maple St.
+Sue’’s Coors3.00 Sue’’s River Rd.
+Sue s Coors3.00 Sue s River Rd.
+《 Week12-Relational Algebra_handout_2024 》 - 15/84⻚ -
+
+## 第 16 页
+Example
+EExxaammppllee
+Sells( bar, beer, price ) Bars( name, addr )
+Sells( bar, beer, price ) Bars( name, addr )
+Joe’’s Bud 2.50 Joe’’s Maple St.
+Joe s Bud 2.50 Joe s Maple St.
+Joe’’s Miller 2.75 Sue’’s River Rd.
+Joe s Miller 2.75 Sue s River Rd.
+Sue’’s Bud 2.50
+Sue s Bud 2.50
+Sue’’s Coors3.00
+Sue s Coors3.00
+BarInfo := Sells Bars
+BarInfo := Sells Bars
+SSeellllss..bbaarr == BBaarrss..nnaammee
+BarInfo( bar, beer, price, name, addr )
+BarInfo( bar, beer, price, name, addr )
+Joe’’s Bud 2.50 Joe’’s Maple St.
+Joe s Bud 2.50 Joe s Maple St.
+Joe’’s Miller 2.75 Joe’’s Maple St.
+Joe s Miller 2.75 Joe s Maple St.
+Sue’’s Bud 2.50 Sue’’s River Rd.
+Sue s Bud 2.50 Sue s River Rd.
+Sue’’s Coors3.00 Sue’’s River Rd.
+Sue s Coors3.00 Sue s River Rd.
+《 Week12-Relational Algebra_handout_2024 》 - 16/84⻚ -
+
+## 第 17 页
+Natural Join
+NNaattuurraall JJooiinn
+A frequent type of join connects two relations by:
+• A frequent type of join connects two relations by:
+– Equating attributes of the same name, and
+Equating attributes of the same name, and
+– Projecting out one copy of each pair of equated attributes.
+Projecting out one copy of each pair of equated attributes.
+Called natural join.
+• Called natural join.
+Denoted R3 := R1 R2.
+• Denoted R3 := R1 R2.
+《 Week12-Relational Algebra_handout_2024 》 - 17/84⻚ -
+
+## 第 18 页
+Example
+EExxaammppllee
+Sells( bar, beer, price ) Bars( bar, addr )
+Sells( bar, beer, price ) Bars( bar, addr )
+Joe’’s Bud 2.50 Joe’’s Maple St.
+Joe s Bud 2.50 Joe s Maple St.
+Joe’’s Miller 2.75 Sue’’s River Rd.
+Joe s Miller 2.75 Sue s River Rd.
+Sue’’s Bud 2.50
+Sue s Bud 2.50
+Sue’’s Coors3.00
+Sue s Coors3.00
+BarInfo := Sells Bars
+BarInfo := Sells Bars
+Note Bars.name has become Bars.bar to make the natural join ““work.””
+Note Bars.name has become Bars.bar to make the natural join work.
+BarInfo( bar, beer, price, addr )
+BarInfo( bar, beer, price, addr )
+Joe’’s Bud 2.50 Maple St.
+Joe s Bud 2.50 Maple St.
+Joe’’s Milller 2.75 Maple St.
+Joe s Milller 2.75 Maple St.
+Sue’’s Bud 2.50 River Rd.
+Sue s Bud 2.50 River Rd.
+Sue’’s Coors3.00 River Rd.
+Sue s Coors3.00 River Rd.
+《 Week12-Relational Algebra_handout_2024 》 - 18/84⻚ -
+
+## 第 19 页
+Summary
+SSuummmmaarryy
+Basic Relational Algebra
+• Basic Relational Algebra
+– ∪∪ UUnniioonn
+– ∩∩ IInntteerrsseeccttiioonn
+– -- DDiiffffeerreennccee
+– X Product
+X Product
+– σ Selection
+σ C Selection
+C
+– π Projection
+π Projection
+– CC T T h h e e t t a a - - j j o o i i n n
+– Natural-join
+Natural-join
+《 Week12-Relational Algebra_handout_2024 》 - 19/84⻚ -
+
+## 第 20 页
+填空题 3分
+互互互动动动交交交流流流⼀⼀⼀
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 20/84⻚ -
+
+### 表格 1
+
+|  | 填空题 3分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀
+提交 |  |
+
+## 第 21 页
+多选题 1分
+互互互动动动交交交流流流⼆⼆⼆
+State if the following statements are TRUE or FALSE.
+State if the following statements are TRUE or FALSE.
+(a) Consider relations R(A,B) and S(B,C) where T(R) =
+(a) Consider relations R(A,B) and S(B,C) where T(R) =
+5 5 0 0 0 0 0 0 , , T T ( ( S S ) ) = = 3 3 0 0 0 0 0 0 , , a an n d d B B i i s s a a p p r r i i m ma a r r y y k k e e y y o o n n S S . . T T h h e e A TTrruuee B FFaallssee
+expected number of tuples in R S is less than or
+expected number of tuples in R S is less than or
+equal to 3000.
+equal to 3000.
+(b) Consider two relations R(A, B, C) and S(A, D, E),
+(b) Consider two relations R(A, B, C) and S(A, D, E),
+sharing a common attribute A. It is known that R.A is a
+sharing a common attribute A. It is known that R.A is a
+foreign key referencing S.A, and that S.A is the primary C TTrruuee D FFaallssee
+foreign key referencing S.A, and that S.A is the primary
+key of relation S. Then the estimated size of R S is
+key of relation S. Then the estimated size of R S is
+T(R).
+T(R).
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 21/84⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆
+State if the following statements are TRUE or FALSE.
+State if the following statements are TRUE or FALSE.
+(a) Consider relations R(A,B) and S(B,C) where T(R) =
+(a) Consider relations R(A,B) and S(B,C) where T(R) =
+5 5 0 0 0 0 0 0 , , T T ( ( S S ) ) = = 3 3 0 0 0 0 0 0 , , a an n d d B B i i s s a a p p r r i i m ma a r r y y k k e e y y o o n n S S . . T T h h e e A TTrruuee B FFaallssee
+expected number of tuples in R S is less than or
+expected number of tuples in R S is less than or
+equal to 3000.
+equal to 3000.
+(b) Consider two relations R(A, B, C) and S(A, D, E),
+(b) Consider two relations R(A, B, C) and S(A, D, E),
+sharing a common attribute A. It is known that R.A is a
+sharing a common attribute A. It is known that R.A is a
+foreign key referencing S.A, and that S.A is the primary C TTrruuee D FFaallssee
+foreign key referencing S.A, and that S.A is the primary
+key of relation S. Then the estimated size of R S is
+key of relation S. Then the estimated size of R S is
+T(R).
+T(R).
+提交 |  |
+
+## 第 22 页
+多选题 1分
+互互互动动动交交交流流流三三三-不不不定定定项项项选选选择择择
+--
+对对于于关关系系修修课课（（学学号号，，学学⽣⽣姓姓名名，，课课号号，，成成绩绩）），，想想要要查查询询修修读读
+任任意意课课程程有有成成绩绩⼤⼤于于9900分分的的学学⽣⽣的的学学号号，，需需要要⽤⽤到到的的关关系系代代数数运运
+算算符符为为
+A
+B
+选选择择运运算算符符
+C
+D
+投投影影运运算算符符
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 22/84⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流三三三-不不不定定定项项项选选选择择择
+--
+对对于于关关系系修修课课（（学学号号，，学学⽣⽣姓姓名名，，课课号号，，成成绩绩）），，想想要要查查询询修修读读
+任任意意课课程程有有成成绩绩⼤⼤于于9900分分的的学学⽣⽣的的学学号号，，需需要要⽤⽤到到的的关关系系代代数数运运
+算算符符为为
+A
+B
+选选择择运运算算符符
+C
+D
+投投影影运运算算符符
+提交 |  |
+
+### 表格 2
+
+|  | -- |  |
+|---|---|---|
+
+## 第 23 页
+填空题 6分
+预预预习习习效效效果果果考考考察察察⼀⼀⼀
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 23/84⻚ -
+
+### 表格 1
+
+|  | 填空题 6分 |
+|---|---|
+| 预预预习习习效效效果果果考考考察察察⼀⼀⼀
+提交 |  |
+
+## 第 24 页
+单选题 1分
+预预预习习习效效效果果果考考考察察察⼆⼆⼆
+已已知知关关系系模模式式RR((AA,,BB))和和SS((BB,,CC))，，有有以以下下两两个个关关系系代代数数运运算算：：
+QQ11：：RR SS QQ22：：RR SS
+RR..BB==SS..BB
+请请问问下下列列哪哪个个描描述述是是正正确确的的
+A
+QQ11和和QQ22产产⽣⽣的的结结果果⼀⼀样样
+B
+QQ11的的结结果果总总是是包包含含QQ22的的结结果果
+C
+QQ22的的结结果果总总是是包包含含QQ11的的结结果果
+D
+QQ11和和QQ22产产⽣⽣不不同同的的结结果果
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 24/84⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 预预预习习习效效效果果果考考考察察察⼆⼆⼆
+已已知知关关系系模模式式RR((AA,,BB))和和SS((BB,,CC))，，有有以以下下两两个个关关系系代代数数运运算算：：
+QQ11：：RR SS QQ22：：RR SS
+RR..BB==SS..BB
+请请问问下下列列哪哪个个描描述述是是正正确确的的
+A
+QQ11和和QQ22产产⽣⽣的的结结果果⼀⼀样样
+B
+QQ11的的结结果果总总是是包包含含QQ22的的结结果果
+C
+QQ22的的结结果果总总是是包包含含QQ11的的结结果果
+D
+QQ11和和QQ22产产⽣⽣不不同同的的结结果果
+提交 |  |
+
+## 第 25 页
+Database System-Relational Algebra-part2
+DDaattaabbaassee SSyysstteemm--RReellaattiioonnaall AAllggeebbrraa--ppaarrtt22
+《 Week12-Relational Algebra_handout_2024 》 - 25/84⻚ -
+
+## 第 26 页
+Renaming
+RReennaammiinngg
+The ρρ operator gives a new schema to a
+• The operator gives a new schema to a
+relation.
+relation.
+R1 := ρρ (R2) makes R1 be a
+• R1 := (R2) makes R1 be a
+R1(A1,……,An)
+R1(A1, ,An)
+relation with attributes A1,……,An and the
+relation with attributes A1, ,An and the
+same tuples as R2.
+same tuples as R2.
+Simplified notation: R1(A1,……,An) := R2.
+• Simplified notation: R1(A1, ,An) := R2.
+《 Week12-Relational Algebra_handout_2024 》 - 26/84⻚ -
+
+## 第 27 页
+Example
+EExxaammppllee
+Bars( name, addr )
+Bars( name, addr )
+Joe’’s Maple St.
+Joe s Maple St.
+Sue’’s River Rd.
+Sue s River Rd.
+R(bar, addr) := Bars
+R(bar, addr) := Bars
+R( bar, addr )
+R( bar, addr )
+Joe’’s Maple St.
+Joe s Maple St.
+Sue’’s River Rd.
+Sue s River Rd.
+《 Week12-Relational Algebra_handout_2024 》 - 27/84⻚ -
+
+## 第 28 页
+Sequences of Assignments
+SSeeqquueenncceess ooff AAssssiiggnnmmeennttss
+Create temporary relation names.
+• Create temporary relation names.
+Renaming can be implied by giving relations a list of
+• Renaming can be implied by giving relations a list of
+attributes.
+attributes.
+Example: can be written:
+• Example: can be written:
+CC
+《 Week12-Relational Algebra_handout_2024 》 - 28/84⻚ -
+
+## 第 29 页
+Expressions in a Single Assignment
+EExxpprreessssiioonnss iinn aa SSiinnggllee AAssssiiggnnmmeenntt
+Example:
+• Example:
+CC
+can be rewritten:
+can be rewritten:
+《 Week12-Relational Algebra_handout_2024 》 - 29/84⻚ -
+
+## 第 30 页
+Operator Precedence
+OOppeerraattoorr PPrreecceeddeennccee
+Precedence of relational operators:
+• Precedence of relational operators:
+1.
+Unary operators --- select, project, rename ---
+Unary operators --- select, project, rename ---
+have highest precedence, bind first.
+have highest precedence, bind first.
+2.
+Then come products and joins.
+Then come products and joins.
+3.
+Then intersection.
+Then intersection.
+4.
+Finally, union and set difference bind last.
+Finally, union and set difference bind last.
+But you can always insert parentheses
+• But you can always insert parentheses
+to force the order you desire.
+to force the order you desire.
+《 Week12-Relational Algebra_handout_2024 》 - 30/84⻚ -
+
+## 第 31 页
+Expression Trees
+EExxpprreessssiioonn TTrreeeess
+Leaves are operands --- either variables standing for
+• Leaves are operands --- either variables standing for
+relations or particular, constant relations.
+relations or particular, constant relations.
+Interior nodes are operators, applied to their child or
+• Interior nodes are operators, applied to their child or
+children.
+children.
+《 Week12-Relational Algebra_handout_2024 》 - 31/84⻚ -
+
+## 第 32 页
+Example
+EExxaammppllee
+Using the relations Bars(name, addr) and Sells(bar,
+• Using the relations Bars(name, addr) and Sells(bar,
+beer, price), find the names of all the bars that are
+beer, price), find the names of all the bars that are
+either on Maple St. or sell Bud for less than $3.
+either on Maple St. or sell Bud for less than $3.
+《 Week12-Relational Algebra_handout_2024 》 - 32/84⻚ -
+
+## 第 33 页
+As a Tree:
+AAss aa TTrreeee::
+∪∪
+ρρ
+RR((nnaammee))
+ππ ππ
+nnaammee bbaarr
+σσ σσ
+aaddddrr==““MMaappllee SStt”” pprriiccee<<33 AANNDD bbeeeerr==““bbuudd””
+Bars Sells
+Bars Sells
+《 Week12-Relational Algebra_handout_2024 》 - 33/84⻚ -
+
+## 第 34 页
+Example
+EExxaammppllee
+Using Sells(bar, beer, price), find the bars
+• Using Sells(bar, beer, price), find the bars
+that sell two different beers at the same
+that sell two different beers at the same
+price.
+price.
+• S St t r ra a t t e e g g y y : : b b y y r r e e n n a a m m i i n n g g , , d d e e f f i i n n e e a a c c o o p p y y o o f f
+Sells, called S(bar, beer1, price). The
+Sells, called S(bar, beer1, price). The
+natural join of Sells and S consists of
+natural join of Sells and S consists of
+quadruples (bar, beer, beer1, price) such
+quadruples (bar, beer, beer1, price) such
+that the bar sells both beers at this price.
+that the bar sells both beers at this price.
+《 Week12-Relational Algebra_handout_2024 》 - 34/84⻚ -
+
+## 第 35 页
+The Tree
+TThhee TTrreeee
+ππ
+bbaarr
+σσ
+bbeeeerr !!== bbeeeerr11
+ρρ
+SS((bbaarr,, bbeeeerr11,, pprriiccee))
+Sells Sells
+Sells Sells
+《 Week12-Relational Algebra_handout_2024 》 - 35/84⻚ -
+
+## 第 36 页
+Schemas for Interior Nodes
+SScchheemmaass ffoorr IInntteerriioorr NNooddeess
+An expression tree defines a schema for the relation
+• An expression tree defines a schema for the relation
+associated with each interior node.
+associated with each interior node.
+Similarly, a sequence of assignments defines a
+• Similarly, a sequence of assignments defines a
+schema for each relation on the left of the := sign.
+schema for each relation on the left of the := sign.
+《 Week12-Relational Algebra_handout_2024 》 - 36/84⻚ -
+
+## 第 37 页
+Schema-Defining Rules 1
+SScchheemmaa--DDeeffiinniinngg RRuulleess 11
+For union, intersection, and difference, the schemas of
+• For union, intersection, and difference, the schemas of
+the two operands must be the same, so use that
+the two operands must be the same, so use that
+schema for the result.
+schema for the result.
+Selection: schema of the result is the same as the
+• Selection: schema of the result is the same as the
+schema of the operand.
+schema of the operand.
+Projection: list of attributes tells us the schema.
+• Projection: list of attributes tells us the schema.
+《 Week12-Relational Algebra_handout_2024 》 - 37/84⻚ -
+
+## 第 38 页
+Schema-Defining Rules 2
+SScchheemmaa--DDeeffiinniinngg RRuulleess 22
+Product: the schema is the attributes of
+• Product: the schema is the attributes of
+both relations.
+both relations.
+– Use R.A, etc., to distinguish two attributes named A.
+Use R.A, etc., to distinguish two attributes named A.
+• T Th h e e t t a a - - j j o o i i n n: : s sa a m m e e a a s s p p r r o o d d u u c c t t . .
+Natural join: use attributes of both
+• Natural join: use attributes of both
+relations.
+relations.
+– Shared attribute names are merged.
+Shared attribute names are merged.
+Renaming: the operator tells the schema.
+• Renaming: the operator tells the schema.
+《 Week12-Relational Algebra_handout_2024 》 - 38/84⻚ -
+
+## 第 39 页
+Summary
+SSuummmmaarryy
+Basic Relational Algebra
+• Basic Relational Algebra
+– ρρ RReennaammiinngg
+• S S e eq q u u e e n n c c e e s s o o f f A A s s s s i i g g n n m m e e n n t t s s
+Operator Precedence
+• Operator Precedence
+Expression Trees
+• Expression Trees
+• R R e es su ul l t t s s S S c c h h e e m m a a
+《 Week12-Relational Algebra_handout_2024 》 - 39/84⻚ -
+
+## 第 40 页
+填空题 2分
+互互互动动动交交交流流流⼀⼀⼀
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 40/84⻚ -
+
+### 表格 1
+
+|  | 填空题 2分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀
+提交 |  |
+
+## 第 41 页
+填空题 2分
+互互互动动动交交交流流流⼆⼆⼆
+在在以以下下关关系系中中，，执执⾏⾏如如右右图图所所示示的的表表达达式式树树后后，，其其结结果果关关系系中中的的
+属属性性数数⽬⽬为为 [[填填空空11]] ，，元元组组数数⽬⽬为为 [[填填空空22]] （（请请填填写写阿阿拉拉伯伯数数字字））
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 41/84⻚ -
+
+### 表格 1
+
+|  | 填空题 2分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆
+在在以以下下关关系系中中，，执执⾏⾏如如右右图图所所示示的的表表达达式式树树后后，，其其结结果果关关系系中中的的
+属属性性数数⽬⽬为为 [[填填空空11]] ，，元元组组数数⽬⽬为为 [[填填空空22]] （（请请填填写写阿阿拉拉伯伯数数字字））
+提交 |  |
+
+## 第 42 页
+多选题 1分
+互互互动动动交交交流流流三三三
+假假设设有有关关系系模模式式RR((AA,,BB,,CC)),, SS((AA,,BB,,CC)) ，，则则在在RR和和SS上上进进⾏⾏如如下下关关系系代代
+数数运运算算后后，，其其结结果果关关系系模模式式有有可可能能不不再再是是((AA,,BB,,CC))的的有有
+A RR∪∪SS B RR∩∩SS C RR -- SS
+D E ((RR)) F ((RR))
+CC LL
+G H RR SS I ρρ ( ( R R ) )
+RR SS RR11((AA11,,……,,AAnn))
+CC
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 42/84⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流三三三
+假假设设有有关关系系模模式式RR((AA,,BB,,CC)),, SS((AA,,BB,,CC)) ，，则则在在RR和和SS上上进进⾏⾏如如下下关关系系代代
+数数运运算算后后，，其其结结果果关关系系模模式式有有可可能能不不再再是是((AA,,BB,,CC))的的有有
+A RR∪∪SS B RR∩∩SS C RR -- SS
+D E ((RR)) F ((RR))
+CC LL
+G H RR SS I ρρ ( ( R R ) )
+RR SS RR11((AA11,,……,,AAnn))
+CC
+提交 |  |
+
+## 第 43 页
+Database System-Relational Algebra-part3
+DDaattaabbaassee SSyysstteemm--RReellaattiioonnaall AAllggeebbrraa--ppaarrtt33
+《 Week12-Relational Algebra_handout_2024 》 - 43/84⻚ -
+
+## 第 44 页
+The Extended Algebra
+TThhee EExxtteennddeedd AAllggeebbrraa
+1. DELTA (δδ) = eliminate duplicates from
+DELTA ( ) = eliminate duplicates from
+bags.
+bags.
+2. TAU (ττ) = sort tuples.
+TAU ( ) = sort tuples.
+3. Extendedprojection: arithmetic,
+Extended projection : arithmetic,
+duplication of columns.
+duplication of columns.
+4. GAMMA ( ) = grouping and aggregation.
+GAMMA ( ) = grouping and aggregation.
+5. Outerjoin: avoids ““dangling tuples”” =
+Outerjoin : avoids dangling tuples =
+tuples that do not join with anything.
+tuples that do not join with anything.
+《 Week12-Relational Algebra_handout_2024 》 - 44/84⻚ -
+
+## 第 45 页
+Duplicate Elimination
+DDuupplliiccaattee EElliimmiinnaattiioonn
+R1 := δδ(R2).
+• R1 := (R2).
+R1 consists of one copy of each tuple that appears in
+• R1 consists of one copy of each tuple that appears in
+R2 one or more times.
+R2 one or more times.
+《 Week12-Relational Algebra_handout_2024 》 - 45/84⻚ -
+
+## 第 46 页
+Example: Duplicate Elimination
+EExxaammppllee:: DDuupplliiccaattee EElliimmiinnaattiioonn
+R = A B
+R = A B
+1 2
+1 2
+3 4
+3 4
+1 2
+1 2
+δδ(R) =A B
+(R) =A B
+1 2
+1 2
+3 4
+3 4
+《 Week12-Relational Algebra_handout_2024 》 - 46/84⻚ -
+
+## 第 47 页
+Sorting
+SSoorrttiinngg
+R1 := ττ (R2).
+• R1 := (R2).
+L
+L
+– L is a list of some of the attributes of R2.
+L is a list of some of the attributes of R2.
+R1 is the list of tuples of R2 sorted first
+• R1 is the list of tuples of R2 sorted first
+on the value of the first attribute on L,
+on the value of the first attribute on L,
+then on the second attribute of L, and
+then on the second attribute of L, and
+so on.
+so on.
+– Break ties arbitrarily.
+Break ties arbitrarily.
+TAU is the only operator whose result is
+• TAU is the only operator whose result is
+neither a set nor a bag.
+neither a set nor a bag.
+《 Week12-Relational Algebra_handout_2024 》 - 47/84⻚ -
+
+## 第 48 页
+Example: Sorting
+EExxaammppllee:: SSoorrttiinngg
+R = A B
+R = A B
+1 2
+1 2
+3 4
+3 4
+5 2
+5 2
+τ
+τ (R) = [(5,2), (1,2), (3,4)]
+B (R) = [(5,2), (1,2), (3,4)]
+B
+《 Week12-Relational Algebra_handout_2024 》 - 48/84⻚ -
+
+## 第 49 页
+Extended Projection
+EExxtteennddeedd PPrroojjeeccttiioonn
+Using the same ππ operator, we allow the list L to
+• Using the same operator, we allow the list L to
+L
+L
+contain arbitrary expressions involving attributes, for
+contain arbitrary expressions involving attributes, for
+example:
+example:
+1. Arithmetic on attributes, e.g., A+B.
+Arithmetic on attributes, e.g., A+B.
+2. Duplicate occurrences of the same attribute.
+Duplicate occurrences of the same attribute.
+《 Week12-Relational Algebra_handout_2024 》 - 49/84⻚ -
+
+## 第 50 页
+Example: Extended Projection
+EExxaammppllee:: EExxtteennddeedd PPrroojjeeccttiioonn
+R = A B
+R = A B
+1 2
+1 2
+3 4
+3 4
+ππ (R) = A+B A1 A2
+(R) = A+B A1 A2
+AA++BB,,AA,,AA
+3 1 1
+3 1 1
+7 3 3
+7 3 3
+《 Week12-Relational Algebra_handout_2024 》 - 50/84⻚ -
+
+## 第 51 页
+Aggregation Operators
+AAggggrreeggaattiioonn OOppeerraattoorrss
+Aggregation operators are not operators of relational
+• Aggregation operators are not operators of relational
+algebra.
+algebra.
+Rather, they apply to entire columns of a table and
+• Rather, they apply to entire columns of a table and
+produce a single result.
+produce a single result.
+The most important examples: SUM, AVG, COUNT,
+• The most important examples: SUM, AVG, COUNT,
+MIN, and MAX.
+MIN, and MAX.
+《 Week12-Relational Algebra_handout_2024 》 - 51/84⻚ -
+
+## 第 52 页
+Example: Aggregation
+EExxaammppllee:: AAggggrreeggaattiioonn
+R = A B
+R = A B
+1 3
+1 3
+3 4
+3 4
+3 2
+3 2
+SUM(A) = 7
+SUM(A) = 7
+COUNT(A) = 3
+COUNT(A) = 3
+MAX(B) = 4
+MAX(B) = 4
+AVG(B) = 3
+AVG(B) = 3
+《 Week12-Relational Algebra_handout_2024 》 - 52/84⻚ -
+
+## 第 53 页
+Grouping Operator
+GGrroouuppiinngg OOppeerraattoorr
+R1 := (R2). L is a list of elements that are either:
+• R1 := (R2). L is a list of elements that are either:
+L
+L
+1. Individual (grouping ) attributes.
+Individual (grouping ) attributes.
+2. AGG(A ), where AGG is one of the aggregation operators
+AGG(A ), where AGG is one of the aggregation operators
+and A is an attribute.
+and A is an attribute.
+《 Week12-Relational Algebra_handout_2024 》 - 53/84⻚ -
+
+## 第 54 页
+Applying GAMMA (R)
+AAppppllyyiinngg GGAAMMMMAA ((RR))
+L
+LL
+Group Raccording to all the grouping
+• Group R according to all the grouping
+attributes on list L.
+attributes on list L.
+– That is, form one group for each distinct list of
+That is, form one group for each distinct list of
+values for those attributes in R.
+values for those attributes in R.
+Within each group, compute AGG(A) for
+• Within each group, compute AGG(A ) for
+each aggregation on list L.
+each aggregation on list L.
+• R R e es su ul l t t h h a a s s o o n n e e t t u u p p l l e e f fo o r r e e a a c c h h g g r r o o u u p p : :
+1.
+The grouping attributes and
+The grouping attributes and
+2.
+Their group’’s aggregations.
+Their group s aggregations.
+《 Week12-Relational Algebra_handout_2024 》 - 54/84⻚ -
+
+### 表格 1
+
+| Applying GAMMA
+AAppppllyyiinngg GGAAMMMMAA |  |  | (R)
+((RR)) |
+|---|---|---|---|
+|  |  | L
+LL |  |
+
+## 第 55 页
+Example: Grouping/Aggregation
+EExxaammppllee:: GGrroouuppiinngg//AAggggrreeggaattiioonn
+RR == AA BB CC
+11 22 33
+T
+Th
+h
+e
+e
+n
+n
+,
+,
+a
+a
+v
+v
+e
+e
+r
+r
+a
+a
+g
+g
+e
+e C
+C
+w
+w
+i
+it
+t
+h
+h
+i
+i
+n
+n
+44 55 66
+g
+gr
+r
+o
+o
+u
+u
+p
+p
+s
+s
+:
+:
+11 22 55
+A B AVG(C)
+A B AVG(C)
+((RR)) == ????
+1 2 4
+AA,,BB,,AAVVGG((CC)) 1 2 4
+4 5 6
+4 5 6
+First, group R :
+First, group R :
+A B C
+A B C
+1 2 3
+1 2 3
+1 2 5
+1 2 5
+4 5 6
+4 5 6
+《 Week12-Relational Algebra_handout_2024 》 - 55/84⻚ -
+
+## 第 56 页
+Outerjoin
+OOuutteerrjjooiinn
+Suppose we join R S.
+• Suppose we join R S.
+A tuple of R that has no tuple of S with
+• A tuple of R that has no tuple of S with
+which it joins is said to be dangling.
+which it joins is said to be dangling.
+– Similarly for a tuple of S.
+Similarly for a tuple of S.
+Outerjoin ( ) preserves dangling tuples by
+• Outerjoin ( ∘ ) preserves dangling tuples by
+∘
+padding them with a special NULL symbol
+padding them with a special NULL symbol
+in the result.
+in the result.
+《 Week12-Relational Algebra_handout_2024 》 - 56/84⻚ -
+
+## 第 57 页
+Example: Outerjoin
+EExxaammppllee:: OOuutteerrjjooiinn
+R = A B S = B C
+R = A B S = B C
+1 2 2 3
+1 2 2 3
+4 5 6 7
+4 5 6 7
+(1,2) joins with (2,3), but the other two tuples
+(1,2) joins with (2,3), but the other two tuples
+are dangling.
+are dangling.
+R R ∘ ∘ S S = = A A B B C C
+1 2 3
+1 2 3
+4 5 NULL
+4 5 NULL
+NULL 6 7
+NULL 6 7
+《 Week12-Relational Algebra_handout_2024 》 - 57/84⻚ -
+
+## 第 58 页
+Relational algebra operators
+RReellaattiioonnaall aallggeebbrraa ooppeerraattoorrss
+∪∪ ∘ ∘
+《 Week12-Relational Algebra_handout_2024 》 - 58/84⻚ -
+
+## 第 59 页
+Summary-Extended Algebra
+SSuummmmaarryy--EExxtteennddeedd AAllggeebbrraa
+DELTA (δ)
+• DELTA (δ)
+TAU (τ)
+• TAU (τ)
+Extended projection (ππ)
+• Extended projection ( )
+GAMMA ( )
+• GAMMA ( )
+Outerjoin（（ ））
+• Outerjoin ∘
+∘
+《 Week12-Relational Algebra_handout_2024 》 - 59/84⻚ -
+
+## 第 60 页
+单选题 1分
+互互互动动动交交交流流流⼀⼀⼀
+运运算算符符δδ和和SSQQLL中中哪哪个个关关键键字字的的功功能能类类似似？？((请请弹弹幕幕写写出出SSQQLL中中
+的的其其他他关关键键字字的的功功能能在在关关系系代代数数中中⽤⽤什什么么运运算算符符实实现现？？))
+A
+SSEELLEECCTT
+B FFRROOMM
+C
+WWHHEERREE
+D
+DDIISSTTIINNCCTT
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 60/84⻚ -
+
+### 表格 1
+
+|  | 单选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀
+运运算算符符δδ和和SSQQLL中中哪哪个个关关键键字字的的功功能能类类似似？？((请请弹弹幕幕写写出出SSQQLL中中
+的的其其他他关关键键字字的的功功能能在在关关系系代代数数中中⽤⽤什什么么运运算算符符实实现现？？))
+A
+SSEELLEECCTT
+B FFRROOMM
+C
+WWHHEERREE
+D
+DDIISSTTIINNCCTT
+提交 |  |
+
+## 第 61 页
+多选题 1分
+互互互动动动交交交流流流⼆⼆⼆-不不不定定定项项项选选选择择择
+--
+对对于于关关系系修修课课（（学学号号，，姓姓名名，，课课号号，，成成绩绩）），，若若想想将将学学⽣⽣修修课课信信
+息息按按照照成成绩绩升升序序排排列列，，则则会会⽤⽤到到的的关关系系代代数数运运算算符符为为
+A δδ
+B ττ
+C
+D
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 61/84⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆-不不不定定定项项项选选选择择择
+--
+对对于于关关系系修修课课（（学学号号，，姓姓名名，，课课号号，，成成绩绩）），，若若想想将将学学⽣⽣修修课课信信
+息息按按照照成成绩绩升升序序排排列列，，则则会会⽤⽤到到的的关关系系代代数数运运算算符符为为
+A δδ
+B ττ
+C
+D
+提交 |  |
+
+### 表格 2
+
+|  | -- |  |
+|---|---|---|
+
+## 第 62 页
+多选题 1分
+互互互动动动交交交流流流三三三-不不不定定定项项项选选选择择择
+--
+若若想想从从关关系系 考考试试成成绩绩（（考考号号，，姓姓名名，，语语⽂⽂成成绩绩，，数数学学成成绩绩，，英英语语成成绩绩））中中获获
+得得关关系系 总总成成绩绩（（考考号号，，姓姓名名，，总总成成绩绩）），，使使⽤⽤关关系系代代数数会会⽤⽤到到的的运运算算符符为为
+A
+δδ
+B
+ττ
+C
+D
+E
+⽆⽆法法⽤⽤关关系系代代数数完完成成此此运运算算
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 62/84⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流三三三-不不不定定定项项项选选选择择择
+--
+若若想想从从关关系系 考考试试成成绩绩（（考考号号，，姓姓名名，，语语⽂⽂成成绩绩，，数数学学成成绩绩，，英英语语成成绩绩））中中获获
+得得关关系系 总总成成绩绩（（考考号号，，姓姓名名，，总总成成绩绩）），，使使⽤⽤关关系系代代数数会会⽤⽤到到的的运运算算符符为为
+A
+δδ
+B
+ττ
+C
+D
+E
+⽆⽆法法⽤⽤关关系系代代数数完完成成此此运运算算
+提交 |  |
+
+### 表格 2
+
+|  | -- |  |
+|---|---|---|
+
+## 第 63 页
+主观题 10分
+互互互动动动交交交流流流四四四
+若若想想从从以以下下关关系系中中获获得得每每位位员员⼯⼯参参与与的的项项⽬⽬数数信信息息，，使使结结果果关关系系
+模模式式为为 NNuummbbeerrOOffPPrroojjeeccttss((eemmppnnoo,, pprroojjeeccttss__ccoouunntt))，，应应使使⽤⽤的的
+关关系系代代数数表表达达式式为为
+Workson
+Workson
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 63/84⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互互动动动交交交流流流四四四
+若若想想从从以以下下关关系系中中获获得得每每位位员员⼯⼯参参与与的的项项⽬⽬数数信信息息，，使使结结果果关关系系
+模模式式为为 NNuummbbeerrOOffPPrroojjeeccttss((eemmppnnoo,, pprroojjeeccttss__ccoouunntt))，，应应使使⽤⽤的的
+关关系系代代数数表表达达式式为为
+Workson
+Workson
+提交 |  |
+
+## 第 64 页
+填空题 2分
+互互互动动动交交交流流流五五五
+对对于于以以下下关关系系RR和和SS，，RR ∘ ∘ SS结结果果关关系系中中的的属属性性数数⽬⽬为为 [[填填空空11]] ，，元元
+组组数数⽬⽬为为 [[填填空空22]] （（请请使使⽤⽤阿阿拉拉伯伯数数字字填填写写））
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 64/84⻚ -
+
+### 表格 1
+
+|  | 填空题 2分 |
+|---|---|
+| 互互互动动动交交交流流流五五五
+对对于于以以下下关关系系RR和和SS，，RR ∘ ∘ SS结结果果关关系系中中的的属属性性数数⽬⽬为为 [[填填空空11]] ，，元元
+组组数数⽬⽬为为 [[填填空空22]] （（请请使使⽤⽤阿阿拉拉伯伯数数字字填填写写））
+提交 |  |
+
+## 第 65 页
+Database System-Relational Algebra-part4
+DDaattaabbaassee SSyysstteemm--RReellaattiioonnaall AAllggeebbrraa--ppaarrtt44
+《 Week12-Relational Algebra_handout_2024 》 - 65/84⻚ -
+
+## 第 66 页
+Division Operation
+DDiivviissiioonn OOppeerraattiioonn
+《 Week12-Relational Algebra_handout_2024 》 - 66/84⻚ -
+
+## 第 67 页
+Division Operation
+DDiivviissiioonn OOppeerraattiioonn
+R R( (A A, , B B , , C C ) ) S S ( ( B B , , C C , , D D ) )
+s
+r s
+r
+《 Week12-Relational Algebra_handout_2024 》 - 67/84⻚ -
+
+## 第 68 页
+除除除运运运算算算
+《 Week12-Relational Algebra_handout_2024 》 - 68/84⻚ -
+
+## 第 69 页
+综综综合合合练练练习习习
+1. 查查询询数数学学系系(MA)全全体体学学⽣⽣
+1. (MA)
+《 Week12-Relational Algebra_handout_2024 》 - 69/84⻚ -
+
+## 第 70 页
+综综综合合合练练练习习习
+2. 查查询询学学⽣⽣的的姓姓名名和和所所在在的的系系
+2.
+《 Week12-Relational Algebra_handout_2024 》 - 70/84⻚ -
+
+## 第 71 页
+综综综合合合练练练习习习
+3. 查查询询年年龄龄⼩⼩于于20岁岁的的学学⽣⽣的的学学号号和和姓姓名名
+3. 20
+《 Week12-Relational Algebra_handout_2024 》 - 71/84⻚ -
+
+## 第 72 页
+综综综合合合练练练习习习
+4. 查查询询选选修修了了‘‘C1’’课课的的学学⽣⽣学学号号和和姓姓名名
+4. C1
+《 Week12-Relational Algebra_handout_2024 》 - 72/84⻚ -
+
+## 第 73 页
+综综综合合合练练练习习习
+5. 查查询询⾄⾄少少选选修修了了⼀⼀⻔⻔其其直直接接先先⾏⾏课课为为
+5.
+`C1’’ 课课程程的的学学⽣⽣姓姓名名
+`C1
+《 Week12-Relational Algebra_handout_2024 》 - 73/84⻚ -
+
+## 第 74 页
+综综综合合合练练练习习习
+6. 查查询询选选修修了了全全部部课课程程的的学学⽣⽣号号码码和和姓姓名名
+6.
+《 Week12-Relational Algebra_handout_2024 》 - 74/84⻚ -
+
+## 第 75 页
+综综综合合合练练练习习习
+7. 将将新新开开课课<‘‘C6’’,’’Pascal’’,’’-’’>插插⼊⼊到到关关系系
+7. < C6 , Pascal , - >
+C中中
+C
+《 Week12-Relational Algebra_handout_2024 》 - 75/84⻚ -
+
+## 第 76 页
+综综综合合合练练练习习习
+8. 将将S1学学⽣⽣的的‘‘C1’’课课成成绩绩改改为为‘‘B’’
+8. S1 C1 B
+《 Week12-Relational Algebra_handout_2024 》 - 76/84⻚ -
+
+## 第 77 页
+关关关系系系代代代数数数基基基本本本运运运算算算
+《 Week12-Relational Algebra_handout_2024 》 - 77/84⻚ -
+
+## 第 78 页
+Summary
+SSuummmmaarryy
+《 Week12-Relational Algebra_handout_2024 》 - 78/84⻚ -
+
+## 第 79 页
+主观题 10分
+互互互动动动交交交流流流⼀⼀⼀
+对对以以下下关关系系，，查查询询修修了了所所有有课课的的学学⽣⽣姓姓名名
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 79/84⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互互动动动交交交流流流⼀⼀⼀
+对对以以下下关关系系，，查查询询修修了了所所有有课课的的学学⽣⽣姓姓名名
+提交 |  |
+
+## 第 80 页
+多选题 1分
+互互互动动动交交交流流流⼆⼆⼆-不不不定定定项项项选选选择择择
+--
+关关系系运运算算的的最最⼩⼩完完备备集集为为
+A
+并并、、交交、、差差、、选选择择、、投投影影
+B
+并并、、差差、、笛笛卡卡尔尔积积、、选选择择、、投投影影
+C
+D
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 80/84⻚ -
+
+### 表格 1
+
+|  | 多选题 1分 |
+|---|---|
+| 互互互动动动交交交流流流⼆⼆⼆-不不不定定定项项项选选选择择择
+--
+关关系系运运算算的的最最⼩⼩完完备备集集为为
+A
+并并、、交交、、差差、、选选择择、、投投影影
+B
+并并、、差差、、笛笛卡卡尔尔积积、、选选择择、、投投影影
+C
+D
+提交 |  |
+
+### 表格 2
+
+|  | -- |  |
+|---|---|---|
+
+## 第 81 页
+主观题 10分
+互互互动动动交交交流流流三三三
+对对以以下下关关系系，，查查询询不不学学‘‘CC22’’课课的的学学⽣⽣姓姓名名和和年年龄龄
+提交
+《 Week12-Relational Algebra_handout_2024 》 - 81/84⻚ -
+
+### 表格 1
+
+|  | 主观题 10分 |
+|---|---|
+| 互互互动动动交交交流流流三三三
+对对以以下下关关系系，，查查询询不不学学‘‘CC22’’课课的的学学⽣⽣姓姓名名和和年年龄龄
+提交 |  |
+
+## 第 82 页
+State if the following statements
+SSttaattee iiff tthhee ffoolllloowwiinngg ssttaatteemmeennttss
+are TRUE or FALSE.
+aarree TTRRUUEE oorr FFAALLSSEE..
+a) Consider relations R(A,B) and S(B,C) where
+• a) Consider relations R(A,B) and S(B,C) where
+T(R) = 5000, T(S) = 3000, and B is a primary key
+T(R) = 5000, T(S) = 3000, and B is a primary key
+on S. The expected number of tuples in R S is
+on S. The expected number of tuples in R S is
+less than or equal to 3000.
+less than or equal to 3000.
+b) Consider two relations R(A, B, C) and S(A, D,
+• b) Consider two relations R(A, B, C) and S(A, D,
+E), sharing a common attribute A. It is known that
+E), sharing a common attribute A. It is known that
+R.A is a foreign key referencing S.A, and that S.A
+R.A is a foreign key referencing S.A, and that S.A
+is the primary key of relation S. Then the
+is the primary key of relation S. Then the
+estimated size of R S is T(R).
+estimated size of R S is T(R).
+《 Week12-Relational Algebra_handout_2024 》 - 82/84⻚ -
+
+### 表格 1
+
+| State if the following statements
+SSttaattee iiff tthhee ffoolllloowwiinngg ssttaatteemmeennttss |
+|---|
+| are TRUE or FALSE.
+aarree TTRRUUEE oorr FFAALLSSEE.. |
+
+## 第 83 页
+《 Week12-Relational Algebra_handout_2024 》 - 83/84⻚ -
+
+## 第 84 页
+本本本章章章主主主要要要知知知识识识点点点
+《 Week12-Relational Algebra_handout_2024 》 - 84/84⻚ -

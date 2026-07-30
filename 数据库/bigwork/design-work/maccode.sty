@@ -1,0 +1,36 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{maccode}[2026/05/09 Mac style code blocks for minted]
+
+\RequirePackage{xcolor}
+\RequirePackage{tikz}
+\RequirePackage{etoolbox}
+\RequirePackage[cache=false]{minted}
+\RequirePackage[minted,skins,breakable,xparse]{tcolorbox}
+
+\newtcblisting{maccode}[2][]{
+  listing engine=minted,
+  minted language=#2,
+  minted style=xcode,
+  minted options={breaklines, fontsize=\small, linenos=false},
+  enhanced,
+  breakable,
+  colback=white,
+  colframe=black!80,
+  coltitle=white,
+  title=\ifstrempty{#1}{}{\hfill#1\hfill},
+  fonttitle=\bfseries\sffamily,
+  colbacktitle=black!85,
+  boxrule=0.7pt,
+  arc=8pt,
+  outer arc=8pt,
+  drop shadow=black!35,
+  listing only,
+  left=2mm,
+  top=3mm,
+  bottom=3mm,
+  overlay={
+    \fill[red]    (frame.north west) ++(4.5mm,-3.4mm) circle (1.6mm);
+    \fill[yellow] (frame.north west) ++(9.0mm,-3.4mm) circle (1.6mm);
+    \fill[green]  (frame.north west) ++(13.5mm,-3.4mm) circle (1.6mm);
+  }
+}

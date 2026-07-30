@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>第十章_WEB安全基础_提高卷</title>
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="https://cdn.simplecss.org/simple.min.css" />
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">第十章_WEB安全基础_提高卷</h1>
+</header>
+<h1 id="第十章-web安全基础---提高卷">第十章 WEB安全基础 - 提高卷</h1>
+<h2 id="一选择题每题3分共30分">一、选择题（每题3分，共30分）</h2>
+<ol type="1">
+<li><p>以下哪个是高级WEB安全防护技术？（ ） A. RASP B. WAF C. IDS D.
+以上都是</p></li>
+<li><p>以下哪个是WEB安全的新兴威胁？（ ） A. API安全 B. 云原生安全 C.
+容器安全 D. 以上都是</p></li>
+<li><p>以下哪个是高级身份认证技术？（ ） A. 零信任架构 B. 生物识别 C.
+硬件令牌 D. 以上都是</p></li>
+<li><p>以下哪个是WEB安全测试的自动化工具？（ ） A. Burp Suite B. OWASP
+ZAP C. Nikto D. 以上都是</p></li>
+<li><p>以下哪个是WEB安全监控的高级技术？（ ） A. 行为分析 B. 机器学习 C.
+威胁情报 D. 以上都是</p></li>
+<li><p>以下哪个是WEB应用安全架构的演进方向？（ ） A. 微服务安全 B.
+无服务器安全 C. API安全 D. 以上都是</p></li>
+<li><p>以下哪个是WEB安全的形式化方法？（ ） A. 模型检测 B. 定理证明 C.
+抽象解释 D. 以上都是</p></li>
+<li><p>以下哪个是WEB安全的合规要求？（ ） A. GDPR B. PCI DSS C. HIPAA D.
+以上都是</p></li>
+<li><p>以下哪个是WEB安全的未来趋势？（ ） A. AI驱动的安全 B. 自动化响应
+C. 预测性安全 D. 以上都是</p></li>
+<li><p>以下哪个是WEB安全研究的前沿领域？（ ） A. 区块链安全 B. IoT安全
+C. 5G安全 D. 以上都是</p></li>
+</ol>
+<h2 id="二判断题每题2分共20分">二、判断题（每题2分，共20分）</h2>
+<ol type="1">
+<li><p>RASP可以在应用层实时检测和阻止攻击。（ ）</p></li>
+<li><p>API安全是WEB安全的新兴领域。（ ）</p></li>
+<li><p>零信任架构假设网络内部是不可信的。（ ）</p></li>
+<li><p>机器学习可以完全替代传统WEB安全防护。（ ）</p></li>
+<li><p>微服务架构增加了WEB安全的复杂性。（ ）</p></li>
+<li><p>无服务器架构消除了WEB安全风险。（ ）</p></li>
+<li><p>形式化方法可以完全保证WEB应用的安全性。（ ）</p></li>
+<li><p>GDPR对WEB应用的数据保护提出了严格要求。（ ）</p></li>
+<li><p>AI驱动的安全可以自动适应新的攻击方式。（ ）</p></li>
+<li><p>区块链可以解决所有WEB安全问题。（ ）</p></li>
+</ol>
+<h2 id="三简答题每题10分共30分">三、简答题（每题10分，共30分）</h2>
+<ol type="1">
+<li><p>请解释RASP（Runtime Application
+Self-Protection）的工作原理和优势。</p></li>
+<li><p>请说明零信任架构的基本原则和实施方法。</p></li>
+<li><p>请介绍WEB安全中机器学习的应用场景和挑战。</p></li>
+</ol>
+<h2
+id="四综合论述题每题20分共20分">四、综合论述题（每题20分，共20分）</h2>
+<ol type="1">
+<li>请论述WEB安全技术的发展历程和未来趋势，包括技术演进和挑战。</li>
+</ol>
+<hr />
+<h2 id="参考答案">参考答案</h2>
+<h3 id="一选择题">一、选择题</h3>
+<ol type="1">
+<li>D 2. D 3. D 4. D 5. D 6. D 7. D 8. D 9. D 10. D</li>
+</ol>
+<h3 id="二判断题">二、判断题</h3>
+<ol type="1">
+<li>√ 2. √ 3. √ 4. × 5. √ 6. × 7. × 8. √ 9. √ 10. ×</li>
+</ol>
+<h3 id="三简答题">三、简答题</h3>
+<ol type="1">
+<li><strong>RASP工作原理和优势</strong>：
+<ul>
+<li><strong>工作原理</strong>：
+<ul>
+<li>在应用程序中嵌入安全探针</li>
+<li>监控应用程序运行时行为</li>
+<li>检测和阻止恶意操作</li>
+<li>实时响应安全威胁</li>
+</ul></li>
+<li><strong>优势</strong>：
+<ul>
+<li>精确检测：了解应用上下文</li>
+<li>实时防护：即时响应攻击</li>
+<li>低误报：基于应用逻辑判断</li>
+<li>易于部署：无需修改基础设施</li>
+</ul></li>
+</ul></li>
+<li><strong>零信任基本原则和实施方法</strong>：
+<ul>
+<li><strong>基本原则</strong>：
+<ul>
+<li>永远不信任，始终验证</li>
+<li>最小权限访问</li>
+<li>假设网络已被入侵</li>
+<li>持续验证和监控</li>
+</ul></li>
+<li><strong>实施方法</strong>：
+<ul>
+<li>身份和访问管理（IAM）</li>
+<li>微隔离</li>
+<li>持续监控和验证</li>
+<li>加密所有通信</li>
+</ul></li>
+</ul></li>
+<li><strong>WEB安全中机器学习的应用和挑战</strong>：
+<ul>
+<li><strong>应用场景</strong>：
+<ul>
+<li>异常检测：识别异常请求</li>
+<li>攻击识别：识别攻击模式</li>
+<li>恶意软件检测：检测恶意代码</li>
+<li>用户行为分析：识别异常行为</li>
+</ul></li>
+<li><strong>挑战</strong>：
+<ul>
+<li>数据质量：需要高质量训练数据</li>
+<li>对抗攻击：攻击者可以绕过检测</li>
+<li>误报率：可能产生误报</li>
+<li>解释性：难以解释决策原因</li>
+</ul></li>
+</ul></li>
+</ol>
+<h3 id="四综合论述题">四、综合论述题</h3>
+<ol type="1">
+<li><p><strong>WEB安全技术发展历程和未来趋势</strong>：</p>
+<p><strong>发展历程</strong>：</p>
+<ul>
+<li>早期阶段：基于规则的防护</li>
+<li>发展阶段：基于特征的检测</li>
+<li>成熟阶段：基于行为的分析</li>
+<li>智能阶段：基于AI的防护</li>
+</ul>
+<p><strong>技术演进</strong>：</p>
+<ul>
+<li>从单点防护到体系化防护</li>
+<li>从被动防御到主动防御</li>
+<li>从人工响应到自动化响应</li>
+<li>从静态防护到动态防护</li>
+</ul>
+<p><strong>未来趋势</strong>：</p>
+<ul>
+<li>AI驱动的安全：智能检测和响应</li>
+<li>自动化安全：自动化测试和响应</li>
+<li>预测性安全：预测和预防攻击</li>
+<li>零信任架构：持续验证和监控</li>
+</ul>
+<p><strong>主要挑战</strong>：</p>
+<ul>
+<li>新型攻击的检测</li>
+<li>安全与性能的平衡</li>
+<li>人才短缺</li>
+<li>合规要求</li>
+</ul></li>
+</ol>
+</body>
+</html>

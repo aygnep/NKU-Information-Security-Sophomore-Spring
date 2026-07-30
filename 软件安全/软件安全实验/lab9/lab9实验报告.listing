@@ -1,0 +1,31 @@
+import angr
+import claripy
+
+# 1. 加载目标程序
+project = angr.Project("path/to/binary", load_options={"auto_load_libs": False})
+
+# 2. 构造初始执行状态
+state = project.factory.entry_state(
+    add_options={angr.options.SYMBOLIC_WRITE_ADDRESSES}
+)
+
+# 3. 创建符号变量并存储到内存
+u = claripy.BVS("u", 8)
+state.memory.store(0x100008000, u)
+
+# 4. 创建模拟管理器
+simgr = project.factory.simulation_manager(state)
+
+# 5. 定义目标路径和应避开的路径
+def correct(state):
+    try:
+        return b'win' in state.posix.dumps(1)
+    except:
+        return False
+
+# 6. 探索并求解
+simgr.explore(find=correct)
+
+if simgr.found:
+    found_state = simgr.found[0]
+    print(found_state.solver.eval(u))
